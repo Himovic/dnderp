@@ -109,9 +109,9 @@ public class OrderService {
     int required = sourcing.requiredQuotes(companyId, estimated);
     rules.enforce("PCI_P2P_2_MIN_QUOTES", companyId, required > 1 && !sourced, 0, required);
 
-    Map<UUID, Map<String, Object>> reqLines = new HashMap<>();
-    for (Map<String, Object> l : jdbc.queryForList("SELECT * FROM purchasing.requisition_line WHERE requisition_id = ?",
-        c.requisitionId())) {
+    Map<UUID, Map<String, Object>> reqLines = new LinkedHashMap<>();
+    for (Map<String, Object> l : jdbc.queryForList("SELECT * FROM purchasing.requisition_line WHERE requisition_id = ? "
+        + "ORDER BY line_no", c.requisitionId())) {
       reqLines.put((UUID) l.get("id"), l);
     }
     List<OrderLineCommand> lines = c.lines() == null || c.lines().isEmpty()
@@ -239,8 +239,8 @@ public class OrderService {
     Map<String, Object> po = new LinkedHashMap<>(support.row("purchase_order", poId, false));
     po.put("supplierName", partners.find((UUID) po.get("supplier_id")).map(PartnerDirectory.PartnerView::legalName)
         .orElse("?"));
-    po.put("lines", jdbc.queryForList("SELECT l.*, l.qty_primary - l.received_primary AS remaining_primary "
-        + "FROM purchasing.po_line l WHERE l.po_id = ? ORDER BY l.line_no", poId));
+    po.put("lines", support.withItemCodes(jdbc.queryForList("SELECT l.*, l.qty_primary - l.received_primary AS "
+        + "remaining_primary FROM purchasing.po_line l WHERE l.po_id = ? ORDER BY l.line_no", poId)));
     po.put("receipts", jdbc.queryForList("SELECT id, number, delivered_at, receiver, late_warning FROM "
         + "purchasing.receipt WHERE po_id = ? ORDER BY recorded_at", poId));
     po.put("invoices", jdbc.queryForList("SELECT id, number, kind, supplier_number, gross, status, match_status FROM "

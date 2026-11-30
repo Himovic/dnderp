@@ -369,9 +369,10 @@ public class InvoiceService {
   public Map<String, Object> get(UUID invoiceId) {
     access.require("purchasing:invoice:read");
     Map<String, Object> inv = new LinkedHashMap<>(support.row("supplier_invoice", invoiceId, false));
-    inv.put("lines", jdbc.queryForList("SELECT il.*, pl.line_no, pl.item_id, pl.unit_price AS po_price, "
+    inv.put("lines", support.withItemCodes(jdbc.queryForList("SELECT il.*, pl.line_no, pl.item_id, "
+        + "pl.unit_price AS po_price, "
         + "pl.qty_primary AS ordered_primary, pl.accepted_primary FROM purchasing.supplier_invoice_line il JOIN "
-        + "purchasing.po_line pl ON pl.id = il.po_line_id WHERE il.invoice_id = ? ORDER BY pl.line_no", invoiceId));
+        + "purchasing.po_line pl ON pl.id = il.po_line_id WHERE il.invoice_id = ? ORDER BY pl.line_no", invoiceId)));
     return inv;
   }
 

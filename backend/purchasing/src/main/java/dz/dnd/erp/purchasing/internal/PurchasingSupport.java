@@ -63,6 +63,18 @@ class PurchasingSupport {
     throw new BusinessException("PUR_ACCOUNT_DETERMINATION_MISSING", item.code());
   }
 
+  /** Adds the item code to rows carrying an {@code item_id} (display). */
+  List<Map<String, Object>> withItemCodes(List<Map<String, Object>> rows) {
+    return rows.stream().map(r -> {
+      Map<String, Object> m = new java.util.LinkedHashMap<>(r);
+      Object itemId = r.get("item_id");
+      if (itemId instanceof UUID id) {
+        m.put("item_code", items.find(id).map(ItemCatalog.ItemView::code).orElse(null));
+      }
+      return m;
+    }).toList();
+  }
+
   PageResponse<Map<String, Object>> page(String countSql, String selectSql, int page, int size, Object... args) {
     int s = Math.min(Math.max(size, 1), 500);
     int p = Math.max(page, 0);

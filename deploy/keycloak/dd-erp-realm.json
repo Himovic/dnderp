@@ -466,6 +466,24 @@
         }
       },
       {
+        "name": "SUPPLIER_PORTAL",
+        "description": "Fournisseur (portail)",
+        "attributes": {
+          "label_fr": [
+            "Fournisseur (portail)"
+          ],
+          "label_ar": [
+            "مورد (البوابة)"
+          ],
+          "label_en": [
+            "Supplier (portal)"
+          ],
+          "annex": [
+            "G"
+          ]
+        }
+      },
+      {
         "name": "AUDITOR",
         "description": "Auditeur (lecture seule globale)",
         "attributes": {
@@ -1194,6 +1212,33 @@
       ],
       "realmRoles": [
         "AUDITOR",
+        "default-roles-dd-erp"
+      ]
+    },
+    {
+      "username": "fournisseur-emb",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Salim",
+      "lastName": "Emballages",
+      "email": "fournisseur-emb@demo.dd-erp.local",
+      "attributes": {
+        "locale": [
+          "fr"
+        ],
+        "demo": [
+          "true"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "DemoErp2026!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "SUPPLIER_PORTAL",
         "default-roles-dd-erp"
       ]
     },

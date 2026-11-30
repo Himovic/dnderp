@@ -235,7 +235,7 @@ public class RequisitionService {
   public Map<String, Object> get(UUID id) {
     access.require("purchasing:requisition:read");
     Map<String, Object> r = new LinkedHashMap<>(support.row("requisition", id, false));
-    r.put("lines", lines(id));
+    r.put("lines", support.withItemCodes(lines(id)));
     r.put("workflow", workflow.find(DOCUMENT_TYPE, id.toString()).orElse(null));
     return r;
   }

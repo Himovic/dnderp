@@ -1,3 +1,8 @@
+-- External role of the supplier portal: self-service on the supplier's own documents only (the portal
+-- module restricts every call to the partner linked to the account; DMS access is write-only).
+INSERT INTO app_role (id, code, label_fr, label_ar, label_en, system_role, mfa_required, created_at, created_by, updated_at, updated_by) VALUES
+  (gen_random_uuid(), 'SUPPLIER_PORTAL', 'Fournisseur (portail)', 'مورد (البوابة)', 'Supplier (portal)', TRUE, FALSE, now(), 'system', now(), 'system');
+
 -- P2P duties (phase 3): the BAP is a hierarchical visa (finance key user), the storekeeper reads the
 -- orders it receives, operational departments raise purchase requisitions. Editable in the role screens.
 INSERT INTO role_permission (role_id, pattern)
@@ -22,7 +27,11 @@ SELECT r.id, p.pattern FROM app_role r JOIN (VALUES
   ('WAREHOUSE_TEAM_LEAD', 'purchasing:requisition:update'),
   ('WAREHOUSE_TEAM_LEAD', 'purchasing:requisition:read'),
   ('KEY_USER_PURCHASING', 'purchasing:contract:validate'),
-  ('KEY_USER_PURCHASING', 'purchasing:evaluation:*')
+  ('KEY_USER_PURCHASING', 'purchasing:evaluation:*'),
+  ('KEY_USER_PURCHASING', 'supplierportal:account:*'),
+  ('ACCOUNTANT', 'supplierportal:submission:*'),
+  ('SUPPLIER_PORTAL', 'supplierportal:portal:*'),
+  ('SUPPLIER_PORTAL', 'platform:dms:create')
 ) AS p(code, pattern) ON p.code = r.code;
 
 INSERT INTO sod_execution_rule (code, process, description) VALUES

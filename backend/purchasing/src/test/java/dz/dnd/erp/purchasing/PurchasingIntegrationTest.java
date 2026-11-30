@@ -183,6 +183,18 @@ public abstract class PurchasingIntegrationTest {
         .ifPresent(task -> workflow.approve(task, "Visa"));
   }
 
+  /** Requisition approved and ordered without consultation (below the threshold); returns the order id. */
+  protected UUID order(UUID company, UUID itemId, UUID supplier, String qty, String qtySecondary, String price) {
+    return order(company, supplier, requisition(itemId, qty, qtySecondary, price));
+  }
+
+  protected UUID order(UUID company, UUID supplier, RequisitionCommand c) {
+    UUID da = approvedRequisition(company, c);
+    users.as(actors.buyer());
+    return orders.create(company, new dz.dnd.erp.purchasing.internal.OrderService.OrderCommand(da, supplier, null,
+        null, null, null));
+  }
+
   protected String status(String table, UUID id) {
     return jdbc.queryForObject("SELECT status FROM purchasing." + table + " WHERE id = ?", String.class, id);
   }

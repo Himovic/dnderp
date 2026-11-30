@@ -36,11 +36,13 @@ ROLES = [
     ("MAINTENANCE_TECHNICIAN", "Technicien maintenance", "تقني صيانة", "Maintenance technician", "technicien", "Adel", "Technicien"),
     ("HR_MANAGER", "Manager RH", "مدير الموارد البشرية", "HR manager", "manager-rh", "Leila", "Ressources"),
     ("EXECUTIVE", "Direction", "الإدارة العامة", "Executive management", "direction", "Mohamed", "Direction"),
+    ("SUPPLIER_PORTAL", "Fournisseur (portail)", "مورد (البوابة)", "Supplier (portal)", None, None, None),
     ("AUDITOR", "Auditeur (lecture seule globale)", "مدقق (قراءة فقط)", "Auditor (global read-only)", "auditeur", "Djamel", "Audit"),
 ]
 
 # Second users for the two-person rules of the demonstrations (validation ≠ preparation, double signature)
 EXTRA_USERS = [
+    ("SUPPLIER_PORTAL", "fournisseur-emb", "Salim", "Emballages"),
     ("ACCOUNTANT", "chef-comptable", "Rania", "ChefComptable"),
     ("KEY_USER_FINANCE", "daf", "Kamel", "Daf"),
 ]
@@ -67,7 +69,7 @@ def realm():
         "attributes": {"locale": ["fr"], "demo": ["true"]},
         "credentials": [{"type": "password", "value": DEMO_PASSWORD, "temporary": False}],
         "realmRoles": [code, "default-roles-dd-erp"],
-    } for code, user, first, last in [(r[0], r[4], r[5], r[6]) for r in ROLES] + EXTRA_USERS]
+    } for code, user, first, last in [(r[0], r[4], r[5], r[6]) for r in ROLES if r[4]] + EXTRA_USERS]
     return {
         "realm": "dd-erp",
         "displayName": "D&D ERP",
@@ -157,4 +159,4 @@ def realm():
 if __name__ == "__main__":
     out = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "deploy/keycloak/dd-erp-realm.json")
     out.write_text(json.dumps(realm(), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"wrote {out} ({len(ROLES)} roles, {len(ROLES) + len(EXTRA_USERS)} demo users)")
+    print(f"wrote {out} ({len(ROLES)} roles, {len([r for r in ROLES if r[4]]) + len(EXTRA_USERS)} demo users)")

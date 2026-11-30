@@ -27,6 +27,8 @@
     <module>budget</module>
     <module>consolidation</module>
     <module>purchasing</module>
+    <module>importtransit</module>
+    <module>supplierportal</module>
     <module>app</module>
   </modules>
 
@@ -111,6 +113,16 @@
       <dependency>
         <groupId>dz.dnd.erp</groupId>
         <artifactId>purchasing</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>dz.dnd.erp</groupId>
+        <artifactId>importtransit</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>dz.dnd.erp</groupId>
+        <artifactId>supplierportal</artifactId>
         <version>${project.version}</version>
       </dependency>
       <dependency>

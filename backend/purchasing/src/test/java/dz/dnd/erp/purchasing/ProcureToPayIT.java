@@ -201,13 +201,6 @@ class ProcureToPayIT extends PurchasingIntegrationTest {
     assertThat(orders.create(company, new OrderCommand(da, supplier, null, null, null, null))).isNotNull();
   }
 
-  /** Requisition approved and ordered (no consultation needed), returns the order id. */
-  private UUID order(UUID company, UUID itemId, UUID supplier, String qty, String qtySecondary, String price) {
-    UUID da = approvedRequisition(company, requisition(itemId, qty, qtySecondary, price));
-    users.as(actors.buyer());
-    return orders.create(company, new OrderCommand(da, supplier, null, null, null, null));
-  }
-
   @Test
   @Requirement({"ACH-026", "SCE-004", "EXT-0076", "EXT-0077", "EXT-0078", "EXT-0079", "EXT-0080", "EXT-0081"})
   void pci5PriceDeviationAboveThresholdBlocksTheBapUntilAcceptedOrCredited() {

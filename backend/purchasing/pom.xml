@@ -24,4 +24,25 @@
     <dependency><groupId>org.testcontainers</groupId><artifactId>postgresql</artifactId><scope>test</scope></dependency>
     <dependency><groupId>org.testcontainers</groupId><artifactId>junit-jupiter</artifactId><scope>test</scope></dependency>
   </dependencies>
+
+  <build>
+    <plugins>
+      <!-- P2P fixtures (company, circuit, budget, items, suppliers, orders) for import and portal tests -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-jar-plugin</artifactId>
+        <executions>
+          <execution>
+            <goals><goal>test-jar</goal></goals>
+            <configuration>
+              <includes>
+                <include>dz/dnd/erp/purchasing/PurchasingIntegrationTest*</include>
+                <include>dz/dnd/erp/purchasing/PurchasingTestApplication*</include>
+              </includes>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
 </project>
