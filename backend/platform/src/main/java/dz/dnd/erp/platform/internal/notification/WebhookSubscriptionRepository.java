@@ -1,0 +1,9 @@
+package dz.dnd.erp.platform.internal.notification;
+
+import java.util.List;
+import java.util.UUID;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+interface WebhookSubscriptionRepository extends JpaRepository<WebhookSubscription, UUID> {
+  List<WebhookSubscription> findByActiveTrue();
+}

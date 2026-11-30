@@ -31,6 +31,10 @@
     <mapstruct.version>1.6.3</mapstruct.version>
     <archunit.version>1.4.1</archunit.version>
     <testcontainers-keycloak.version>3.9.1</testcontainers-keycloak.version>
+    <shedlock.version>6.10.0</shedlock.version>
+    <minio.version>8.5.17</minio.version>
+    <poi.version>5.4.1</poi.version>
+    <commons-csv.version>1.14.1</commons-csv.version>
     <checkstyle.version>10.26.1</checkstyle.version>
     <spotbugs-plugin.version>4.10.5.0</spotbugs-plugin.version>
     <jacoco.version>0.8.13</jacoco.version>
@@ -77,6 +81,31 @@
         <groupId>org.mapstruct</groupId>
         <artifactId>mapstruct</artifactId>
         <version>${mapstruct.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>net.javacrumbs.shedlock</groupId>
+        <artifactId>shedlock-spring</artifactId>
+        <version>${shedlock.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>net.javacrumbs.shedlock</groupId>
+        <artifactId>shedlock-provider-jdbc-template</artifactId>
+        <version>${shedlock.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>io.minio</groupId>
+        <artifactId>minio</artifactId>
+        <version>${minio.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.apache.poi</groupId>
+        <artifactId>poi-ooxml</artifactId>
+        <version>${poi.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.apache.commons</groupId>
+        <artifactId>commons-csv</artifactId>
+        <version>${commons-csv.version}</version>
       </dependency>
       <dependency>
         <groupId>com.tngtech.archunit</groupId>

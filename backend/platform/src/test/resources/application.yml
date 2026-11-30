@@ -12,6 +12,10 @@ spring:
     basename: i18n/platform_messages
     fallback-to-system-locale: false
 erp:
+  scheduling:
+    enabled: false
+  storage:
+    root: target/test-storage
   security:
     issuer: http://localhost:8180/realms/dd-erp
     jwk-set-uri: http://localhost:8180/realms/dd-erp/protocol/openid-connect/certs
