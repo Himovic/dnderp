@@ -149,7 +149,17 @@ public class FinanceSetupService {
     access.require("finance:analytic:create");
     AnalyticAxis axis = axes.findByCompanyIdAndCode(companyId, axisCode)
         .orElseThrow(() -> new BusinessException("FIN_ANALYTIC_AXIS_UNKNOWN", axisCode));
+    if (values.findByAxisIdAndCode(axis.getId(), code).isPresent()) {
+      throw new BusinessException(HttpStatus.CONFLICT, "DUPLICATE_CODE", code);
+    }
     return values.save(new AnalyticValue(axis.getId(), code, label, parent));
+  }
+
+  @Transactional(readOnly = true)
+  public List<AnalyticValue> analyticValues(UUID companyId, String axisCode) {
+    access.require("finance:analytic:read");
+    return axes.findByCompanyIdAndCode(companyId, axisCode).map(a -> values.findByAxisIdOrderByCode(a.getId()))
+        .orElse(List.of());
   }
 
   public AllocationKey saveAllocationKey(UUID companyId, String code, String axisCode,
@@ -160,6 +170,18 @@ public class FinanceSetupService {
       throw new BusinessException("FIN_ALLOCATION_NOT_100", total.toPlainString());
     }
     return keys.save(new AllocationKey(companyId, code, axisCode, distribution));
+  }
+
+  /** Maps a company account to the group chart (consolidation). */
+  public void mapGroupAccount(UUID companyId, String number, String groupAccount) {
+    access.require("finance:account:admin");
+    int n = jdbc.update("UPDATE finance.account SET group_account = ? WHERE number = ? AND company_id = ?",
+        groupAccount, number, companyId);
+    if (n == 0) {
+      throw new BusinessException("FIN_ACCOUNT_UNKNOWN", number);
+    }
+    audit.record("finance", "Account", companyId + "/" + number, "MAP_GROUP", null, Map.of("group", groupAccount),
+        null, companyId);
   }
 
   public void setExchangeRate(String currency, LocalDate date, String type, BigDecimal rate) {

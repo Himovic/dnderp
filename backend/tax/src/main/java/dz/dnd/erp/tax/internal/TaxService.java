@@ -222,7 +222,8 @@ public class TaxService implements TaxEngine {
     LocalDate end = monthStart.plusMonths(1).minusDays(1);
     return ledger.post(new Ledger.PostingRequest(companyId, "VAT_SETTLEMENT", end, "G50 " + monthStart,
         "Liquidation TVA " + monthStart, null, null, Map.of("collected", collected, "deductible", deductible,
-            "payable", collected.subtract(deductible)), Map.of(), Map.of(), "tax", "G50", companyId + "/" + monthStart));
+            "payable", collected.subtract(deductible)), Map.of(), Map.of(), "tax", "G50",
+        companyId + "/" + monthStart));
   }
 
   private BigDecimal credit(UUID companyId, String prefix, LocalDate from, LocalDate to) {

@@ -33,4 +33,12 @@ class DemoSeedIT {
     assertThat(count("SELECT count(*) FROM masterdata.partner WHERE status = 'ACTIVE'")).isEqualTo(6);
     assertThat(count("SELECT count(*) FROM platform.workflow_step")).isGreaterThanOrEqualTo(3);
   }
+
+  @Test
+  void financeDemoHasAVerifiedSupplierRibABankAccountAndTwoSignatories() {
+    assertThat(count("SELECT count(*) FROM masterdata.partner_bank_account WHERE status = 'ACTIVE' "
+        + "AND callback_at IS NOT NULL")).isEqualTo(1);
+    assertThat(count("SELECT count(*) FROM treasury.bank_account")).isEqualTo(1);
+    assertThat(count("SELECT count(DISTINCT username) FROM treasury.signatory_mandate")).isEqualTo(2);
+  }
 }

@@ -9,6 +9,7 @@ import dz.dnd.erp.platform.api.BusinessException;
 import dz.dnd.erp.platform.api.ControlRules;
 import dz.dnd.erp.platform.api.CurrentUserProvider;
 import dz.dnd.erp.platform.api.NumberingService;
+import dz.dnd.erp.platform.api.PageResponse;
 import dz.dnd.erp.platform.api.Parameters;
 import dz.dnd.erp.platform.api.SegregationOfDuties;
 import java.io.BufferedReader;
@@ -117,6 +118,12 @@ public class TreasuryService implements ClosingCheck {
   }
 
   // ------------------------------------------------------------------ statements
+
+  @Transactional(readOnly = true)
+  public List<Map<String, Object>> statementFormats() {
+    access.require("treasury:statement:read");
+    return jdbc.queryForList("SELECT code, label FROM treasury.statement_format ORDER BY code");
+  }
 
   /** Imports a statement file with a parameterised format; a file cannot be imported twice. */
   public Map<String, Object> importStatement(UUID bankAccountId, String formatCode, String filename, byte[] content) {
@@ -454,6 +461,20 @@ public class TreasuryService implements ClosingCheck {
         orderId));
     order.put("lines", jdbc.queryForList("SELECT * FROM treasury.payment_order_line WHERE order_id = ?", orderId));
     return order;
+  }
+
+  /** Payment orders of a company, most recent first (server-side pagination). */
+  @Transactional(readOnly = true)
+  public PageResponse<Map<String, Object>> orders(UUID companyId, int page, int size) {
+    access.require("treasury:payment:read");
+    int s = Math.min(Math.max(size, 1), 500);
+    int p = Math.max(page, 0);
+    long total = jdbc.queryForObject("SELECT count(*) FROM treasury.payment_order WHERE company_id = ?", Long.class,
+        companyId);
+    List<Map<String, Object>> rows = jdbc.queryForList("SELECT id, number, execution_date, status, total, signer1, "
+        + "signer2, executed_by FROM treasury.payment_order WHERE company_id = ? ORDER BY created_at DESC "
+        + "LIMIT ? OFFSET ?", companyId, s, (long) p * s);
+    return new PageResponse<>(rows, p, s, total, (int) ((total + s - 1) / s));
   }
 
   // ------------------------------------------------------------------ cheques and forecast

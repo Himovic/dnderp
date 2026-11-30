@@ -1196,6 +1196,60 @@
         "AUDITOR",
         "default-roles-dd-erp"
       ]
+    },
+    {
+      "username": "chef-comptable",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Rania",
+      "lastName": "ChefComptable",
+      "email": "chef-comptable@demo.dd-erp.local",
+      "attributes": {
+        "locale": [
+          "fr"
+        ],
+        "demo": [
+          "true"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "DemoErp2026!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "ACCOUNTANT",
+        "default-roles-dd-erp"
+      ]
+    },
+    {
+      "username": "daf",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Kamel",
+      "lastName": "Daf",
+      "email": "daf@demo.dd-erp.local",
+      "attributes": {
+        "locale": [
+          "fr"
+        ],
+        "demo": [
+          "true"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "DemoErp2026!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "KEY_USER_FINANCE",
+        "default-roles-dd-erp"
+      ]
     }
   ]
 }

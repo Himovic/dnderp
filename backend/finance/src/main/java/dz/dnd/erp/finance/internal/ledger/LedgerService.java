@@ -440,6 +440,28 @@ public class LedgerService implements Ledger {
 
   @Override
   @Transactional(readOnly = true)
+  public List<AccountBalance> intercompanyBalances(UUID companyId, java.util.Set<UUID> partnerIds, LocalDate from,
+      LocalDate to) {
+    if (partnerIds.isEmpty()) {
+      return List.of();
+    }
+    return jdbc.query("""
+        SELECT a.number, coalesce(a.group_account, a.number) AS g, a.account_class, sum(l.debit - l.credit) AS bal
+        FROM finance.entry_line l JOIN finance.entry e ON e.id = l.entry_id
+        JOIN finance.account a ON a.id = l.account_id
+        WHERE e.company_id = ? AND e.status = 'VALIDATED' AND e.entry_date BETWEEN ? AND ?
+          AND EXISTS (SELECT 1 FROM finance.entry_line p WHERE p.entry_id = e.id AND p.partner_id = ANY (?))
+        GROUP BY a.number, a.group_account, a.account_class ORDER BY a.number
+        """, ps -> {
+          ps.setObject(1, companyId);
+          ps.setObject(2, from);
+          ps.setObject(3, to);
+          ps.setArray(4, ps.getConnection().createArrayOf("uuid", partnerIds.toArray()));
+        }, (rs, i) -> new AccountBalance(rs.getString(1), rs.getString(2), rs.getInt(3), rs.getBigDecimal(4)));
+  }
+
+  @Override
+  @Transactional(readOnly = true)
   public List<OpenItem> openItemsDue(UUID companyId, String auxiliary, LocalDate dueUntil) {
     return jdbc.query("""
         SELECT l.id, e.id AS entry_id, e.number, e.entry_date, l.due_date, a.number AS account, l.partner_id,

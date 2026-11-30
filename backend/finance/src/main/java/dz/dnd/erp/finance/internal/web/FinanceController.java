@@ -178,6 +178,12 @@ class FinanceController {
     return Map.of("id", setup.createAxis(cmd.companyId(), cmd.code(), cmd.label(), cmd.requiredForClasses()).getId());
   }
 
+  @GetMapping("/analytic/values")
+  List<Map<String, String>> values(@RequestParam UUID companyId, @RequestParam(defaultValue = "CC") String axis) {
+    return setup.analyticValues(companyId, axis).stream()
+        .map(v -> Map.of("code", v.getCode(), "label", v.getLabel())).toList();
+  }
+
   @PostMapping("/analytic/values")
   @ResponseStatus(HttpStatus.CREATED)
   Map<String, Object> value(@RequestBody ValueCommand cmd) {

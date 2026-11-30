@@ -1,6 +1,7 @@
 package dz.dnd.erp.treasury.internal.web;
 
 import dz.dnd.erp.finance.Ledger;
+import dz.dnd.erp.platform.api.PageResponse;
 import dz.dnd.erp.treasury.internal.TreasuryService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -66,6 +67,11 @@ class TreasuryController {
     return Map.of("id", treasury.grantMandate(id, c.username(), c.maxAmount(), c.validFrom(), c.validTo()));
   }
 
+  @GetMapping("/statement-formats")
+  List<Map<String, Object>> formats() {
+    return treasury.statementFormats();
+  }
+
   @Operation(summary = "Import a bank statement file and run the automatic reconciliation")
   @PostMapping(path = "/bank-accounts/{id}/statements", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
   Map<String, Object> importStatement(@PathVariable UUID id, @RequestParam String format,
@@ -98,6 +104,12 @@ class TreasuryController {
   @PostMapping("/companies/{companyId}/payment-orders")
   Map<String, Object> propose(@PathVariable UUID companyId, @RequestBody ProposalCommand c) {
     return treasury.order(treasury.proposePayments(companyId, c.bankAccountId(), c.dueUntil(), c.executionDate()));
+  }
+
+  @GetMapping("/companies/{companyId}/payment-orders")
+  PageResponse<Map<String, Object>> orders(@PathVariable UUID companyId, @RequestParam(defaultValue = "0") int page,
+      @RequestParam(defaultValue = "50") int size) {
+    return treasury.orders(companyId, page, size);
   }
 
   @GetMapping("/payment-orders/{id}")

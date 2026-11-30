@@ -1,4 +1,4 @@
--- Treasury duties (ADR 0009): a TREASURER role prepares (accounts, statements, reconciliation,
+-- Finance duties (ADR 0009). Treasury: a TREASURER role prepares (accounts, statements, reconciliation,
 -- payment proposals, execution) and the signatories (EXECUTIVE, KEY_USER_FINANCE) sign.
 -- All of it remains editable in the role administration screens.
 INSERT INTO app_role (id, code, label_fr, label_ar, label_en, system_role, mfa_required, created_at, created_by, updated_at, updated_by) VALUES
@@ -21,12 +21,19 @@ SELECT r.id, p.pattern FROM app_role r JOIN (VALUES
   ('TREASURER', 'masterdata:bankaccount:read'),
   ('EXECUTIVE', 'treasury:payment:validate'),
   ('KEY_USER_FINANCE', 'treasury:payment:validate'),
-  ('KEY_USER_FINANCE', 'treasury:mandate:*')
+  ('KEY_USER_FINANCE', 'treasury:mandate:*'),
+  ('MANAGEMENT_CONTROLLER', 'consolidation:*:*'),
+  ('EXECUTIVE', 'budget:override:validate'),
+  ('EXECUTIVE', 'assets:disposal:validate')
 ) AS p(code, pattern) ON p.code = r.code;
 
 INSERT INTO sod_execution_rule (code, process, description) VALUES
   ('TRS_RIB_ENTRY_SIGNATURE', 'P2P', 'Le saisisseur d''un RIB ne signe pas un ordre de virement qui le contient.'),
-  ('TRS_MANDATE_SELF_GRANT', 'P2P', 'Un utilisateur ne s''attribue pas lui-même un pouvoir de signature.');
+  ('TRS_MANDATE_SELF_GRANT', 'P2P', 'Un utilisateur ne s''attribue pas lui-même un pouvoir de signature.'),
+  ('ASSET_VALIDATION', 'FIN', 'Le créateur d''une fiche d''immobilisation ne la met pas en service.'),
+  ('ASSET_DISPOSAL', 'FIN', 'La sortie d''une immobilisation est validée par un autre utilisateur que le demandeur.'),
+  ('BUDGET_VALIDATION', 'FIN', 'Le préparateur d''une version budgétaire ne la valide pas.'),
+  ('BUDGET_OVERRIDE', 'FIN', 'Le demandeur d''un dépassement budgétaire ne l''autorise pas.');
 
 -- Treasurer prepares, never signs; the person who executes was not a signatory.
 INSERT INTO sod_rule (id, code, process, description, permission_a, permission_b, severity, created_at, created_by, updated_at, updated_by) VALUES

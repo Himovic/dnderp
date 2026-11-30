@@ -70,6 +70,13 @@ public interface Ledger {
   /** Balances of every account over the dates (debit − credit). */
   List<AccountBalance> accountBalances(UUID companyId, LocalDate from, LocalDate to);
 
+  /**
+   * Balances per account of the entries involving one of the partners (intercompany eliminations):
+   * every line of an entry having at least one line on these partners.
+   */
+  List<AccountBalance> intercompanyBalances(UUID companyId, java.util.Set<UUID> partnerIds, LocalDate from,
+      LocalDate to);
+
   /** Open items of every partner on an auxiliary type, due on or before the date. */
   List<OpenItem> openItemsDue(UUID companyId, String auxiliary, LocalDate dueUntil);
 
