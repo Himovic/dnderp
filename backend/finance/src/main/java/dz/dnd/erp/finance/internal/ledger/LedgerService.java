@@ -490,6 +490,17 @@ public class LedgerService implements Ledger {
 
   @Override
   @Transactional(readOnly = true)
+  public void requireAnalyticValue(UUID companyId, String axis, String value) {
+    Long n = jdbc.queryForObject("SELECT count(*) FROM finance.analytic_value v JOIN finance.analytic_axis a "
+        + "ON a.id = v.axis_id WHERE a.company_id = ? AND a.code = ? AND v.code = ?", Long.class, companyId, axis,
+        value);
+    if (n == 0) {
+      throw new BusinessException("FIN_ANALYTIC_VALUE_UNKNOWN", axis, value);
+    }
+  }
+
+  @Override
+  @Transactional(readOnly = true)
   public BigDecimal exchangeRate(String currency, LocalDate date, String rateType) {
     if ("DZD".equals(currency)) {
       return BigDecimal.ONE;

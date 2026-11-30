@@ -20,6 +20,7 @@
     <dependency><groupId>dz.dnd.erp</groupId><artifactId>assets</artifactId></dependency>
     <dependency><groupId>dz.dnd.erp</groupId><artifactId>budget</artifactId></dependency>
     <dependency><groupId>dz.dnd.erp</groupId><artifactId>consolidation</artifactId></dependency>
+    <dependency><groupId>dz.dnd.erp</groupId><artifactId>purchasing</artifactId></dependency>
 
     <dependency><groupId>dz.dnd.erp</groupId><artifactId>platform</artifactId><type>test-jar</type><scope>test</scope></dependency>
     <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-test</artifactId><scope>test</scope></dependency>

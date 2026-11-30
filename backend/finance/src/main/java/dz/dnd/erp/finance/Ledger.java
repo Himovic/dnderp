@@ -101,6 +101,9 @@ public interface Ledger {
   /** Letters lines whose balance is within the lettering tolerance; returns the lettering code. */
   String letter(UUID companyId, List<UUID> lineIds);
 
+  /** Throws {@code FIN_ANALYTIC_VALUE_UNKNOWN} unless the value exists on the company's axis. */
+  void requireAnalyticValue(UUID companyId, String axis, String value);
+
   /** Throws {@code FIN_PERIOD_CLOSED} if the period of the date is closed for the module. */
   void requireOpenPeriod(UUID companyId, LocalDate date, String module);
 

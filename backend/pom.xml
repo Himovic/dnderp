@@ -26,6 +26,7 @@
     <module>assets</module>
     <module>budget</module>
     <module>consolidation</module>
+    <module>purchasing</module>
     <module>app</module>
   </modules>
 
@@ -105,6 +106,11 @@
       <dependency>
         <groupId>dz.dnd.erp</groupId>
         <artifactId>budget</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>dz.dnd.erp</groupId>
+        <artifactId>purchasing</artifactId>
         <version>${project.version}</version>
       </dependency>
       <dependency>
