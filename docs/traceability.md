@@ -8,10 +8,10 @@ Statuts : **PASS** (exigence couverte par au moins un test complet, tous les tes
 
 | Périmètre | PASS | PARTIAL | FAIL | NOT_RUN | NOT_COVERED | Total |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Exigences (toutes) | 77 | 23 | 0 | 0 | 473 | 573 |
-| dont MUST | 56 | 17 | 0 | 0 | 328 | 401 |
-| Scénarios SCE | 2 | 2 | 0 | 0 | 38 | 42 |
-| Démonstrations D01-D09 | 1 | 1 | 0 | 0 | 7 | 9 |
+| Exigences (toutes) | 132 | 19 | 0 | 0 | 422 | 573 |
+| dont MUST | 95 | 14 | 0 | 0 | 292 | 401 |
+| Scénarios SCE | 6 | 1 | 0 | 0 | 35 | 42 |
+| Démonstrations D01-D09 | 2 | 1 | 0 | 0 | 6 | 9 |
 
 ## Détail
 
@@ -26,7 +26,7 @@ Statuts : **PASS** (exigence couverte par au moins un test complet, tous les tes
 | FIN-007 | MUST | Finance | finance, budget, assets, tax, consolidation | Le système doit conserver l’historique des écritures et modifications. | `LedgerIT#postingSchemeLetteringAgedBalanceAndReversal` (partiel)<br>`AuditChainIT#everyEntryIsChainedAndTheChainVerifies` (partiel) | PARTIAL |
 | FIN-008 | SHOULD | Finance | finance, budget, assets, tax, consolidation | Le système doit gérer les pièces justificatives associées aux opérations. | `LedgerIT#journalRequiringSupportingDocumentsAboveAThreshold`<br>`DocumentIT#attachVersionSearchAndIntegrity` (partiel)<br>`DocumentIT#documentsAreVersionedSearchableAndRetained` (partiel) | PASS |
 | FIN-009 | COULD | Finance | finance, budget, assets, tax, consolidation | Le système doit permettre des workflows de validation financière. | `LedgerIT#manualEntryIsBalancedNumberedAndValidatedByAnotherAccountant` (partiel)<br>`WorkflowIT#smallAmountOnlyNeedsTheManager` (partiel)<br>`WorkflowIT#thresholdsAddTheDfcThenTheDg` (partiel) | PARTIAL |
-| FIN-010 | MUST | Finance | finance, budget, assets, tax, consolidation | Le système doit gérer les imputations et contrôles budgétaires. | `BudgetIT#commitmentsAreControlledAgainstTheReferenceBudget` | PASS |
+| FIN-010 | MUST | Finance | finance, budget, assets, tax, consolidation | Le système doit gérer les imputations et contrôles budgétaires. | `BudgetIT#commitmentsAreControlledAgainstTheReferenceBudget`<br>`ProcureToPayIT#pci1ApprovalAboveDfcThresholdAndBudgetCommitmentIsBlocking` | PASS |
 | FIN-011 | SHOULD | Finance | finance, budget, assets, tax, consolidation | Le système doit gérer les immobilisations et amortissements. | `AssetIT#assetIsCommissionedDepreciatedTransferredAndDisposed`<br>`DepreciationScheduleTest#decliningUsesTheCoefficientThenSwitchesToLinear` (partiel)<br>`DepreciationScheduleTest#linearIsProrataTemporisAndFullyDepreciates` (partiel) | PASS |
 | FIN-012 | SHOULD | Finance | finance, budget, assets, tax, consolidation | Le système doit permettre l’analyse des écarts et des coûts. | — | NOT_COVERED |
 | TRS-013 | MUST | Trésorerie | treasury | Gestion des comptes bancaires et mandats. | `PartnerIT#ribRequiresAValidKeyAndACallBackByAnotherUser` (partiel)<br>`TreasuryIT#supplierPaymentIsDoubleSignedExecutedLetteredAndReconciled`<br>`TreasuryIT#unverifiedOrRecentlyChangedRibIsRefused` | PASS |
@@ -36,16 +36,16 @@ Statuts : **PASS** (exigence couverte par au moins un test complet, tous les tes
 | TRS-017 | MUST | Trésorerie | treasury | Suivi des règlements et échéances. | `TreasuryIT#supplierPaymentIsDoubleSignedExecutedLetteredAndReconciled`<br>`TreasuryIT#unverifiedOrRecentlyChangedRibIsRefused` | PASS |
 | TRS-018 | SHOULD | Trésorerie | treasury | Workflows de paiement. | `TreasuryIT#supplierPaymentIsDoubleSignedExecutedLetteredAndReconciled`<br>`[D07] [SCE-008] [~TRS-018] invoice, double-signed payment, statement import, reconciliation and reporting` (partiel) | PASS |
 | TRS-019 | MUST | Trésorerie | treasury | Traçabilité des validations bancaires. | `TreasuryIT#supplierPaymentIsDoubleSignedExecutedLetteredAndReconciled` | PASS |
-| ACH-020 | SHOULD | Achats | purchasing, importtransit, supplierportal | Demandes d’achat et workflow. | `WorkflowIT#smallAmountOnlyNeedsTheManager` (partiel)<br>`WorkflowIT#thresholdsAddTheDfcThenTheDg` (partiel) | PARTIAL |
-| ACH-021 | COULD | Achats | purchasing, importtransit, supplierportal | Consultations et comparatif fournisseurs. | — | NOT_COVERED |
-| ACH-022 | MUST | Achats | purchasing, importtransit, supplierportal | Commandes d’achat. | — | NOT_COVERED |
-| ACH-023 | SHOULD | Achats | purchasing, importtransit, supplierportal | Gestion des contrats et conditions. | — | NOT_COVERED |
-| ACH-024 | SHOULD | Achats | purchasing, importtransit, supplierportal | Réceptions quantitatives et qualitatives. | — | NOT_COVERED |
-| ACH-025 | MUST | Achats | purchasing, importtransit, supplierportal | Gestion des reliquats. | — | NOT_COVERED |
-| ACH-026 | MUST | Achats | purchasing, importtransit, supplierportal | Contrôle commande- réception- facture. | — | NOT_COVERED |
-| ACH-027 | MUST | Achats | purchasing, importtransit, supplierportal | Évaluation fournisseurs. | — | NOT_COVERED |
-| ACH-028 | SHOULD | Achats | purchasing, importtransit, supplierportal | Historique des prix. | — | NOT_COVERED |
-| ACH-029 | MUST | Achats | purchasing, importtransit, supplierportal | Alertes d’échéances. | — | NOT_COVERED |
+| ACH-020 | SHOULD | Achats | purchasing, importtransit, supplierportal | Demandes d’achat et workflow. | `WorkflowIT#smallAmountOnlyNeedsTheManager` (partiel)<br>`WorkflowIT#thresholdsAddTheDfcThenTheDg` (partiel)<br>`ProcureToPayIT#requisitionApprovedOrderedReceivedInTwoDeliveriesInvoicedAndPosted` | PASS |
+| ACH-021 | COULD | Achats | purchasing, importtransit, supplierportal | Consultations et comparatif fournisseurs. | `ProcureToPayIT#pci2ConsultationNeedsThreeQuotesAboveThresholdAndADecision` | PASS |
+| ACH-022 | MUST | Achats | purchasing, importtransit, supplierportal | Commandes d’achat. | `ImportFileIT#importFileIsDomiciledDocumentedClearedAndItsLandedCostsCapitalised` (partiel)<br>`ProcureToPayIT#requisitionApprovedOrderedReceivedInTwoDeliveriesInvoicedAndPosted` | PASS |
+| ACH-023 | SHOULD | Achats | purchasing, importtransit, supplierportal | Gestion des contrats et conditions. | `SupplierManagementIT#contractValidatedByAnotherUserDrivesTheOrderPriceAboveTheConsultationThreshold` | PASS |
+| ACH-024 | SHOULD | Achats | purchasing, importtransit, supplierportal | Réceptions quantitatives et qualitatives. | `ImportFileIT#importFileIsDomiciledDocumentedClearedAndItsLandedCostsCapitalised` (partiel)<br>`ProcureToPayIT#qualityControlledReceiptStaysInQuarantineUntilAQualityDecision`<br>`ProcureToPayIT#requisitionApprovedOrderedReceivedInTwoDeliveriesInvoicedAndPosted` | PASS |
+| ACH-025 | MUST | Achats | purchasing, importtransit, supplierportal | Gestion des reliquats. | `ProcureToPayIT#requisitionApprovedOrderedReceivedInTwoDeliveriesInvoicedAndPosted` | PASS |
+| ACH-026 | MUST | Achats | purchasing, importtransit, supplierportal | Contrôle commande- réception- facture. | `ProcureToPayIT#pci5PriceDeviationAboveThresholdBlocksTheBapUntilAcceptedOrCredited`<br>`ProcureToPayIT#requisitionApprovedOrderedReceivedInTwoDeliveriesInvoicedAndPosted` | PASS |
+| ACH-027 | MUST | Achats | purchasing, importtransit, supplierportal | Évaluation fournisseurs. | `SupplierManagementIT#supplierIsEvaluatedFromDeliveriesQualityAndInvoicesWithPriceHistoryAndAlerts` | PASS |
+| ACH-028 | SHOULD | Achats | purchasing, importtransit, supplierportal | Historique des prix. | `SupplierManagementIT#supplierIsEvaluatedFromDeliveriesQualityAndInvoicesWithPriceHistoryAndAlerts` | PASS |
+| ACH-029 | MUST | Achats | purchasing, importtransit, supplierportal | Alertes d’échéances. | `SupplierManagementIT#supplierIsEvaluatedFromDeliveriesQualityAndInvoicesWithPriceHistoryAndAlerts` | PASS |
 | VEN-030 | SHOULD | Commercial | sales, crm, pos, logistics, customerportal | Commandes clients. | — | NOT_COVERED |
 | VEN-031 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Gestion des tarifs. | — | NOT_COVERED |
 | VEN-032 | SHOULD | Commercial | sales, crm, pos, logistics, customerportal | Remises et promotions. | — | NOT_COVERED |
@@ -146,7 +146,7 @@ Statuts : **PASS** (exigence couverte par au moins un test complet, tous les tes
 | DSI-166 | MUST | DSI | platform, integration | Exports d’administration. | — | NOT_COVERED |
 | DSI-167 | SHOULD | DSI | platform, integration | Gestion des incidents. | `HelpdeskIT#ticketsFollowSlaEscalationAndStatistics` | PASS |
 | DSI-168 | SHOULD | DSI | platform, integration | Documentation technique. | `ErpApplicationIT#exportsOpenApiDocument` (partiel) | PARTIAL |
-| D01 | MUST | Démonstration | e2e | Procure-to-Pay — Créer une DA, approuver, commander, réceptionner, contrôler facture et comptabiliser. | — | NOT_COVERED |
+| D01 | MUST | Démonstration | e2e | Procure-to-Pay — Créer une DA, approuver, commander, réceptionner, contrôler facture et comptabiliser. | `[D01] [SCE-001] [SCE-003] [SCE-004] requisition, approval, order, partial receipts, invoice exception and BAP` | PASS |
 | D02 | MUST | Démonstration | e2e | Order-to-Cash — Créer une commande, allouer, préparer, livrer, facturer et suivre l’encaissement. | — | NOT_COVERED |
 | D03 | MUST | Démonstration | e2e | Traçabilité — Partir d’un lot et retrouver origine, mouvements, clients et documents associés. | — | NOT_COVERED |
 | D04 | MUST | Démonstration | e2e | Production — Créer OF, consommer matières, déclarer production, rendement, rebut et lot fini. | — | NOT_COVERED |
@@ -200,51 +200,51 @@ Statuts : **PASS** (exigence couverte par au moins un test complet, tous les tes
 | EXT-0043 | MUST | Finance | finance, budget, assets, tax, consolidation | Pièces jointes — Création et paramétrage | `LedgerIT#journalRequiringSupportingDocumentsAboveAThreshold`<br>`DocumentIT#attachVersionSearchAndIntegrity` (partiel)<br>`DocumentIT#documentsAreVersionedSearchableAndRetained` (partiel) | PASS |
 | EXT-0044 | SHOULD | Finance | finance, budget, assets, tax, consolidation | Pièces jointes — Contrôle et validation | `LedgerIT#journalRequiringSupportingDocumentsAboveAThreshold`<br>`DocumentIT#attachVersionSearchAndIntegrity` (partiel)<br>`DocumentIT#documentsAreVersionedSearchableAndRetained` (partiel)<br>`DocumentIT#legalRetentionPreventsDeletion` (partiel) | PASS |
 | EXT-0045 | MUST | Finance | finance, budget, assets, tax, consolidation | Pièces jointes — Historique et traçabilité | `DocumentIT#attachVersionSearchAndIntegrity` (partiel)<br>`DocumentIT#documentsAreVersionedSearchableAndRetained` (partiel) | PARTIAL |
-| EXT-0046 | MUST | Achats | purchasing, importtransit, supplierportal | Demande — Création et paramétrage | — | NOT_COVERED |
-| EXT-0047 | MUST | Achats | purchasing, importtransit, supplierportal | Demande — Contrôle et validation | — | NOT_COVERED |
-| EXT-0048 | SHOULD | Achats | purchasing, importtransit, supplierportal | Demande — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0049 | MUST | Achats | purchasing, importtransit, supplierportal | Approbation — Création et paramétrage | `WorkflowIT#smallAmountOnlyNeedsTheManager` (partiel)<br>`WorkflowIT#thresholdsAddTheDfcThenTheDg` (partiel) | PARTIAL |
-| EXT-0050 | MUST | Achats | purchasing, importtransit, supplierportal | Approbation — Contrôle et validation | `WorkflowIT#datedDelegationAllowsTheDelegateToApprove` (partiel)<br>`WorkflowIT#overdueTasksAreEscalated` (partiel)<br>`WorkflowIT#parallelStepsMustAllApprove` (partiel)<br>`WorkflowIT#rejectionNeedsAReasonAndEndsTheCircuit` (partiel)<br>`WorkflowIT#requesterCannotApproveTheirOwnRequestEvenWithTheRole` (partiel)<br>`WorkflowIT#smallAmountOnlyNeedsTheManager` (partiel)<br>`WorkflowIT#thresholdsAddTheDfcThenTheDg` (partiel)<br>`WorkflowIT#userWithoutTheRoleCannotApprove` (partiel) | PARTIAL |
-| EXT-0051 | MUST | Achats | purchasing, importtransit, supplierportal | Approbation — Historique et traçabilité | `WorkflowIT#datedDelegationAllowsTheDelegateToApprove` (partiel)<br>`WorkflowIT#overdueTasksAreEscalated` (partiel)<br>`WorkflowIT#parallelStepsMustAllApprove` (partiel)<br>`WorkflowIT#rejectionNeedsAReasonAndEndsTheCircuit` (partiel)<br>`WorkflowIT#userWithoutTheRoleCannotApprove` (partiel) | PARTIAL |
-| EXT-0052 | SHOULD | Achats | purchasing, importtransit, supplierportal | Consultation — Création et paramétrage | — | NOT_COVERED |
-| EXT-0053 | MUST | Achats | purchasing, importtransit, supplierportal | Consultation — Contrôle et validation | — | NOT_COVERED |
-| EXT-0054 | MUST | Achats | purchasing, importtransit, supplierportal | Consultation — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0055 | MUST | Achats | purchasing, importtransit, supplierportal | Comparaison — Création et paramétrage | — | NOT_COVERED |
-| EXT-0056 | SHOULD | Achats | purchasing, importtransit, supplierportal | Comparaison — Contrôle et validation | — | NOT_COVERED |
-| EXT-0057 | MUST | Achats | purchasing, importtransit, supplierportal | Comparaison — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0058 | MUST | Achats | purchasing, importtransit, supplierportal | Commande — Création et paramétrage | — | NOT_COVERED |
-| EXT-0059 | MUST | Achats | purchasing, importtransit, supplierportal | Commande — Contrôle et validation | — | NOT_COVERED |
-| EXT-0060 | SHOULD | Achats | purchasing, importtransit, supplierportal | Commande — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0061 | MUST | Achats | purchasing, importtransit, supplierportal | Contrat — Création et paramétrage | — | NOT_COVERED |
-| EXT-0062 | MUST | Achats | purchasing, importtransit, supplierportal | Contrat — Contrôle et validation | — | NOT_COVERED |
-| EXT-0063 | MUST | Achats | purchasing, importtransit, supplierportal | Contrat — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0064 | SHOULD | Achats | purchasing, importtransit, supplierportal | Réception — Création et paramétrage | — | NOT_COVERED |
-| EXT-0065 | MUST | Achats | purchasing, importtransit, supplierportal | Réception — Contrôle et validation | — | NOT_COVERED |
-| EXT-0066 | MUST | Achats | purchasing, importtransit, supplierportal | Réception — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0067 | MUST | Achats | purchasing, importtransit, supplierportal | Réception partielle — Création et paramétrage | — | NOT_COVERED |
-| EXT-0068 | SHOULD | Achats | purchasing, importtransit, supplierportal | Réception partielle — Contrôle et validation | — | NOT_COVERED |
-| EXT-0069 | MUST | Achats | purchasing, importtransit, supplierportal | Réception partielle — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0070 | MUST | Achats | purchasing, importtransit, supplierportal | Réception qualité — Création et paramétrage | — | NOT_COVERED |
-| EXT-0071 | MUST | Achats | purchasing, importtransit, supplierportal | Réception qualité — Contrôle et validation | — | NOT_COVERED |
-| EXT-0072 | SHOULD | Achats | purchasing, importtransit, supplierportal | Réception qualité — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0073 | MUST | Achats | purchasing, importtransit, supplierportal | Facture — Création et paramétrage | — | NOT_COVERED |
-| EXT-0074 | MUST | Achats | purchasing, importtransit, supplierportal | Facture — Contrôle et validation | — | NOT_COVERED |
-| EXT-0075 | MUST | Achats | purchasing, importtransit, supplierportal | Facture — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0076 | SHOULD | Achats | purchasing, importtransit, supplierportal | Rapprochement — Création et paramétrage | — | NOT_COVERED |
-| EXT-0077 | MUST | Achats | purchasing, importtransit, supplierportal | Rapprochement — Contrôle et validation | — | NOT_COVERED |
-| EXT-0078 | MUST | Achats | purchasing, importtransit, supplierportal | Rapprochement — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0079 | MUST | Achats | purchasing, importtransit, supplierportal | Avoir — Création et paramétrage | — | NOT_COVERED |
-| EXT-0080 | SHOULD | Achats | purchasing, importtransit, supplierportal | Avoir — Contrôle et validation | — | NOT_COVERED |
-| EXT-0081 | MUST | Achats | purchasing, importtransit, supplierportal | Avoir — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0082 | MUST | Achats | purchasing, importtransit, supplierportal | Évaluation fournisseur — Création et paramétrage | — | NOT_COVERED |
-| EXT-0083 | MUST | Achats | purchasing, importtransit, supplierportal | Évaluation fournisseur — Contrôle et validation | — | NOT_COVERED |
-| EXT-0084 | SHOULD | Achats | purchasing, importtransit, supplierportal | Évaluation fournisseur — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0085 | MUST | Achats | purchasing, importtransit, supplierportal | Prix historiques — Création et paramétrage | — | NOT_COVERED |
-| EXT-0086 | MUST | Achats | purchasing, importtransit, supplierportal | Prix historiques — Contrôle et validation | — | NOT_COVERED |
-| EXT-0087 | MUST | Achats | purchasing, importtransit, supplierportal | Prix historiques — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0088 | SHOULD | Achats | purchasing, importtransit, supplierportal | Alertes — Création et paramétrage | — | NOT_COVERED |
-| EXT-0089 | MUST | Achats | purchasing, importtransit, supplierportal | Alertes — Contrôle et validation | — | NOT_COVERED |
-| EXT-0090 | MUST | Achats | purchasing, importtransit, supplierportal | Alertes — Historique et traçabilité | — | NOT_COVERED |
+| EXT-0046 | MUST | Achats | purchasing, importtransit, supplierportal | Demande — Création et paramétrage | `ProcureToPayIT#requisitionApprovedOrderedReceivedInTwoDeliveriesInvoicedAndPosted` | PASS |
+| EXT-0047 | MUST | Achats | purchasing, importtransit, supplierportal | Demande — Contrôle et validation | `ProcureToPayIT#pci0RequisitionNeedsCostCentreJustificationAndSpecifications` | PASS |
+| EXT-0048 | SHOULD | Achats | purchasing, importtransit, supplierportal | Demande — Historique et traçabilité | `ProcureToPayIT#requisitionAndOrderHistoryIsInTheChainedAuditLog` | PASS |
+| EXT-0049 | MUST | Achats | purchasing, importtransit, supplierportal | Approbation — Création et paramétrage | `WorkflowIT#smallAmountOnlyNeedsTheManager` (partiel)<br>`WorkflowIT#thresholdsAddTheDfcThenTheDg` (partiel)<br>`ProcureToPayIT#pci1ApprovalAboveDfcThresholdAndBudgetCommitmentIsBlocking`<br>`ProcureToPayIT#requisitionApprovedOrderedReceivedInTwoDeliveriesInvoicedAndPosted` | PASS |
+| EXT-0050 | MUST | Achats | purchasing, importtransit, supplierportal | Approbation — Contrôle et validation | `WorkflowIT#datedDelegationAllowsTheDelegateToApprove` (partiel)<br>`WorkflowIT#overdueTasksAreEscalated` (partiel)<br>`WorkflowIT#parallelStepsMustAllApprove` (partiel)<br>`WorkflowIT#rejectionNeedsAReasonAndEndsTheCircuit` (partiel)<br>`WorkflowIT#requesterCannotApproveTheirOwnRequestEvenWithTheRole` (partiel)<br>`WorkflowIT#smallAmountOnlyNeedsTheManager` (partiel)<br>`WorkflowIT#thresholdsAddTheDfcThenTheDg` (partiel)<br>`WorkflowIT#userWithoutTheRoleCannotApprove` (partiel)<br>`ProcureToPayIT#pci1ApprovalAboveDfcThresholdAndBudgetCommitmentIsBlocking`<br>`ProcureToPayIT#requisitionApprovedOrderedReceivedInTwoDeliveriesInvoicedAndPosted` | PASS |
+| EXT-0051 | MUST | Achats | purchasing, importtransit, supplierportal | Approbation — Historique et traçabilité | `WorkflowIT#datedDelegationAllowsTheDelegateToApprove` (partiel)<br>`WorkflowIT#overdueTasksAreEscalated` (partiel)<br>`WorkflowIT#parallelStepsMustAllApprove` (partiel)<br>`WorkflowIT#rejectionNeedsAReasonAndEndsTheCircuit` (partiel)<br>`WorkflowIT#userWithoutTheRoleCannotApprove` (partiel)<br>`ProcureToPayIT#requisitionApprovedOrderedReceivedInTwoDeliveriesInvoicedAndPosted` | PASS |
+| EXT-0052 | SHOULD | Achats | purchasing, importtransit, supplierportal | Consultation — Création et paramétrage | `ProcureToPayIT#pci2ConsultationNeedsThreeQuotesAboveThresholdAndADecision` | PASS |
+| EXT-0053 | MUST | Achats | purchasing, importtransit, supplierportal | Consultation — Contrôle et validation | `ProcureToPayIT#pci2ConsultationNeedsThreeQuotesAboveThresholdAndADecision` | PASS |
+| EXT-0054 | MUST | Achats | purchasing, importtransit, supplierportal | Consultation — Historique et traçabilité | `ProcureToPayIT#pci2ConsultationNeedsThreeQuotesAboveThresholdAndADecision` | PASS |
+| EXT-0055 | MUST | Achats | purchasing, importtransit, supplierportal | Comparaison — Création et paramétrage | `ProcureToPayIT#pci2ConsultationNeedsThreeQuotesAboveThresholdAndADecision` | PASS |
+| EXT-0056 | SHOULD | Achats | purchasing, importtransit, supplierportal | Comparaison — Contrôle et validation | `ProcureToPayIT#pci2ConsultationNeedsThreeQuotesAboveThresholdAndADecision` | PASS |
+| EXT-0057 | MUST | Achats | purchasing, importtransit, supplierportal | Comparaison — Historique et traçabilité | `ProcureToPayIT#pci2ConsultationNeedsThreeQuotesAboveThresholdAndADecision` | PASS |
+| EXT-0058 | MUST | Achats | purchasing, importtransit, supplierportal | Commande — Création et paramétrage | `ProcureToPayIT#pci3NoOrderWithoutApprovedRequisition`<br>`ProcureToPayIT#requisitionApprovedOrderedReceivedInTwoDeliveriesInvoicedAndPosted` | PASS |
+| EXT-0059 | MUST | Achats | purchasing, importtransit, supplierportal | Commande — Contrôle et validation | `ProcureToPayIT#pci3NoOrderWithoutApprovedRequisition`<br>`ProcureToPayIT#requisitionApprovedOrderedReceivedInTwoDeliveriesInvoicedAndPosted` | PASS |
+| EXT-0060 | SHOULD | Achats | purchasing, importtransit, supplierportal | Commande — Historique et traçabilité | `ProcureToPayIT#requisitionAndOrderHistoryIsInTheChainedAuditLog` | PASS |
+| EXT-0061 | MUST | Achats | purchasing, importtransit, supplierportal | Contrat — Création et paramétrage | `SupplierManagementIT#contractValidatedByAnotherUserDrivesTheOrderPriceAboveTheConsultationThreshold` | PASS |
+| EXT-0062 | MUST | Achats | purchasing, importtransit, supplierportal | Contrat — Contrôle et validation | `SupplierManagementIT#contractValidatedByAnotherUserDrivesTheOrderPriceAboveTheConsultationThreshold` | PASS |
+| EXT-0063 | MUST | Achats | purchasing, importtransit, supplierportal | Contrat — Historique et traçabilité | `SupplierManagementIT#contractValidatedByAnotherUserDrivesTheOrderPriceAboveTheConsultationThreshold` | PASS |
+| EXT-0064 | SHOULD | Achats | purchasing, importtransit, supplierportal | Réception — Création et paramétrage | `ProcureToPayIT#requisitionApprovedOrderedReceivedInTwoDeliveriesInvoicedAndPosted` | PASS |
+| EXT-0065 | MUST | Achats | purchasing, importtransit, supplierportal | Réception — Contrôle et validation | `ProcureToPayIT#requisitionApprovedOrderedReceivedInTwoDeliveriesInvoicedAndPosted` | PASS |
+| EXT-0066 | MUST | Achats | purchasing, importtransit, supplierportal | Réception — Historique et traçabilité | `ProcureToPayIT#requisitionApprovedOrderedReceivedInTwoDeliveriesInvoicedAndPosted` | PASS |
+| EXT-0067 | MUST | Achats | purchasing, importtransit, supplierportal | Réception partielle — Création et paramétrage | `ProcureToPayIT#requisitionApprovedOrderedReceivedInTwoDeliveriesInvoicedAndPosted` | PASS |
+| EXT-0068 | SHOULD | Achats | purchasing, importtransit, supplierportal | Réception partielle — Contrôle et validation | `ProcureToPayIT#requisitionApprovedOrderedReceivedInTwoDeliveriesInvoicedAndPosted` | PASS |
+| EXT-0069 | MUST | Achats | purchasing, importtransit, supplierportal | Réception partielle — Historique et traçabilité | `ProcureToPayIT#requisitionApprovedOrderedReceivedInTwoDeliveriesInvoicedAndPosted` | PASS |
+| EXT-0070 | MUST | Achats | purchasing, importtransit, supplierportal | Réception qualité — Création et paramétrage | `ProcureToPayIT#qualityControlledReceiptStaysInQuarantineUntilAQualityDecision` | PASS |
+| EXT-0071 | MUST | Achats | purchasing, importtransit, supplierportal | Réception qualité — Contrôle et validation | `ProcureToPayIT#qualityControlledReceiptStaysInQuarantineUntilAQualityDecision` | PASS |
+| EXT-0072 | SHOULD | Achats | purchasing, importtransit, supplierportal | Réception qualité — Historique et traçabilité | `ProcureToPayIT#qualityControlledReceiptStaysInQuarantineUntilAQualityDecision` | PASS |
+| EXT-0073 | MUST | Achats | purchasing, importtransit, supplierportal | Facture — Création et paramétrage | `ProcureToPayIT#requisitionApprovedOrderedReceivedInTwoDeliveriesInvoicedAndPosted` | PASS |
+| EXT-0074 | MUST | Achats | purchasing, importtransit, supplierportal | Facture — Contrôle et validation | `ProcureToPayIT#requisitionApprovedOrderedReceivedInTwoDeliveriesInvoicedAndPosted` | PASS |
+| EXT-0075 | MUST | Achats | purchasing, importtransit, supplierportal | Facture — Historique et traçabilité | `ProcureToPayIT#requisitionApprovedOrderedReceivedInTwoDeliveriesInvoicedAndPosted` | PASS |
+| EXT-0076 | SHOULD | Achats | purchasing, importtransit, supplierportal | Rapprochement — Création et paramétrage | `ProcureToPayIT#pci5PriceDeviationAboveThresholdBlocksTheBapUntilAcceptedOrCredited` | PASS |
+| EXT-0077 | MUST | Achats | purchasing, importtransit, supplierportal | Rapprochement — Contrôle et validation | `ProcureToPayIT#pci5ExceptionAcceptedByAnotherUserWithAReason`<br>`ProcureToPayIT#pci5PriceDeviationAboveThresholdBlocksTheBapUntilAcceptedOrCredited` | PASS |
+| EXT-0078 | MUST | Achats | purchasing, importtransit, supplierportal | Rapprochement — Historique et traçabilité | `ProcureToPayIT#pci5PriceDeviationAboveThresholdBlocksTheBapUntilAcceptedOrCredited` | PASS |
+| EXT-0079 | MUST | Achats | purchasing, importtransit, supplierportal | Avoir — Création et paramétrage | `ProcureToPayIT#pci5PriceDeviationAboveThresholdBlocksTheBapUntilAcceptedOrCredited` | PASS |
+| EXT-0080 | SHOULD | Achats | purchasing, importtransit, supplierportal | Avoir — Contrôle et validation | `ProcureToPayIT#pci5PriceDeviationAboveThresholdBlocksTheBapUntilAcceptedOrCredited` | PASS |
+| EXT-0081 | MUST | Achats | purchasing, importtransit, supplierportal | Avoir — Historique et traçabilité | `ProcureToPayIT#pci5PriceDeviationAboveThresholdBlocksTheBapUntilAcceptedOrCredited` | PASS |
+| EXT-0082 | MUST | Achats | purchasing, importtransit, supplierportal | Évaluation fournisseur — Création et paramétrage | `SupplierManagementIT#supplierIsEvaluatedFromDeliveriesQualityAndInvoicesWithPriceHistoryAndAlerts` | PASS |
+| EXT-0083 | MUST | Achats | purchasing, importtransit, supplierportal | Évaluation fournisseur — Contrôle et validation | `SupplierManagementIT#supplierIsEvaluatedFromDeliveriesQualityAndInvoicesWithPriceHistoryAndAlerts` | PASS |
+| EXT-0084 | SHOULD | Achats | purchasing, importtransit, supplierportal | Évaluation fournisseur — Historique et traçabilité | `SupplierManagementIT#supplierIsEvaluatedFromDeliveriesQualityAndInvoicesWithPriceHistoryAndAlerts` | PASS |
+| EXT-0085 | MUST | Achats | purchasing, importtransit, supplierportal | Prix historiques — Création et paramétrage | `SupplierManagementIT#supplierIsEvaluatedFromDeliveriesQualityAndInvoicesWithPriceHistoryAndAlerts` | PASS |
+| EXT-0086 | MUST | Achats | purchasing, importtransit, supplierportal | Prix historiques — Contrôle et validation | `SupplierManagementIT#supplierIsEvaluatedFromDeliveriesQualityAndInvoicesWithPriceHistoryAndAlerts` | PASS |
+| EXT-0087 | MUST | Achats | purchasing, importtransit, supplierportal | Prix historiques — Historique et traçabilité | `SupplierManagementIT#supplierIsEvaluatedFromDeliveriesQualityAndInvoicesWithPriceHistoryAndAlerts` | PASS |
+| EXT-0088 | SHOULD | Achats | purchasing, importtransit, supplierportal | Alertes — Création et paramétrage | `SupplierManagementIT#supplierIsEvaluatedFromDeliveriesQualityAndInvoicesWithPriceHistoryAndAlerts` | PASS |
+| EXT-0089 | MUST | Achats | purchasing, importtransit, supplierportal | Alertes — Contrôle et validation | `SupplierManagementIT#supplierIsEvaluatedFromDeliveriesQualityAndInvoicesWithPriceHistoryAndAlerts` | PASS |
+| EXT-0090 | MUST | Achats | purchasing, importtransit, supplierportal | Alertes — Historique et traçabilité | `SupplierManagementIT#supplierIsEvaluatedFromDeliveriesQualityAndInvoicesWithPriceHistoryAndAlerts` | PASS |
 | EXT-0091 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Client — Création et paramétrage | `PartnerIT#legalIdentifiersAreMandatoryCheckedAndUnique` | PASS |
 | EXT-0092 | SHOULD | Commercial | sales, crm, pos, logistics, customerportal | Client — Contrôle et validation | `PartnerIT#legalIdentifiersAreMandatoryCheckedAndUnique`<br>`PartnerIT#partnerValidationIsDoneByAnotherUser` | PASS |
 | EXT-0093 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Client — Historique et traçabilité | `PartnerIT#ribRequiresAValidKeyAndACallBackByAnotherUser` (partiel) | PARTIAL |
@@ -599,10 +599,10 @@ Statuts : **PASS** (exigence couverte par au moins un test complet, tous les tes
 | EXT-0442 | MUST | DSI | platform, integration | Documentation — Création et paramétrage | `ErpApplicationIT#exportsOpenApiDocument` (partiel)<br>`ModularityTest#modulesRespectTheirBoundaries` (partiel)<br>`ModularityTest#writesModuleDocumentation` (partiel) | PARTIAL |
 | EXT-0443 | SHOULD | DSI | platform, integration | Documentation — Contrôle et validation | — | NOT_COVERED |
 | EXT-0444 | MUST | DSI | platform, integration | Documentation — Historique et traçabilité | — | NOT_COVERED |
-| SCE-001 | MUST | Achats | purchasing, importtransit, supplierportal | Créer une DA, appliquer le seuil d'approbation, transformer en commande. | `WorkflowIT#smallAmountOnlyNeedsTheManager` (partiel)<br>`WorkflowIT#thresholdsAddTheDfcThenTheDg` (partiel) | PARTIAL |
-| SCE-002 | MUST | Achats | purchasing, importtransit, supplierportal | Sélectionner fournisseurs, comparer offres, enregistrer décision. | — | NOT_COVERED |
-| SCE-003 | MUST | Achats | purchasing, importtransit, supplierportal | Réceptionner une partie, conserver le reliquat et suivre l'engagement. | — | NOT_COVERED |
-| SCE-004 | MUST | Achats | purchasing, importtransit, supplierportal | Comparer commande, réception et facture; traiter un écart. | — | NOT_COVERED |
+| SCE-001 | MUST | Achats | purchasing, importtransit, supplierportal | Créer une DA, appliquer le seuil d'approbation, transformer en commande. | `WorkflowIT#smallAmountOnlyNeedsTheManager` (partiel)<br>`WorkflowIT#thresholdsAddTheDfcThenTheDg` (partiel)<br>`ProcureToPayIT#pci0RequisitionNeedsCostCentreJustificationAndSpecifications`<br>`ProcureToPayIT#requisitionApprovedOrderedReceivedInTwoDeliveriesInvoicedAndPosted`<br>`[D01] [SCE-001] [SCE-003] [SCE-004] requisition, approval, order, partial receipts, invoice exception and BAP` | PASS |
+| SCE-002 | MUST | Achats | purchasing, importtransit, supplierportal | Sélectionner fournisseurs, comparer offres, enregistrer décision. | `ProcureToPayIT#pci2ConsultationNeedsThreeQuotesAboveThresholdAndADecision`<br>`[SCE-002] consultation with three quotes, comparison and motivated award` | PASS |
+| SCE-003 | MUST | Achats | purchasing, importtransit, supplierportal | Réceptionner une partie, conserver le reliquat et suivre l'engagement. | `ProcureToPayIT#requisitionApprovedOrderedReceivedInTwoDeliveriesInvoicedAndPosted`<br>`[D01] [SCE-001] [SCE-003] [SCE-004] requisition, approval, order, partial receipts, invoice exception and BAP` | PASS |
+| SCE-004 | MUST | Achats | purchasing, importtransit, supplierportal | Comparer commande, réception et facture; traiter un écart. | `ProcureToPayIT#pci5ExceptionAcceptedByAnotherUserWithAReason`<br>`ProcureToPayIT#pci5PriceDeviationAboveThresholdBlocksTheBapUntilAcceptedOrCredited`<br>`[D01] [SCE-001] [SCE-003] [SCE-004] requisition, approval, order, partial receipts, invoice exception and BAP` | PASS |
 | SCE-005 | MUST | Finance | finance, budget, assets, tax, consolidation | Contrôler les données, comptabiliser et générer l'échéancier. | — | NOT_COVERED |
 | SCE-006 | MUST | Finance | finance, budget, assets, tax, consolidation | Enregistrer un règlement, lettrer et analyser le solde. | — | NOT_COVERED |
 | SCE-007 | MUST | Finance | finance, budget, assets, tax, consolidation | Contrôler les écritures, anomalies et états avant clôture. | — | NOT_COVERED |

@@ -8,8 +8,8 @@ Suivi par phase (plan §11). Le détail exigence par exigence est généré dans
 | 0 | Squelette, CI, docker-compose, Modulith + ArchUnit, shell Angular FR/AR/EN, SSO | ✅ Terminée |
 | 1 | Socle `platform` + `masterdata` | ✅ Terminée — critères verts localement |
 | 2 | Finance, trésorerie, fiscalité, immobilisations, budgets, consolidation | ✅ Terminée — critères verts localement |
-| 3 | Achats + import/transit + portail fournisseur | ⏳ Suivante |
-| 4 | Stocks + entrepôt + mobile + étiquettes | — |
+| 3 | Achats + import/transit + portail fournisseur | ✅ Terminée — critères verts localement |
+| 4 | Stocks + entrepôt + mobile + étiquettes | ⏳ Suivante |
 | 5 | Ventes + CRM + portail client + logistique + POS | — |
 | 6 | Production + APS + bétail vif | — |
 | 7 | Qualité + HACCP + chaîne du froid | — |
@@ -145,3 +145,42 @@ les écrans chargent leurs données quand la société courante est résolue.
 achats/ventes (phases 3 et 5) — en phase 2 elles sont saisies en écritures manuelles ou via `Ledger` ;
 mise en équivalence non demandée (ADR 0010) ; formats de relevés propres à chaque banque algérienne à
 ajouter par paramétrage ; barème de timbre à confirmer avec la loi de finances en vigueur.
+
+## Phase 3 — détail
+
+**Critères d'acceptation (verts)** — voir `docs/plans/phase-3.md` : cycle Procure-to-Pay complet avec
+PCI 0 à 5 bloquants (test nominal + test de violation pour chacun), PCI 6 assuré par la trésorerie
+(phase 2), réception partielle et reliquat, rapprochement tripartite avec tolérance paramétrable,
+dossier d'import avec frais d'approche répartis, portail fournisseur cloisonné, D01 et SCE-001 à
+SCE-004 verts (E2E `phase3-purchasing`).
+
+**Livré**
+- `purchasing` : DA (PCI 0), circuit d'approbation à seuils et engagement budgétaire (PCI 1),
+  consultations à nombre minimal de devis et décision motivée (PCI 2), contrats-cadres validés par un
+  autre utilisateur, BC adossés à une DA approuvée avec plafond (PCI 3), réceptions en double unité avec
+  lots, contrôle de délai, surlivraison et quarantaine qualité (PCI 4), factures avec rapprochement BC ↔
+  BR ↔ facture, acceptation motivée ou avoir, bon à payer par un autre utilisateur et comptabilisation
+  (PCI 5), historique des prix, évaluation fournisseurs, alertes et synthèse quotidienne.
+- `importtransit` : dossiers d'import (incoterm, devise, domiciliation, crédit/remise documentaire),
+  expéditions, documents obligatoires, dédouanement (droits, TVA import déductible), frais d'approche
+  répartis par valeur/poids/quantité et incorporés au stock.
+- `supplierportal` : accès fournisseur relié explicitement à un tiers, commandes, confirmation, dépôt de
+  factures (GED), statut de paiement ; traitement des dépôts par la comptabilité fournisseurs.
+- Finance : schémas `PURCHASE_RECEIPT`, `SUPPLIER_INVOICE_MATCHED`, `LANDED_COST`, `IMPORT_VAT` ;
+  codes TVA français (`TVA19`…) ; `Ledger.requireAnalyticValue`.
+- Rôles : visa BAP du key user finance, lecture des BC par le magasinier, décision qualité du
+  responsable qualité, DA par les services opérationnels, rôle externe `SUPPLIER_PORTAL` (ADR 0011).
+- Frontend : demandes d'achat, consultation et comparatif, bons de commande avec réceptions et saisie
+  de facture, factures (écart, acceptation, BAP), alertes et quarantaine, dossiers d'import, portail
+  fournisseur. Démonstration D01 : `docs/demo/D01-procure-to-pay.md`.
+
+**Tests** : backend 98 (platform 40, masterdata 10, finance 6, treasury 3, tax 2, assets 4, budget 2,
+consolidation 2, purchasing 11, importtransit 1, supplierportal 1, app 16) + Checkstyle/SpotBugs/ArchUnit/
+Modulith ; frontend 8 (Vitest) + ESLint ; E2E 12 scénarios Playwright.
+
+**Traçabilité** : 132 exigences PASS, 0 FAIL ; ACH-020 à ACH-029, D01, SCE-001 à SCE-004 et
+EXT-0046 à EXT-0090 au vert.
+
+**Points ouverts** : les mouvements physiques de stock issus des réceptions arrivent avec le module
+`inventory` (phase 4, événement `GoodsReceived`) ; la revalorisation des lots par les coûts d'approche
+également (`LandedCostsAllocated`) ; formats d'échange EDI avec les transitaires à paramétrer.

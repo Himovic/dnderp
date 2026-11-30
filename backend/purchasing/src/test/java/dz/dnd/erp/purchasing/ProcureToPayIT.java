@@ -110,6 +110,28 @@ class ProcureToPayIT extends PurchasingIntegrationTest {
   }
 
   @Test
+  @Requirement({"EXT-0048", "EXT-0060"})
+  void requisitionAndOrderHistoryIsInTheChainedAuditLog() {
+    UUID company = newCompany("5000000", "1000000");
+    UUID film = packaging(company);
+    UUID supplier = supplier(company, "Emballages");
+    UUID po = order(company, film, supplier, "10", null, "50");
+    String poNumber = jdbc.queryForObject("SELECT number FROM purchasing.purchase_order WHERE id = ?", String.class, po);
+    String daNumber = jdbc.queryForObject("SELECT r.number FROM purchasing.requisition r JOIN purchasing.purchase_order o "
+        + "ON o.requisition_id = r.id WHERE o.id = ?", String.class, po);
+    users.as(actors.buyer());
+    orders.cancel(po, "Besoin couvert par un transfert inter-sites");
+    assertThat(jdbc.queryForList("SELECT action FROM platform.audit_log WHERE module = 'purchasing' AND entity_id = ? "
+        + "AND company_id = ? ORDER BY seq", String.class, daNumber, company))
+        .containsExactly("CREATE", "SUBMIT", "APPROVE");
+    assertThat(jdbc.queryForList("SELECT action || ':' || actor FROM platform.audit_log WHERE module = 'purchasing' "
+        + "AND entity_id = ? AND company_id = ? ORDER BY seq", String.class, poNumber, company))
+        .containsExactly("ISSUE:" + actors.buyer(), "CANCEL:" + actors.buyer());
+    assertThat(jdbc.queryForObject("SELECT reason FROM platform.audit_log WHERE entity_id = ? AND company_id = ? "
+        + "AND action = 'CANCEL'", String.class, poNumber, company)).contains("transfert");
+  }
+
+  @Test
   @Requirement({"EXT-0047", "SCE-001"})
   void pci0RequisitionNeedsCostCentreJustificationAndSpecifications() {
     UUID company = newCompany("5000000", "1000000");

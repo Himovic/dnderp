@@ -41,4 +41,11 @@ class DemoSeedIT {
     assertThat(count("SELECT count(*) FROM treasury.bank_account")).isEqualTo(1);
     assertThat(count("SELECT count(DISTINCT username) FROM treasury.signatory_mandate")).isEqualTo(2);
   }
+
+  @Test
+  void purchasingDemoHasAnApprovedBudgetAndASupplierPortalAccount() {
+    assertThat(count("SELECT count(*) FROM budget.budget_version WHERE reference")).isEqualTo(1);
+    assertThat(count("SELECT count(*) FROM budget.budget_line")).isEqualTo(72);
+    assertThat(count("SELECT count(*) FROM supplierportal.portal_account WHERE active")).isEqualTo(1);
+  }
 }

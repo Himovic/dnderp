@@ -46,6 +46,10 @@ export class ApiClient {
     return this.http.post<T>(this.url(path), form, { params: toParams(query) });
   }
 
+  postForm<T>(path: string, form: FormData): Observable<T> {
+    return this.http.post<T>(this.url(path), form);
+  }
+
   blob(path: string, query: QueryParams = {}): Observable<Blob> {
     return this.http.get(this.url(path), { params: toParams(query), responseType: 'blob' });
   }

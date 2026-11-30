@@ -34,6 +34,16 @@ SCE-001 à SCE-004 verts.
 - Le portail fournisseur réutilise l'API (mêmes services) avec un périmètre « tiers » imposé par le
   serveur à partir du compte du fournisseur ; aucun accès aux données d'un autre tiers.
 
-## Tests prévus
-`RequisitionIT`, `SourcingIT`, `PurchaseOrderIT`, `ReceiptIT`, `InvoiceMatchIT` (un test nominal et un
-test de violation par PCI), `ImportFileIT`, `SupplierPortalIT`, E2E `[D01]` et `[SCE-001]`..`[SCE-004]`.
+## Tests d'acceptation
+| Critère | Tests |
+| --- | --- |
+| PCI 0 (DA justifiée, spécifiée, centre de coût valide) | `ProcureToPayIT.pci0…` (violations) + cycle nominal |
+| PCI 1 (circuit à seuils, engagement budgétaire bloquant) | `ProcureToPayIT.pci1…`, E2E D01 |
+| PCI 2 (3 devis au-delà du seuil, déclaration de conflit, décision motivée) | `ProcureToPayIT.pci2…`, E2E `[SCE-002]` |
+| PCI 3 (BC adossé à une DA approuvée, plafond) | `ProcureToPayIT.pci3…`, cycle nominal |
+| PCI 4 (réceptionnaire ≠ acheteur, délai, surlivraison, quarantaine qualité) | `ProcureToPayIT` (cycle, qualité), E2E `[SCE-003]` |
+| PCI 5 (rapprochement tripartite, acceptation motivée ou avoir, BAP ≠ saisisseur) | `ProcureToPayIT.pci5…` (2 tests), E2E `[SCE-004]` |
+| Contrats, évaluation fournisseurs, historique des prix, alertes | `SupplierManagementIT` |
+| Import (domiciliation, documents, dédouanement, frais d'approche) | `ImportFileIT` |
+| Portail fournisseur (cloisonnement, confirmation, dépôt, statut de paiement) | `SupplierPortalIT`, E2E D01 |
+| D01 de bout en bout | E2E `phase3-purchasing` |
