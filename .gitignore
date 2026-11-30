@@ -1,0 +1,25 @@
+# Java / Maven
+target/
+*.class
+.mvn/wrapper/maven-wrapper.jar
+# Node / Angular
+node_modules/
+dist/
+.angular/
+coverage/
+# Python
+__pycache__/
+.venv/
+*.pyc
+# IDE
+.idea/
+.vscode/
+*.iml
+.DS_Store
+# Env / secrets
+.env
+*.local
+deploy/.env
+# Playwright
+e2e/test-results/
+e2e/playwright-report/

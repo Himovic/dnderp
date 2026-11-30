@@ -1,0 +1,47 @@
+import { Routes } from '@angular/router';
+import { authGuard } from './core/auth/auth.guard';
+import { Shell } from './layout/shell';
+
+export const routes: Routes = [
+  {
+    path: '',
+    component: Shell,
+    canActivate: [authGuard],
+    children: [
+      { path: '', pathMatch: 'full', loadComponent: () => import('./features/home/home').then((m) => m.Home) },
+      { path: 'masterdata', loadChildren: () => import('./features/masterdata/masterdata.routes').then((m) => m.routes) },
+      { path: 'admin', loadChildren: () => import('./features/admin/admin.routes').then((m) => m.routes) },
+      { path: 'dms', loadChildren: () => import('./features/dms/dms.routes').then((m) => m.routes) },
+      { path: 'helpdesk', loadChildren: () => import('./features/helpdesk/helpdesk.routes').then((m) => m.routes) },
+      { path: 'finance', loadChildren: () => import('./features/finance/finance.routes').then((m) => m.routes) },
+      { path: 'treasury', loadChildren: () => import('./features/treasury/treasury.routes').then((m) => m.routes) },
+      { path: 'tax', loadChildren: () => import('./features/tax/tax.routes').then((m) => m.routes) },
+      { path: 'assets', loadChildren: () => import('./features/assets/assets.routes').then((m) => m.routes) },
+      { path: 'budget', loadChildren: () => import('./features/budget/budget.routes').then((m) => m.routes) },
+      { path: 'consolidation', loadChildren: () => import('./features/consolidation/consolidation.routes').then((m) => m.routes) },
+      { path: 'purchasing', loadChildren: () => import('./features/purchasing/purchasing.routes').then((m) => m.routes) },
+      { path: 'importtransit', loadChildren: () => import('./features/importtransit/importtransit.routes').then((m) => m.routes) },
+      { path: 'supplierportal', loadChildren: () => import('./features/supplierportal/supplierportal.routes').then((m) => m.routes) },
+      { path: 'inventory', loadChildren: () => import('./features/inventory/inventory.routes').then((m) => m.routes) },
+      { path: 'warehouse', loadChildren: () => import('./features/warehouse/warehouse.routes').then((m) => m.routes) },
+      { path: 'sales', loadChildren: () => import('./features/sales/sales.routes').then((m) => m.routes) },
+      { path: 'crm', loadChildren: () => import('./features/crm/crm.routes').then((m) => m.routes) },
+      { path: 'pos', loadChildren: () => import('./features/pos/pos.routes').then((m) => m.routes) },
+      { path: 'logistics', loadChildren: () => import('./features/logistics/logistics.routes').then((m) => m.routes) },
+      { path: 'customerportal', loadChildren: () => import('./features/customerportal/customerportal.routes').then((m) => m.routes) },
+      { path: 'livestock', loadChildren: () => import('./features/livestock/livestock.routes').then((m) => m.routes) },
+      { path: 'production', loadChildren: () => import('./features/production/production.routes').then((m) => m.routes) },
+      { path: 'planning', loadChildren: () => import('./features/planning/planning.routes').then((m) => m.routes) },
+      { path: 'quality', loadChildren: () => import('./features/quality/quality.routes').then((m) => m.routes) },
+      { path: 'coldchain', loadChildren: () => import('./features/coldchain/coldchain.routes').then((m) => m.routes) },
+      { path: 'maintenance', loadChildren: () => import('./features/maintenance/maintenance.routes').then((m) => m.routes) },
+      { path: 'hr', loadChildren: () => import('./features/hr/hr.routes').then((m) => m.routes) },
+      { path: 'payroll', loadChildren: () => import('./features/payroll/payroll.routes').then((m) => m.routes) },
+      { path: 'expenses', loadChildren: () => import('./features/expenses/expenses.routes').then((m) => m.routes) },
+      { path: 'bi', loadChildren: () => import('./features/bi/bi.routes').then((m) => m.routes) },
+      { path: 'integration', loadChildren: () => import('./features/integration/integration.routes').then((m) => m.routes) },
+      { path: 'ai', loadChildren: () => import('./features/ai/ai.routes').then((m) => m.routes) },
+    ],
+  },
+  { path: '**', redirectTo: '' },
+];

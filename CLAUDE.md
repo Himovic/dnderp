@@ -1,0 +1,119 @@
+# CLAUDE.md — D&D ERP
+
+Integrated web ERP by D&D | Data&Development, first deployed for INALCA Algérie (meat cutting,
+frozen vegetables, cold stores, HACCP, 3 shops, livestock trading). The product is **generic and
+parameterised**: nothing INALCA-specific is hard-coded — it lives in parameter data and `seed/`.
+
+Source of truth for scope: `docs/requirements/Cahier_des_charges_ERP_INALCA_Algerie_V2.2.pdf` and
+`docs/requirements/exigences_inalca.csv` (573 requirements + SCE-001..042 + D01..D09, rebuilt by
+`scripts/extract_requirements.py`). Build plan and status: `PROGRESS.md`, `docs/plans/phase-N.md`.
+
+## Non-negotiable rules
+1. **No limits anywhere**: no caps on users, items, companies, sites, lots, documents, roles, tree
+   depth… No licensing/seat code. Every list is server-side paginated and indexed.
+2. All modules delivered (incl. "optional" ones).
+3. Internal controls (PCI) and SoD rules are **blocking system rules**, each with a nominal test and
+   a "violation refused" test.
+4. Validated documents are immutable (correct by reversal / credit note); audit log is hash-chained.
+5. Dual unit of measure (pieces + real weight) end to end: `qty_primary` + `qty_secondary`.
+6. Standard-first: thresholds, workflows, rates, formats, numbering are admin-screen parameters.
+7. API-first: every business function is a documented REST endpoint (OpenAPI 3.1); the UI only
+   consumes these APIs.
+8. Security by design: least privilege, RBAC + scopes, MFA, encryption, no secrets in code.
+9. Every requirement is linked to ≥1 automated test (see "Traceability").
+10. Languages FR (default), AR (full RTL), EN. Reference currency DZD; EUR/USD with dated rates.
+
+## Repository layout
+```
+backend/            Maven multi-module (Java 21, Spring Boot 3.5, Spring Modulith 1.4)
+  pom.xml           parent: versions, Checkstyle, SpotBugs, security overrides, -Dquick, -Psecurity
+  platform/         shared kernel (security, audit, workflow, numbering, i18n, parameters…)
+  masterdata/       items, units, partners, logistics organisation, data governance
+  app/              Spring Boot assembly (ErpApplication, application.yml, architecture tests)
+  config/           checkstyle.xml, spotbugs-exclude.xml
+frontend/           Angular 22 standalone + signals, Angular Material, ngx-translate, PWA
+e2e/                Playwright scenarios (phase acceptance, D01-D09, SCE-xxx)
+deploy/             docker-compose.yml, keycloak realm, postgres init, .env.example
+scripts/            extract_requirements.py, traceability.py, generate_keycloak_realm.py
+docs/               requirements, adr/, plans/, architecture.md, traceability.md (generated)
+```
+Business modules are added as Maven modules **in the phase that delivers them** (ADR 0001).
+
+## Commands
+```bash
+# Backend (needs Docker for Testcontainers)
+cd backend && mvn -B verify                 # build + all tests + Checkstyle + SpotBugs
+cd backend && mvn -B -Dquick verify         # skip static analysis
+cd backend && mvn -B -Dquick -DskipTests install
+cd backend && mvn -B -Psecurity verify      # OWASP Dependency-Check (NVD_API_KEY recommended)
+
+# Frontend
+cd frontend && npm ci && npx ng lint && npx ng test --watch=false && npx ng build
+cd frontend && npx ng serve                 # http://localhost:4200 (API on :8080, Keycloak on :8180)
+
+# Full stack (from repo root)
+docker compose up -d --build --wait         # web :8081, API :8080, Keycloak :8180 (admin/admin)
+cd e2e && npm ci && npx playwright test --trace off
+
+# Traceability matrix
+python3 scripts/traceability.py             # -> docs/traceability.md + docs/traceability.csv
+python3 scripts/traceability.py --check-must  # phase 12 gate
+python3 scripts/generate_keycloak_realm.py  # regenerate deploy/keycloak/dd-erp-realm.json
+```
+Demo users: one per Annexe G role (`admin`, `secadmin`, `ku-finance`, `comptable`, `acheteur`,
+`magasinier`, `resp-qualite`, `direction`, `auditeur`, …), password `DemoErp2026!` — demo only.
+
+Sandbox notes (Claude Code cloud container): Maven Central may rate-limit; `~/.m2/settings.xml`
+mirrors to `https://maven-central.storage-download.googleapis.com/maven2`. Image builds behind the
+TLS proxy need `MAVEN_MIRROR_URL=<mirror> EXTRA_CA_FILE=/root/.ccr/ca-bundle.crt docker compose build`.
+Start Docker with `dockerd &` if `docker info` fails.
+
+## Backend conventions
+- Base package `dz.dnd.erp.<module>`; one Spring Modulith application module per business domain.
+  Public API in the module root package (or `@NamedInterface` packages); implementation in
+  `..internal..` packages — other modules must not touch it (`ModularityTest` verifies).
+  Platform exposes only the `api` and `persistence` named interfaces.
+- **One PostgreSQL schema per module**, declared with a `ModuleSchema("<module>", order)` bean;
+  migrations in `src/main/resources/db/migration/<module>/V<n>__*.sql`, applied by the platform
+  `ModuleFlywayMigrator` (one history table per schema). Hibernate runs with `ddl-auto=validate`.
+- Entities extend `AuditableEntity` / `CompanyScopedEntity` (UUID id, created/updated at/by,
+  `@Version`), and declare `@Table(schema = "<module>")` (ArchUnit enforces it).
+- No access to another module's tables: call its published API or listen to its events
+  (Spring Modulith event publication registry = transactional outbox in `platform.event_publication`).
+- Money/weights: `BigDecimal` only (DZD scale 2, unit prices scale 4, quantities scale 3);
+  `double/float` are forbidden by ArchUnit. `java.time` only (no `Date`/`Calendar`).
+- Business errors: `throw new BusinessException("PCI_P2P_5_THREE_WAY_MATCH_EXCEEDED", args…)`; add
+  `error.<CODE>` to `i18n/<module>_messages{,_fr,_ar,_en}.properties` and the basename to
+  `spring.messages.basename`. Responses are RFC 9457 problem details with a `code` property.
+- REST controllers live in `..web..` packages, under `/api/v1/<module>/…`, tagged for OpenAPI.
+- Constructor injection only. Code and comments in English; UI labels FR/AR/EN.
+- Style: 2-space indent, 120 columns, no wildcard imports (Checkstyle `config/checkstyle.xml`).
+- Security: stateless JWT resource server (Keycloak). Issuer = public Keycloak URL, JWKs fetched
+  through `OIDC_JWK_SET_URI`; audience `dd-erp-api` required. Keycloak's technical roles
+  (`offline_access`, `uma_authorization`, `default-roles-*`) are ignored.
+
+## Frontend conventions
+- Standalone components, signals, `ChangeDetectionStrategy.OnPush`, selector prefix `erp-`.
+- One lazily loaded route file per domain: `src/app/features/<domain>/<domain>.routes.ts`;
+  navigation catalogue in `src/app/features/domains.ts`.
+- Runtime config from `/config.json` (rendered by the nginx container from env vars).
+- All labels through ngx-translate: `public/i18n/{fr,ar,en}.json` must keep identical keys
+  (`translations.spec.ts` checks). Arabic sets `<html dir="rtl">` (`LanguageService`).
+- API calls go through `apiInterceptor` (bearer token + `Accept-Language`). Use `data-testid`
+  attributes for E2E selectors.
+
+## Traceability (rule 9)
+- Java: annotate tests with `@Requirement("FIN-001")` or `@Requirement(value = {"EXT-0416"}, partial = true)`
+  (`dz.dnd.erp.testsupport.Requirement`, from the platform test-jar).
+- Playwright / Vitest: put tags in the title: `test('[SCE-003] …')`; prefix `~` for partial
+  coverage: `[~DSI-163]`.
+- A requirement is **PASS** (and `STD` in `docs/traceability.csv`) only when a non-partial linked
+  test is green; otherwise PARTIAL / FAIL / NOT_RUN / NOT_COVERED. Never mark a test complete if it
+  only proves part of the requirement.
+
+## Working agreement
+- Work phase by phase (see `PROGRESS.md`); write `docs/plans/phase-N.md` first; never start the next
+  phase before the acceptance criteria are green.
+- Ambiguity → choose the most parameterisable option, record it in `docs/adr/`, continue.
+- After each phase: update `CLAUDE.md`, `PROGRESS.md`, run `scripts/traceability.py`, export
+  OpenAPI to `docs/api/`, commit.

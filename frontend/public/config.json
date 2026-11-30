@@ -1,0 +1,7 @@
+{
+  "apiUrl": "http://localhost:8080",
+  "oidcIssuer": "http://localhost:8180/realms/dd-erp",
+  "oidcClientId": "dd-erp-web",
+  "requireHttps": false,
+  "environment": "DEV"
+}

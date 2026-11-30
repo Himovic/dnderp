@@ -1,0 +1,124 @@
+name: CI
+
+on:
+  push:
+    branches: ["main", "claude/**"]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    name: Backend (build, tests, Checkstyle, SpotBugs, ArchUnit)
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - name: Pull test images
+        run: docker pull -q postgres:16-alpine && docker pull -q keycloak/keycloak:26.4
+      - name: mvn verify
+        working-directory: backend
+        run: mvn -B -ntp verify
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-test-reports
+          path: |
+            backend/**/target/surefire-reports/*.xml
+            backend/app/target/openapi/
+            backend/app/target/modulith-docs/
+
+  frontend:
+    name: Frontend (lint, unit tests, build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npx ng lint
+      - run: npx ng test --watch=false
+      - run: npx ng build --configuration production
+
+  e2e:
+    name: End-to-end (docker compose + Playwright)
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    needs: [backend, frontend]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start the stack
+        run: docker compose up -d --build --wait --wait-timeout 600
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Playwright
+        working-directory: e2e
+        run: npm ci --no-audit --no-fund && npx playwright install --with-deps chromium
+      - name: Run scenarios
+        working-directory: e2e
+        run: npx playwright test --trace off
+      - name: Stack logs on failure
+        if: failure()
+        run: docker compose logs --no-color --tail=300
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e2e-results
+          path: e2e/test-results/
+
+  traceability:
+    name: Traceability matrix
+    runs-on: ubuntu-latest
+    needs: [backend, e2e]
+    if: always()
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: backend-test-reports
+          path: backend
+        continue-on-error: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: e2e-results
+          path: e2e/test-results
+        continue-on-error: true
+      - run: python3 scripts/traceability.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: traceability
+          path: |
+            docs/traceability.md
+            docs/traceability.csv
+
+  security-scan:
+    name: Dependency & filesystem scan (Trivy)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Trivy (vulnerabilities, secrets, misconfigurations — fails on HIGH or CRITICAL)
+        run: >
+          docker run --rm -v "$PWD:/src" -w /src aquasec/trivy:latest fs
+          --scanners vuln,secret,misconfig --severity CRITICAL,HIGH --ignore-unfixed --exit-code 1
+          --skip-dirs frontend/node_modules --skip-dirs e2e/node_modules .

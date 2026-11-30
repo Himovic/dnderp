@@ -1,0 +1,97 @@
+{
+  "app": {
+    "title": "D&D ERP"
+  },
+  "shell": {
+    "toggleMenu": "Afficher/masquer le menu",
+    "logout": "Se déconnecter"
+  },
+  "language": {
+    "fr": "Français",
+    "ar": "العربية",
+    "en": "English"
+  },
+  "nav": {
+    "home": "Tableau de bord"
+  },
+  "home": {
+    "welcome": "Bienvenue dans D&D ERP",
+    "session": "Votre session",
+    "roles": "Rôles",
+    "apiUnavailable": "Le service ERP est momentanément indisponible."
+  },
+  "placeholder": {
+    "plannedPhase": "Écrans livrés en phase {{phase}} du plan de construction."
+  },
+  "common": {
+    "loading": "Chargement…"
+  },
+  "navGroup": {
+    "referential": "Socle",
+    "finance": "Finance",
+    "supply": "Approvisionnement & stocks",
+    "sales": "Commerce",
+    "operations": "Opérations",
+    "people": "Personnel",
+    "steering": "Pilotage & intégration"
+  },
+  "domain": {
+    "masterdata": "Référentiels",
+    "admin": "Administration",
+    "dms": "GED",
+    "helpdesk": "Support ERP",
+    "finance": "Comptabilité",
+    "treasury": "Trésorerie",
+    "tax": "Fiscalité",
+    "assets": "Immobilisations",
+    "budget": "Budgets",
+    "consolidation": "Consolidation",
+    "purchasing": "Achats",
+    "importtransit": "Import & transit",
+    "supplierportal": "Portail fournisseur",
+    "inventory": "Stocks",
+    "warehouse": "Entrepôt",
+    "sales": "Ventes",
+    "crm": "CRM",
+    "pos": "Point de vente",
+    "logistics": "Logistique",
+    "customerportal": "Portail client",
+    "livestock": "Bétail vif",
+    "production": "Production",
+    "planning": "Planification",
+    "quality": "Qualité & HACCP",
+    "coldchain": "Chaîne du froid",
+    "maintenance": "Maintenance",
+    "hr": "Ressources humaines",
+    "payroll": "Paie",
+    "expenses": "Notes de frais",
+    "bi": "Pilotage & BI",
+    "integration": "Interfaces",
+    "ai": "Assistant IA"
+  },
+  "role": {
+    "ERP_ADMIN": "Administrateur ERP",
+    "SECURITY_ADMIN": "Administrateur sécurité",
+    "KEY_USER_FINANCE": "Key User Finance",
+    "KEY_USER_PURCHASING": "Key User Achats",
+    "KEY_USER_SALES": "Key User Commercial",
+    "KEY_USER_INVENTORY": "Key User Stocks",
+    "KEY_USER_WAREHOUSE": "Key User Entrepôt",
+    "KEY_USER_PRODUCTION": "Key User Production",
+    "KEY_USER_QUALITY": "Key User Qualité",
+    "KEY_USER_MAINTENANCE": "Key User Maintenance",
+    "KEY_USER_HR": "Key User RH",
+    "MANAGEMENT_CONTROLLER": "Contrôleur de gestion",
+    "ACCOUNTANT": "Comptable",
+    "BUYER": "Acheteur",
+    "SALES_REP": "Commercial",
+    "STOREKEEPER": "Magasinier",
+    "WAREHOUSE_TEAM_LEAD": "Chef d'équipe entrepôt",
+    "PRODUCTION_PLANNER": "Planificateur production",
+    "QUALITY_MANAGER": "Responsable qualité",
+    "MAINTENANCE_TECHNICIAN": "Technicien maintenance",
+    "HR_MANAGER": "Manager RH",
+    "EXECUTIVE": "Direction",
+    "AUDITOR": "Auditeur (lecture seule globale)"
+  }
+}

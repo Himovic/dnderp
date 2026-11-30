@@ -1,0 +1,4 @@
+# Entry point so that `docker compose up` works from the repository root.
+include:
+  - path: deploy/docker-compose.yml
+    env_file: deploy/.env.example

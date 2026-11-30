@@ -1,0 +1,1156 @@
+{
+  "realm": "dd-erp",
+  "displayName": "D&D ERP",
+  "enabled": true,
+  "sslRequired": "external",
+  "registrationAllowed": false,
+  "resetPasswordAllowed": true,
+  "rememberMe": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "internationalizationEnabled": true,
+  "supportedLocales": [
+    "fr",
+    "ar",
+    "en"
+  ],
+  "defaultLocale": "fr",
+  "bruteForceProtected": true,
+  "failureFactor": 5,
+  "waitIncrementSeconds": 60,
+  "maxFailureWaitSeconds": 900,
+  "maxDeltaTimeSeconds": 43200,
+  "permanentLockout": false,
+  "passwordPolicy": "length(12) and upperCase(1) and lowerCase(1) and digits(1) and specialChars(1) and notUsername and passwordHistory(5)",
+  "accessTokenLifespan": 300,
+  "ssoSessionIdleTimeout": 1800,
+  "ssoSessionMaxLifespan": 36000,
+  "otpPolicyType": "totp",
+  "otpPolicyAlgorithm": "HmacSHA1",
+  "otpPolicyDigits": 6,
+  "otpPolicyPeriod": 30,
+  "otpSupportedApplications": [
+    "totpAppFreeOTPName",
+    "totpAppGoogleName",
+    "totpAppMicrosoftAuthenticatorName"
+  ],
+  "eventsEnabled": true,
+  "eventsExpiration": 31536000,
+  "adminEventsEnabled": true,
+  "adminEventsDetailsEnabled": true,
+  "enabledEventTypes": [
+    "LOGIN",
+    "LOGIN_ERROR",
+    "LOGOUT",
+    "CODE_TO_TOKEN",
+    "CODE_TO_TOKEN_ERROR",
+    "UPDATE_PASSWORD",
+    "UPDATE_TOTP",
+    "REMOVE_TOTP",
+    "USER_DISABLED_BY_TEMPORARY_LOCKOUT"
+  ],
+  "roles": {
+    "realm": [
+      {
+        "name": "ERP_ADMIN",
+        "description": "Administrateur ERP",
+        "attributes": {
+          "label_fr": [
+            "Administrateur ERP"
+          ],
+          "label_ar": [
+            "مسؤول نظام ERP"
+          ],
+          "label_en": [
+            "ERP administrator"
+          ],
+          "annex": [
+            "G"
+          ]
+        }
+      },
+      {
+        "name": "SECURITY_ADMIN",
+        "description": "Administrateur sécurité",
+        "attributes": {
+          "label_fr": [
+            "Administrateur sécurité"
+          ],
+          "label_ar": [
+            "مسؤول الأمن"
+          ],
+          "label_en": [
+            "Security administrator"
+          ],
+          "annex": [
+            "G"
+          ]
+        }
+      },
+      {
+        "name": "KEY_USER_FINANCE",
+        "description": "Key User Finance",
+        "attributes": {
+          "label_fr": [
+            "Key User Finance"
+          ],
+          "label_ar": [
+            "مستخدم رئيسي - المالية"
+          ],
+          "label_en": [
+            "Finance key user"
+          ],
+          "annex": [
+            "G"
+          ]
+        }
+      },
+      {
+        "name": "KEY_USER_PURCHASING",
+        "description": "Key User Achats",
+        "attributes": {
+          "label_fr": [
+            "Key User Achats"
+          ],
+          "label_ar": [
+            "مستخدم رئيسي - المشتريات"
+          ],
+          "label_en": [
+            "Purchasing key user"
+          ],
+          "annex": [
+            "G"
+          ]
+        }
+      },
+      {
+        "name": "KEY_USER_SALES",
+        "description": "Key User Commercial",
+        "attributes": {
+          "label_fr": [
+            "Key User Commercial"
+          ],
+          "label_ar": [
+            "مستخدم رئيسي - التجارة"
+          ],
+          "label_en": [
+            "Sales key user"
+          ],
+          "annex": [
+            "G"
+          ]
+        }
+      },
+      {
+        "name": "KEY_USER_INVENTORY",
+        "description": "Key User Stocks",
+        "attributes": {
+          "label_fr": [
+            "Key User Stocks"
+          ],
+          "label_ar": [
+            "مستخدم رئيسي - المخزون"
+          ],
+          "label_en": [
+            "Inventory key user"
+          ],
+          "annex": [
+            "G"
+          ]
+        }
+      },
+      {
+        "name": "KEY_USER_WAREHOUSE",
+        "description": "Key User Entrepôt",
+        "attributes": {
+          "label_fr": [
+            "Key User Entrepôt"
+          ],
+          "label_ar": [
+            "مستخدم رئيسي - المستودع"
+          ],
+          "label_en": [
+            "Warehouse key user"
+          ],
+          "annex": [
+            "G"
+          ]
+        }
+      },
+      {
+        "name": "KEY_USER_PRODUCTION",
+        "description": "Key User Production",
+        "attributes": {
+          "label_fr": [
+            "Key User Production"
+          ],
+          "label_ar": [
+            "مستخدم رئيسي - الإنتاج"
+          ],
+          "label_en": [
+            "Production key user"
+          ],
+          "annex": [
+            "G"
+          ]
+        }
+      },
+      {
+        "name": "KEY_USER_QUALITY",
+        "description": "Key User Qualité",
+        "attributes": {
+          "label_fr": [
+            "Key User Qualité"
+          ],
+          "label_ar": [
+            "مستخدم رئيسي - الجودة"
+          ],
+          "label_en": [
+            "Quality key user"
+          ],
+          "annex": [
+            "G"
+          ]
+        }
+      },
+      {
+        "name": "KEY_USER_MAINTENANCE",
+        "description": "Key User Maintenance",
+        "attributes": {
+          "label_fr": [
+            "Key User Maintenance"
+          ],
+          "label_ar": [
+            "مستخدم رئيسي - الصيانة"
+          ],
+          "label_en": [
+            "Maintenance key user"
+          ],
+          "annex": [
+            "G"
+          ]
+        }
+      },
+      {
+        "name": "KEY_USER_HR",
+        "description": "Key User RH",
+        "attributes": {
+          "label_fr": [
+            "Key User RH"
+          ],
+          "label_ar": [
+            "مستخدم رئيسي - الموارد البشرية"
+          ],
+          "label_en": [
+            "HR key user"
+          ],
+          "annex": [
+            "G"
+          ]
+        }
+      },
+      {
+        "name": "MANAGEMENT_CONTROLLER",
+        "description": "Contrôleur de gestion",
+        "attributes": {
+          "label_fr": [
+            "Contrôleur de gestion"
+          ],
+          "label_ar": [
+            "مراقب التسيير"
+          ],
+          "label_en": [
+            "Management controller"
+          ],
+          "annex": [
+            "G"
+          ]
+        }
+      },
+      {
+        "name": "ACCOUNTANT",
+        "description": "Comptable",
+        "attributes": {
+          "label_fr": [
+            "Comptable"
+          ],
+          "label_ar": [
+            "محاسب"
+          ],
+          "label_en": [
+            "Accountant"
+          ],
+          "annex": [
+            "G"
+          ]
+        }
+      },
+      {
+        "name": "BUYER",
+        "description": "Acheteur",
+        "attributes": {
+          "label_fr": [
+            "Acheteur"
+          ],
+          "label_ar": [
+            "مشتري"
+          ],
+          "label_en": [
+            "Buyer"
+          ],
+          "annex": [
+            "G"
+          ]
+        }
+      },
+      {
+        "name": "SALES_REP",
+        "description": "Commercial",
+        "attributes": {
+          "label_fr": [
+            "Commercial"
+          ],
+          "label_ar": [
+            "مندوب مبيعات"
+          ],
+          "label_en": [
+            "Sales representative"
+          ],
+          "annex": [
+            "G"
+          ]
+        }
+      },
+      {
+        "name": "STOREKEEPER",
+        "description": "Magasinier",
+        "attributes": {
+          "label_fr": [
+            "Magasinier"
+          ],
+          "label_ar": [
+            "أمين المخزن"
+          ],
+          "label_en": [
+            "Storekeeper"
+          ],
+          "annex": [
+            "G"
+          ]
+        }
+      },
+      {
+        "name": "WAREHOUSE_TEAM_LEAD",
+        "description": "Chef d'équipe entrepôt",
+        "attributes": {
+          "label_fr": [
+            "Chef d'équipe entrepôt"
+          ],
+          "label_ar": [
+            "رئيس فريق المستودع"
+          ],
+          "label_en": [
+            "Warehouse team lead"
+          ],
+          "annex": [
+            "G"
+          ]
+        }
+      },
+      {
+        "name": "PRODUCTION_PLANNER",
+        "description": "Planificateur production",
+        "attributes": {
+          "label_fr": [
+            "Planificateur production"
+          ],
+          "label_ar": [
+            "مخطط الإنتاج"
+          ],
+          "label_en": [
+            "Production planner"
+          ],
+          "annex": [
+            "G"
+          ]
+        }
+      },
+      {
+        "name": "QUALITY_MANAGER",
+        "description": "Responsable qualité",
+        "attributes": {
+          "label_fr": [
+            "Responsable qualité"
+          ],
+          "label_ar": [
+            "مسؤول الجودة"
+          ],
+          "label_en": [
+            "Quality manager"
+          ],
+          "annex": [
+            "G"
+          ]
+        }
+      },
+      {
+        "name": "MAINTENANCE_TECHNICIAN",
+        "description": "Technicien maintenance",
+        "attributes": {
+          "label_fr": [
+            "Technicien maintenance"
+          ],
+          "label_ar": [
+            "تقني صيانة"
+          ],
+          "label_en": [
+            "Maintenance technician"
+          ],
+          "annex": [
+            "G"
+          ]
+        }
+      },
+      {
+        "name": "HR_MANAGER",
+        "description": "Manager RH",
+        "attributes": {
+          "label_fr": [
+            "Manager RH"
+          ],
+          "label_ar": [
+            "مدير الموارد البشرية"
+          ],
+          "label_en": [
+            "HR manager"
+          ],
+          "annex": [
+            "G"
+          ]
+        }
+      },
+      {
+        "name": "EXECUTIVE",
+        "description": "Direction",
+        "attributes": {
+          "label_fr": [
+            "Direction"
+          ],
+          "label_ar": [
+            "الإدارة العامة"
+          ],
+          "label_en": [
+            "Executive management"
+          ],
+          "annex": [
+            "G"
+          ]
+        }
+      },
+      {
+        "name": "AUDITOR",
+        "description": "Auditeur (lecture seule globale)",
+        "attributes": {
+          "label_fr": [
+            "Auditeur (lecture seule globale)"
+          ],
+          "label_ar": [
+            "مدقق (قراءة فقط)"
+          ],
+          "label_en": [
+            "Auditor (global read-only)"
+          ],
+          "annex": [
+            "G"
+          ]
+        }
+      },
+      {
+        "name": "MFA_REQUIRED",
+        "description": "Second factor (TOTP) mandatory at login",
+        "attributes": {}
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "dd-erp-web",
+      "name": "D&D ERP web application",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "implicitFlowEnabled": false,
+      "serviceAccountsEnabled": false,
+      "redirectUris": [
+        "http://localhost:4200/*",
+        "http://localhost:8081/*"
+      ],
+      "webOrigins": [
+        "http://localhost:4200",
+        "http://localhost:8081"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:4200/*##http://localhost:8081/*"
+      },
+      "protocolMappers": [
+        {
+          "name": "dd-erp-api-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.client.audience": "dd-erp-api",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        },
+        {
+          "name": "locale",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "config": {
+            "user.attribute": "locale",
+            "claim.name": "locale",
+            "jsonType.label": "String",
+            "access.token.claim": "true",
+            "id.token.claim": "true",
+            "userinfo.token.claim": "true"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "dd-erp-api",
+      "name": "D&D ERP API (resource server)",
+      "enabled": true,
+      "bearerOnly": true,
+      "publicClient": false,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false
+    }
+  ],
+  "users": [
+    {
+      "username": "admin",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Karim",
+      "lastName": "Admin",
+      "email": "admin@demo.dd-erp.local",
+      "attributes": {
+        "locale": [
+          "fr"
+        ],
+        "demo": [
+          "true"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "DemoErp2026!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "ERP_ADMIN",
+        "default-roles-dd-erp"
+      ]
+    },
+    {
+      "username": "secadmin",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Samia",
+      "lastName": "Securite",
+      "email": "secadmin@demo.dd-erp.local",
+      "attributes": {
+        "locale": [
+          "fr"
+        ],
+        "demo": [
+          "true"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "DemoErp2026!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "SECURITY_ADMIN",
+        "default-roles-dd-erp"
+      ]
+    },
+    {
+      "username": "ku-finance",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Farid",
+      "lastName": "Finance",
+      "email": "ku-finance@demo.dd-erp.local",
+      "attributes": {
+        "locale": [
+          "fr"
+        ],
+        "demo": [
+          "true"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "DemoErp2026!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "KEY_USER_FINANCE",
+        "default-roles-dd-erp"
+      ]
+    },
+    {
+      "username": "ku-achats",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Nadia",
+      "lastName": "Achats",
+      "email": "ku-achats@demo.dd-erp.local",
+      "attributes": {
+        "locale": [
+          "fr"
+        ],
+        "demo": [
+          "true"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "DemoErp2026!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "KEY_USER_PURCHASING",
+        "default-roles-dd-erp"
+      ]
+    },
+    {
+      "username": "ku-commercial",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Yacine",
+      "lastName": "Commercial",
+      "email": "ku-commercial@demo.dd-erp.local",
+      "attributes": {
+        "locale": [
+          "fr"
+        ],
+        "demo": [
+          "true"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "DemoErp2026!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "KEY_USER_SALES",
+        "default-roles-dd-erp"
+      ]
+    },
+    {
+      "username": "ku-stocks",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Lamia",
+      "lastName": "Stocks",
+      "email": "ku-stocks@demo.dd-erp.local",
+      "attributes": {
+        "locale": [
+          "fr"
+        ],
+        "demo": [
+          "true"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "DemoErp2026!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "KEY_USER_INVENTORY",
+        "default-roles-dd-erp"
+      ]
+    },
+    {
+      "username": "ku-entrepot",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Rachid",
+      "lastName": "Entrepot",
+      "email": "ku-entrepot@demo.dd-erp.local",
+      "attributes": {
+        "locale": [
+          "fr"
+        ],
+        "demo": [
+          "true"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "DemoErp2026!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "KEY_USER_WAREHOUSE",
+        "default-roles-dd-erp"
+      ]
+    },
+    {
+      "username": "ku-production",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Hakim",
+      "lastName": "Production",
+      "email": "ku-production@demo.dd-erp.local",
+      "attributes": {
+        "locale": [
+          "fr"
+        ],
+        "demo": [
+          "true"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "DemoErp2026!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "KEY_USER_PRODUCTION",
+        "default-roles-dd-erp"
+      ]
+    },
+    {
+      "username": "ku-qualite",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Meriem",
+      "lastName": "Qualite",
+      "email": "ku-qualite@demo.dd-erp.local",
+      "attributes": {
+        "locale": [
+          "fr"
+        ],
+        "demo": [
+          "true"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "DemoErp2026!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "KEY_USER_QUALITY",
+        "default-roles-dd-erp"
+      ]
+    },
+    {
+      "username": "ku-maintenance",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Sofiane",
+      "lastName": "Maintenance",
+      "email": "ku-maintenance@demo.dd-erp.local",
+      "attributes": {
+        "locale": [
+          "fr"
+        ],
+        "demo": [
+          "true"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "DemoErp2026!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "KEY_USER_MAINTENANCE",
+        "default-roles-dd-erp"
+      ]
+    },
+    {
+      "username": "ku-rh",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Amel",
+      "lastName": "Rh",
+      "email": "ku-rh@demo.dd-erp.local",
+      "attributes": {
+        "locale": [
+          "fr"
+        ],
+        "demo": [
+          "true"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "DemoErp2026!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "KEY_USER_HR",
+        "default-roles-dd-erp"
+      ]
+    },
+    {
+      "username": "cdg",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Walid",
+      "lastName": "Controle",
+      "email": "cdg@demo.dd-erp.local",
+      "attributes": {
+        "locale": [
+          "fr"
+        ],
+        "demo": [
+          "true"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "DemoErp2026!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "MANAGEMENT_CONTROLLER",
+        "default-roles-dd-erp"
+      ]
+    },
+    {
+      "username": "comptable",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Amina",
+      "lastName": "Comptable",
+      "email": "comptable@demo.dd-erp.local",
+      "attributes": {
+        "locale": [
+          "fr"
+        ],
+        "demo": [
+          "true"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "DemoErp2026!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "ACCOUNTANT",
+        "default-roles-dd-erp"
+      ]
+    },
+    {
+      "username": "acheteur",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Mourad",
+      "lastName": "Acheteur",
+      "email": "acheteur@demo.dd-erp.local",
+      "attributes": {
+        "locale": [
+          "fr"
+        ],
+        "demo": [
+          "true"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "DemoErp2026!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "BUYER",
+        "default-roles-dd-erp"
+      ]
+    },
+    {
+      "username": "commercial",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Ilyes",
+      "lastName": "Vente",
+      "email": "commercial@demo.dd-erp.local",
+      "attributes": {
+        "locale": [
+          "fr"
+        ],
+        "demo": [
+          "true"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "DemoErp2026!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "SALES_REP",
+        "default-roles-dd-erp"
+      ]
+    },
+    {
+      "username": "magasinier",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Omar",
+      "lastName": "Magasin",
+      "email": "magasinier@demo.dd-erp.local",
+      "attributes": {
+        "locale": [
+          "fr"
+        ],
+        "demo": [
+          "true"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "DemoErp2026!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "STOREKEEPER",
+        "default-roles-dd-erp"
+      ]
+    },
+    {
+      "username": "chef-entrepot",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Bilal",
+      "lastName": "Equipe",
+      "email": "chef-entrepot@demo.dd-erp.local",
+      "attributes": {
+        "locale": [
+          "fr"
+        ],
+        "demo": [
+          "true"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "DemoErp2026!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "WAREHOUSE_TEAM_LEAD",
+        "default-roles-dd-erp"
+      ]
+    },
+    {
+      "username": "planificateur",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Nabil",
+      "lastName": "Planning",
+      "email": "planificateur@demo.dd-erp.local",
+      "attributes": {
+        "locale": [
+          "fr"
+        ],
+        "demo": [
+          "true"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "DemoErp2026!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "PRODUCTION_PLANNER",
+        "default-roles-dd-erp"
+      ]
+    },
+    {
+      "username": "resp-qualite",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Souad",
+      "lastName": "Qualite",
+      "email": "resp-qualite@demo.dd-erp.local",
+      "attributes": {
+        "locale": [
+          "fr"
+        ],
+        "demo": [
+          "true"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "DemoErp2026!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "QUALITY_MANAGER",
+        "default-roles-dd-erp"
+      ]
+    },
+    {
+      "username": "technicien",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Adel",
+      "lastName": "Technicien",
+      "email": "technicien@demo.dd-erp.local",
+      "attributes": {
+        "locale": [
+          "fr"
+        ],
+        "demo": [
+          "true"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "DemoErp2026!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "MAINTENANCE_TECHNICIAN",
+        "default-roles-dd-erp"
+      ]
+    },
+    {
+      "username": "manager-rh",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Leila",
+      "lastName": "Ressources",
+      "email": "manager-rh@demo.dd-erp.local",
+      "attributes": {
+        "locale": [
+          "fr"
+        ],
+        "demo": [
+          "true"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "DemoErp2026!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "HR_MANAGER",
+        "default-roles-dd-erp"
+      ]
+    },
+    {
+      "username": "direction",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Mohamed",
+      "lastName": "Direction",
+      "email": "direction@demo.dd-erp.local",
+      "attributes": {
+        "locale": [
+          "fr"
+        ],
+        "demo": [
+          "true"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "DemoErp2026!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "EXECUTIVE",
+        "default-roles-dd-erp"
+      ]
+    },
+    {
+      "username": "auditeur",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Djamel",
+      "lastName": "Audit",
+      "email": "auditeur@demo.dd-erp.local",
+      "attributes": {
+        "locale": [
+          "fr"
+        ],
+        "demo": [
+          "true"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "DemoErp2026!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "AUDITOR",
+        "default-roles-dd-erp"
+      ]
+    }
+  ]
+}

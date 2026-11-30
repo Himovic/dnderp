@@ -1,0 +1,97 @@
+{
+  "app": {
+    "title": "D&D ERP"
+  },
+  "shell": {
+    "toggleMenu": "إظهار/إخفاء القائمة",
+    "logout": "تسجيل الخروج"
+  },
+  "language": {
+    "fr": "Français",
+    "ar": "العربية",
+    "en": "English"
+  },
+  "nav": {
+    "home": "لوحة القيادة"
+  },
+  "home": {
+    "welcome": "مرحبا بكم في D&D ERP",
+    "session": "جلستك",
+    "roles": "الأدوار",
+    "apiUnavailable": "خدمة ERP غير متاحة حاليا."
+  },
+  "placeholder": {
+    "plannedPhase": "تسلم الشاشات في المرحلة {{phase}} من خطة البناء."
+  },
+  "common": {
+    "loading": "جار التحميل…"
+  },
+  "navGroup": {
+    "referential": "الأساس",
+    "finance": "المالية",
+    "supply": "التموين والمخزون",
+    "sales": "التجارة",
+    "operations": "العمليات",
+    "people": "الموظفون",
+    "steering": "القيادة والتكامل"
+  },
+  "domain": {
+    "masterdata": "البيانات المرجعية",
+    "admin": "الإدارة",
+    "dms": "إدارة الوثائق",
+    "helpdesk": "دعم ERP",
+    "finance": "المحاسبة",
+    "treasury": "الخزينة",
+    "tax": "الجباية",
+    "assets": "الأصول الثابتة",
+    "budget": "الميزانيات",
+    "consolidation": "التوحيد",
+    "purchasing": "المشتريات",
+    "importtransit": "الاستيراد والعبور",
+    "supplierportal": "بوابة الموردين",
+    "inventory": "المخزون",
+    "warehouse": "المستودع",
+    "sales": "المبيعات",
+    "crm": "إدارة العملاء",
+    "pos": "نقطة البيع",
+    "logistics": "اللوجستيك",
+    "customerportal": "بوابة العملاء",
+    "livestock": "الماشية الحية",
+    "production": "الإنتاج",
+    "planning": "التخطيط",
+    "quality": "الجودة و HACCP",
+    "coldchain": "سلسلة التبريد",
+    "maintenance": "الصيانة",
+    "hr": "الموارد البشرية",
+    "payroll": "الأجور",
+    "expenses": "مصاريف المهام",
+    "bi": "القيادة وذكاء الأعمال",
+    "integration": "الواجهات",
+    "ai": "المساعد الذكي"
+  },
+  "role": {
+    "ERP_ADMIN": "مسؤول نظام ERP",
+    "SECURITY_ADMIN": "مسؤول الأمن",
+    "KEY_USER_FINANCE": "مستخدم رئيسي - المالية",
+    "KEY_USER_PURCHASING": "مستخدم رئيسي - المشتريات",
+    "KEY_USER_SALES": "مستخدم رئيسي - التجارة",
+    "KEY_USER_INVENTORY": "مستخدم رئيسي - المخزون",
+    "KEY_USER_WAREHOUSE": "مستخدم رئيسي - المستودع",
+    "KEY_USER_PRODUCTION": "مستخدم رئيسي - الإنتاج",
+    "KEY_USER_QUALITY": "مستخدم رئيسي - الجودة",
+    "KEY_USER_MAINTENANCE": "مستخدم رئيسي - الصيانة",
+    "KEY_USER_HR": "مستخدم رئيسي - الموارد البشرية",
+    "MANAGEMENT_CONTROLLER": "مراقب التسيير",
+    "ACCOUNTANT": "محاسب",
+    "BUYER": "مشتري",
+    "SALES_REP": "مندوب مبيعات",
+    "STOREKEEPER": "أمين المخزن",
+    "WAREHOUSE_TEAM_LEAD": "رئيس فريق المستودع",
+    "PRODUCTION_PLANNER": "مخطط الإنتاج",
+    "QUALITY_MANAGER": "مسؤول الجودة",
+    "MAINTENANCE_TECHNICIAN": "تقني صيانة",
+    "HR_MANAGER": "مدير الموارد البشرية",
+    "EXECUTIVE": "الإدارة العامة",
+    "AUDITOR": "مدقق (قراءة فقط)"
+  }
+}

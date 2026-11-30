@@ -1,0 +1,42 @@
+:host {
+  display: block;
+  height: 100vh;
+}
+.root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  gap: 8px;
+}
+.brand {
+  color: inherit;
+  text-decoration: none;
+  font-weight: 600;
+}
+.env-badge {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  background: #ffb300;
+  color: #000;
+}
+.spacer {
+  flex: 1 1 auto;
+}
+.container {
+  flex: 1;
+}
+.sidenav {
+  width: 260px;
+}
+.content {
+  padding: 24px;
+}
+.active {
+  background: rgba(0, 0, 0, 0.06);
+}
