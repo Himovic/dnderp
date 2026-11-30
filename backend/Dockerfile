@@ -4,7 +4,10 @@ FROM maven:3.9-eclipse-temurin-21 AS build
 # Optional Maven Central mirror (e.g. https://maven-central.storage-download.googleapis.com/maven2)
 ARG MAVEN_MIRROR_URL=""
 WORKDIR /src
-COPY . .
+# Build context = repository root (backend sources + seed data sets)
+COPY backend/ backend/
+COPY seed/ seed/
+WORKDIR /src/backend
 # Optional corporate/proxy CA certificate (PEM) passed as build secret "extra_ca".
 RUN --mount=type=cache,target=/root/.m2 \
     --mount=type=secret,id=extra_ca,required=false \

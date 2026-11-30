@@ -1,0 +1,24 @@
+spring:
+  flyway:
+    enabled: false
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        default_schema: platform
+  messages:
+    basename: i18n/platform_messages,i18n/masterdata_messages
+    fallback-to-system-locale: false
+erp:
+  scheduling:
+    enabled: false
+  storage:
+    root: target/test-storage
+  security:
+    issuer: http://localhost:8180/realms/dd-erp
+    jwk-set-uri: http://localhost:8180/realms/dd-erp/protocol/openid-connect/certs
+    audience: dd-erp-api
+    client-id: dd-erp-api
+    cors-allowed-origins: http://localhost:4200

@@ -29,6 +29,14 @@
 
   <build>
     <finalName>dd-erp</finalName>
+    <resources>
+      <resource><directory>src/main/resources</directory></resource>
+      <!-- Demonstration data sets (fictitious INALCA data), applied only when erp.seed.locations is set -->
+      <resource>
+        <directory>${project.basedir}/../../seed/sql</directory>
+        <targetPath>seed</targetPath>
+      </resource>
+    </resources>
     <plugins>
       <plugin>
         <groupId>org.springframework.boot</groupId>

@@ -19,10 +19,12 @@ public class ModuleFlywayMigrator implements InitializingBean {
 
   private final DataSource dataSource;
   private final List<ModuleSchema> schemas;
+  private final List<String> seedLocations;
 
-  public ModuleFlywayMigrator(DataSource dataSource, List<ModuleSchema> schemas) {
+  public ModuleFlywayMigrator(DataSource dataSource, List<ModuleSchema> schemas, List<String> seedLocations) {
     this.dataSource = dataSource;
     this.schemas = schemas.stream().sorted(Comparator.comparingInt(ModuleSchema::order)).toList();
+    this.seedLocations = seedLocations == null ? List.of() : List.copyOf(seedLocations);
   }
 
   @Override
@@ -40,6 +42,20 @@ public class ModuleFlywayMigrator implements InitializingBean {
           .migrate();
       LOG.info("Schema '{}' migrated: {} migration(s) applied", module.schema(),
           result.migrationsExecuted);
+    }
+    if (!seedLocations.isEmpty()) {
+      // Optional data sets (demonstration, acceptance) applied after every module schema.
+      var result = Flyway.configure()
+          .dataSource(dataSource)
+          .schemas("platform")
+          .defaultSchema("platform")
+          .locations(seedLocations.toArray(String[]::new))
+          .table("seed_history")
+          .baselineOnMigrate(true)
+          .baselineVersion("0")
+          .load()
+          .migrate();
+      LOG.info("Seed data sets {} applied: {} script(s)", seedLocations, result.migrationsExecuted);
     }
   }
 

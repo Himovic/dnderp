@@ -38,3 +38,9 @@ complétude, doublons).
 ## Décisions
 - ADR 0007 : l'ERP est maître des autorisations ; Keycloak n'alimente que le provisionnement initial.
 - ADR 0008 : permissions par motifs (`purchasing:*:read`) ; la SoD compare des motifs (recouvrement).
+- Valeurs par défaut des autres modules (paramètres, règles de contrôle) : SPI `ConfigurationCatalog`
+  plutôt qu'écriture inter-schémas.
+- Jeux de données de démonstration : `seed/sql`, appliqués uniquement si `erp.seed.locations` est défini.
+
+## Résultat
+Tous les critères d'acceptation sont verts (voir PROGRESS.md, section Phase 1).

@@ -12,7 +12,8 @@
     "en": "English"
   },
   "nav": {
-    "home": "Dashboard"
+    "home": "Dashboard",
+    "inbox": "To validate"
   },
   "home": {
     "welcome": "Welcome to D&D ERP",
@@ -24,7 +25,15 @@
     "plannedPhase": "Screens delivered in phase {{phase}} of the build plan."
   },
   "common": {
-    "loading": "Loading…"
+    "loading": "Loading…",
+    "noData": "No data",
+    "search": "Search",
+    "export": "Export",
+    "new": "New",
+    "save": "Save",
+    "saved": "Saved",
+    "add": "Add",
+    "close": "Close"
   },
   "navGroup": {
     "referential": "Foundation",
@@ -93,5 +102,119 @@
     "HR_MANAGER": "HR manager",
     "EXECUTIVE": "Executive management",
     "AUDITOR": "Auditor (global read-only)"
+  },
+  "inbox": {
+    "title": "Documents to validate",
+    "empty": "Nothing awaits your approval.",
+    "submittedBy": "submitted by",
+    "due": "Due",
+    "escalated": "Overdue",
+    "comment": "Comment",
+    "approve": "Approve",
+    "reject": "Reject",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "ownDocument": "You cannot approve your own document."
+  },
+  "admin": {
+    "users": "Users",
+    "roles": "Roles",
+    "sod": "Segregation of duties",
+    "audit": "Audit log",
+    "imports": "Imports",
+    "console": "Technical console",
+    "assignments": "Role assignments",
+    "withOverride": "with override",
+    "revoke": "Revoke",
+    "role": "Role",
+    "assign": "Assign",
+    "assigned": "Role assigned",
+    "overrides": "Overrides",
+    "sodMatrix": "SoD matrix",
+    "verifyChain": "Verify chain",
+    "objectType": "Object",
+    "columns": "Columns",
+    "template": "Excel template",
+    "simulation": "Simulation (nothing saved)",
+    "total": "Total",
+    "created": "created",
+    "updated": "updated",
+    "unchanged": "unchanged",
+    "rejected": "rejected",
+    "republish": "Republish events"
+  },
+  "md": {
+    "items": "Items",
+    "partners": "Partners",
+    "logistics": "Logistics organisation",
+    "governance": "Data quality",
+    "newItem": "New item",
+    "newPartner": "New partner",
+    "submit": "Submit for validation",
+    "validate": "Validate",
+    "possibleDuplicate": "Possible duplicate",
+    "dualQuantity": "Dual unit check",
+    "check": "Check",
+    "callback": "Record call-back",
+    "locations": "locations"
+  },
+  "field": {
+    "username": "Username",
+    "name": "Name",
+    "validTo": "Valid until",
+    "active": "Active",
+    "lastLogin": "Last login",
+    "description": "Description",
+    "severity": "Severity",
+    "entityType": "Object",
+    "actor": "Actor",
+    "date": "Date",
+    "action": "Action",
+    "changes": "Changes",
+    "reason": "Reason",
+    "code": "Code",
+    "type": "Type",
+    "stockUom": "Stock unit",
+    "storage": "Storage",
+    "status": "Status",
+    "nameFr": "Name (FR)",
+    "nameAr": "Name (AR)",
+    "catchWeight": "Catch weight",
+    "nominalWeight": "Nominal weight (kg)",
+    "tolerancePct": "Tolerance (%)",
+    "shelfLifeDays": "Shelf life (days)",
+    "pieces": "Pieces / parcels",
+    "realWeight": "Real weight (kg)",
+    "legalName": "Legal name",
+    "legalForm": "Legal form",
+    "roles": "Roles",
+    "paymentTerms": "Payment terms (days)",
+    "creditLimit": "Credit limit (DZD)",
+    "bank": "Bank",
+    "title": "Title",
+    "priority": "Priority",
+    "number": "Number"
+  },
+  "status": {
+    "DRAFT": "Draft",
+    "PENDING_VALIDATION": "Pending validation",
+    "ACTIVE": "Active",
+    "BLOCKED": "Blocked",
+    "PENDING_CALLBACK": "Awaiting call-back",
+    "REJECTED": "Rejected",
+    "INACTIVE": "Inactive"
+  },
+  "partnerRole": {
+    "CUSTOMER": "Customer",
+    "SUPPLIER": "Supplier",
+    "BREEDER": "Breeder",
+    "CARRIER": "Carrier",
+    "PROVIDER": "Service provider",
+    "EMPLOYEE": "Employee",
+    "PROSPECT": "Prospect"
+  },
+  "helpdesk": {
+    "open": "Open a ticket",
+    "opened": "Ticket opened"
   }
 }

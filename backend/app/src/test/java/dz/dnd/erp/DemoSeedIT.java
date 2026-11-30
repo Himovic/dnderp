@@ -1,0 +1,36 @@
+package dz.dnd.erp;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+import dz.dnd.erp.testsupport.PostgresTestConfiguration;
+import dz.dnd.erp.testsupport.Requirement;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.context.annotation.Import;
+import org.springframework.jdbc.core.JdbcTemplate;
+
+/** The fictitious INALCA demonstration data set applies cleanly on top of every module schema. */
+@SpringBootTest(properties = "erp.seed.locations=classpath:seed")
+@Import(PostgresTestConfiguration.class)
+class DemoSeedIT {
+
+  @Autowired
+  JdbcTemplate jdbc;
+
+  private long count(String sql) {
+    return jdbc.queryForObject(sql, Long.class);
+  }
+
+  @Test
+  @Requirement(value = {"STK-050", "STK-051"}, partial = true)
+  void demoCompanyWithFourteenColdRoomsShopsItemsAndPartners() {
+    assertThat(count("SELECT count(*) FROM platform.site WHERE kind = 'SHOP'")).isEqualTo(3);
+    assertThat(count("SELECT count(*) FROM masterdata.storage_zone WHERE cold_room_number IS NOT NULL")).isEqualTo(14);
+    assertThat(count("SELECT count(*) FROM masterdata.storage_zone WHERE kind = 'QUARANTINE'")).isEqualTo(1);
+    assertThat(count("SELECT count(*) FROM masterdata.location")).isGreaterThan(800);
+    assertThat(count("SELECT count(*) FROM masterdata.item WHERE status = 'ACTIVE'")).isEqualTo(18);
+    assertThat(count("SELECT count(*) FROM masterdata.partner WHERE status = 'ACTIVE'")).isEqualTo(6);
+    assertThat(count("SELECT count(*) FROM platform.workflow_step")).isGreaterThanOrEqualTo(3);
+  }
+}

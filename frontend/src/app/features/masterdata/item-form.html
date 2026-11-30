@@ -1,0 +1,64 @@
+<erp-md-nav />
+<h1 data-testid="item-title">{{ item()?.code ?? ('md.newItem' | translate) }}
+  @if (item(); as i) { — <span data-testid="item-status">{{ 'status.' + i.status | translate }}</span> }</h1>
+<mat-card appearance="outlined">
+  <mat-card-content>
+    <div class="grid">
+      <mat-form-field appearance="outline"><mat-label>{{ 'field.code' | translate }}</mat-label>
+        <input matInput [(ngModel)]="code" [disabled]="!!id" data-testid="item-code" /></mat-form-field>
+      <mat-form-field appearance="outline"><mat-label>{{ 'field.nameFr' | translate }}</mat-label>
+        <input matInput [(ngModel)]="a.nameFr" (blur)="checkSimilar()" data-testid="item-name" /></mat-form-field>
+      <mat-form-field appearance="outline"><mat-label>{{ 'field.nameAr' | translate }}</mat-label>
+        <input matInput [(ngModel)]="a.nameAr" dir="rtl" /></mat-form-field>
+      <mat-form-field appearance="outline"><mat-label>{{ 'field.type' | translate }}</mat-label>
+        <mat-select [(ngModel)]="a.itemType" data-testid="item-type">
+          @for (t of types; track t) { <mat-option [value]="t">{{ t }}</mat-option> }</mat-select></mat-form-field>
+      <mat-form-field appearance="outline"><mat-label>{{ 'field.stockUom' | translate }}</mat-label>
+        <mat-select [(ngModel)]="a.stockUom" data-testid="item-uom">
+          @for (u of uoms; track u) { <mat-option [value]="u">{{ u }}</mat-option> }</mat-select></mat-form-field>
+      <mat-checkbox [(ngModel)]="a.catchWeight" data-testid="item-catch-weight">{{ 'field.catchWeight' | translate }}</mat-checkbox>
+      <mat-form-field appearance="outline"><mat-label>{{ 'field.nominalWeight' | translate }}</mat-label>
+        <input matInput type="number" [(ngModel)]="a.nominalWeight" data-testid="item-nominal" /></mat-form-field>
+      <mat-form-field appearance="outline"><mat-label>{{ 'field.tolerancePct' | translate }}</mat-label>
+        <input matInput type="number" [(ngModel)]="a.weightTolerancePct" data-testid="item-tolerance" /></mat-form-field>
+      <mat-form-field appearance="outline"><mat-label>{{ 'field.storage' | translate }}</mat-label>
+        <mat-select [(ngModel)]="a.storageCondition">
+          @for (s of storages; track s) { <mat-option [value]="s">{{ s }}</mat-option> }</mat-select></mat-form-field>
+      <mat-form-field appearance="outline"><mat-label>{{ 'field.shelfLifeDays' | translate }}</mat-label>
+        <input matInput type="number" [(ngModel)]="a.shelfLifeDays" data-testid="item-shelf-life" /></mat-form-field>
+      <mat-form-field appearance="outline"><mat-label>DLC / DDM</mat-label>
+        <mat-select [(ngModel)]="a.shelfLifeType"><mat-option value="DLC">DLC</mat-option>
+          <mat-option value="DDM">DDM</mat-option></mat-select></mat-form-field>
+      <mat-form-field appearance="outline"><mat-label>FEFO / FIFO</mat-label>
+        <mat-select [(ngModel)]="a.pickingPolicy"><mat-option value="FEFO">FEFO</mat-option>
+          <mat-option value="FIFO">FIFO</mat-option></mat-select></mat-form-field>
+      @if (!id) {
+        <mat-form-field appearance="outline"><mat-label>GTIN</mat-label>
+          <input matInput [(ngModel)]="gtin" data-testid="item-gtin" /></mat-form-field>
+      }
+    </div>
+    @for (s of similar(); track s) { <p class="similar" data-testid="item-similar">⚠ {{ 'md.possibleDuplicate' | translate }} : {{ s }}</p> }
+    <div class="actions">
+      <button mat-flat-button (click)="save()" data-testid="item-save">{{ 'common.save' | translate }}</button>
+      @if (item()?.status === 'DRAFT') {
+        <button mat-stroked-button (click)="action('submit')" data-testid="item-submit">{{ 'md.submit' | translate }}</button>
+      }
+      @if (item()?.status === 'PENDING_VALIDATION') {
+        <button mat-stroked-button (click)="action('validate')" data-testid="item-validate">{{ 'md.validate' | translate }}</button>
+      }
+    </div>
+  </mat-card-content>
+</mat-card>
+@if (item()) {
+  <mat-card appearance="outlined" class="dual">
+    <mat-card-header><mat-card-title>{{ 'md.dualQuantity' | translate }}</mat-card-title></mat-card-header>
+    <mat-card-content>
+      <mat-form-field appearance="outline"><mat-label>{{ 'field.pieces' | translate }}</mat-label>
+        <input matInput type="number" [(ngModel)]="dualPrimary" data-testid="dual-primary" /></mat-form-field>
+      <mat-form-field appearance="outline"><mat-label>{{ 'field.realWeight' | translate }}</mat-label>
+        <input matInput type="number" [(ngModel)]="dualSecondary" data-testid="dual-secondary" /></mat-form-field>
+      <button mat-stroked-button (click)="checkDual()" data-testid="dual-check">{{ 'md.check' | translate }}</button>
+      @if (dualResult()) { <span data-testid="dual-result">{{ dualResult() }}</span> }
+    </mat-card-content>
+  </mat-card>
+}

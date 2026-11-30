@@ -76,6 +76,21 @@ Start Docker with `dockerd &` if `docker info` fails.
 - **One PostgreSQL schema per module**, declared with a `ModuleSchema("<module>", order)` bean;
   migrations in `src/main/resources/db/migration/<module>/V<n>__*.sql`, applied by the platform
   `ModuleFlywayMigrator` (one history table per schema). Hibernate runs with `ddl-auto=validate`.
+  Use `VARCHAR`, never `CHAR(n)` (Hibernate validation rejects `bpchar`). A module's migrations only
+  touch its own schema: defaults for other modules go through the catalogue SPIs below.
+- Module SPIs (platform `api`): `PermissionCatalog` (permissions `module:resource:action`),
+  `ConfigurationCatalog` (default parameters and BLOCK/WARN/OFF control rules, created at start-up,
+  never overwritten), `ImportHandler` (generic CSV/XLSX import, idempotent on a natural key),
+  `SearchProvider` (global search).
+- Platform services for business modules: `AccessControl.require("module:resource:action")` before any
+  protected operation; `SegregationOfDuties.assertDistinct("RULE", preparer, validator)`;
+  `AuditTrail.record(...)` on every state change (before/after); `NumberingService.next(...)` inside the
+  document's transaction (gapless); `WorkflowService.start(...)` + listen to `WorkflowCompleted`;
+  `ControlRules.enforce/enforceMax(code, company, ...)` for PCI thresholds; `Parameters` for values;
+  `DocumentStore` for attachments; `Notifications` for users/roles/webhooks.
+- Master data API for other modules: `ItemCatalog` (`requireUsable`, `checkDualQuantity`, `convert`),
+  `PartnerDirectory` (`requireUsable`, bank accounts with `changedAt` for anti-fraud),
+  `LogisticsDirectory` (locations, zone kinds QUARANTINE / NC_ISOLATION…), `DualQuantity` record.
 - Entities extend `AuditableEntity` / `CompanyScopedEntity` (UUID id, created/updated at/by,
   `@Version`), and declare `@Table(schema = "<module>")` (ArchUnit enforces it).
 - No access to another module's tables: call its published API or listen to its events
@@ -99,8 +114,20 @@ Start Docker with `dockerd &` if `docker info` fails.
 - Runtime config from `/config.json` (rendered by the nginx container from env vars).
 - All labels through ngx-translate: `public/i18n/{fr,ar,en}.json` must keep identical keys
   (`translations.spec.ts` checks). Arabic sets `<html dir="rtl">` (`LanguageService`).
-- API calls go through `apiInterceptor` (bearer token + `Accept-Language`). Use `data-testid`
-  attributes for E2E selectors.
+- API calls go through `ApiClient` (`core/api/api-client.ts`, typed, `Page<T>`) and `apiInterceptor`
+  (bearer token + `Accept-Language`). Errors: `Notify.error(e)` shows the translated problem detail.
+- Lists use `shared/data-table.ts` (server-side page/sort; pass `fetch` and a `reloadKey`).
+- Current company: `CompanyContext` (selector in the toolbar). Use `data-testid` attributes for E2E.
+
+## Tests
+- Module integration tests extend a base class (`PlatformIntegrationTest`, `MasterdataIntegrationTest`):
+  one shared Spring context and PostgreSQL container per module. Use `TestUsers.as(username, roles…)`
+  (SSO roles imported through SoD at first use) and `unique(prefix)` names: the database is shared.
+- `@Requirement` is repeatable: one annotation for fully covered IDs, another with `partial = true`.
+- Demo data: `seed/sql/V<n>__*.sql` (fictitious INALCA data) is packaged under `classpath:seed` and
+  applied after module migrations only when `erp.seed.locations` is set (docker-compose DEV default;
+  `DemoSeedIT` validates it). Never reference seed IDs from production code.
+- Requirement ID lookup: `docs/requirements/INDEX.md` (EXT objects × 3 aspects, SCE, D).
 
 ## Traceability (rule 9)
 - Java: annotate tests with `@Requirement("FIN-001")` or `@Requirement(value = {"EXT-0416"}, partial = true)`

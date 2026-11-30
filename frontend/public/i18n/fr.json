@@ -12,7 +12,8 @@
     "en": "English"
   },
   "nav": {
-    "home": "Tableau de bord"
+    "home": "Tableau de bord",
+    "inbox": "À valider"
   },
   "home": {
     "welcome": "Bienvenue dans D&D ERP",
@@ -24,7 +25,15 @@
     "plannedPhase": "Écrans livrés en phase {{phase}} du plan de construction."
   },
   "common": {
-    "loading": "Chargement…"
+    "loading": "Chargement…",
+    "noData": "Aucune donnée",
+    "search": "Rechercher",
+    "export": "Exporter",
+    "new": "Nouveau",
+    "save": "Enregistrer",
+    "saved": "Enregistré",
+    "add": "Ajouter",
+    "close": "Fermer"
   },
   "navGroup": {
     "referential": "Socle",
@@ -93,5 +102,119 @@
     "HR_MANAGER": "Manager RH",
     "EXECUTIVE": "Direction",
     "AUDITOR": "Auditeur (lecture seule globale)"
+  },
+  "inbox": {
+    "title": "Documents à valider",
+    "empty": "Aucun document en attente de votre validation.",
+    "submittedBy": "soumis par",
+    "due": "Échéance",
+    "escalated": "En retard",
+    "comment": "Commentaire",
+    "approve": "Approuver",
+    "reject": "Refuser",
+    "approved": "Document approuvé",
+    "rejected": "Document refusé",
+    "ownDocument": "Vous ne pouvez pas valider votre propre document."
+  },
+  "admin": {
+    "users": "Utilisateurs",
+    "roles": "Rôles",
+    "sod": "Séparation des tâches",
+    "audit": "Journal d’audit",
+    "imports": "Imports",
+    "console": "Console technique",
+    "assignments": "Affectations de rôles",
+    "withOverride": "avec dérogation",
+    "revoke": "Révoquer",
+    "role": "Rôle",
+    "assign": "Affecter",
+    "assigned": "Rôle affecté",
+    "overrides": "Dérogations",
+    "sodMatrix": "Matrice SoD",
+    "verifyChain": "Vérifier la chaîne",
+    "objectType": "Objet",
+    "columns": "Colonnes",
+    "template": "Modèle Excel",
+    "simulation": "Simulation (rien n’est enregistré)",
+    "total": "Total",
+    "created": "créés",
+    "updated": "modifiés",
+    "unchanged": "inchangés",
+    "rejected": "rejetés",
+    "republish": "Relancer les événements"
+  },
+  "md": {
+    "items": "Articles",
+    "partners": "Tiers",
+    "logistics": "Organisation logistique",
+    "governance": "Qualité des données",
+    "newItem": "Nouvel article",
+    "newPartner": "Nouveau tiers",
+    "submit": "Soumettre à validation",
+    "validate": "Valider",
+    "possibleDuplicate": "Doublon possible",
+    "dualQuantity": "Contrôle double unité",
+    "check": "Contrôler",
+    "callback": "Enregistrer le contre-appel",
+    "locations": "emplacements"
+  },
+  "field": {
+    "username": "Identifiant",
+    "name": "Nom",
+    "validTo": "Fin de validité",
+    "active": "Actif",
+    "lastLogin": "Dernière connexion",
+    "description": "Description",
+    "severity": "Sévérité",
+    "entityType": "Objet",
+    "actor": "Auteur",
+    "date": "Date",
+    "action": "Action",
+    "changes": "Modifications",
+    "reason": "Motif",
+    "code": "Code",
+    "type": "Type",
+    "stockUom": "Unité de stock",
+    "storage": "Conservation",
+    "status": "Statut",
+    "nameFr": "Désignation (FR)",
+    "nameAr": "Désignation (AR)",
+    "catchWeight": "Poids variable",
+    "nominalWeight": "Poids nominal (kg)",
+    "tolerancePct": "Tolérance (%)",
+    "shelfLifeDays": "Durée de vie (jours)",
+    "pieces": "Pièces / colis",
+    "realWeight": "Poids réel (kg)",
+    "legalName": "Raison sociale",
+    "legalForm": "Forme juridique",
+    "roles": "Rôles",
+    "paymentTerms": "Délai de paiement (j)",
+    "creditLimit": "Plafond d’encours (DZD)",
+    "bank": "Banque",
+    "title": "Titre",
+    "priority": "Priorité",
+    "number": "Numéro"
+  },
+  "status": {
+    "DRAFT": "Brouillon",
+    "PENDING_VALIDATION": "En attente de validation",
+    "ACTIVE": "Actif",
+    "BLOCKED": "Bloqué",
+    "PENDING_CALLBACK": "Contre-appel à faire",
+    "REJECTED": "Rejeté",
+    "INACTIVE": "Inactif"
+  },
+  "partnerRole": {
+    "CUSTOMER": "Client",
+    "SUPPLIER": "Fournisseur",
+    "BREEDER": "Éleveur",
+    "CARRIER": "Transporteur",
+    "PROVIDER": "Prestataire",
+    "EMPLOYEE": "Salarié",
+    "PROSPECT": "Prospect"
+  },
+  "helpdesk": {
+    "open": "Ouvrir un ticket",
+    "opened": "Ticket ouvert"
   }
 }

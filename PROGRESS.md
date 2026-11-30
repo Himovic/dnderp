@@ -5,9 +5,9 @@ Suivi par phase (plan §11). Le détail exigence par exigence est généré dans
 
 | Phase | Contenu | Statut |
 | --- | --- | --- |
-| 0 | Squelette, CI, docker-compose, Modulith + ArchUnit, shell Angular FR/AR/EN, SSO | ✅ Terminée — critères verts localement (CI GitHub à confirmer au premier run) |
-| 1 | Socle `platform` + `masterdata` | ⏳ À démarrer |
-| 2 | Finance, trésorerie, fiscalité, immobilisations, budgets | — |
+| 0 | Squelette, CI, docker-compose, Modulith + ArchUnit, shell Angular FR/AR/EN, SSO | ✅ Terminée |
+| 1 | Socle `platform` + `masterdata` | ✅ Terminée — critères verts localement |
+| 2 | Finance, trésorerie, fiscalité, immobilisations, budgets | ⏳ Suivante |
 | 3 | Achats + import/transit + portail fournisseur | — |
 | 4 | Stocks + entrepôt + mobile + étiquettes | — |
 | 5 | Ventes + CRM + portail client + logistique + POS | — |
@@ -57,3 +57,36 @@ EXT-0415, EXT-0416, EXT-0418, EXT-0442) ; aucune exigence déclarée complète e
   défaut (variable `MINIO_IMAGE`).
 - MFA conditionnel par rôle (finance, paie, admin) : rôle `MFA_REQUIRED` livré, flux
   d'authentification à brancher en phase 1.
+
+## Phase 1 — détail
+
+**Critères d'acceptation (verts)**
+| Critère | Tests |
+| --- | --- |
+| RBAC (rôles × permissions × périmètres, validité) | `IamIT` (7 tests), E2E `phase1-platform` |
+| SoD à l'attribution (blocage, dérogation par un 2ᵉ admin, import SSO filtré) | `IamIT`, E2E conflit SOD_P2P_2 |
+| SoD à l'exécution | `IamIT.executionSodRefusesSameActor`, `WorkflowIT` (auto-approbation), `ItemIT`, `PartnerIT` |
+| Workflow à seuils (N+1 / DFC ≥ 500 k / DG ≥ 2 M DA, parallèle, délégation, escalade, refus) | `WorkflowIT` (8 tests) |
+| Audit chaîné vérifié (append-only, falsification détectée) | `AuditChainIT` (3 tests), E2E vérification |
+| Numérotation sans trou (40 allocations concurrentes, rollback) | `NumberingIT` |
+| Import générique avec rejets (simulation, idempotence) | `ImportIT`, `MasterdataImportIT` |
+| Double unité (pièces + poids réel, tolérance, conversions) | `DualQuantityIT`, E2E contrôle hors tolérance |
+
+**Livré** — platform : organisation (sociétés, sites, calendrier ven.-sam. + fériés datés), IAM et
+provisionnement JIT (ADR 0007), matrice SoD de la section 5 (36 règles, ADR 0008), 20 règles d'exécution,
+revue des droits avec PV (SCE-041), journal d'audit chaîné, numérotation, paramètres datés et règles de
+contrôle, moteur de workflow et boîte « À valider », GED, notifications/webhooks, import/export,
+vues/favoris/recherche globale, helpdesk SLA, console technique, transport de paramétrage signé.
+masterdata : unités/conversions, familles illimitées, articles avec circuit de validation par le
+propriétaire, doublons (trigrammes), GTIN, double unité, tiers (RC/NIF/NIS/AI paramétrables, doublons,
+validation, RIB avec clé et contre-appel), entrepôts/zones/emplacements, tableau de bord qualité des
+données, imports articles/tiers. Frontend : boîte « À valider », administration (utilisateurs avec
+simulation SoD, rôles, SoD, audit, imports, console), référentiels (articles, tiers, logistique,
+gouvernance), helpdesk, sélecteur de société. Jeu de démo fictif INALCA (`seed/sql`).
+
+**Tests** : backend 64 (platform 40, masterdata 10, app 14) + Checkstyle/SpotBugs/ArchUnit/Modulith ;
+frontend 6 (Vitest) + ESLint ; E2E 9 scénarios Playwright sur la stack compose.
+
+**Points ouverts** : MFA conditionnel (rôles `mfa_required` marqués, flux Keycloak en phase 12) ;
+OCR des pièces (phase 11) ; écrans d'administration des circuits de workflow et des paramètres
+(API disponibles).

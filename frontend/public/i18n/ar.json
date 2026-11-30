@@ -12,7 +12,8 @@
     "en": "English"
   },
   "nav": {
-    "home": "لوحة القيادة"
+    "home": "لوحة القيادة",
+    "inbox": "للاعتماد"
   },
   "home": {
     "welcome": "مرحبا بكم في D&D ERP",
@@ -24,7 +25,15 @@
     "plannedPhase": "تسلم الشاشات في المرحلة {{phase}} من خطة البناء."
   },
   "common": {
-    "loading": "جار التحميل…"
+    "loading": "جار التحميل…",
+    "noData": "لا توجد بيانات",
+    "search": "بحث",
+    "export": "تصدير",
+    "new": "جديد",
+    "save": "حفظ",
+    "saved": "تم الحفظ",
+    "add": "إضافة",
+    "close": "إغلاق"
   },
   "navGroup": {
     "referential": "الأساس",
@@ -93,5 +102,119 @@
     "HR_MANAGER": "مدير الموارد البشرية",
     "EXECUTIVE": "الإدارة العامة",
     "AUDITOR": "مدقق (قراءة فقط)"
+  },
+  "inbox": {
+    "title": "المستندات المطلوب اعتمادها",
+    "empty": "لا توجد مستندات في انتظار اعتمادكم.",
+    "submittedBy": "مقدم من",
+    "due": "الأجل",
+    "escalated": "متأخر",
+    "comment": "تعليق",
+    "approve": "اعتماد",
+    "reject": "رفض",
+    "approved": "تم الاعتماد",
+    "rejected": "تم الرفض",
+    "ownDocument": "لا يمكنك اعتماد مستندك."
+  },
+  "admin": {
+    "users": "المستخدمون",
+    "roles": "الأدوار",
+    "sod": "فصل المهام",
+    "audit": "سجل التدقيق",
+    "imports": "الاستيراد",
+    "console": "وحدة التحكم التقنية",
+    "assignments": "تعيينات الأدوار",
+    "withOverride": "باستثناء",
+    "revoke": "إلغاء",
+    "role": "الدور",
+    "assign": "تعيين",
+    "assigned": "تم تعيين الدور",
+    "overrides": "الاستثناءات",
+    "sodMatrix": "مصفوفة فصل المهام",
+    "verifyChain": "التحقق من السلسلة",
+    "objectType": "الكائن",
+    "columns": "الأعمدة",
+    "template": "نموذج إكسل",
+    "simulation": "محاكاة (دون حفظ)",
+    "total": "المجموع",
+    "created": "منشأة",
+    "updated": "معدلة",
+    "unchanged": "دون تغيير",
+    "rejected": "مرفوضة",
+    "republish": "إعادة نشر الأحداث"
+  },
+  "md": {
+    "items": "المواد",
+    "partners": "المتعاملون",
+    "logistics": "التنظيم اللوجستي",
+    "governance": "جودة البيانات",
+    "newItem": "مادة جديدة",
+    "newPartner": "متعامل جديد",
+    "submit": "تقديم للاعتماد",
+    "validate": "اعتماد",
+    "possibleDuplicate": "تكرار محتمل",
+    "dualQuantity": "مراقبة الوحدة المزدوجة",
+    "check": "تحقق",
+    "callback": "تسجيل التحقق الهاتفي",
+    "locations": "مواقع"
+  },
+  "field": {
+    "username": "اسم المستخدم",
+    "name": "الاسم",
+    "validTo": "نهاية الصلاحية",
+    "active": "نشط",
+    "lastLogin": "آخر دخول",
+    "description": "الوصف",
+    "severity": "الخطورة",
+    "entityType": "الكائن",
+    "actor": "المنفذ",
+    "date": "التاريخ",
+    "action": "الإجراء",
+    "changes": "التغييرات",
+    "reason": "السبب",
+    "code": "الرمز",
+    "type": "النوع",
+    "stockUom": "وحدة المخزون",
+    "storage": "الحفظ",
+    "status": "الحالة",
+    "nameFr": "التسمية (فرنسية)",
+    "nameAr": "التسمية (عربية)",
+    "catchWeight": "وزن متغير",
+    "nominalWeight": "الوزن الاسمي (كغ)",
+    "tolerancePct": "التسامح (%)",
+    "shelfLifeDays": "مدة الصلاحية (أيام)",
+    "pieces": "قطع / طرود",
+    "realWeight": "الوزن الفعلي (كغ)",
+    "legalName": "الاسم التجاري",
+    "legalForm": "الشكل القانوني",
+    "roles": "الأدوار",
+    "paymentTerms": "أجل الدفع (يوم)",
+    "creditLimit": "سقف الائتمان (دج)",
+    "bank": "البنك",
+    "title": "العنوان",
+    "priority": "الأولوية",
+    "number": "الرقم"
+  },
+  "status": {
+    "DRAFT": "مسودة",
+    "PENDING_VALIDATION": "في انتظار الاعتماد",
+    "ACTIVE": "نشط",
+    "BLOCKED": "محظور",
+    "PENDING_CALLBACK": "في انتظار التحقق الهاتفي",
+    "REJECTED": "مرفوض",
+    "INACTIVE": "غير نشط"
+  },
+  "partnerRole": {
+    "CUSTOMER": "زبون",
+    "SUPPLIER": "مورد",
+    "BREEDER": "مربي",
+    "CARRIER": "ناقل",
+    "PROVIDER": "مقدم خدمات",
+    "EMPLOYEE": "موظف",
+    "PROSPECT": "زبون محتمل"
+  },
+  "helpdesk": {
+    "open": "فتح تذكرة",
+    "opened": "تم فتح التذكرة"
   }
 }

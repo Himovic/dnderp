@@ -26,8 +26,10 @@ class PersistenceConfig {
   }
 
   @Bean(MIGRATOR_BEAN)
-  ModuleFlywayMigrator moduleFlywayMigrator(DataSource dataSource, List<ModuleSchema> schemas) {
-    return new ModuleFlywayMigrator(dataSource, schemas);
+  ModuleFlywayMigrator moduleFlywayMigrator(DataSource dataSource, List<ModuleSchema> schemas,
+      @org.springframework.beans.factory.annotation.Value("${erp.seed.locations:}") List<String> seedLocations) {
+    return new ModuleFlywayMigrator(dataSource, schemas,
+        seedLocations.stream().filter(l -> l != null && !l.isBlank()).toList());
   }
 
   @Bean

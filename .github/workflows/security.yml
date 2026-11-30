@@ -19,6 +19,11 @@ jobs:
           distribution: temurin
           java-version: "21"
           cache: maven
+      - name: Use the Google Maven Central mirror
+        run: |
+          mkdir -p ~/.m2
+          printf '<settings><mirrors><mirror><id>google</id><mirrorOf>central</mirrorOf><url>%s</url></mirror></mirrors></settings>' \
+            "https://maven-central.storage-download.googleapis.com/maven2" > ~/.m2/settings.xml
       - name: OWASP Dependency-Check (fails on CVSS >= 9)
         working-directory: backend
         env:

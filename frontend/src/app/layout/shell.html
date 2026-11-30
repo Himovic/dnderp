@@ -8,6 +8,15 @@
     <span class="env-badge" data-testid="env-badge">{{ environment }}</span>
   }
   <span class="spacer"></span>
+  @if (company.companies().length > 0) {
+    <mat-select class="company" [value]="company.current()?.id" (selectionChange)="company.select($event.value)"
+                data-testid="company-select">
+      @for (c of company.companies(); track c.id) { <mat-option [value]="c.id">{{ c.code }} — {{ c.name }}</mat-option> }
+    </mat-select>
+  }
+  <a mat-icon-button routerLink="/inbox" [matTooltip]="'nav.inbox' | translate" data-testid="nav-inbox">
+    <mat-icon [matBadge]="unread() || null" matBadgeSize="small">task_alt</mat-icon>
+  </a>
   <button mat-button [matMenuTriggerFor]="langMenu" data-testid="language-menu">
     <mat-icon>translate</mat-icon>
     {{ 'language.' + language.current() | translate }}
@@ -36,6 +45,10 @@
       <a mat-list-item routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
         <mat-icon matListItemIcon>dashboard</mat-icon>
         <span matListItemTitle>{{ 'nav.home' | translate }}</span>
+      </a>
+      <a mat-list-item routerLink="/inbox" routerLinkActive="active">
+        <mat-icon matListItemIcon>task_alt</mat-icon>
+        <span matListItemTitle>{{ 'nav.inbox' | translate }}</span>
       </a>
       @for (group of groups; track group.key) {
         <h3 matSubheader>{{ 'navGroup.' + group.key | translate }}</h3>

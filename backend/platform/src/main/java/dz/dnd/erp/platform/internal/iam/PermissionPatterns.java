@@ -39,6 +39,7 @@ public final class PermissionPatterns {
   }
 
   public static boolean isValidPattern(String pattern) {
-    return pattern != null && pattern.matches("(\\*|[a-z0-9]+):(\\*|[a-z0-9]+):(\\*|read|create|update|validate|admin)");
+    return pattern != null
+        && pattern.matches("(\\*|[a-z0-9]+):(\\*|[a-z0-9]+):(\\*|read|create|update|validate|admin)");
   }
 }

@@ -80,7 +80,8 @@ public class NumberingServiceImpl implements NumberingService {
   }
 
   private long allocate(UUID companyId, String documentType, String period, String site) {
-    jdbc.update("INSERT INTO platform.number_sequence (id, company_id, document_type, period_key, site_code, next_value)"
+    jdbc.update("INSERT INTO platform.number_sequence (id, company_id, document_type, period_key, site_code,"
+        + " next_value)"
         + " VALUES (?, ?, ?, ?, ?, 1) ON CONFLICT (company_id, document_type, period_key, site_code) DO NOTHING",
         UUID.randomUUID(), companyId, documentType, period, site);
     Long value = jdbc.queryForObject("UPDATE platform.number_sequence SET next_value = next_value + 1"

@@ -78,9 +78,9 @@ public class OrganizationService implements OrganizationDirectory {
         "weekend", c.weekend().toString(), "active", c.isActive());
   }
 
+  /** Company list for the company selector: any authenticated user (names and codes only). */
   @Transactional(readOnly = true)
   public List<Company> listCompanies() {
-    access.require(PERM_READ);
     return companies.findAll(org.springframework.data.domain.Sort.by("code"));
   }
 
