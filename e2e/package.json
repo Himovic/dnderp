@@ -1,0 +1,12 @@
+{
+  "name": "dd-erp-e2e",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Playwright end-to-end scenarios (phase acceptance, D01-D09, SCE-001..042)",
+  "scripts": {
+    "test": "playwright test --trace off"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0"
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "app": {
+    "title": "D&D ERP"
+  },
+  "shell": {
+    "toggleMenu": "Toggle menu",
+    "logout": "Sign out"
+  },
+  "language": {
+    "fr": "Français",
+    "ar": "العربية",
+    "en": "English"
+  },
+  "nav": {
+    "home": "Dashboard"
+  },
+  "home": {
+    "welcome": "Welcome to D&D ERP",
+    "session": "Your session",
+    "roles": "Roles",
+    "apiUnavailable": "The ERP service is temporarily unavailable."
+  },
+  "placeholder": {
+    "plannedPhase": "Screens delivered in phase {{phase}} of the build plan."
+  },
+  "common": {
+    "loading": "Loading…"
+  },
+  "navGroup": {
+    "referential": "Foundation",
+    "finance": "Finance",
+    "supply": "Supply & inventory",
+    "sales": "Commerce",
+    "operations": "Operations",
+    "people": "People",
+    "steering": "Steering & integration"
+  },
+  "domain": {
+    "masterdata": "Master data",
+    "admin": "Administration",
+    "dms": "Documents",
+    "helpdesk": "ERP support",
+    "finance": "Accounting",
+    "treasury": "Treasury",
+    "tax": "Tax",
+    "assets": "Fixed assets",
+    "budget": "Budgets",
+    "consolidation": "Consolidation",
+    "purchasing": "Purchasing",
+    "importtransit": "Import & transit",
+    "supplierportal": "Supplier portal",
+    "inventory": "Inventory",
+    "warehouse": "Warehouse",
+    "sales": "Sales",
+    "crm": "CRM",
+    "pos": "Point of sale",
+    "logistics": "Logistics",
+    "customerportal": "Customer portal",
+    "livestock": "Livestock",
+    "production": "Production",
+    "planning": "Planning",
+    "quality": "Quality & HACCP",
+    "coldchain": "Cold chain",
+    "maintenance": "Maintenance",
+    "hr": "Human resources",
+    "payroll": "Payroll",
+    "expenses": "Expenses",
+    "bi": "BI & dashboards",
+    "integration": "Integrations",
+    "ai": "AI assistant"
+  },
+  "role": {
+    "ERP_ADMIN": "ERP administrator",
+    "SECURITY_ADMIN": "Security administrator",
+    "KEY_USER_FINANCE": "Finance key user",
+    "KEY_USER_PURCHASING": "Purchasing key user",
+    "KEY_USER_SALES": "Sales key user",
+    "KEY_USER_INVENTORY": "Inventory key user",
+    "KEY_USER_WAREHOUSE": "Warehouse key user",
+    "KEY_USER_PRODUCTION": "Production key user",
+    "KEY_USER_QUALITY": "Quality key user",
+    "KEY_USER_MAINTENANCE": "Maintenance key user",
+    "KEY_USER_HR": "HR key user",
+    "MANAGEMENT_CONTROLLER": "Management controller",
+    "ACCOUNTANT": "Accountant",
+    "BUYER": "Buyer",
+    "SALES_REP": "Sales representative",
+    "STOREKEEPER": "Storekeeper",
+    "WAREHOUSE_TEAM_LEAD": "Warehouse team lead",
+    "PRODUCTION_PLANNER": "Production planner",
+    "QUALITY_MANAGER": "Quality manager",
+    "MAINTENANCE_TECHNICIAN": "Maintenance technician",
+    "HR_MANAGER": "HR manager",
+    "EXECUTIVE": "Executive management",
+    "AUDITOR": "Auditor (global read-only)"
+  }
+}

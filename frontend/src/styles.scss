@@ -1,0 +1,30 @@
+@use '@angular/material' as mat;
+@import 'material-symbols/outlined.css';
+
+html {
+  color-scheme: light;
+  @include mat.theme((
+    color: (primary: mat.$azure-palette, tertiary: mat.$red-palette),
+    typography: (plain-family: '"Segoe UI", "Noto Sans", "Noto Sans Arabic", Tahoma, Arial, sans-serif',
+                 brand-family: '"Segoe UI", "Noto Sans", "Noto Sans Arabic", Tahoma, Arial, sans-serif'),
+    density: 0,
+  ));
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: "Segoe UI", "Noto Sans", "Noto Sans Arabic", Tahoma, Arial, sans-serif;
+}
+
+/* Material Icons ligatures are served from the self-hosted material-symbols package (no CDN). */
+.mat-icon {
+  font-family: 'Material Symbols Outlined';
+}
+
+[dir='rtl'] .mat-icon.flip-rtl {
+  transform: scaleX(-1);
+}

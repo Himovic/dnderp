@@ -1,0 +1,123 @@
+# D&D ERP — development stack.  From the repository root:  docker compose up -d --build
+# Web app: http://localhost:8081  ·  API: http://localhost:8080  ·  Keycloak: http://localhost:8180
+# Secrets below are development defaults; override them through deploy/.env (see .env.example).
+name: dd-erp
+
+x-healthcheck: &hc
+  interval: 10s
+  timeout: 5s
+  retries: 30
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: dd_erp
+      POSTGRES_USER: ${DB_USERNAME:-dd_erp}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-dd_erp}
+      KEYCLOAK_DB_PASSWORD: ${KEYCLOAK_DB_PASSWORD:-keycloak}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./postgres/init:/docker-entrypoint-initdb.d:ro
+    ports: ["5432:5432"]
+    healthcheck:
+      <<: *hc
+      test: ["CMD-SHELL", "pg_isready -d dd_erp -U \"$$POSTGRES_USER\""]
+
+  rabbitmq:
+    image: rabbitmq:4-management-alpine
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-dd_erp}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:-dd_erp}
+    ports: ["5672:5672", "15672:15672"]
+    healthcheck:
+      <<: *hc
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    ports: ["6379:6379"]
+    healthcheck:
+      <<: *hc
+      test: ["CMD", "redis-cli", "ping"]
+
+  minio:
+    # Upstream MinIO no longer publishes images on Docker Hub; pgsty/minio is a maintained build.
+    image: ${MINIO_IMAGE:-pgsty/minio:latest}
+    command: ["server", "/data", "--console-address", ":9001"]
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-dd_erp}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-dd_erp_minio_secret}
+    volumes:
+      - miniodata:/data
+    ports: ["9000:9000", "9001:9001"]
+
+  keycloak:
+    image: keycloak/keycloak:26.4
+    command: ["start-dev", "--import-realm"]
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://postgres:5432/keycloak
+      KC_DB_USERNAME: keycloak
+      KC_DB_PASSWORD: ${KEYCLOAK_DB_PASSWORD:-keycloak}
+      # Issuer seen by browsers; the API reaches Keycloak through the internal network.
+      KC_HOSTNAME: ${KEYCLOAK_PUBLIC_URL:-http://localhost:8180}
+      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"
+      KC_HTTP_ENABLED: "true"
+      KC_HEALTH_ENABLED: "true"
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN:-admin}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:-admin}
+    volumes:
+      - ./keycloak/dd-erp-realm.json:/opt/keycloak/data/import/dd-erp-realm.json:ro
+    ports: ["8180:8080"]
+    depends_on:
+      postgres: { condition: service_healthy }
+    healthcheck:
+      <<: *hc
+      # The Keycloak image ships without curl/wget: probe the management port with bash /dev/tcp.
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/9000 && printf 'GET /health/ready HTTP/1.0\\r\\n\\r\\n' >&3 && grep -q UP <&3"]
+
+  backend:
+    build:
+      context: ../backend
+      args:
+        MAVEN_MIRROR_URL: ${MAVEN_MIRROR_URL:-}
+      secrets: [extra_ca]
+    image: dd-erp/backend:dev
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/dd_erp
+      DB_USERNAME: ${DB_USERNAME:-dd_erp}
+      DB_PASSWORD: ${DB_PASSWORD:-dd_erp}
+      OIDC_ISSUER: ${KEYCLOAK_PUBLIC_URL:-http://localhost:8180}/realms/dd-erp
+      OIDC_JWK_SET_URI: http://keycloak:8080/realms/dd-erp/protocol/openid-connect/certs
+      CORS_ALLOWED_ORIGINS: ${WEB_PUBLIC_URL:-http://localhost:8081},http://localhost:4200
+    ports: ["8080:8080"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      keycloak: { condition: service_healthy }
+      rabbitmq: { condition: service_healthy }
+      redis: { condition: service_healthy }
+
+  frontend:
+    build:
+      context: ../frontend
+      secrets: [extra_ca]
+    image: dd-erp/frontend:dev
+    environment:
+      API_URL: ${API_PUBLIC_URL:-http://localhost:8080}
+      OIDC_ISSUER: ${KEYCLOAK_PUBLIC_URL:-http://localhost:8180}/realms/dd-erp
+      OIDC_CLIENT_ID: dd-erp-web
+      ERP_ENVIRONMENT: ${ERP_ENVIRONMENT:-DEV}
+    ports: ["8081:8080"]
+    depends_on:
+      backend: { condition: service_healthy }
+
+secrets:
+  # Optional PEM CA bundle trusted during image builds (corporate TLS proxy); empty by default.
+  extra_ca:
+    file: ${EXTRA_CA_FILE:-./empty-ca.pem}
+
+volumes:
+  pgdata:
+  miniodata:

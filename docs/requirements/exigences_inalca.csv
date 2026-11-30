@@ -1,0 +1,625 @@
+id,kind,domain,object,aspect,requirement,priority,source_section
+FIN-001,REQUIREMENT,Finance,,,"Le système doit gérer la comptabilité générale avec journaux, périodes et contrôles de cohérence.",MUST,§9 Exigences fonctionnelles
+FIN-002,REQUIREMENT,Finance,,,Le système doit gérer plusieurs axes analytiques et permettre l’affectation automatique ou manuelle.,MUST,§9 Exigences fonctionnelles
+FIN-003,REQUIREMENT,Finance,,,Le système doit gérer les comptes clients et fournisseurs avec échéanciers.,MUST,§9 Exigences fonctionnelles
+FIN-004,REQUIREMENT,Finance,,,Le système doit permettre les lettrages et le suivi des soldes.,MUST,§9 Exigences fonctionnelles
+FIN-005,REQUIREMENT,Finance,,,Le système doit gérer les clôtures périodiques avec contrôles et droits adaptés.,MUST,§9 Exigences fonctionnelles
+FIN-006,REQUIREMENT,Finance,,,Le système doit produire les états et balances nécessaires au pilotage.,SHOULD,§9 Exigences fonctionnelles
+FIN-007,REQUIREMENT,Finance,,,Le système doit conserver l’historique des écritures et modifications.,MUST,§9 Exigences fonctionnelles
+FIN-008,REQUIREMENT,Finance,,,Le système doit gérer les pièces justificatives associées aux opérations.,SHOULD,§9 Exigences fonctionnelles
+FIN-009,REQUIREMENT,Finance,,,Le système doit permettre des workflows de validation financière.,COULD,§9 Exigences fonctionnelles
+FIN-010,REQUIREMENT,Finance,,,Le système doit gérer les imputations et contrôles budgétaires.,MUST,§9 Exigences fonctionnelles
+FIN-011,REQUIREMENT,Finance,,,Le système doit gérer les immobilisations et amortissements.,SHOULD,§9 Exigences fonctionnelles
+FIN-012,REQUIREMENT,Finance,,,Le système doit permettre l’analyse des écarts et des coûts.,SHOULD,§9 Exigences fonctionnelles
+TRS-013,REQUIREMENT,Trésorerie,,,Gestion des comptes bancaires et mandats.,MUST,§9 Exigences fonctionnelles
+TRS-014,REQUIREMENT,Trésorerie,,,Import des relevés bancaires.,MUST,§9 Exigences fonctionnelles
+TRS-015,REQUIREMENT,Trésorerie,,,Rapprochement bancaire.,MUST,§9 Exigences fonctionnelles
+TRS-016,REQUIREMENT,Trésorerie,,,Prévisions de trésorerie.,SHOULD,§9 Exigences fonctionnelles
+TRS-017,REQUIREMENT,Trésorerie,,,Suivi des règlements et échéances.,MUST,§9 Exigences fonctionnelles
+TRS-018,REQUIREMENT,Trésorerie,,,Workflows de paiement.,SHOULD,§9 Exigences fonctionnelles
+TRS-019,REQUIREMENT,Trésorerie,,,Traçabilité des validations bancaires.,MUST,§9 Exigences fonctionnelles
+ACH-020,REQUIREMENT,Achats,,,Demandes d’achat et workflow.,SHOULD,§9 Exigences fonctionnelles
+ACH-021,REQUIREMENT,Achats,,,Consultations et comparatif fournisseurs.,COULD,§9 Exigences fonctionnelles
+ACH-022,REQUIREMENT,Achats,,,Commandes d’achat.,MUST,§9 Exigences fonctionnelles
+ACH-023,REQUIREMENT,Achats,,,Gestion des contrats et conditions.,SHOULD,§9 Exigences fonctionnelles
+ACH-024,REQUIREMENT,Achats,,,Réceptions quantitatives et qualitatives.,SHOULD,§9 Exigences fonctionnelles
+ACH-025,REQUIREMENT,Achats,,,Gestion des reliquats.,MUST,§9 Exigences fonctionnelles
+ACH-026,REQUIREMENT,Achats,,,Contrôle commande- réception- facture.,MUST,§9 Exigences fonctionnelles
+ACH-027,REQUIREMENT,Achats,,,Évaluation fournisseurs.,MUST,§9 Exigences fonctionnelles
+ACH-028,REQUIREMENT,Achats,,,Historique des prix.,SHOULD,§9 Exigences fonctionnelles
+ACH-029,REQUIREMENT,Achats,,,Alertes d’échéances.,MUST,§9 Exigences fonctionnelles
+VEN-030,REQUIREMENT,Commercial,,,Commandes clients.,SHOULD,§9 Exigences fonctionnelles
+VEN-031,REQUIREMENT,Commercial,,,Gestion des tarifs.,MUST,§9 Exigences fonctionnelles
+VEN-032,REQUIREMENT,Commercial,,,Remises et promotions.,SHOULD,§9 Exigences fonctionnelles
+VEN-033,REQUIREMENT,Commercial,,,Disponibilité et allocation stock.,COULD,§9 Exigences fonctionnelles
+VEN-034,REQUIREMENT,Commercial,,,Préparation et livraison.,MUST,§9 Exigences fonctionnelles
+VEN-035,REQUIREMENT,Commercial,,,Facturation.,SHOULD,§9 Exigences fonctionnelles
+VEN-036,REQUIREMENT,Commercial,,,Avoirs.,SHOULD,§9 Exigences fonctionnelles
+VEN-037,REQUIREMENT,Commercial,,,Encaissements.,MUST,§9 Exigences fonctionnelles
+VEN-038,REQUIREMENT,Commercial,,,Historique client.,MUST,§9 Exigences fonctionnelles
+VEN-039,REQUIREMENT,Commercial,,,Blocage selon règles de crédit.,MUST,§9 Exigences fonctionnelles
+VEN-040,REQUIREMENT,Commercial,,,Gestion des reliquats.,SHOULD,§9 Exigences fonctionnelles
+STK-050,REQUIREMENT,Stock,,,Multi-sites et multi-entrepôts.,MUST,§9 Exigences fonctionnelles
+STK-051,REQUIREMENT,Stock,,,Gestion des emplacements.,MUST,§9 Exigences fonctionnelles
+STK-052,REQUIREMENT,Stock,,,Gestion des lots.,SHOULD,§9 Exigences fonctionnelles
+STK-053,REQUIREMENT,Stock,,,Gestion DLC/DDM.,MUST,§9 Exigences fonctionnelles
+STK-054,REQUIREMENT,Stock,,,Traçabilité des mouvements.,SHOULD,§9 Exigences fonctionnelles
+STK-055,REQUIREMENT,Stock,,,Réservations.,MUST,§9 Exigences fonctionnelles
+STK-056,REQUIREMENT,Stock,,,Transferts.,SHOULD,§9 Exigences fonctionnelles
+STK-057,REQUIREMENT,Stock,,,Inventaires tournants.,COULD,§9 Exigences fonctionnelles
+STK-058,REQUIREMENT,Stock,,,Inventaire annuel.,MUST,§9 Exigences fonctionnelles
+STK-059,REQUIREMENT,Stock,,,Ajustements avec validation.,SHOULD,§9 Exigences fonctionnelles
+STK-060,REQUIREMENT,Stock,,,Valorisation des stocks.,SHOULD,§9 Exigences fonctionnelles
+STK-061,REQUIREMENT,Stock,,,Stocks bloqués / qualité en double unité de mesure.,MUST,§9 Exigences fonctionnelles
+STK-062,REQUIREMENT,Stock,,,Alertes de péremption.,MUST,§9 Exigences fonctionnelles
+STK-063,REQUIREMENT,Stock,,,Analyse des écarts.,MUST,§9 Exigences fonctionnelles
+PRO-084,REQUIREMENT,Production,,,Nomenclatures.,SHOULD,§9 Exigences fonctionnelles
+PRO-085,REQUIREMENT,Production,,,Gammes.,MUST,§9 Exigences fonctionnelles
+PRO-086,REQUIREMENT,Production,,,Ordres de fabrication.,MUST,§9 Exigences fonctionnelles
+PRO-087,REQUIREMENT,Production,,,Planification des besoins.,MUST,§9 Exigences fonctionnelles
+PRO-088,REQUIREMENT,Production,,,Réservation matières.,SHOULD,§9 Exigences fonctionnelles
+PRO-089,REQUIREMENT,Production,,,Consommations réelles.,MUST,§9 Exigences fonctionnelles
+PRO-090,REQUIREMENT,Production,,,Déclarations de production.,SHOULD,§9 Exigences fonctionnelles
+PRO-091,REQUIREMENT,Production,,,Rendements.,MUST,§9 Exigences fonctionnelles
+PRO-092,REQUIREMENT,Production,,,Pertes et rebuts.,SHOULD,§9 Exigences fonctionnelles
+PRO-093,REQUIREMENT,Production,,,Traçabilité lot amont/aval.,COULD,§9 Exigences fonctionnelles
+PRO-094,REQUIREMENT,Production,,,Contrôle qualité en production.,MUST,§9 Exigences fonctionnelles
+PRO-095,REQUIREMENT,Production,,,Coûts de production.,SHOULD,§9 Exigences fonctionnelles
+PRO-096,REQUIREMENT,Production,,,Stocks en cours en double unité de mesure.,SHOULD,§9 Exigences fonctionnelles
+PRO-097,REQUIREMENT,Production,,,Ordres de sous- traitance si applicable.,MUST,§9 Exigences fonctionnelles
+QUA-098,REQUIREMENT,Qualité,,,Plans de contrôle réception.,MUST,§9 Exigences fonctionnelles
+QUA-099,REQUIREMENT,Qualité,,,Plans de contrôle production.,MUST,§9 Exigences fonctionnelles
+QUA-100,REQUIREMENT,Qualité,,,Contrôle expédition.,SHOULD,§9 Exigences fonctionnelles
+QUA-101,REQUIREMENT,Qualité,,,Critères par produit / lot.,MUST,§9 Exigences fonctionnelles
+QUA-102,REQUIREMENT,Qualité,,,Blocage et libération des stocks.,SHOULD,§9 Exigences fonctionnelles
+QUA-103,REQUIREMENT,Qualité,,,Gestion des non- conformités.,MUST,§9 Exigences fonctionnelles
+QUA-104,REQUIREMENT,Qualité,,,Actions correctives.,SHOULD,§9 Exigences fonctionnelles
+QUA-105,REQUIREMENT,Qualité,,,Actions préventives.,COULD,§9 Exigences fonctionnelles
+QUA-106,REQUIREMENT,Qualité,,,Audits.,MUST,§9 Exigences fonctionnelles
+QUA-107,REQUIREMENT,Qualité,,,Traçabilité des décisions qualité.,SHOULD,§9 Exigences fonctionnelles
+QUA-108,REQUIREMENT,Qualité,,,HACCP / points de contrôle selon périmètre.,SHOULD,§9 Exigences fonctionnelles
+QUA-109,REQUIREMENT,Qualité,,,Historique et preuves documentaires.,MUST,§9 Exigences fonctionnelles
+MAI-110,REQUIREMENT,Maintenance,,,Référentiel des équipements.,MUST,§9 Exigences fonctionnelles
+MAI-111,REQUIREMENT,Maintenance,,,Arborescence technique.,MUST,§9 Exigences fonctionnelles
+MAI-112,REQUIREMENT,Maintenance,,,Compteurs et relevés.,SHOULD,§9 Exigences fonctionnelles
+MAI-113,REQUIREMENT,Maintenance,,,Maintenance préventive.,MUST,§9 Exigences fonctionnelles
+MAI-114,REQUIREMENT,Maintenance,,,Maintenance corrective.,SHOULD,§9 Exigences fonctionnelles
+MAI-115,REQUIREMENT,Maintenance,,,Ordres de travail.,MUST,§9 Exigences fonctionnelles
+MAI-116,REQUIREMENT,Maintenance,,,Priorités et criticité.,SHOULD,§9 Exigences fonctionnelles
+MAI-117,REQUIREMENT,Maintenance,,,Planification des techniciens.,COULD,§9 Exigences fonctionnelles
+MAI-118,REQUIREMENT,Maintenance,,,Pièces de rechange.,MUST,§9 Exigences fonctionnelles
+MAI-119,REQUIREMENT,Maintenance,,,Historique interventions.,SHOULD,§9 Exigences fonctionnelles
+MAI-120,REQUIREMENT,Maintenance,,,Coûts par équipement.,SHOULD,§9 Exigences fonctionnelles
+MAI-121,REQUIREMENT,Maintenance,,,Indicateurs MTBF / MTTR.,MUST,§9 Exigences fonctionnelles
+MAI-122,REQUIREMENT,Maintenance,,,Gestion des contrats prestataires.,MUST,§9 Exigences fonctionnelles
+MAI-123,REQUIREMENT,Maintenance,,,Gestion des arrêts.,MUST,§9 Exigences fonctionnelles
+RH-124,REQUIREMENT,RH,,,Dossier salarié.,SHOULD,§9 Exigences fonctionnelles
+RH-125,REQUIREMENT,RH,,,Structure organisationnelle.,MUST,§9 Exigences fonctionnelles
+RH-126,REQUIREMENT,RH,,,Postes et compétences.,SHOULD,§9 Exigences fonctionnelles
+RH-127,REQUIREMENT,RH,,,Congés.,MUST,§9 Exigences fonctionnelles
+RH-128,REQUIREMENT,RH,,,Absences.,SHOULD,§9 Exigences fonctionnelles
+RH-129,REQUIREMENT,RH,,,Formations.,COULD,§9 Exigences fonctionnelles
+RH-130,REQUIREMENT,RH,,,Suivi des habilitations.,MUST,§9 Exigences fonctionnelles
+RH-131,REQUIREMENT,RH,,,Évaluations.,SHOULD,§9 Exigences fonctionnelles
+RH-132,REQUIREMENT,RH,,,Carrière.,SHOULD,§9 Exigences fonctionnelles
+RH-133,REQUIREMENT,RH,,,Documents RH.,MUST,§9 Exigences fonctionnelles
+RH-134,REQUIREMENT,RH,,,Workflows RH.,MUST,§9 Exigences fonctionnelles
+RH-135,REQUIREMENT,RH,,,Reporting RH.,MUST,§9 Exigences fonctionnelles
+RH-136,REQUIREMENT,RH,,,Interfaces paie si applicable.,SHOULD,§9 Exigences fonctionnelles
+BI-137,REQUIREMENT,BI,,,Tableaux de bord direction générale.,MUST,§9 Exigences fonctionnelles
+BI-138,REQUIREMENT,BI,,,Dashboard finance.,SHOULD,§9 Exigences fonctionnelles
+BI-139,REQUIREMENT,BI,,,Dashboard commercial.,MUST,§9 Exigences fonctionnelles
+BI-140,REQUIREMENT,BI,,,Dashboard production.,SHOULD,§9 Exigences fonctionnelles
+BI-141,REQUIREMENT,BI,,,Dashboard entrepôt.,COULD,§9 Exigences fonctionnelles
+BI-142,REQUIREMENT,BI,,,Dashboard maintenance.,MUST,§9 Exigences fonctionnelles
+BI-143,REQUIREMENT,BI,,,Dashboard RH.,SHOULD,§9 Exigences fonctionnelles
+BI-144,REQUIREMENT,BI,,,Filtres et drill- down.,SHOULD,§9 Exigences fonctionnelles
+BI-145,REQUIREMENT,BI,,,Exports contrôlés.,MUST,§9 Exigences fonctionnelles
+BI-146,REQUIREMENT,BI,,,Alertes KPI.,MUST,§9 Exigences fonctionnelles
+BI-147,REQUIREMENT,BI,,,Historisation.,MUST,§9 Exigences fonctionnelles
+BI-148,REQUIREMENT,BI,,,Connecteur BI / API.,SHOULD,§9 Exigences fonctionnelles
+DSI-159,REQUIREMENT,DSI,,,Administration des utilisateurs.,MUST,§9 Exigences fonctionnelles
+DSI-160,REQUIREMENT,DSI,,,Gestion des rôles.,SHOULD,§9 Exigences fonctionnelles
+DSI-161,REQUIREMENT,DSI,,,Journalisation.,MUST,§9 Exigences fonctionnelles
+DSI-162,REQUIREMENT,DSI,,,Gestion des environnements DEV/TEST/PROD.,SHOULD,§9 Exigences fonctionnelles
+DSI-163,REQUIREMENT,DSI,,,Paramétrage.,MUST,§9 Exigences fonctionnelles
+DSI-164,REQUIREMENT,DSI,,,Gestion des interfaces.,SHOULD,§9 Exigences fonctionnelles
+DSI-165,REQUIREMENT,DSI,,,Monitoring.,COULD,§9 Exigences fonctionnelles
+DSI-166,REQUIREMENT,DSI,,,Exports d’administration.,MUST,§9 Exigences fonctionnelles
+DSI-167,REQUIREMENT,DSI,,,Gestion des incidents.,SHOULD,§9 Exigences fonctionnelles
+DSI-168,REQUIREMENT,DSI,,,Documentation technique.,SHOULD,§9 Exigences fonctionnelles
+D01,DEMO,Démonstration,Procure-to-Pay,,"Procure-to-Pay — Créer une DA, approuver, commander, réceptionner, contrôler facture et comptabiliser.",MUST,§14 Démonstrations
+D02,DEMO,Démonstration,Order-to-Cash,,"Order-to-Cash — Créer une commande, allouer, préparer, livrer, facturer et suivre l’encaissement.",MUST,§14 Démonstrations
+D03,DEMO,Démonstration,Traçabilité,,"Traçabilité — Partir d’un lot et retrouver origine, mouvements, clients et documents associés.",MUST,§14 Démonstrations
+D04,DEMO,Démonstration,Production,,"Production — Créer OF, consommer matières, déclarer production, rendement, rebut et lot fini.",MUST,§14 Démonstrations
+D05,DEMO,Démonstration,Qualité,,"Qualité — Bloquer un lot, réaliser contrôle, créer NC, CAPA et libérer le stock.",MUST,§14 Démonstrations
+D06,DEMO,Démonstration,Maintenance,,"Maintenance — Créer OT préventif, réserver pièce, intervenir, clôturer et analyser coût.",MUST,§14 Démonstrations
+D07,DEMO,Démonstration,Finance,,"Finance — Facture, règlement, rapprochement, analytique et reporting.",MUST,§14 Démonstrations
+D08,DEMO,Démonstration,Dashboard,,Dashboard — Présenter KPI DG et KPI métier avec drill- down.,MUST,§14 Démonstrations
+D09,DEMO,Démonstration,Administration,,"Administration — Créer rôle, appliquer droits, auditer une modification et produire le journal.",MUST,§14 Démonstrations
+EXT-0001,REQUIREMENT,Finance,Gestion périodes,Création et paramétrage,Gestion périodes — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0002,REQUIREMENT,Finance,Gestion périodes,Contrôle et validation,Gestion périodes — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0003,REQUIREMENT,Finance,Gestion périodes,Historique et traçabilité,Gestion périodes — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0004,REQUIREMENT,Finance,Journaux,Création et paramétrage,Journaux — Création et paramétrage,SHOULD,Annexe E Exigences détaillées
+EXT-0005,REQUIREMENT,Finance,Journaux,Contrôle et validation,Journaux — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0006,REQUIREMENT,Finance,Journaux,Historique et traçabilité,Journaux — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0007,REQUIREMENT,Finance,Numérotation,Création et paramétrage,Numérotation — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0008,REQUIREMENT,Finance,Numérotation,Contrôle et validation,Numérotation — Contrôle et validation,SHOULD,Annexe E Exigences détaillées
+EXT-0009,REQUIREMENT,Finance,Numérotation,Historique et traçabilité,Numérotation — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0010,REQUIREMENT,Finance,Écritures récurrentes,Création et paramétrage,Écritures récurrentes — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0011,REQUIREMENT,Finance,Écritures récurrentes,Contrôle et validation,Écritures récurrentes — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0012,REQUIREMENT,Finance,Écritures récurrentes,Historique et traçabilité,Écritures récurrentes — Historique et traçabilité,SHOULD,Annexe E Exigences détaillées
+EXT-0013,REQUIREMENT,Finance,Écritures d’extourne,Création et paramétrage,Écritures d’extourne — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0014,REQUIREMENT,Finance,Écritures d’extourne,Contrôle et validation,Écritures d’extourne — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0015,REQUIREMENT,Finance,Écritures d’extourne,Historique et traçabilité,Écritures d’extourne — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0016,REQUIREMENT,Finance,Lettrage,Création et paramétrage,Lettrage — Création et paramétrage,SHOULD,Annexe E Exigences détaillées
+EXT-0017,REQUIREMENT,Finance,Lettrage,Contrôle et validation,Lettrage — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0018,REQUIREMENT,Finance,Lettrage,Historique et traçabilité,Lettrage — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0019,REQUIREMENT,Finance,Balance âgée,Création et paramétrage,Balance âgée — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0020,REQUIREMENT,Finance,Balance âgée,Contrôle et validation,Balance âgée — Contrôle et validation,SHOULD,Annexe E Exigences détaillées
+EXT-0021,REQUIREMENT,Finance,Balance âgée,Historique et traçabilité,Balance âgée — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0022,REQUIREMENT,Finance,Échéancier,Création et paramétrage,Échéancier — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0023,REQUIREMENT,Finance,Échéancier,Contrôle et validation,Échéancier — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0024,REQUIREMENT,Finance,Échéancier,Historique et traçabilité,Échéancier — Historique et traçabilité,SHOULD,Annexe E Exigences détaillées
+EXT-0025,REQUIREMENT,Finance,TVA,Création et paramétrage,TVA — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0026,REQUIREMENT,Finance,TVA,Contrôle et validation,TVA — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0027,REQUIREMENT,Finance,TVA,Historique et traçabilité,TVA — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0028,REQUIREMENT,Finance,Analytique,Création et paramétrage,Analytique — Création et paramétrage,SHOULD,Annexe E Exigences détaillées
+EXT-0029,REQUIREMENT,Finance,Analytique,Contrôle et validation,Analytique — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0030,REQUIREMENT,Finance,Analytique,Historique et traçabilité,Analytique — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0031,REQUIREMENT,Finance,Budgets,Création et paramétrage,Budgets — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0032,REQUIREMENT,Finance,Budgets,Contrôle et validation,Budgets — Contrôle et validation,SHOULD,Annexe E Exigences détaillées
+EXT-0033,REQUIREMENT,Finance,Budgets,Historique et traçabilité,Budgets — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0034,REQUIREMENT,Finance,Immobilisations,Création et paramétrage,Immobilisations — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0035,REQUIREMENT,Finance,Immobilisations,Contrôle et validation,Immobilisations — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0036,REQUIREMENT,Finance,Immobilisations,Historique et traçabilité,Immobilisations — Historique et traçabilité,SHOULD,Annexe E Exigences détaillées
+EXT-0037,REQUIREMENT,Finance,Clôture,Création et paramétrage,Clôture — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0038,REQUIREMENT,Finance,Clôture,Contrôle et validation,Clôture — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0039,REQUIREMENT,Finance,Clôture,Historique et traçabilité,Clôture — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0040,REQUIREMENT,Finance,Audit,Création et paramétrage,Audit — Création et paramétrage,SHOULD,Annexe E Exigences détaillées
+EXT-0041,REQUIREMENT,Finance,Audit,Contrôle et validation,Audit — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0042,REQUIREMENT,Finance,Audit,Historique et traçabilité,Audit — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0043,REQUIREMENT,Finance,Pièces jointes,Création et paramétrage,Pièces jointes — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0044,REQUIREMENT,Finance,Pièces jointes,Contrôle et validation,Pièces jointes — Contrôle et validation,SHOULD,Annexe E Exigences détaillées
+EXT-0045,REQUIREMENT,Finance,Pièces jointes,Historique et traçabilité,Pièces jointes — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0046,REQUIREMENT,Achats,Demande,Création et paramétrage,Demande — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0047,REQUIREMENT,Achats,Demande,Contrôle et validation,Demande — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0048,REQUIREMENT,Achats,Demande,Historique et traçabilité,Demande — Historique et traçabilité,SHOULD,Annexe E Exigences détaillées
+EXT-0049,REQUIREMENT,Achats,Approbation,Création et paramétrage,Approbation — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0050,REQUIREMENT,Achats,Approbation,Contrôle et validation,Approbation — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0051,REQUIREMENT,Achats,Approbation,Historique et traçabilité,Approbation — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0052,REQUIREMENT,Achats,Consultation,Création et paramétrage,Consultation — Création et paramétrage,SHOULD,Annexe E Exigences détaillées
+EXT-0053,REQUIREMENT,Achats,Consultation,Contrôle et validation,Consultation — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0054,REQUIREMENT,Achats,Consultation,Historique et traçabilité,Consultation — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0055,REQUIREMENT,Achats,Comparaison,Création et paramétrage,Comparaison — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0056,REQUIREMENT,Achats,Comparaison,Contrôle et validation,Comparaison — Contrôle et validation,SHOULD,Annexe E Exigences détaillées
+EXT-0057,REQUIREMENT,Achats,Comparaison,Historique et traçabilité,Comparaison — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0058,REQUIREMENT,Achats,Commande,Création et paramétrage,Commande — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0059,REQUIREMENT,Achats,Commande,Contrôle et validation,Commande — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0060,REQUIREMENT,Achats,Commande,Historique et traçabilité,Commande — Historique et traçabilité,SHOULD,Annexe E Exigences détaillées
+EXT-0061,REQUIREMENT,Achats,Contrat,Création et paramétrage,Contrat — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0062,REQUIREMENT,Achats,Contrat,Contrôle et validation,Contrat — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0063,REQUIREMENT,Achats,Contrat,Historique et traçabilité,Contrat — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0064,REQUIREMENT,Achats,Réception,Création et paramétrage,Réception — Création et paramétrage,SHOULD,Annexe E Exigences détaillées
+EXT-0065,REQUIREMENT,Achats,Réception,Contrôle et validation,Réception — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0066,REQUIREMENT,Achats,Réception,Historique et traçabilité,Réception — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0067,REQUIREMENT,Achats,Réception partielle,Création et paramétrage,Réception partielle — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0068,REQUIREMENT,Achats,Réception partielle,Contrôle et validation,Réception partielle — Contrôle et validation,SHOULD,Annexe E Exigences détaillées
+EXT-0069,REQUIREMENT,Achats,Réception partielle,Historique et traçabilité,Réception partielle — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0070,REQUIREMENT,Achats,Réception qualité,Création et paramétrage,Réception qualité — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0071,REQUIREMENT,Achats,Réception qualité,Contrôle et validation,Réception qualité — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0072,REQUIREMENT,Achats,Réception qualité,Historique et traçabilité,Réception qualité — Historique et traçabilité,SHOULD,Annexe E Exigences détaillées
+EXT-0073,REQUIREMENT,Achats,Facture,Création et paramétrage,Facture — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0074,REQUIREMENT,Achats,Facture,Contrôle et validation,Facture — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0075,REQUIREMENT,Achats,Facture,Historique et traçabilité,Facture — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0076,REQUIREMENT,Achats,Rapprochement,Création et paramétrage,Rapprochement — Création et paramétrage,SHOULD,Annexe E Exigences détaillées
+EXT-0077,REQUIREMENT,Achats,Rapprochement,Contrôle et validation,Rapprochement — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0078,REQUIREMENT,Achats,Rapprochement,Historique et traçabilité,Rapprochement — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0079,REQUIREMENT,Achats,Avoir,Création et paramétrage,Avoir — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0080,REQUIREMENT,Achats,Avoir,Contrôle et validation,Avoir — Contrôle et validation,SHOULD,Annexe E Exigences détaillées
+EXT-0081,REQUIREMENT,Achats,Avoir,Historique et traçabilité,Avoir — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0082,REQUIREMENT,Achats,Évaluation fournisseur,Création et paramétrage,Évaluation fournisseur — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0083,REQUIREMENT,Achats,Évaluation fournisseur,Contrôle et validation,Évaluation fournisseur — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0084,REQUIREMENT,Achats,Évaluation fournisseur,Historique et traçabilité,Évaluation fournisseur — Historique et traçabilité,SHOULD,Annexe E Exigences détaillées
+EXT-0085,REQUIREMENT,Achats,Prix historiques,Création et paramétrage,Prix historiques — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0086,REQUIREMENT,Achats,Prix historiques,Contrôle et validation,Prix historiques — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0087,REQUIREMENT,Achats,Prix historiques,Historique et traçabilité,Prix historiques — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0088,REQUIREMENT,Achats,Alertes,Création et paramétrage,Alertes — Création et paramétrage,SHOULD,Annexe E Exigences détaillées
+EXT-0089,REQUIREMENT,Achats,Alertes,Contrôle et validation,Alertes — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0090,REQUIREMENT,Achats,Alertes,Historique et traçabilité,Alertes — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0091,REQUIREMENT,Commercial,Client,Création et paramétrage,Client — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0092,REQUIREMENT,Commercial,Client,Contrôle et validation,Client — Contrôle et validation,SHOULD,Annexe E Exigences détaillées
+EXT-0093,REQUIREMENT,Commercial,Client,Historique et traçabilité,Client — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0094,REQUIREMENT,Commercial,Adresse,Création et paramétrage,Adresse — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0095,REQUIREMENT,Commercial,Adresse,Contrôle et validation,Adresse — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0096,REQUIREMENT,Commercial,Adresse,Historique et traçabilité,Adresse — Historique et traçabilité,SHOULD,Annexe E Exigences détaillées
+EXT-0097,REQUIREMENT,Commercial,Tarif,Création et paramétrage,Tarif — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0098,REQUIREMENT,Commercial,Tarif,Contrôle et validation,Tarif — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0099,REQUIREMENT,Commercial,Tarif,Historique et traçabilité,Tarif — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0100,REQUIREMENT,Commercial,Remise,Création et paramétrage,Remise — Création et paramétrage,SHOULD,Annexe E Exigences détaillées
+EXT-0101,REQUIREMENT,Commercial,Remise,Contrôle et validation,Remise — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0102,REQUIREMENT,Commercial,Remise,Historique et traçabilité,Remise — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0103,REQUIREMENT,Commercial,Promotion,Création et paramétrage,Promotion — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0104,REQUIREMENT,Commercial,Promotion,Contrôle et validation,Promotion — Contrôle et validation,SHOULD,Annexe E Exigences détaillées
+EXT-0105,REQUIREMENT,Commercial,Promotion,Historique et traçabilité,Promotion — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0106,REQUIREMENT,Commercial,Commande,Création et paramétrage,Commande — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0107,REQUIREMENT,Commercial,Commande,Contrôle et validation,Commande — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0108,REQUIREMENT,Commercial,Commande,Historique et traçabilité,Commande — Historique et traçabilité,SHOULD,Annexe E Exigences détaillées
+EXT-0109,REQUIREMENT,Commercial,Réservation,Création et paramétrage,Réservation — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0110,REQUIREMENT,Commercial,Réservation,Contrôle et validation,Réservation — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0111,REQUIREMENT,Commercial,Réservation,Historique et traçabilité,Réservation — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0112,REQUIREMENT,Commercial,Crédit,Création et paramétrage,Crédit — Création et paramétrage,SHOULD,Annexe E Exigences détaillées
+EXT-0113,REQUIREMENT,Commercial,Crédit,Contrôle et validation,Crédit — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0114,REQUIREMENT,Commercial,Crédit,Historique et traçabilité,Crédit — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0115,REQUIREMENT,Commercial,Reliquat,Création et paramétrage,Reliquat — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0116,REQUIREMENT,Commercial,Reliquat,Contrôle et validation,Reliquat — Contrôle et validation,SHOULD,Annexe E Exigences détaillées
+EXT-0117,REQUIREMENT,Commercial,Reliquat,Historique et traçabilité,Reliquat — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0118,REQUIREMENT,Commercial,Préparation,Création et paramétrage,Préparation — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0119,REQUIREMENT,Commercial,Préparation,Contrôle et validation,Préparation — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0120,REQUIREMENT,Commercial,Préparation,Historique et traçabilité,Préparation — Historique et traçabilité,SHOULD,Annexe E Exigences détaillées
+EXT-0121,REQUIREMENT,Commercial,Livraison,Création et paramétrage,Livraison — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0122,REQUIREMENT,Commercial,Livraison,Contrôle et validation,Livraison — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0123,REQUIREMENT,Commercial,Livraison,Historique et traçabilité,Livraison — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0124,REQUIREMENT,Commercial,Facture,Création et paramétrage,Facture — Création et paramétrage,SHOULD,Annexe E Exigences détaillées
+EXT-0125,REQUIREMENT,Commercial,Facture,Contrôle et validation,Facture — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0126,REQUIREMENT,Commercial,Facture,Historique et traçabilité,Facture — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0127,REQUIREMENT,Commercial,Avoir,Création et paramétrage,Avoir — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0128,REQUIREMENT,Commercial,Avoir,Contrôle et validation,Avoir — Contrôle et validation,SHOULD,Annexe E Exigences détaillées
+EXT-0129,REQUIREMENT,Commercial,Avoir,Historique et traçabilité,Avoir — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0130,REQUIREMENT,Commercial,Encaissement,Création et paramétrage,Encaissement — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0131,REQUIREMENT,Commercial,Encaissement,Contrôle et validation,Encaissement — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0132,REQUIREMENT,Commercial,Encaissement,Historique et traçabilité,Encaissement — Historique et traçabilité,SHOULD,Annexe E Exigences détaillées
+EXT-0133,REQUIREMENT,Commercial,Analyse,Création et paramétrage,Analyse — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0134,REQUIREMENT,Commercial,Analyse,Contrôle et validation,Analyse — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0135,REQUIREMENT,Commercial,Analyse,Historique et traçabilité,Analyse — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0136,REQUIREMENT,Stock,Article,Création et paramétrage,Article — Création et paramétrage,SHOULD,Annexe E Exigences détaillées
+EXT-0137,REQUIREMENT,Stock,Article,Contrôle et validation,Article — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0138,REQUIREMENT,Stock,Article,Historique et traçabilité,Article — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0139,REQUIREMENT,Stock,Unité,Création et paramétrage,Unité — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0140,REQUIREMENT,Stock,Unité,Contrôle et validation,Unité — Contrôle et validation,SHOULD,Annexe E Exigences détaillées
+EXT-0141,REQUIREMENT,Stock,Unité,Historique et traçabilité,Unité — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0142,REQUIREMENT,Stock,Lot,Création et paramétrage,Lot — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0143,REQUIREMENT,Stock,Lot,Contrôle et validation,Lot — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0144,REQUIREMENT,Stock,Lot,Historique et traçabilité,Lot — Historique et traçabilité,SHOULD,Annexe E Exigences détaillées
+EXT-0145,REQUIREMENT,Stock,DLC,Création et paramétrage,DLC — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0146,REQUIREMENT,Stock,DLC,Contrôle et validation,DLC — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0147,REQUIREMENT,Stock,DLC,Historique et traçabilité,DLC — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0148,REQUIREMENT,Stock,Emplacement,Création et paramétrage,Emplacement — Création et paramétrage,SHOULD,Annexe E Exigences détaillées
+EXT-0149,REQUIREMENT,Stock,Emplacement,Contrôle et validation,Emplacement — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0150,REQUIREMENT,Stock,Emplacement,Historique et traçabilité,Emplacement — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0151,REQUIREMENT,Stock,Statut,Création et paramétrage,Statut — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0152,REQUIREMENT,Stock,Statut,Contrôle et validation,Statut — Contrôle et validation,SHOULD,Annexe E Exigences détaillées
+EXT-0153,REQUIREMENT,Stock,Statut,Historique et traçabilité,Statut — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0154,REQUIREMENT,Stock,Blocage,Création et paramétrage,Blocage — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0155,REQUIREMENT,Stock,Blocage,Contrôle et validation,Blocage — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0156,REQUIREMENT,Stock,Blocage,Historique et traçabilité,Blocage — Historique et traçabilité,SHOULD,Annexe E Exigences détaillées
+EXT-0157,REQUIREMENT,Stock,Réservation,Création et paramétrage,Réservation — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0158,REQUIREMENT,Stock,Réservation,Contrôle et validation,Réservation — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0159,REQUIREMENT,Stock,Réservation,Historique et traçabilité,Réservation — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0160,REQUIREMENT,Stock,Transfert,Création et paramétrage,Transfert — Création et paramétrage,SHOULD,Annexe E Exigences détaillées
+EXT-0161,REQUIREMENT,Stock,Transfert,Contrôle et validation,Transfert — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0162,REQUIREMENT,Stock,Transfert,Historique et traçabilité,Transfert — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0163,REQUIREMENT,Stock,Inventaire,Création et paramétrage,Inventaire — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0164,REQUIREMENT,Stock,Inventaire,Contrôle et validation,Inventaire — Contrôle et validation,SHOULD,Annexe E Exigences détaillées
+EXT-0165,REQUIREMENT,Stock,Inventaire,Historique et traçabilité,Inventaire — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0166,REQUIREMENT,Stock,Ajustement,Création et paramétrage,Ajustement — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0167,REQUIREMENT,Stock,Ajustement,Contrôle et validation,Ajustement — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0168,REQUIREMENT,Stock,Ajustement,Historique et traçabilité,Ajustement — Historique et traçabilité,SHOULD,Annexe E Exigences détaillées
+EXT-0169,REQUIREMENT,Stock,Valorisation,Création et paramétrage,Valorisation — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0170,REQUIREMENT,Stock,Valorisation,Contrôle et validation,Valorisation — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0171,REQUIREMENT,Stock,Valorisation,Historique et traçabilité,Valorisation — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0172,REQUIREMENT,Stock,Péremption,Création et paramétrage,Péremption — Création et paramétrage,SHOULD,Annexe E Exigences détaillées
+EXT-0173,REQUIREMENT,Stock,Péremption,Contrôle et validation,Péremption — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0174,REQUIREMENT,Stock,Péremption,Historique et traçabilité,Péremption — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0175,REQUIREMENT,Stock,Traçabilité,Création et paramétrage,Traçabilité — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0176,REQUIREMENT,Stock,Traçabilité,Contrôle et validation,Traçabilité — Contrôle et validation,SHOULD,Annexe E Exigences détaillées
+EXT-0177,REQUIREMENT,Stock,Traçabilité,Historique et traçabilité,Traçabilité — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0178,REQUIREMENT,Stock,Historique,Création et paramétrage,Historique — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0179,REQUIREMENT,Stock,Historique,Contrôle et validation,Historique — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0180,REQUIREMENT,Stock,Historique,Historique et traçabilité,Historique — Historique et traçabilité,SHOULD,Annexe E Exigences détaillées
+EXT-0181,REQUIREMENT,Production,Nomenclature,Création et paramétrage,Nomenclature — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0182,REQUIREMENT,Production,Nomenclature,Contrôle et validation,Nomenclature — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0183,REQUIREMENT,Production,Nomenclature,Historique et traçabilité,Nomenclature — Historique et traçabilité,SHOULD,Annexe E Exigences détaillées
+EXT-0184,REQUIREMENT,Production,Gamme,Création et paramétrage,Gamme — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0185,REQUIREMENT,Production,Gamme,Contrôle et validation,Gamme — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0186,REQUIREMENT,Production,Gamme,Historique et traçabilité,Gamme — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0187,REQUIREMENT,Production,OF,Création et paramétrage,OF — Création et paramétrage,SHOULD,Annexe E Exigences détaillées
+EXT-0188,REQUIREMENT,Production,OF,Contrôle et validation,OF — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0189,REQUIREMENT,Production,OF,Historique et traçabilité,OF — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0190,REQUIREMENT,Production,Planification,Création et paramétrage,Planification — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0191,REQUIREMENT,Production,Planification,Contrôle et validation,Planification — Contrôle et validation,SHOULD,Annexe E Exigences détaillées
+EXT-0192,REQUIREMENT,Production,Planification,Historique et traçabilité,Planification — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0193,REQUIREMENT,Production,Réservation,Création et paramétrage,Réservation — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0194,REQUIREMENT,Production,Réservation,Contrôle et validation,Réservation — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0195,REQUIREMENT,Production,Réservation,Historique et traçabilité,Réservation — Historique et traçabilité,SHOULD,Annexe E Exigences détaillées
+EXT-0196,REQUIREMENT,Production,Consommation,Création et paramétrage,Consommation — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0197,REQUIREMENT,Production,Consommation,Contrôle et validation,Consommation — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0198,REQUIREMENT,Production,Consommation,Historique et traçabilité,Consommation — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0199,REQUIREMENT,Production,Déclaration,Création et paramétrage,Déclaration — Création et paramétrage,SHOULD,Annexe E Exigences détaillées
+EXT-0200,REQUIREMENT,Production,Déclaration,Contrôle et validation,Déclaration — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0201,REQUIREMENT,Production,Déclaration,Historique et traçabilité,Déclaration — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0202,REQUIREMENT,Production,Rendement,Création et paramétrage,Rendement — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0203,REQUIREMENT,Production,Rendement,Contrôle et validation,Rendement — Contrôle et validation,SHOULD,Annexe E Exigences détaillées
+EXT-0204,REQUIREMENT,Production,Rendement,Historique et traçabilité,Rendement — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0205,REQUIREMENT,Production,Rebut,Création et paramétrage,Rebut — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0206,REQUIREMENT,Production,Rebut,Contrôle et validation,Rebut — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0207,REQUIREMENT,Production,Rebut,Historique et traçabilité,Rebut — Historique et traçabilité,SHOULD,Annexe E Exigences détaillées
+EXT-0208,REQUIREMENT,Production,Sous-produit,Création et paramétrage,Sous-produit — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0209,REQUIREMENT,Production,Sous-produit,Contrôle et validation,Sous-produit — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0210,REQUIREMENT,Production,Sous-produit,Historique et traçabilité,Sous-produit — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0211,REQUIREMENT,Production,Traçabilité,Création et paramétrage,Traçabilité — Création et paramétrage,SHOULD,Annexe E Exigences détaillées
+EXT-0212,REQUIREMENT,Production,Traçabilité,Contrôle et validation,Traçabilité — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0213,REQUIREMENT,Production,Traçabilité,Historique et traçabilité,Traçabilité — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0214,REQUIREMENT,Production,Coût,Création et paramétrage,Coût — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0215,REQUIREMENT,Production,Coût,Contrôle et validation,Coût — Contrôle et validation,SHOULD,Annexe E Exigences détaillées
+EXT-0216,REQUIREMENT,Production,Coût,Historique et traçabilité,Coût — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0217,REQUIREMENT,Production,Encours,Création et paramétrage,Encours — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0218,REQUIREMENT,Production,Encours,Contrôle et validation,Encours — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0219,REQUIREMENT,Production,Encours,Historique et traçabilité,Encours — Historique et traçabilité,SHOULD,Annexe E Exigences détaillées
+EXT-0220,REQUIREMENT,Production,Qualité,Création et paramétrage,Qualité — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0221,REQUIREMENT,Production,Qualité,Contrôle et validation,Qualité — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0222,REQUIREMENT,Production,Qualité,Historique et traçabilité,Qualité — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0223,REQUIREMENT,Production,Clôture OF,Création et paramétrage,Clôture OF — Création et paramétrage,SHOULD,Annexe E Exigences détaillées
+EXT-0224,REQUIREMENT,Production,Clôture OF,Contrôle et validation,Clôture OF — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0225,REQUIREMENT,Production,Clôture OF,Historique et traçabilité,Clôture OF — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0226,REQUIREMENT,Qualité,Plan contrôle,Création et paramétrage,Plan contrôle — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0227,REQUIREMENT,Qualité,Plan contrôle,Contrôle et validation,Plan contrôle — Contrôle et validation,SHOULD,Annexe E Exigences détaillées
+EXT-0228,REQUIREMENT,Qualité,Plan contrôle,Historique et traçabilité,Plan contrôle — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0229,REQUIREMENT,Qualité,Échantillonnage,Création et paramétrage,Échantillonnage — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0230,REQUIREMENT,Qualité,Échantillonnage,Contrôle et validation,Échantillonnage — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0231,REQUIREMENT,Qualité,Échantillonnage,Historique et traçabilité,Échantillonnage — Historique et traçabilité,SHOULD,Annexe E Exigences détaillées
+EXT-0232,REQUIREMENT,Qualité,Résultat,Création et paramétrage,Résultat — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0233,REQUIREMENT,Qualité,Résultat,Contrôle et validation,Résultat — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0234,REQUIREMENT,Qualité,Résultat,Historique et traçabilité,Résultat — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0235,REQUIREMENT,Qualité,Libération,Création et paramétrage,Libération — Création et paramétrage,SHOULD,Annexe E Exigences détaillées
+EXT-0236,REQUIREMENT,Qualité,Libération,Contrôle et validation,Libération — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0237,REQUIREMENT,Qualité,Libération,Historique et traçabilité,Libération — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0238,REQUIREMENT,Qualité,Blocage,Création et paramétrage,Blocage — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0239,REQUIREMENT,Qualité,Blocage,Contrôle et validation,Blocage — Contrôle et validation,SHOULD,Annexe E Exigences détaillées
+EXT-0240,REQUIREMENT,Qualité,Blocage,Historique et traçabilité,Blocage — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0241,REQUIREMENT,Qualité,NC,Création et paramétrage,NC — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0242,REQUIREMENT,Qualité,NC,Contrôle et validation,NC — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0243,REQUIREMENT,Qualité,NC,Historique et traçabilité,NC — Historique et traçabilité,SHOULD,Annexe E Exigences détaillées
+EXT-0244,REQUIREMENT,Qualité,CAPA,Création et paramétrage,CAPA — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0245,REQUIREMENT,Qualité,CAPA,Contrôle et validation,CAPA — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0246,REQUIREMENT,Qualité,CAPA,Historique et traçabilité,CAPA — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0247,REQUIREMENT,Qualité,Audit,Création et paramétrage,Audit — Création et paramétrage,SHOULD,Annexe E Exigences détaillées
+EXT-0248,REQUIREMENT,Qualité,Audit,Contrôle et validation,Audit — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0249,REQUIREMENT,Qualité,Audit,Historique et traçabilité,Audit — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0250,REQUIREMENT,Qualité,Traçabilité,Création et paramétrage,Traçabilité — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0251,REQUIREMENT,Qualité,Traçabilité,Contrôle et validation,Traçabilité — Contrôle et validation,SHOULD,Annexe E Exigences détaillées
+EXT-0252,REQUIREMENT,Qualité,Traçabilité,Historique et traçabilité,Traçabilité — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0253,REQUIREMENT,Qualité,HACCP,Création et paramétrage,HACCP — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0254,REQUIREMENT,Qualité,HACCP,Contrôle et validation,HACCP — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0255,REQUIREMENT,Qualité,HACCP,Historique et traçabilité,HACCP — Historique et traçabilité,SHOULD,Annexe E Exigences détaillées
+EXT-0256,REQUIREMENT,Qualité,Documents,Création et paramétrage,Documents — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0257,REQUIREMENT,Qualité,Documents,Contrôle et validation,Documents — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0258,REQUIREMENT,Qualité,Documents,Historique et traçabilité,Documents — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0259,REQUIREMENT,Qualité,Alertes,Création et paramétrage,Alertes — Création et paramétrage,SHOULD,Annexe E Exigences détaillées
+EXT-0260,REQUIREMENT,Qualité,Alertes,Contrôle et validation,Alertes — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0261,REQUIREMENT,Qualité,Alertes,Historique et traçabilité,Alertes — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0262,REQUIREMENT,Qualité,Historique,Création et paramétrage,Historique — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0263,REQUIREMENT,Qualité,Historique,Contrôle et validation,Historique — Contrôle et validation,SHOULD,Annexe E Exigences détaillées
+EXT-0264,REQUIREMENT,Qualité,Historique,Historique et traçabilité,Historique — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0265,REQUIREMENT,Qualité,KPI,Création et paramétrage,KPI — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0266,REQUIREMENT,Qualité,KPI,Contrôle et validation,KPI — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0267,REQUIREMENT,Qualité,KPI,Historique et traçabilité,KPI — Historique et traçabilité,SHOULD,Annexe E Exigences détaillées
+EXT-0268,REQUIREMENT,Maintenance,Équipement,Création et paramétrage,Équipement — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0269,REQUIREMENT,Maintenance,Équipement,Contrôle et validation,Équipement — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0270,REQUIREMENT,Maintenance,Équipement,Historique et traçabilité,Équipement — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0271,REQUIREMENT,Maintenance,Arborescence,Création et paramétrage,Arborescence — Création et paramétrage,SHOULD,Annexe E Exigences détaillées
+EXT-0272,REQUIREMENT,Maintenance,Arborescence,Contrôle et validation,Arborescence — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0273,REQUIREMENT,Maintenance,Arborescence,Historique et traçabilité,Arborescence — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0274,REQUIREMENT,Maintenance,Criticité,Création et paramétrage,Criticité — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0275,REQUIREMENT,Maintenance,Criticité,Contrôle et validation,Criticité — Contrôle et validation,SHOULD,Annexe E Exigences détaillées
+EXT-0276,REQUIREMENT,Maintenance,Criticité,Historique et traçabilité,Criticité — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0277,REQUIREMENT,Maintenance,Compteur,Création et paramétrage,Compteur — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0278,REQUIREMENT,Maintenance,Compteur,Contrôle et validation,Compteur — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0279,REQUIREMENT,Maintenance,Compteur,Historique et traçabilité,Compteur — Historique et traçabilité,SHOULD,Annexe E Exigences détaillées
+EXT-0280,REQUIREMENT,Maintenance,Préventif,Création et paramétrage,Préventif — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0281,REQUIREMENT,Maintenance,Préventif,Contrôle et validation,Préventif — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0282,REQUIREMENT,Maintenance,Préventif,Historique et traçabilité,Préventif — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0283,REQUIREMENT,Maintenance,Correctif,Création et paramétrage,Correctif — Création et paramétrage,SHOULD,Annexe E Exigences détaillées
+EXT-0284,REQUIREMENT,Maintenance,Correctif,Contrôle et validation,Correctif — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0285,REQUIREMENT,Maintenance,Correctif,Historique et traçabilité,Correctif — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0286,REQUIREMENT,Maintenance,OT,Création et paramétrage,OT — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0287,REQUIREMENT,Maintenance,OT,Contrôle et validation,OT — Contrôle et validation,SHOULD,Annexe E Exigences détaillées
+EXT-0288,REQUIREMENT,Maintenance,OT,Historique et traçabilité,OT — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0289,REQUIREMENT,Maintenance,Planning,Création et paramétrage,Planning — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0290,REQUIREMENT,Maintenance,Planning,Contrôle et validation,Planning — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0291,REQUIREMENT,Maintenance,Planning,Historique et traçabilité,Planning — Historique et traçabilité,SHOULD,Annexe E Exigences détaillées
+EXT-0292,REQUIREMENT,Maintenance,Pièce,Création et paramétrage,Pièce — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0293,REQUIREMENT,Maintenance,Pièce,Contrôle et validation,Pièce — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0294,REQUIREMENT,Maintenance,Pièce,Historique et traçabilité,Pièce — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0295,REQUIREMENT,Maintenance,Prestataire,Création et paramétrage,Prestataire — Création et paramétrage,SHOULD,Annexe E Exigences détaillées
+EXT-0296,REQUIREMENT,Maintenance,Prestataire,Contrôle et validation,Prestataire — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0297,REQUIREMENT,Maintenance,Prestataire,Historique et traçabilité,Prestataire — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0298,REQUIREMENT,Maintenance,Coût,Création et paramétrage,Coût — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0299,REQUIREMENT,Maintenance,Coût,Contrôle et validation,Coût — Contrôle et validation,SHOULD,Annexe E Exigences détaillées
+EXT-0300,REQUIREMENT,Maintenance,Coût,Historique et traçabilité,Coût — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0301,REQUIREMENT,Maintenance,MTBF,Création et paramétrage,MTBF — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0302,REQUIREMENT,Maintenance,MTBF,Contrôle et validation,MTBF — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0303,REQUIREMENT,Maintenance,MTBF,Historique et traçabilité,MTBF — Historique et traçabilité,SHOULD,Annexe E Exigences détaillées
+EXT-0304,REQUIREMENT,Maintenance,MTTR,Création et paramétrage,MTTR — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0305,REQUIREMENT,Maintenance,MTTR,Contrôle et validation,MTTR — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0306,REQUIREMENT,Maintenance,MTTR,Historique et traçabilité,MTTR — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0307,REQUIREMENT,Maintenance,Arrêt,Création et paramétrage,Arrêt — Création et paramétrage,SHOULD,Annexe E Exigences détaillées
+EXT-0308,REQUIREMENT,Maintenance,Arrêt,Contrôle et validation,Arrêt — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0309,REQUIREMENT,Maintenance,Arrêt,Historique et traçabilité,Arrêt — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0310,REQUIREMENT,Maintenance,Historique,Création et paramétrage,Historique — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0311,REQUIREMENT,Maintenance,Historique,Contrôle et validation,Historique — Contrôle et validation,SHOULD,Annexe E Exigences détaillées
+EXT-0312,REQUIREMENT,Maintenance,Historique,Historique et traçabilité,Historique — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0313,REQUIREMENT,RH,Salarié,Création et paramétrage,Salarié — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0314,REQUIREMENT,RH,Salarié,Contrôle et validation,Salarié — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0315,REQUIREMENT,RH,Salarié,Historique et traçabilité,Salarié — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0316,REQUIREMENT,RH,Poste,Création et paramétrage,Poste — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0317,REQUIREMENT,RH,Poste,Contrôle et validation,Poste — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0318,REQUIREMENT,RH,Poste,Historique et traçabilité,Poste — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0319,REQUIREMENT,RH,Organisation,Création et paramétrage,Organisation — Création et paramétrage,SHOULD,Annexe E Exigences détaillées
+EXT-0320,REQUIREMENT,RH,Organisation,Contrôle et validation,Organisation — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0321,REQUIREMENT,RH,Organisation,Historique et traçabilité,Organisation — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0322,REQUIREMENT,RH,Contrat,Création et paramétrage,Contrat — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0323,REQUIREMENT,RH,Contrat,Contrôle et validation,Contrat — Contrôle et validation,SHOULD,Annexe E Exigences détaillées
+EXT-0324,REQUIREMENT,RH,Contrat,Historique et traçabilité,Contrat — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0325,REQUIREMENT,RH,Congé,Création et paramétrage,Congé — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0326,REQUIREMENT,RH,Congé,Contrôle et validation,Congé — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0327,REQUIREMENT,RH,Congé,Historique et traçabilité,Congé — Historique et traçabilité,SHOULD,Annexe E Exigences détaillées
+EXT-0328,REQUIREMENT,RH,Absence,Création et paramétrage,Absence — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0329,REQUIREMENT,RH,Absence,Contrôle et validation,Absence — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0330,REQUIREMENT,RH,Absence,Historique et traçabilité,Absence — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0331,REQUIREMENT,RH,Formation,Création et paramétrage,Formation — Création et paramétrage,SHOULD,Annexe E Exigences détaillées
+EXT-0332,REQUIREMENT,RH,Formation,Contrôle et validation,Formation — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0333,REQUIREMENT,RH,Formation,Historique et traçabilité,Formation — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0334,REQUIREMENT,RH,Compétence,Création et paramétrage,Compétence — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0335,REQUIREMENT,RH,Compétence,Contrôle et validation,Compétence — Contrôle et validation,SHOULD,Annexe E Exigences détaillées
+EXT-0336,REQUIREMENT,RH,Compétence,Historique et traçabilité,Compétence — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0337,REQUIREMENT,RH,Habilitation,Création et paramétrage,Habilitation — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0338,REQUIREMENT,RH,Habilitation,Contrôle et validation,Habilitation — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0339,REQUIREMENT,RH,Habilitation,Historique et traçabilité,Habilitation — Historique et traçabilité,SHOULD,Annexe E Exigences détaillées
+EXT-0340,REQUIREMENT,RH,Évaluation,Création et paramétrage,Évaluation — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0341,REQUIREMENT,RH,Évaluation,Contrôle et validation,Évaluation — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0342,REQUIREMENT,RH,Évaluation,Historique et traçabilité,Évaluation — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0343,REQUIREMENT,RH,Carrière,Création et paramétrage,Carrière — Création et paramétrage,SHOULD,Annexe E Exigences détaillées
+EXT-0344,REQUIREMENT,RH,Carrière,Contrôle et validation,Carrière — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0345,REQUIREMENT,RH,Carrière,Historique et traçabilité,Carrière — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0346,REQUIREMENT,RH,Document,Création et paramétrage,Document — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0347,REQUIREMENT,RH,Document,Contrôle et validation,Document — Contrôle et validation,SHOULD,Annexe E Exigences détaillées
+EXT-0348,REQUIREMENT,RH,Document,Historique et traçabilité,Document — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0349,REQUIREMENT,RH,Workflow,Création et paramétrage,Workflow — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0350,REQUIREMENT,RH,Workflow,Contrôle et validation,Workflow — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0351,REQUIREMENT,RH,Workflow,Historique et traçabilité,Workflow — Historique et traçabilité,SHOULD,Annexe E Exigences détaillées
+EXT-0352,REQUIREMENT,RH,Reporting,Création et paramétrage,Reporting — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0353,REQUIREMENT,RH,Reporting,Contrôle et validation,Reporting — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0354,REQUIREMENT,RH,Reporting,Historique et traçabilité,Reporting — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0355,REQUIREMENT,BI,DG,Création et paramétrage,DG — Création et paramétrage,SHOULD,Annexe E Exigences détaillées
+EXT-0356,REQUIREMENT,BI,DG,Contrôle et validation,DG — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0357,REQUIREMENT,BI,DG,Historique et traçabilité,DG — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0358,REQUIREMENT,BI,Finance,Création et paramétrage,Finance — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0359,REQUIREMENT,BI,Finance,Contrôle et validation,Finance — Contrôle et validation,SHOULD,Annexe E Exigences détaillées
+EXT-0360,REQUIREMENT,BI,Finance,Historique et traçabilité,Finance — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0361,REQUIREMENT,BI,Commercial,Création et paramétrage,Commercial — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0362,REQUIREMENT,BI,Commercial,Contrôle et validation,Commercial — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0363,REQUIREMENT,BI,Commercial,Historique et traçabilité,Commercial — Historique et traçabilité,SHOULD,Annexe E Exigences détaillées
+EXT-0364,REQUIREMENT,BI,Production,Création et paramétrage,Production — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0365,REQUIREMENT,BI,Production,Contrôle et validation,Production — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0366,REQUIREMENT,BI,Production,Historique et traçabilité,Production — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0367,REQUIREMENT,BI,WMS,Création et paramétrage,WMS — Création et paramétrage,SHOULD,Annexe E Exigences détaillées
+EXT-0368,REQUIREMENT,BI,WMS,Contrôle et validation,WMS — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0369,REQUIREMENT,BI,WMS,Historique et traçabilité,WMS — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0370,REQUIREMENT,BI,Qualité,Création et paramétrage,Qualité — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0371,REQUIREMENT,BI,Qualité,Contrôle et validation,Qualité — Contrôle et validation,SHOULD,Annexe E Exigences détaillées
+EXT-0372,REQUIREMENT,BI,Qualité,Historique et traçabilité,Qualité — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0373,REQUIREMENT,BI,Maintenance,Création et paramétrage,Maintenance — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0374,REQUIREMENT,BI,Maintenance,Contrôle et validation,Maintenance — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0375,REQUIREMENT,BI,Maintenance,Historique et traçabilité,Maintenance — Historique et traçabilité,SHOULD,Annexe E Exigences détaillées
+EXT-0376,REQUIREMENT,BI,RH,Création et paramétrage,RH — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0377,REQUIREMENT,BI,RH,Contrôle et validation,RH — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0378,REQUIREMENT,BI,RH,Historique et traçabilité,RH — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0379,REQUIREMENT,BI,Drill-down,Création et paramétrage,Drill-down — Création et paramétrage,SHOULD,Annexe E Exigences détaillées
+EXT-0380,REQUIREMENT,BI,Drill-down,Contrôle et validation,Drill-down — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0381,REQUIREMENT,BI,Drill-down,Historique et traçabilité,Drill-down — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0382,REQUIREMENT,BI,Alertes,Création et paramétrage,Alertes — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0383,REQUIREMENT,BI,Alertes,Contrôle et validation,Alertes — Contrôle et validation,SHOULD,Annexe E Exigences détaillées
+EXT-0384,REQUIREMENT,BI,Alertes,Historique et traçabilité,Alertes — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0385,REQUIREMENT,BI,Exports,Création et paramétrage,Exports — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0386,REQUIREMENT,BI,Exports,Contrôle et validation,Exports — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0387,REQUIREMENT,BI,Exports,Historique et traçabilité,Exports — Historique et traçabilité,SHOULD,Annexe E Exigences détaillées
+EXT-0388,REQUIREMENT,BI,Historisation,Création et paramétrage,Historisation — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0389,REQUIREMENT,BI,Historisation,Contrôle et validation,Historisation — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0390,REQUIREMENT,BI,Historisation,Historique et traçabilité,Historisation — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0391,REQUIREMENT,BI,Sécurité,Création et paramétrage,Sécurité — Création et paramétrage,SHOULD,Annexe E Exigences détaillées
+EXT-0392,REQUIREMENT,BI,Sécurité,Contrôle et validation,Sécurité — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0393,REQUIREMENT,BI,Sécurité,Historique et traçabilité,Sécurité — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0394,REQUIREMENT,BI,Data model,Création et paramétrage,Data model — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0395,REQUIREMENT,BI,Data model,Contrôle et validation,Data model — Contrôle et validation,SHOULD,Annexe E Exigences détaillées
+EXT-0396,REQUIREMENT,BI,Data model,Historique et traçabilité,Data model — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0397,REQUIREMENT,BI,Performance,Création et paramétrage,Performance — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0398,REQUIREMENT,BI,Performance,Contrôle et validation,Performance — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0399,REQUIREMENT,BI,Performance,Historique et traçabilité,Performance — Historique et traçabilité,SHOULD,Annexe E Exigences détaillées
+EXT-0400,REQUIREMENT,DSI,Utilisateur,Création et paramétrage,Utilisateur — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0401,REQUIREMENT,DSI,Utilisateur,Contrôle et validation,Utilisateur — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0402,REQUIREMENT,DSI,Utilisateur,Historique et traçabilité,Utilisateur — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0403,REQUIREMENT,DSI,Rôle,Création et paramétrage,Rôle — Création et paramétrage,SHOULD,Annexe E Exigences détaillées
+EXT-0404,REQUIREMENT,DSI,Rôle,Contrôle et validation,Rôle — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0405,REQUIREMENT,DSI,Rôle,Historique et traçabilité,Rôle — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0406,REQUIREMENT,DSI,SSO,Création et paramétrage,SSO — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0407,REQUIREMENT,DSI,SSO,Contrôle et validation,SSO — Contrôle et validation,SHOULD,Annexe E Exigences détaillées
+EXT-0408,REQUIREMENT,DSI,SSO,Historique et traçabilité,SSO — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0409,REQUIREMENT,DSI,MFA,Création et paramétrage,MFA — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0410,REQUIREMENT,DSI,MFA,Contrôle et validation,MFA — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0411,REQUIREMENT,DSI,MFA,Historique et traçabilité,MFA — Historique et traçabilité,SHOULD,Annexe E Exigences détaillées
+EXT-0412,REQUIREMENT,DSI,Audit,Création et paramétrage,Audit — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0413,REQUIREMENT,DSI,Audit,Contrôle et validation,Audit — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0414,REQUIREMENT,DSI,Audit,Historique et traçabilité,Audit — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0415,REQUIREMENT,DSI,API,Création et paramétrage,API — Création et paramétrage,SHOULD,Annexe E Exigences détaillées
+EXT-0416,REQUIREMENT,DSI,API,Contrôle et validation,API — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0417,REQUIREMENT,DSI,API,Historique et traçabilité,API — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0418,REQUIREMENT,DSI,Monitoring,Création et paramétrage,Monitoring — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0419,REQUIREMENT,DSI,Monitoring,Contrôle et validation,Monitoring — Contrôle et validation,SHOULD,Annexe E Exigences détaillées
+EXT-0420,REQUIREMENT,DSI,Monitoring,Historique et traçabilité,Monitoring — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0421,REQUIREMENT,DSI,Backup,Création et paramétrage,Backup — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0422,REQUIREMENT,DSI,Backup,Contrôle et validation,Backup — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0423,REQUIREMENT,DSI,Backup,Historique et traçabilité,Backup — Historique et traçabilité,SHOULD,Annexe E Exigences détaillées
+EXT-0424,REQUIREMENT,DSI,PRA,Création et paramétrage,PRA — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0425,REQUIREMENT,DSI,PRA,Contrôle et validation,PRA — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0426,REQUIREMENT,DSI,PRA,Historique et traçabilité,PRA — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0427,REQUIREMENT,DSI,Environnements,Création et paramétrage,Environnements — Création et paramétrage,SHOULD,Annexe E Exigences détaillées
+EXT-0428,REQUIREMENT,DSI,Environnements,Contrôle et validation,Environnements — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0429,REQUIREMENT,DSI,Environnements,Historique et traçabilité,Environnements — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0430,REQUIREMENT,DSI,Transport,Création et paramétrage,Transport — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0431,REQUIREMENT,DSI,Transport,Contrôle et validation,Transport — Contrôle et validation,SHOULD,Annexe E Exigences détaillées
+EXT-0432,REQUIREMENT,DSI,Transport,Historique et traçabilité,Transport — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0433,REQUIREMENT,DSI,Versioning,Création et paramétrage,Versioning — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0434,REQUIREMENT,DSI,Versioning,Contrôle et validation,Versioning — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0435,REQUIREMENT,DSI,Versioning,Historique et traçabilité,Versioning — Historique et traçabilité,SHOULD,Annexe E Exigences détaillées
+EXT-0436,REQUIREMENT,DSI,Support,Création et paramétrage,Support — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0437,REQUIREMENT,DSI,Support,Contrôle et validation,Support — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0438,REQUIREMENT,DSI,Support,Historique et traçabilité,Support — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0439,REQUIREMENT,DSI,Réversibilité,Création et paramétrage,Réversibilité — Création et paramétrage,SHOULD,Annexe E Exigences détaillées
+EXT-0440,REQUIREMENT,DSI,Réversibilité,Contrôle et validation,Réversibilité — Contrôle et validation,MUST,Annexe E Exigences détaillées
+EXT-0441,REQUIREMENT,DSI,Réversibilité,Historique et traçabilité,Réversibilité — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+EXT-0442,REQUIREMENT,DSI,Documentation,Création et paramétrage,Documentation — Création et paramétrage,MUST,Annexe E Exigences détaillées
+EXT-0443,REQUIREMENT,DSI,Documentation,Contrôle et validation,Documentation — Contrôle et validation,SHOULD,Annexe E Exigences détaillées
+EXT-0444,REQUIREMENT,DSI,Documentation,Historique et traçabilité,Documentation — Historique et traçabilité,MUST,Annexe E Exigences détaillées
+SCE-001,SCENARIO,Achats,Création et approbation d'une demande d'achat,Résultat conforme + preuve de traçabilité,"Créer une DA, appliquer le seuil d'approbation, transformer en commande.",MUST,Annexe F Scénarios
+SCE-002,SCENARIO,Achats,Consultation fournisseurs,Résultat conforme + preuve de traçabilité,"Sélectionner fournisseurs, comparer offres, enregistrer décision.",MUST,Annexe F Scénarios
+SCE-003,SCENARIO,Achats,Réception partielle,Résultat conforme + preuve de traçabilité,"Réceptionner une partie, conserver le reliquat et suivre l'engagement.",MUST,Annexe F Scénarios
+SCE-004,SCENARIO,Achats,Contrôle facture,Résultat conforme + preuve de traçabilité,"Comparer commande, réception et facture; traiter un écart.",MUST,Annexe F Scénarios
+SCE-005,SCENARIO,Finance,Facturation client,Résultat conforme + preuve de traçabilité,"Contrôler les données, comptabiliser et générer l'échéancier.",MUST,Annexe F Scénarios
+SCE-006,SCENARIO,Finance,Encaissement,Résultat conforme + preuve de traçabilité,"Enregistrer un règlement, lettrer et analyser le solde.",MUST,Annexe F Scénarios
+SCE-007,SCENARIO,Finance,Clôture,Résultat conforme + preuve de traçabilité,"Contrôler les écritures, anomalies et états avant clôture.",MUST,Annexe F Scénarios
+SCE-008,SCENARIO,Trésorerie,Rapprochement bancaire,Résultat conforme + preuve de traçabilité,"Importer relevé, rapprocher automatiquement puis traiter exceptions.",MUST,Annexe F Scénarios
+SCE-009,SCENARIO,Commercial,Commande avec remise,Résultat conforme + preuve de traçabilité,Appliquer une grille tarifaire et un workflow de remise.,MUST,Annexe F Scénarios
+SCE-010,SCENARIO,Commercial,Rupture / reliquat,Résultat conforme + preuve de traçabilité,"Gérer disponibilité, allocation et reliquat.",MUST,Annexe F Scénarios
+SCE-011,SCENARIO,Commercial,Avoir,Résultat conforme + preuve de traçabilité,Créer un avoir avec justification et impact comptable.,MUST,Annexe F Scénarios
+SCE-012,SCENARIO,CRM,Opportunité,Résultat conforme + preuve de traçabilité,"Créer, qualifier, planifier activités et convertir en client.",MUST,Annexe F Scénarios
+SCE-013,SCENARIO,Stocks,Transfert inter-sites,Résultat conforme + preuve de traçabilité,"Créer, expédier, réceptionner et tracer le transfert.",MUST,Annexe F Scénarios
+SCE-014,SCENARIO,Stocks,Inventaire tournant,Résultat conforme + preuve de traçabilité,"Sélectionner emplacements, compter, analyser écarts et valider.",MUST,Annexe F Scénarios
+SCE-015,SCENARIO,Stocks,Lot bloqué,Résultat conforme + preuve de traçabilité,Bloquer un lot qualité et empêcher son allocation.,MUST,Annexe F Scénarios
+SCE-016,SCENARIO,Stocks,Péremption,Résultat conforme + preuve de traçabilité,Identifier les lots proches DLC et déclencher des alertes.,MUST,Annexe F Scénarios
+SCE-017,SCENARIO,Entrepôt,Réception chambre froide,Résultat conforme + preuve de traçabilité,"Réceptionner lot, contrôler, étiqueter et adresser.",MUST,Annexe F Scénarios
+SCE-018,SCENARIO,WMS (si connecté à l’ERP),FEFO,Résultat conforme + preuve de traçabilité,Préparer une commande en respectant la DLC et les règles FEFO.,MUST,Annexe F Scénarios
+SCE-019,SCENARIO,WMS (si connecté à l’ERP),Picking mobile,Résultat conforme + preuve de traçabilité,"Scanner emplacement, article, lot et quantité puis confirmer.",MUST,Annexe F Scénarios
+SCE-020,SCENARIO,WMS (si connecté à l’ERP),Contrôle expédition,Résultat conforme + preuve de traçabilité,Comparer préparation et colis avant expédition.,MUST,Annexe F Scénarios
+SCE-021,SCENARIO,WMS (si connecté à l’ERP),Cross-docking,Résultat conforme + preuve de traçabilité,Réceptionner une marchandise destinée à une expédition immédiate.,MUST,Annexe F Scénarios
+SCE-022,SCENARIO,Entrepôt,Inventaire mobile,Résultat conforme + preuve de traçabilité,Compter via terminal et synchroniser les écarts.,MUST,Annexe F Scénarios
+SCE-023,SCENARIO,Production,Ordre de fabrication,Résultat conforme + preuve de traçabilité,"Créer OF, réserver composants et lancer production.",MUST,Annexe F Scénarios
+SCE-024,SCENARIO,Production,Déclaration de production,Résultat conforme + preuve de traçabilité,"Déclarer quantités, lots, pertes et temps.",MUST,Annexe F Scénarios
+SCE-025,SCENARIO,Production,Traçabilité amont/aval,Résultat conforme + preuve de traçabilité,Retrouver matières utilisées à partir d'un lot fini et inversement.,MUST,Annexe F Scénarios
+SCE-026,SCENARIO,Production,Écart de rendement,Résultat conforme + preuve de traçabilité,Comparer standard et réel et expliquer les écarts.,MUST,Annexe F Scénarios
+SCE-027,SCENARIO,Qualité,Contrôle réception,Résultat conforme + preuve de traçabilité,Appliquer plan de contrôle et décider libération/blocage.,MUST,Annexe F Scénarios
+SCE-028,SCENARIO,Qualité,Non-conformité,Résultat conforme + preuve de traçabilité,"Créer NC, analyser cause, affecter action et clôturer.",MUST,Annexe F Scénarios
+SCE-029,SCENARIO,Qualité,Audit,Résultat conforme + preuve de traçabilité,"Planifier audit, constats, actions et preuves.",MUST,Annexe F Scénarios
+SCE-030,SCENARIO,Maintenance,Préventif,Résultat conforme + preuve de traçabilité,Générer OT selon calendrier ou compteur.,MUST,Annexe F Scénarios
+SCE-031,SCENARIO,Maintenance,Correctif,Résultat conforme + preuve de traçabilité,"Créer demande, diagnostiquer, intervenir, clôturer et analyser.",MUST,Annexe F Scénarios
+SCE-032,SCENARIO,Maintenance,Pièce de rechange,Résultat conforme + preuve de traçabilité,"Réserver une pièce, consommer, valoriser et réapprovisionner.",MUST,Annexe F Scénarios
+SCE-033,SCENARIO,RH,Absence,Résultat conforme + preuve de traçabilité,"Demander, approuver, décompter et reporter.",MUST,Annexe F Scénarios
+SCE-034,SCENARIO,RH,Formation,Résultat conforme + preuve de traçabilité,"Identifier besoin, planifier session, enregistrer présence et évaluation.",MUST,Annexe F Scénarios
+SCE-035,SCENARIO,RH,Compétence,Résultat conforme + preuve de traçabilité,Associer compétences au poste et identifier écarts.,MUST,Annexe F Scénarios
+SCE-036,SCENARIO,BI,KPI direction,Résultat conforme + preuve de traçabilité,"Présenter KPI, filtres, drill-down et export.",MUST,Annexe F Scénarios
+SCE-037,SCENARIO,BI,KPI stock,Résultat conforme + preuve de traçabilité,"Analyser valeur, rotation, péremption et écarts.",MUST,Annexe F Scénarios
+SCE-038,SCENARIO,BI,KPI production,Résultat conforme + preuve de traçabilité,"Analyser rendement, volumes, rebuts et arrêts.",MUST,Annexe F Scénarios
+SCE-039,SCENARIO,BI,KPI maintenance,Résultat conforme + preuve de traçabilité,"Analyser préventif, MTBF, MTTR et coûts.",MUST,Annexe F Scénarios
+SCE-040,SCENARIO,DSI,Création utilisateur,Résultat conforme + preuve de traçabilité,"Créer compte, rôle, durée et tracer validation.",MUST,Annexe F Scénarios
+SCE-041,SCENARIO,DSI,Revue des droits,Résultat conforme + preuve de traçabilité,"Extraire droits, identifier conflits et valider corrections.",MUST,Annexe F Scénarios
+SCE-042,SCENARIO,DSI,Incident interface,Résultat conforme + preuve de traçabilité,"Détecter erreur, journaliser, alerter et rejouer si possible.",MUST,Annexe F Scénarios

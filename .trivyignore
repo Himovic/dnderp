@@ -1,0 +1,8 @@
+# Accepted risks — each entry must reference an ADR and be reviewed at every release.
+#
+# Spring Framework 6.2.x is out of open-source support; fixes exist only in 7.0.9 (Spring Boot 4).
+# See docs/adr/0005-spring-boot-3-support-window.md.
+# CVE-2026-47884: RCE via XsltView path handling — D&D ERP renders no server-side views (REST only, no XsltView).
+CVE-2026-47884
+# CVE-2026-47890: SSE stream corruption with view rendering — no view-based SSE in D&D ERP.
+CVE-2026-47890

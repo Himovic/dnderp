@@ -1,0 +1,5 @@
+# Structured JSON logs (for Loki): SPRING_PROFILES_ACTIVE=json-logs
+logging:
+  structured:
+    format:
+      console: ecs
