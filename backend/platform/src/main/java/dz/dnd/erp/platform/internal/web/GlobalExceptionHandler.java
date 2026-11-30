@@ -49,7 +49,13 @@ class GlobalExceptionHandler {
 
   private ProblemDetail problem(HttpStatus status, String code, Object... args) {
     Locale locale = LocaleContextHolder.getLocale();
-    String message = messages.getMessage("error." + code, args, code, locale);
+    String message = messages.getMessage("error." + code, args, null, locale);
+    if (message == null && code.startsWith("SOD_")) {
+      message = messages.getMessage("error.SOD_EXECUTION", new Object[] {code.substring(4)}, code, locale);
+    }
+    if (message == null) {
+      message = code;
+    }
     ProblemDetail pd = ProblemDetail.forStatusAndDetail(status, message);
     pd.setType(URI.create(TYPE_BASE + code));
     pd.setTitle(code);

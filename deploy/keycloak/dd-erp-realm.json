@@ -268,6 +268,24 @@
         }
       },
       {
+        "name": "TREASURER",
+        "description": "Trésorier",
+        "attributes": {
+          "label_fr": [
+            "Trésorier"
+          ],
+          "label_ar": [
+            "أمين الخزينة"
+          ],
+          "label_en": [
+            "Treasurer"
+          ],
+          "annex": [
+            "G"
+          ]
+        }
+      },
+      {
         "name": "ACCOUNTANT",
         "description": "Comptable",
         "attributes": {
@@ -441,6 +459,24 @@
           ],
           "label_en": [
             "Executive management"
+          ],
+          "annex": [
+            "G"
+          ]
+        }
+      },
+      {
+        "name": "SUPPLIER_PORTAL",
+        "description": "Fournisseur (portail)",
+        "attributes": {
+          "label_fr": [
+            "Fournisseur (portail)"
+          ],
+          "label_ar": [
+            "مورد (البوابة)"
+          ],
+          "label_en": [
+            "Supplier (portal)"
           ],
           "annex": [
             "G"
@@ -856,6 +892,33 @@
       ]
     },
     {
+      "username": "tresorier",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Karima",
+      "lastName": "Tresor",
+      "email": "tresorier@demo.dd-erp.local",
+      "attributes": {
+        "locale": [
+          "fr"
+        ],
+        "demo": [
+          "true"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "DemoErp2026!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "TREASURER",
+        "default-roles-dd-erp"
+      ]
+    },
+    {
       "username": "comptable",
       "enabled": true,
       "emailVerified": true,
@@ -1149,6 +1212,87 @@
       ],
       "realmRoles": [
         "AUDITOR",
+        "default-roles-dd-erp"
+      ]
+    },
+    {
+      "username": "fournisseur-emb",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Salim",
+      "lastName": "Emballages",
+      "email": "fournisseur-emb@demo.dd-erp.local",
+      "attributes": {
+        "locale": [
+          "fr"
+        ],
+        "demo": [
+          "true"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "DemoErp2026!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "SUPPLIER_PORTAL",
+        "default-roles-dd-erp"
+      ]
+    },
+    {
+      "username": "chef-comptable",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Rania",
+      "lastName": "ChefComptable",
+      "email": "chef-comptable@demo.dd-erp.local",
+      "attributes": {
+        "locale": [
+          "fr"
+        ],
+        "demo": [
+          "true"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "DemoErp2026!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "ACCOUNTANT",
+        "default-roles-dd-erp"
+      ]
+    },
+    {
+      "username": "daf",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Kamel",
+      "lastName": "Daf",
+      "email": "daf@demo.dd-erp.local",
+      "attributes": {
+        "locale": [
+          "fr"
+        ],
+        "demo": [
+          "true"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "DemoErp2026!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "KEY_USER_FINANCE",
         "default-roles-dd-erp"
       ]
     }

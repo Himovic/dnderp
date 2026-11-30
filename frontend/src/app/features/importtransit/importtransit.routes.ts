@@ -1,11 +1,7 @@
 import { Routes } from '@angular/router';
 
-/** importtransit feature area (delivered in phase 3). */
+/** Import files: domiciliation, shipments, documents, customs clearance, landed costs. */
 export const routes: Routes = [
-  {
-    path: '',
-    loadComponent: () =>
-      import('../module-placeholder/module-placeholder').then((m) => m.ModulePlaceholder),
-    data: { domain: 'importtransit', phase: 3 },
-  },
+  { path: '', loadComponent: () => import('./import-files').then((m) => m.ImportFiles) },
+  { path: ':id', loadComponent: () => import('./import-file').then((m) => m.ImportFile) },
 ];

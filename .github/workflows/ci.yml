@@ -13,6 +13,9 @@ concurrency:
 permissions:
   contents: read
 
+env:
+  MAVEN_MIRROR_URL: https://maven-central.storage-download.googleapis.com/maven2
+
 jobs:
   backend:
     name: Backend (build, tests, Checkstyle, SpotBugs, ArchUnit)
@@ -25,6 +28,11 @@ jobs:
           distribution: temurin
           java-version: "21"
           cache: maven
+      - name: Use the Google Maven Central mirror (Maven Central rate-limits shared runners)
+        run: |
+          mkdir -p ~/.m2
+          printf '<settings><mirrors><mirror><id>google</id><mirrorOf>central</mirrorOf><url>%s</url></mirror></mirrors></settings>' \
+            "$MAVEN_MIRROR_URL" > ~/.m2/settings.xml
       - name: Pull test images
         run: docker pull -q postgres:16-alpine && docker pull -q keycloak/keycloak:26.4
       - name: mvn verify
@@ -114,11 +122,25 @@ jobs:
   security-scan:
     name: Dependency & filesystem scan (Trivy)
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - name: Use the Google Maven Central mirror (Maven Central rate-limits shared runners)
+        run: |
+          mkdir -p ~/.m2
+          printf '<settings><mirrors><mirror><id>google</id><mirrorOf>central</mirrorOf><url>%s</url></mirror></mirrors></settings>' \
+            "$MAVEN_MIRROR_URL" > ~/.m2/settings.xml
+      - name: Resolve dependencies locally (Trivy then scans offline)
+        working-directory: backend
+        run: mvn -B -ntp -Dquick -DskipTests install
       - name: Trivy (vulnerabilities, secrets, misconfigurations — fails on HIGH or CRITICAL)
         run: >
-          docker run --rm -v "$PWD:/src" -w /src aquasec/trivy:latest fs
-          --scanners vuln,secret,misconfig --severity CRITICAL,HIGH --ignore-unfixed --exit-code 1
-          --skip-dirs frontend/node_modules --skip-dirs e2e/node_modules .
+          docker run --rm -v "$PWD:/src" -v "$HOME/.m2:/root/.m2:ro" -w /src aquasec/trivy:latest fs
+          --offline-scan --scanners vuln,secret,misconfig --severity CRITICAL,HIGH --ignore-unfixed --exit-code 1
+          --skip-dirs frontend/node_modules --skip-dirs e2e/node_modules --skip-dirs backend/app/target
+          --skip-dirs backend/platform/target --skip-dirs backend/masterdata/target .

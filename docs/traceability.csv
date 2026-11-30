@@ -1,33 +1,33 @@
 id,kind,priority,domain,module,requirement,tests,status,code_reponse
-FIN-001,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation","Le système doit gérer la comptabilité générale avec journaux, périodes et contrôles de cohérence.",,NOT_COVERED,
-FIN-002,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Le système doit gérer plusieurs axes analytiques et permettre l’affectation automatique ou manuelle.,,NOT_COVERED,
-FIN-003,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Le système doit gérer les comptes clients et fournisseurs avec échéanciers.,,NOT_COVERED,
-FIN-004,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Le système doit permettre les lettrages et le suivi des soldes.,,NOT_COVERED,
-FIN-005,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Le système doit gérer les clôtures périodiques avec contrôles et droits adaptés.,,NOT_COVERED,
-FIN-006,REQUIREMENT,SHOULD,Finance,"finance, budget, assets, tax, consolidation",Le système doit produire les états et balances nécessaires au pilotage.,,NOT_COVERED,
-FIN-007,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Le système doit conserver l’historique des écritures et modifications.,,NOT_COVERED,
-FIN-008,REQUIREMENT,SHOULD,Finance,"finance, budget, assets, tax, consolidation",Le système doit gérer les pièces justificatives associées aux opérations.,,NOT_COVERED,
-FIN-009,REQUIREMENT,COULD,Finance,"finance, budget, assets, tax, consolidation",Le système doit permettre des workflows de validation financière.,,NOT_COVERED,
-FIN-010,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Le système doit gérer les imputations et contrôles budgétaires.,,NOT_COVERED,
-FIN-011,REQUIREMENT,SHOULD,Finance,"finance, budget, assets, tax, consolidation",Le système doit gérer les immobilisations et amortissements.,,NOT_COVERED,
+FIN-001,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation","Le système doit gérer la comptabilité générale avec journaux, périodes et contrôles de cohérence.",dz.dnd.erp.finance.LedgerIT#manualEntryIsBalancedNumberedAndValidatedByAnotherAccountant,PASS,STD
+FIN-002,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Le système doit gérer plusieurs axes analytiques et permettre l’affectation automatique ou manuelle.,dz.dnd.erp.finance.LedgerIT#analyticIsMandatoryOnClassSixAndDistributedByKeys,PASS,STD
+FIN-003,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Le système doit gérer les comptes clients et fournisseurs avec échéanciers.,dz.dnd.erp.finance.LedgerIT#postingSchemeLetteringAgedBalanceAndReversal,PASS,STD
+FIN-004,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Le système doit permettre les lettrages et le suivi des soldes.,dz.dnd.erp.finance.LedgerIT#postingSchemeLetteringAgedBalanceAndReversal,PASS,STD
+FIN-005,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Le système doit gérer les clôtures périodiques avec contrôles et droits adaptés.,dz.dnd.erp.finance.LedgerIT#statementsBalanceAndMonthlyClosingBlocksOnDraftsThenLocksThePeriod,PARTIAL,
+FIN-006,REQUIREMENT,SHOULD,Finance,"finance, budget, assets, tax, consolidation",Le système doit produire les états et balances nécessaires au pilotage.,dz.dnd.erp.consolidation.ConsolidationIT#intercompanyIsEliminatedAndBalancesAreConvertedToEuro ; dz.dnd.erp.consolidation.ConsolidationIT#reciprocalMismatchIsReported ; dz.dnd.erp.finance.LedgerIT#statementsBalanceAndMonthlyClosingBlocksOnDraftsThenLocksThePeriod,PASS,STD
+FIN-007,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Le système doit conserver l’historique des écritures et modifications.,dz.dnd.erp.finance.LedgerIT#postingSchemeLetteringAgedBalanceAndReversal ; dz.dnd.erp.platform.internal.audit.AuditChainIT#everyEntryIsChainedAndTheChainVerifies,PARTIAL,
+FIN-008,REQUIREMENT,SHOULD,Finance,"finance, budget, assets, tax, consolidation",Le système doit gérer les pièces justificatives associées aux opérations.,dz.dnd.erp.finance.LedgerIT#journalRequiringSupportingDocumentsAboveAThreshold ; dz.dnd.erp.platform.internal.dms.DocumentIT#attachVersionSearchAndIntegrity ; dz.dnd.erp.platform.internal.dms.DocumentIT#documentsAreVersionedSearchableAndRetained,PASS,STD
+FIN-009,REQUIREMENT,COULD,Finance,"finance, budget, assets, tax, consolidation",Le système doit permettre des workflows de validation financière.,dz.dnd.erp.finance.LedgerIT#manualEntryIsBalancedNumberedAndValidatedByAnotherAccountant ; dz.dnd.erp.platform.internal.workflow.WorkflowIT#smallAmountOnlyNeedsTheManager ; dz.dnd.erp.platform.internal.workflow.WorkflowIT#thresholdsAddTheDfcThenTheDg,PARTIAL,
+FIN-010,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Le système doit gérer les imputations et contrôles budgétaires.,dz.dnd.erp.budget.BudgetIT#commitmentsAreControlledAgainstTheReferenceBudget ; dz.dnd.erp.purchasing.ProcureToPayIT#pci1ApprovalAboveDfcThresholdAndBudgetCommitmentIsBlocking,PASS,STD
+FIN-011,REQUIREMENT,SHOULD,Finance,"finance, budget, assets, tax, consolidation",Le système doit gérer les immobilisations et amortissements.,dz.dnd.erp.assets.AssetIT#assetIsCommissionedDepreciatedTransferredAndDisposed ; dz.dnd.erp.assets.internal.DepreciationScheduleTest#decliningUsesTheCoefficientThenSwitchesToLinear ; dz.dnd.erp.assets.internal.DepreciationScheduleTest#linearIsProrataTemporisAndFullyDepreciates,PASS,STD
 FIN-012,REQUIREMENT,SHOULD,Finance,"finance, budget, assets, tax, consolidation",Le système doit permettre l’analyse des écarts et des coûts.,,NOT_COVERED,
-TRS-013,REQUIREMENT,MUST,Trésorerie,treasury,Gestion des comptes bancaires et mandats.,,NOT_COVERED,
-TRS-014,REQUIREMENT,MUST,Trésorerie,treasury,Import des relevés bancaires.,,NOT_COVERED,
-TRS-015,REQUIREMENT,MUST,Trésorerie,treasury,Rapprochement bancaire.,,NOT_COVERED,
-TRS-016,REQUIREMENT,SHOULD,Trésorerie,treasury,Prévisions de trésorerie.,,NOT_COVERED,
-TRS-017,REQUIREMENT,MUST,Trésorerie,treasury,Suivi des règlements et échéances.,,NOT_COVERED,
-TRS-018,REQUIREMENT,SHOULD,Trésorerie,treasury,Workflows de paiement.,,NOT_COVERED,
-TRS-019,REQUIREMENT,MUST,Trésorerie,treasury,Traçabilité des validations bancaires.,,NOT_COVERED,
-ACH-020,REQUIREMENT,SHOULD,Achats,"purchasing, importtransit, supplierportal",Demandes d’achat et workflow.,,NOT_COVERED,
-ACH-021,REQUIREMENT,COULD,Achats,"purchasing, importtransit, supplierportal",Consultations et comparatif fournisseurs.,,NOT_COVERED,
-ACH-022,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Commandes d’achat.,,NOT_COVERED,
-ACH-023,REQUIREMENT,SHOULD,Achats,"purchasing, importtransit, supplierportal",Gestion des contrats et conditions.,,NOT_COVERED,
-ACH-024,REQUIREMENT,SHOULD,Achats,"purchasing, importtransit, supplierportal",Réceptions quantitatives et qualitatives.,,NOT_COVERED,
-ACH-025,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Gestion des reliquats.,,NOT_COVERED,
-ACH-026,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Contrôle commande- réception- facture.,,NOT_COVERED,
-ACH-027,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Évaluation fournisseurs.,,NOT_COVERED,
-ACH-028,REQUIREMENT,SHOULD,Achats,"purchasing, importtransit, supplierportal",Historique des prix.,,NOT_COVERED,
-ACH-029,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Alertes d’échéances.,,NOT_COVERED,
+TRS-013,REQUIREMENT,MUST,Trésorerie,treasury,Gestion des comptes bancaires et mandats.,dz.dnd.erp.masterdata.PartnerIT#ribRequiresAValidKeyAndACallBackByAnotherUser ; dz.dnd.erp.treasury.TreasuryIT#supplierPaymentIsDoubleSignedExecutedLetteredAndReconciled ; dz.dnd.erp.treasury.TreasuryIT#unverifiedOrRecentlyChangedRibIsRefused,PASS,STD
+TRS-014,REQUIREMENT,MUST,Trésorerie,treasury,Import des relevés bancaires.,dz.dnd.erp.treasury.TreasuryIT#supplierPaymentIsDoubleSignedExecutedLetteredAndReconciled,PASS,STD
+TRS-015,REQUIREMENT,MUST,Trésorerie,treasury,Rapprochement bancaire.,dz.dnd.erp.treasury.TreasuryIT#supplierPaymentIsDoubleSignedExecutedLetteredAndReconciled,PASS,STD
+TRS-016,REQUIREMENT,SHOULD,Trésorerie,treasury,Prévisions de trésorerie.,dz.dnd.erp.treasury.TreasuryIT#forecastCombinesDueDatesManualLinesAndActuals,PASS,STD
+TRS-017,REQUIREMENT,MUST,Trésorerie,treasury,Suivi des règlements et échéances.,dz.dnd.erp.treasury.TreasuryIT#supplierPaymentIsDoubleSignedExecutedLetteredAndReconciled ; dz.dnd.erp.treasury.TreasuryIT#unverifiedOrRecentlyChangedRibIsRefused,PASS,STD
+TRS-018,REQUIREMENT,SHOULD,Trésorerie,treasury,Workflows de paiement.,"dz.dnd.erp.treasury.TreasuryIT#supplierPaymentIsDoubleSignedExecutedLetteredAndReconciled ; [D07] [SCE-008] [~TRS-018] invoice, double-signed payment, statement import, reconciliation and reporting",PASS,STD
+TRS-019,REQUIREMENT,MUST,Trésorerie,treasury,Traçabilité des validations bancaires.,dz.dnd.erp.treasury.TreasuryIT#supplierPaymentIsDoubleSignedExecutedLetteredAndReconciled,PASS,STD
+ACH-020,REQUIREMENT,SHOULD,Achats,"purchasing, importtransit, supplierportal",Demandes d’achat et workflow.,dz.dnd.erp.platform.internal.workflow.WorkflowIT#smallAmountOnlyNeedsTheManager ; dz.dnd.erp.platform.internal.workflow.WorkflowIT#thresholdsAddTheDfcThenTheDg ; dz.dnd.erp.purchasing.ProcureToPayIT#requisitionApprovedOrderedReceivedInTwoDeliveriesInvoicedAndPosted,PASS,STD
+ACH-021,REQUIREMENT,COULD,Achats,"purchasing, importtransit, supplierportal",Consultations et comparatif fournisseurs.,dz.dnd.erp.purchasing.ProcureToPayIT#pci2ConsultationNeedsThreeQuotesAboveThresholdAndADecision,PASS,STD
+ACH-022,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Commandes d’achat.,dz.dnd.erp.importtransit.ImportFileIT#importFileIsDomiciledDocumentedClearedAndItsLandedCostsCapitalised ; dz.dnd.erp.purchasing.ProcureToPayIT#requisitionApprovedOrderedReceivedInTwoDeliveriesInvoicedAndPosted,PASS,STD
+ACH-023,REQUIREMENT,SHOULD,Achats,"purchasing, importtransit, supplierportal",Gestion des contrats et conditions.,dz.dnd.erp.purchasing.SupplierManagementIT#contractValidatedByAnotherUserDrivesTheOrderPriceAboveTheConsultationThreshold,PASS,STD
+ACH-024,REQUIREMENT,SHOULD,Achats,"purchasing, importtransit, supplierportal",Réceptions quantitatives et qualitatives.,dz.dnd.erp.importtransit.ImportFileIT#importFileIsDomiciledDocumentedClearedAndItsLandedCostsCapitalised ; dz.dnd.erp.purchasing.ProcureToPayIT#qualityControlledReceiptStaysInQuarantineUntilAQualityDecision ; dz.dnd.erp.purchasing.ProcureToPayIT#requisitionApprovedOrderedReceivedInTwoDeliveriesInvoicedAndPosted,PASS,STD
+ACH-025,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Gestion des reliquats.,dz.dnd.erp.purchasing.ProcureToPayIT#requisitionApprovedOrderedReceivedInTwoDeliveriesInvoicedAndPosted,PASS,STD
+ACH-026,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Contrôle commande- réception- facture.,dz.dnd.erp.purchasing.ProcureToPayIT#pci5PriceDeviationAboveThresholdBlocksTheBapUntilAcceptedOrCredited ; dz.dnd.erp.purchasing.ProcureToPayIT#requisitionApprovedOrderedReceivedInTwoDeliveriesInvoicedAndPosted,PASS,STD
+ACH-027,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Évaluation fournisseurs.,dz.dnd.erp.purchasing.SupplierManagementIT#supplierIsEvaluatedFromDeliveriesQualityAndInvoicesWithPriceHistoryAndAlerts,PASS,STD
+ACH-028,REQUIREMENT,SHOULD,Achats,"purchasing, importtransit, supplierportal",Historique des prix.,dz.dnd.erp.purchasing.SupplierManagementIT#supplierIsEvaluatedFromDeliveriesQualityAndInvoicesWithPriceHistoryAndAlerts,PASS,STD
+ACH-029,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Alertes d’échéances.,dz.dnd.erp.purchasing.SupplierManagementIT#supplierIsEvaluatedFromDeliveriesQualityAndInvoicesWithPriceHistoryAndAlerts,PASS,STD
 VEN-030,REQUIREMENT,SHOULD,Commercial,"sales, crm, pos, logistics, customerportal",Commandes clients.,,NOT_COVERED,
 VEN-031,REQUIREMENT,MUST,Commercial,"sales, crm, pos, logistics, customerportal",Gestion des tarifs.,,NOT_COVERED,
 VEN-032,REQUIREMENT,SHOULD,Commercial,"sales, crm, pos, logistics, customerportal",Remises et promotions.,,NOT_COVERED,
@@ -39,8 +39,8 @@ VEN-037,REQUIREMENT,MUST,Commercial,"sales, crm, pos, logistics, customerportal"
 VEN-038,REQUIREMENT,MUST,Commercial,"sales, crm, pos, logistics, customerportal",Historique client.,,NOT_COVERED,
 VEN-039,REQUIREMENT,MUST,Commercial,"sales, crm, pos, logistics, customerportal",Blocage selon règles de crédit.,,NOT_COVERED,
 VEN-040,REQUIREMENT,SHOULD,Commercial,"sales, crm, pos, logistics, customerportal",Gestion des reliquats.,,NOT_COVERED,
-STK-050,REQUIREMENT,MUST,Stock,"inventory, warehouse",Multi-sites et multi-entrepôts.,,NOT_COVERED,
-STK-051,REQUIREMENT,MUST,Stock,"inventory, warehouse",Gestion des emplacements.,,NOT_COVERED,
+STK-050,REQUIREMENT,MUST,Stock,"inventory, warehouse",Multi-sites et multi-entrepôts.,dz.dnd.erp.DemoSeedIT#demoCompanyWithFourteenColdRoomsShopsItemsAndPartners ; dz.dnd.erp.masterdata.LogisticsIT#coldStoresQuarantineAndAddressedLocations ; dz.dnd.erp.platform.internal.organization.OrganizationIT#algerianCalendarSkipsFridaySaturdayAndHolidays,PASS,STD
+STK-051,REQUIREMENT,MUST,Stock,"inventory, warehouse",Gestion des emplacements.,dz.dnd.erp.DemoSeedIT#demoCompanyWithFourteenColdRoomsShopsItemsAndPartners ; dz.dnd.erp.masterdata.LogisticsIT#coldStoresQuarantineAndAddressedLocations,PASS,STD
 STK-052,REQUIREMENT,SHOULD,Stock,"inventory, warehouse",Gestion des lots.,,NOT_COVERED,
 STK-053,REQUIREMENT,MUST,Stock,"inventory, warehouse",Gestion DLC/DDM.,,NOT_COVERED,
 STK-054,REQUIREMENT,SHOULD,Stock,"inventory, warehouse",Traçabilité des mouvements.,,NOT_COVERED,
@@ -50,7 +50,7 @@ STK-057,REQUIREMENT,COULD,Stock,"inventory, warehouse",Inventaires tournants.,,N
 STK-058,REQUIREMENT,MUST,Stock,"inventory, warehouse",Inventaire annuel.,,NOT_COVERED,
 STK-059,REQUIREMENT,SHOULD,Stock,"inventory, warehouse",Ajustements avec validation.,,NOT_COVERED,
 STK-060,REQUIREMENT,SHOULD,Stock,"inventory, warehouse",Valorisation des stocks.,,NOT_COVERED,
-STK-061,REQUIREMENT,MUST,Stock,"inventory, warehouse",Stocks bloqués / qualité en double unité de mesure.,,NOT_COVERED,
+STK-061,REQUIREMENT,MUST,Stock,"inventory, warehouse",Stocks bloqués / qualité en double unité de mesure.,dz.dnd.erp.masterdata.DualQuantityIT#catchWeightItemsRequireARealWeightWithinTolerance,PARTIAL,
 STK-062,REQUIREMENT,MUST,Stock,"inventory, warehouse",Alertes de péremption.,,NOT_COVERED,
 STK-063,REQUIREMENT,MUST,Stock,"inventory, warehouse",Analyse des écarts.,,NOT_COVERED,
 PRO-084,REQUIREMENT,SHOULD,Production,"production, planning, livestock",Nomenclatures.,,NOT_COVERED,
@@ -94,7 +94,7 @@ MAI-121,REQUIREMENT,MUST,Maintenance,maintenance,Indicateurs MTBF / MTTR.,,NOT_C
 MAI-122,REQUIREMENT,MUST,Maintenance,maintenance,Gestion des contrats prestataires.,,NOT_COVERED,
 MAI-123,REQUIREMENT,MUST,Maintenance,maintenance,Gestion des arrêts.,,NOT_COVERED,
 RH-124,REQUIREMENT,SHOULD,RH,"hr, payroll, expenses",Dossier salarié.,,NOT_COVERED,
-RH-125,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Structure organisationnelle.,,NOT_COVERED,
+RH-125,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Structure organisationnelle.,dz.dnd.erp.platform.internal.organization.OrganizationIT#algerianCalendarSkipsFridaySaturdayAndHolidays,PARTIAL,
 RH-126,REQUIREMENT,SHOULD,RH,"hr, payroll, expenses",Postes et compétences.,,NOT_COVERED,
 RH-127,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Congés.,,NOT_COVERED,
 RH-128,REQUIREMENT,SHOULD,RH,"hr, payroll, expenses",Absences.,,NOT_COVERED,
@@ -118,119 +118,119 @@ BI-145,REQUIREMENT,MUST,BI,bi,Exports contrôlés.,,NOT_COVERED,
 BI-146,REQUIREMENT,MUST,BI,bi,Alertes KPI.,,NOT_COVERED,
 BI-147,REQUIREMENT,MUST,BI,bi,Historisation.,,NOT_COVERED,
 BI-148,REQUIREMENT,SHOULD,BI,bi,Connecteur BI / API.,,NOT_COVERED,
-DSI-159,REQUIREMENT,MUST,DSI,"platform, integration",Administration des utilisateurs.,dz.dnd.erp.KeycloakSsoIT#demoUserLogsInThroughKeycloakAndApiMapsAnnexGRole ; dz.dnd.erp.platform.internal.web.PlatformWebIT#meReturnsTokenIdentityAndRoles,PARTIAL,
-DSI-160,REQUIREMENT,SHOULD,DSI,"platform, integration",Gestion des rôles.,dz.dnd.erp.KeycloakSsoIT#demoUserLogsInThroughKeycloakAndApiMapsAnnexGRole ; dz.dnd.erp.platform.internal.security.KeycloakRoleConverterTest#mapsRealmAndClientRolesToAuthorities,PARTIAL,
-DSI-161,REQUIREMENT,MUST,DSI,"platform, integration",Journalisation.,,NOT_COVERED,
-DSI-162,REQUIREMENT,SHOULD,DSI,"platform, integration",Gestion des environnements DEV/TEST/PROD.,,NOT_COVERED,
-DSI-163,REQUIREMENT,MUST,DSI,"platform, integration",Paramétrage.,[~DSI-163] Arabic switches the whole interface to right-to-left,PARTIAL,
+DSI-159,REQUIREMENT,MUST,DSI,"platform, integration",Administration des utilisateurs.,dz.dnd.erp.KeycloakSsoIT#demoUserLogsInThroughKeycloakAndApiMapsAnnexGRole ; dz.dnd.erp.platform.internal.iam.IamIT#expiredUsersAndAssignmentsGrantNothing ; dz.dnd.erp.platform.internal.web.PlatformWebIT#meReturnsTokenIdentityAndRoles,PASS,STD
+DSI-160,REQUIREMENT,SHOULD,DSI,"platform, integration",Gestion des rôles.,dz.dnd.erp.KeycloakSsoIT#demoUserLogsInThroughKeycloakAndApiMapsAnnexGRole ; dz.dnd.erp.platform.internal.iam.IamIT#assignmentsAreLimitedToTheirPerimeter ; dz.dnd.erp.platform.internal.iam.IamIT#blockingConflictNeedsOverrideApprovedByAnotherSecurityAdmin ; dz.dnd.erp.platform.internal.iam.IamIT#rbacGrantsOnlyTheRolePermissions ; dz.dnd.erp.platform.internal.iam.IamIT#sodBlocksIncompatibleRoleAtAssignment ; dz.dnd.erp.platform.internal.iam.IamIT#ssoRolesInConflictAreNotImportedAtFirstLogin ; dz.dnd.erp.platform.internal.security.KeycloakRoleConverterTest#mapsRealmAndClientRolesToAuthorities,PASS,STD
+DSI-161,REQUIREMENT,MUST,DSI,"platform, integration",Journalisation.,dz.dnd.erp.platform.internal.audit.AuditChainIT#auditLogIsAppendOnly ; dz.dnd.erp.platform.internal.audit.AuditChainIT#everyEntryIsChainedAndTheChainVerifies ; dz.dnd.erp.platform.internal.audit.AuditChainIT#tamperingByADatabaseAdministratorIsDetected,PASS,STD
+DSI-162,REQUIREMENT,SHOULD,DSI,"platform, integration",Gestion des environnements DEV/TEST/PROD.,dz.dnd.erp.platform.internal.transport.TransportIT#signedPackageShowsADiffAndRefusesTampering,PARTIAL,
+DSI-163,REQUIREMENT,MUST,DSI,"platform, integration",Paramétrage.,dz.dnd.erp.platform.internal.config.ConfigurationIT#controlRulesBlockWarnOrPassAccordingToTheirMode ; dz.dnd.erp.platform.internal.config.ConfigurationIT#parametersAreDatedAndCompanySpecific ; [~DSI-163] Arabic switches the whole interface to right-to-left,PASS,STD
 DSI-164,REQUIREMENT,SHOULD,DSI,"platform, integration",Gestion des interfaces.,,NOT_COVERED,
 DSI-165,REQUIREMENT,COULD,DSI,"platform, integration",Monitoring.,,NOT_COVERED,
 DSI-166,REQUIREMENT,MUST,DSI,"platform, integration",Exports d’administration.,,NOT_COVERED,
-DSI-167,REQUIREMENT,SHOULD,DSI,"platform, integration",Gestion des incidents.,,NOT_COVERED,
+DSI-167,REQUIREMENT,SHOULD,DSI,"platform, integration",Gestion des incidents.,dz.dnd.erp.platform.internal.helpdesk.HelpdeskIT#ticketsFollowSlaEscalationAndStatistics,PASS,STD
 DSI-168,REQUIREMENT,SHOULD,DSI,"platform, integration",Documentation technique.,dz.dnd.erp.ErpApplicationIT#exportsOpenApiDocument,PARTIAL,
-D01,DEMO,MUST,Démonstration,e2e,"Procure-to-Pay — Créer une DA, approuver, commander, réceptionner, contrôler facture et comptabiliser.",,NOT_COVERED,
+D01,DEMO,MUST,Démonstration,e2e,"Procure-to-Pay — Créer une DA, approuver, commander, réceptionner, contrôler facture et comptabiliser.","[D01] [SCE-001] [SCE-003] [SCE-004] requisition, approval, order, partial receipts, invoice exception and BAP",PASS,STD
 D02,DEMO,MUST,Démonstration,e2e,"Order-to-Cash — Créer une commande, allouer, préparer, livrer, facturer et suivre l’encaissement.",,NOT_COVERED,
 D03,DEMO,MUST,Démonstration,e2e,"Traçabilité — Partir d’un lot et retrouver origine, mouvements, clients et documents associés.",,NOT_COVERED,
 D04,DEMO,MUST,Démonstration,e2e,"Production — Créer OF, consommer matières, déclarer production, rendement, rebut et lot fini.",,NOT_COVERED,
 D05,DEMO,MUST,Démonstration,e2e,"Qualité — Bloquer un lot, réaliser contrôle, créer NC, CAPA et libérer le stock.",,NOT_COVERED,
 D06,DEMO,MUST,Démonstration,e2e,"Maintenance — Créer OT préventif, réserver pièce, intervenir, clôturer et analyser coût.",,NOT_COVERED,
-D07,DEMO,MUST,Démonstration,e2e,"Finance — Facture, règlement, rapprochement, analytique et reporting.",,NOT_COVERED,
+D07,DEMO,MUST,Démonstration,e2e,"Finance — Facture, règlement, rapprochement, analytique et reporting.","dz.dnd.erp.treasury.TreasuryIT#supplierPaymentIsDoubleSignedExecutedLetteredAndReconciled ; [D07] [SCE-008] [~TRS-018] invoice, double-signed payment, statement import, reconciliation and reporting",PASS,STD
 D08,DEMO,MUST,Démonstration,e2e,Dashboard — Présenter KPI DG et KPI métier avec drill- down.,,NOT_COVERED,
-D09,DEMO,MUST,Démonstration,e2e,"Administration — Créer rôle, appliquer droits, auditer une modification et produire le journal.",,NOT_COVERED,
-EXT-0001,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Gestion périodes — Création et paramétrage,,NOT_COVERED,
-EXT-0002,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Gestion périodes — Contrôle et validation,,NOT_COVERED,
+D09,DEMO,MUST,Démonstration,e2e,"Administration — Créer rôle, appliquer droits, auditer une modification et produire le journal.",[~D09] [~EXT-0404] a blocking SoD conflict is shown and assignment is disabled,PARTIAL,
+EXT-0001,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Gestion périodes — Création et paramétrage,dz.dnd.erp.finance.LedgerIT#statementsBalanceAndMonthlyClosingBlocksOnDraftsThenLocksThePeriod,PASS,STD
+EXT-0002,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Gestion périodes — Contrôle et validation,dz.dnd.erp.finance.LedgerIT#statementsBalanceAndMonthlyClosingBlocksOnDraftsThenLocksThePeriod,PASS,STD
 EXT-0003,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Gestion périodes — Historique et traçabilité,,NOT_COVERED,
-EXT-0004,REQUIREMENT,SHOULD,Finance,"finance, budget, assets, tax, consolidation",Journaux — Création et paramétrage,,NOT_COVERED,
-EXT-0005,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Journaux — Contrôle et validation,,NOT_COVERED,
+EXT-0004,REQUIREMENT,SHOULD,Finance,"finance, budget, assets, tax, consolidation",Journaux — Création et paramétrage,dz.dnd.erp.finance.LedgerIT#manualEntryIsBalancedNumberedAndValidatedByAnotherAccountant,PASS,STD
+EXT-0005,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Journaux — Contrôle et validation,dz.dnd.erp.finance.LedgerIT#manualEntryIsBalancedNumberedAndValidatedByAnotherAccountant,PASS,STD
 EXT-0006,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Journaux — Historique et traçabilité,,NOT_COVERED,
-EXT-0007,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Numérotation — Création et paramétrage,,NOT_COVERED,
-EXT-0008,REQUIREMENT,SHOULD,Finance,"finance, budget, assets, tax, consolidation",Numérotation — Contrôle et validation,,NOT_COVERED,
+EXT-0007,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Numérotation — Création et paramétrage,dz.dnd.erp.finance.LedgerIT#manualEntryIsBalancedNumberedAndValidatedByAnotherAccountant ; dz.dnd.erp.platform.internal.numbering.NumberingIT#formatIsParameterisable,PASS,STD
+EXT-0008,REQUIREMENT,SHOULD,Finance,"finance, budget, assets, tax, consolidation",Numérotation — Contrôle et validation,dz.dnd.erp.finance.LedgerIT#manualEntryIsBalancedNumberedAndValidatedByAnotherAccountant ; dz.dnd.erp.platform.internal.numbering.NumberingIT#concurrentAllocationsAreGaplessAndRollbackReleasesTheNumber ; dz.dnd.erp.platform.internal.numbering.NumberingIT#formatIsParameterisable,PASS,STD
 EXT-0009,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Numérotation — Historique et traçabilité,,NOT_COVERED,
-EXT-0010,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Écritures récurrentes — Création et paramétrage,,NOT_COVERED,
-EXT-0011,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Écritures récurrentes — Contrôle et validation,,NOT_COVERED,
-EXT-0012,REQUIREMENT,SHOULD,Finance,"finance, budget, assets, tax, consolidation",Écritures récurrentes — Historique et traçabilité,,NOT_COVERED,
-EXT-0013,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Écritures d’extourne — Création et paramétrage,,NOT_COVERED,
-EXT-0014,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Écritures d’extourne — Contrôle et validation,,NOT_COVERED,
-EXT-0015,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Écritures d’extourne — Historique et traçabilité,,NOT_COVERED,
-EXT-0016,REQUIREMENT,SHOULD,Finance,"finance, budget, assets, tax, consolidation",Lettrage — Création et paramétrage,,NOT_COVERED,
-EXT-0017,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Lettrage — Contrôle et validation,,NOT_COVERED,
+EXT-0010,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Écritures récurrentes — Création et paramétrage,dz.dnd.erp.finance.LedgerIT#recurringEntriesAreGeneratedAsDraftsAndReversalsAreLinked,PASS,STD
+EXT-0011,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Écritures récurrentes — Contrôle et validation,dz.dnd.erp.finance.LedgerIT#recurringEntriesAreGeneratedAsDraftsAndReversalsAreLinked,PASS,STD
+EXT-0012,REQUIREMENT,SHOULD,Finance,"finance, budget, assets, tax, consolidation",Écritures récurrentes — Historique et traçabilité,dz.dnd.erp.finance.LedgerIT#recurringEntriesAreGeneratedAsDraftsAndReversalsAreLinked,PASS,STD
+EXT-0013,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Écritures d’extourne — Création et paramétrage,dz.dnd.erp.finance.LedgerIT#recurringEntriesAreGeneratedAsDraftsAndReversalsAreLinked,PASS,STD
+EXT-0014,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Écritures d’extourne — Contrôle et validation,dz.dnd.erp.finance.LedgerIT#recurringEntriesAreGeneratedAsDraftsAndReversalsAreLinked,PASS,STD
+EXT-0015,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Écritures d’extourne — Historique et traçabilité,dz.dnd.erp.finance.LedgerIT#recurringEntriesAreGeneratedAsDraftsAndReversalsAreLinked,PASS,STD
+EXT-0016,REQUIREMENT,SHOULD,Finance,"finance, budget, assets, tax, consolidation",Lettrage — Création et paramétrage,dz.dnd.erp.finance.LedgerIT#postingSchemeLetteringAgedBalanceAndReversal,PASS,STD
+EXT-0017,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Lettrage — Contrôle et validation,dz.dnd.erp.finance.LedgerIT#postingSchemeLetteringAgedBalanceAndReversal,PASS,STD
 EXT-0018,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Lettrage — Historique et traçabilité,,NOT_COVERED,
-EXT-0019,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Balance âgée — Création et paramétrage,,NOT_COVERED,
+EXT-0019,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Balance âgée — Création et paramétrage,dz.dnd.erp.finance.LedgerIT#postingSchemeLetteringAgedBalanceAndReversal,PASS,STD
 EXT-0020,REQUIREMENT,SHOULD,Finance,"finance, budget, assets, tax, consolidation",Balance âgée — Contrôle et validation,,NOT_COVERED,
 EXT-0021,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Balance âgée — Historique et traçabilité,,NOT_COVERED,
-EXT-0022,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Échéancier — Création et paramétrage,,NOT_COVERED,
+EXT-0022,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Échéancier — Création et paramétrage,dz.dnd.erp.finance.LedgerIT#postingSchemeLetteringAgedBalanceAndReversal,PASS,STD
 EXT-0023,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Échéancier — Contrôle et validation,,NOT_COVERED,
 EXT-0024,REQUIREMENT,SHOULD,Finance,"finance, budget, assets, tax, consolidation",Échéancier — Historique et traçabilité,,NOT_COVERED,
-EXT-0025,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",TVA — Création et paramétrage,,NOT_COVERED,
-EXT-0026,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",TVA — Contrôle et validation,,NOT_COVERED,
-EXT-0027,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",TVA — Historique et traçabilité,,NOT_COVERED,
-EXT-0028,REQUIREMENT,SHOULD,Finance,"finance, budget, assets, tax, consolidation",Analytique — Création et paramétrage,,NOT_COVERED,
-EXT-0029,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Analytique — Contrôle et validation,,NOT_COVERED,
+EXT-0025,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",TVA — Création et paramétrage,dz.dnd.erp.tax.TaxIT#ratesAndBracketsAreDatedParametersWithHistory,PASS,STD
+EXT-0026,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",TVA — Contrôle et validation,dz.dnd.erp.tax.TaxIT#g50IsPreparedFromTheLedgerAndVatIsSettled,PASS,STD
+EXT-0027,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",TVA — Historique et traçabilité,dz.dnd.erp.tax.TaxIT#ratesAndBracketsAreDatedParametersWithHistory,PASS,STD
+EXT-0028,REQUIREMENT,SHOULD,Finance,"finance, budget, assets, tax, consolidation",Analytique — Création et paramétrage,dz.dnd.erp.finance.LedgerIT#analyticIsMandatoryOnClassSixAndDistributedByKeys,PASS,STD
+EXT-0029,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Analytique — Contrôle et validation,dz.dnd.erp.finance.LedgerIT#analyticIsMandatoryOnClassSixAndDistributedByKeys,PASS,STD
 EXT-0030,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Analytique — Historique et traçabilité,,NOT_COVERED,
-EXT-0031,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Budgets — Création et paramétrage,,NOT_COVERED,
-EXT-0032,REQUIREMENT,SHOULD,Finance,"finance, budget, assets, tax, consolidation",Budgets — Contrôle et validation,,NOT_COVERED,
-EXT-0033,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Budgets — Historique et traçabilité,,NOT_COVERED,
-EXT-0034,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Immobilisations — Création et paramétrage,,NOT_COVERED,
-EXT-0035,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Immobilisations — Contrôle et validation,,NOT_COVERED,
-EXT-0036,REQUIREMENT,SHOULD,Finance,"finance, budget, assets, tax, consolidation",Immobilisations — Historique et traçabilité,,NOT_COVERED,
-EXT-0037,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Clôture — Création et paramétrage,,NOT_COVERED,
-EXT-0038,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Clôture — Contrôle et validation,,NOT_COVERED,
-EXT-0039,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Clôture — Historique et traçabilité,,NOT_COVERED,
+EXT-0031,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Budgets — Création et paramétrage,dz.dnd.erp.budget.BudgetIT#commitmentsAreControlledAgainstTheReferenceBudget ; dz.dnd.erp.budget.BudgetIT#revisionReplacesTheReferenceAndWarnModeLetsCommitmentsThrough,PASS,STD
+EXT-0032,REQUIREMENT,SHOULD,Finance,"finance, budget, assets, tax, consolidation",Budgets — Contrôle et validation,dz.dnd.erp.budget.BudgetIT#commitmentsAreControlledAgainstTheReferenceBudget ; dz.dnd.erp.budget.BudgetIT#revisionReplacesTheReferenceAndWarnModeLetsCommitmentsThrough,PASS,STD
+EXT-0033,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Budgets — Historique et traçabilité,dz.dnd.erp.budget.BudgetIT#commitmentsAreControlledAgainstTheReferenceBudget,PASS,STD
+EXT-0034,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Immobilisations — Création et paramétrage,dz.dnd.erp.assets.AssetIT#assetIsCommissionedDepreciatedTransferredAndDisposed ; dz.dnd.erp.assets.internal.DepreciationScheduleTest#decliningUsesTheCoefficientThenSwitchesToLinear ; dz.dnd.erp.assets.internal.DepreciationScheduleTest#linearIsProrataTemporisAndFullyDepreciates,PASS,STD
+EXT-0035,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Immobilisations — Contrôle et validation,dz.dnd.erp.assets.AssetIT#assetIsCommissionedDepreciatedTransferredAndDisposed ; dz.dnd.erp.assets.AssetIT#physicalInventoryListsMissingAndMovedAssets,PASS,STD
+EXT-0036,REQUIREMENT,SHOULD,Finance,"finance, budget, assets, tax, consolidation",Immobilisations — Historique et traçabilité,dz.dnd.erp.assets.AssetIT#assetIsCommissionedDepreciatedTransferredAndDisposed,PASS,STD
+EXT-0037,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Clôture — Création et paramétrage,dz.dnd.erp.finance.LedgerIT#statementsBalanceAndMonthlyClosingBlocksOnDraftsThenLocksThePeriod,PARTIAL,
+EXT-0038,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Clôture — Contrôle et validation,dz.dnd.erp.finance.LedgerIT#statementsBalanceAndMonthlyClosingBlocksOnDraftsThenLocksThePeriod,PARTIAL,
+EXT-0039,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Clôture — Historique et traçabilité,dz.dnd.erp.finance.LedgerIT#statementsBalanceAndMonthlyClosingBlocksOnDraftsThenLocksThePeriod,PARTIAL,
 EXT-0040,REQUIREMENT,SHOULD,Finance,"finance, budget, assets, tax, consolidation",Audit — Création et paramétrage,,NOT_COVERED,
 EXT-0041,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Audit — Contrôle et validation,,NOT_COVERED,
-EXT-0042,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Audit — Historique et traçabilité,,NOT_COVERED,
-EXT-0043,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Pièces jointes — Création et paramétrage,,NOT_COVERED,
-EXT-0044,REQUIREMENT,SHOULD,Finance,"finance, budget, assets, tax, consolidation",Pièces jointes — Contrôle et validation,,NOT_COVERED,
-EXT-0045,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Pièces jointes — Historique et traçabilité,,NOT_COVERED,
-EXT-0046,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Demande — Création et paramétrage,,NOT_COVERED,
-EXT-0047,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Demande — Contrôle et validation,,NOT_COVERED,
-EXT-0048,REQUIREMENT,SHOULD,Achats,"purchasing, importtransit, supplierportal",Demande — Historique et traçabilité,,NOT_COVERED,
-EXT-0049,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Approbation — Création et paramétrage,,NOT_COVERED,
-EXT-0050,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Approbation — Contrôle et validation,,NOT_COVERED,
-EXT-0051,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Approbation — Historique et traçabilité,,NOT_COVERED,
-EXT-0052,REQUIREMENT,SHOULD,Achats,"purchasing, importtransit, supplierportal",Consultation — Création et paramétrage,,NOT_COVERED,
-EXT-0053,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Consultation — Contrôle et validation,,NOT_COVERED,
-EXT-0054,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Consultation — Historique et traçabilité,,NOT_COVERED,
-EXT-0055,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Comparaison — Création et paramétrage,,NOT_COVERED,
-EXT-0056,REQUIREMENT,SHOULD,Achats,"purchasing, importtransit, supplierportal",Comparaison — Contrôle et validation,,NOT_COVERED,
-EXT-0057,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Comparaison — Historique et traçabilité,,NOT_COVERED,
-EXT-0058,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Commande — Création et paramétrage,,NOT_COVERED,
-EXT-0059,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Commande — Contrôle et validation,,NOT_COVERED,
-EXT-0060,REQUIREMENT,SHOULD,Achats,"purchasing, importtransit, supplierportal",Commande — Historique et traçabilité,,NOT_COVERED,
-EXT-0061,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Contrat — Création et paramétrage,,NOT_COVERED,
-EXT-0062,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Contrat — Contrôle et validation,,NOT_COVERED,
-EXT-0063,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Contrat — Historique et traçabilité,,NOT_COVERED,
-EXT-0064,REQUIREMENT,SHOULD,Achats,"purchasing, importtransit, supplierportal",Réception — Création et paramétrage,,NOT_COVERED,
-EXT-0065,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Réception — Contrôle et validation,,NOT_COVERED,
-EXT-0066,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Réception — Historique et traçabilité,,NOT_COVERED,
-EXT-0067,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Réception partielle — Création et paramétrage,,NOT_COVERED,
-EXT-0068,REQUIREMENT,SHOULD,Achats,"purchasing, importtransit, supplierportal",Réception partielle — Contrôle et validation,,NOT_COVERED,
-EXT-0069,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Réception partielle — Historique et traçabilité,,NOT_COVERED,
-EXT-0070,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Réception qualité — Création et paramétrage,,NOT_COVERED,
-EXT-0071,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Réception qualité — Contrôle et validation,,NOT_COVERED,
-EXT-0072,REQUIREMENT,SHOULD,Achats,"purchasing, importtransit, supplierportal",Réception qualité — Historique et traçabilité,,NOT_COVERED,
-EXT-0073,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Facture — Création et paramétrage,,NOT_COVERED,
-EXT-0074,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Facture — Contrôle et validation,,NOT_COVERED,
-EXT-0075,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Facture — Historique et traçabilité,,NOT_COVERED,
-EXT-0076,REQUIREMENT,SHOULD,Achats,"purchasing, importtransit, supplierportal",Rapprochement — Création et paramétrage,,NOT_COVERED,
-EXT-0077,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Rapprochement — Contrôle et validation,,NOT_COVERED,
-EXT-0078,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Rapprochement — Historique et traçabilité,,NOT_COVERED,
-EXT-0079,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Avoir — Création et paramétrage,,NOT_COVERED,
-EXT-0080,REQUIREMENT,SHOULD,Achats,"purchasing, importtransit, supplierportal",Avoir — Contrôle et validation,,NOT_COVERED,
-EXT-0081,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Avoir — Historique et traçabilité,,NOT_COVERED,
-EXT-0082,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Évaluation fournisseur — Création et paramétrage,,NOT_COVERED,
-EXT-0083,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Évaluation fournisseur — Contrôle et validation,,NOT_COVERED,
-EXT-0084,REQUIREMENT,SHOULD,Achats,"purchasing, importtransit, supplierportal",Évaluation fournisseur — Historique et traçabilité,,NOT_COVERED,
-EXT-0085,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Prix historiques — Création et paramétrage,,NOT_COVERED,
-EXT-0086,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Prix historiques — Contrôle et validation,,NOT_COVERED,
-EXT-0087,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Prix historiques — Historique et traçabilité,,NOT_COVERED,
-EXT-0088,REQUIREMENT,SHOULD,Achats,"purchasing, importtransit, supplierportal",Alertes — Création et paramétrage,,NOT_COVERED,
-EXT-0089,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Alertes — Contrôle et validation,,NOT_COVERED,
-EXT-0090,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Alertes — Historique et traçabilité,,NOT_COVERED,
-EXT-0091,REQUIREMENT,MUST,Commercial,"sales, crm, pos, logistics, customerportal",Client — Création et paramétrage,,NOT_COVERED,
-EXT-0092,REQUIREMENT,SHOULD,Commercial,"sales, crm, pos, logistics, customerportal",Client — Contrôle et validation,,NOT_COVERED,
-EXT-0093,REQUIREMENT,MUST,Commercial,"sales, crm, pos, logistics, customerportal",Client — Historique et traçabilité,,NOT_COVERED,
-EXT-0094,REQUIREMENT,MUST,Commercial,"sales, crm, pos, logistics, customerportal",Adresse — Création et paramétrage,,NOT_COVERED,
+EXT-0042,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Audit — Historique et traçabilité,dz.dnd.erp.platform.internal.audit.AuditChainIT#everyEntryIsChainedAndTheChainVerifies,PARTIAL,
+EXT-0043,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Pièces jointes — Création et paramétrage,dz.dnd.erp.finance.LedgerIT#journalRequiringSupportingDocumentsAboveAThreshold ; dz.dnd.erp.platform.internal.dms.DocumentIT#attachVersionSearchAndIntegrity ; dz.dnd.erp.platform.internal.dms.DocumentIT#documentsAreVersionedSearchableAndRetained,PASS,STD
+EXT-0044,REQUIREMENT,SHOULD,Finance,"finance, budget, assets, tax, consolidation",Pièces jointes — Contrôle et validation,dz.dnd.erp.finance.LedgerIT#journalRequiringSupportingDocumentsAboveAThreshold ; dz.dnd.erp.platform.internal.dms.DocumentIT#attachVersionSearchAndIntegrity ; dz.dnd.erp.platform.internal.dms.DocumentIT#documentsAreVersionedSearchableAndRetained ; dz.dnd.erp.platform.internal.dms.DocumentIT#legalRetentionPreventsDeletion,PASS,STD
+EXT-0045,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Pièces jointes — Historique et traçabilité,dz.dnd.erp.platform.internal.dms.DocumentIT#attachVersionSearchAndIntegrity ; dz.dnd.erp.platform.internal.dms.DocumentIT#documentsAreVersionedSearchableAndRetained,PARTIAL,
+EXT-0046,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Demande — Création et paramétrage,dz.dnd.erp.purchasing.ProcureToPayIT#requisitionApprovedOrderedReceivedInTwoDeliveriesInvoicedAndPosted,PASS,STD
+EXT-0047,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Demande — Contrôle et validation,dz.dnd.erp.purchasing.ProcureToPayIT#pci0RequisitionNeedsCostCentreJustificationAndSpecifications,PASS,STD
+EXT-0048,REQUIREMENT,SHOULD,Achats,"purchasing, importtransit, supplierportal",Demande — Historique et traçabilité,dz.dnd.erp.purchasing.ProcureToPayIT#requisitionAndOrderHistoryIsInTheChainedAuditLog,PASS,STD
+EXT-0049,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Approbation — Création et paramétrage,dz.dnd.erp.platform.internal.workflow.WorkflowIT#smallAmountOnlyNeedsTheManager ; dz.dnd.erp.platform.internal.workflow.WorkflowIT#thresholdsAddTheDfcThenTheDg ; dz.dnd.erp.purchasing.ProcureToPayIT#pci1ApprovalAboveDfcThresholdAndBudgetCommitmentIsBlocking ; dz.dnd.erp.purchasing.ProcureToPayIT#requisitionApprovedOrderedReceivedInTwoDeliveriesInvoicedAndPosted,PASS,STD
+EXT-0050,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Approbation — Contrôle et validation,dz.dnd.erp.platform.internal.workflow.WorkflowIT#datedDelegationAllowsTheDelegateToApprove ; dz.dnd.erp.platform.internal.workflow.WorkflowIT#overdueTasksAreEscalated ; dz.dnd.erp.platform.internal.workflow.WorkflowIT#parallelStepsMustAllApprove ; dz.dnd.erp.platform.internal.workflow.WorkflowIT#rejectionNeedsAReasonAndEndsTheCircuit ; dz.dnd.erp.platform.internal.workflow.WorkflowIT#requesterCannotApproveTheirOwnRequestEvenWithTheRole ; dz.dnd.erp.platform.internal.workflow.WorkflowIT#smallAmountOnlyNeedsTheManager ; dz.dnd.erp.platform.internal.workflow.WorkflowIT#thresholdsAddTheDfcThenTheDg ; dz.dnd.erp.platform.internal.workflow.WorkflowIT#userWithoutTheRoleCannotApprove ; dz.dnd.erp.purchasing.ProcureToPayIT#pci1ApprovalAboveDfcThresholdAndBudgetCommitmentIsBlocking ; dz.dnd.erp.purchasing.ProcureToPayIT#requisitionApprovedOrderedReceivedInTwoDeliveriesInvoicedAndPosted,PASS,STD
+EXT-0051,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Approbation — Historique et traçabilité,dz.dnd.erp.platform.internal.workflow.WorkflowIT#datedDelegationAllowsTheDelegateToApprove ; dz.dnd.erp.platform.internal.workflow.WorkflowIT#overdueTasksAreEscalated ; dz.dnd.erp.platform.internal.workflow.WorkflowIT#parallelStepsMustAllApprove ; dz.dnd.erp.platform.internal.workflow.WorkflowIT#rejectionNeedsAReasonAndEndsTheCircuit ; dz.dnd.erp.platform.internal.workflow.WorkflowIT#userWithoutTheRoleCannotApprove ; dz.dnd.erp.purchasing.ProcureToPayIT#requisitionApprovedOrderedReceivedInTwoDeliveriesInvoicedAndPosted,PASS,STD
+EXT-0052,REQUIREMENT,SHOULD,Achats,"purchasing, importtransit, supplierportal",Consultation — Création et paramétrage,dz.dnd.erp.purchasing.ProcureToPayIT#pci2ConsultationNeedsThreeQuotesAboveThresholdAndADecision,PASS,STD
+EXT-0053,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Consultation — Contrôle et validation,dz.dnd.erp.purchasing.ProcureToPayIT#pci2ConsultationNeedsThreeQuotesAboveThresholdAndADecision,PASS,STD
+EXT-0054,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Consultation — Historique et traçabilité,dz.dnd.erp.purchasing.ProcureToPayIT#pci2ConsultationNeedsThreeQuotesAboveThresholdAndADecision,PASS,STD
+EXT-0055,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Comparaison — Création et paramétrage,dz.dnd.erp.purchasing.ProcureToPayIT#pci2ConsultationNeedsThreeQuotesAboveThresholdAndADecision,PASS,STD
+EXT-0056,REQUIREMENT,SHOULD,Achats,"purchasing, importtransit, supplierportal",Comparaison — Contrôle et validation,dz.dnd.erp.purchasing.ProcureToPayIT#pci2ConsultationNeedsThreeQuotesAboveThresholdAndADecision,PASS,STD
+EXT-0057,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Comparaison — Historique et traçabilité,dz.dnd.erp.purchasing.ProcureToPayIT#pci2ConsultationNeedsThreeQuotesAboveThresholdAndADecision,PASS,STD
+EXT-0058,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Commande — Création et paramétrage,dz.dnd.erp.purchasing.ProcureToPayIT#pci3NoOrderWithoutApprovedRequisition ; dz.dnd.erp.purchasing.ProcureToPayIT#requisitionApprovedOrderedReceivedInTwoDeliveriesInvoicedAndPosted,PASS,STD
+EXT-0059,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Commande — Contrôle et validation,dz.dnd.erp.purchasing.ProcureToPayIT#pci3NoOrderWithoutApprovedRequisition ; dz.dnd.erp.purchasing.ProcureToPayIT#requisitionApprovedOrderedReceivedInTwoDeliveriesInvoicedAndPosted,PASS,STD
+EXT-0060,REQUIREMENT,SHOULD,Achats,"purchasing, importtransit, supplierportal",Commande — Historique et traçabilité,dz.dnd.erp.purchasing.ProcureToPayIT#requisitionAndOrderHistoryIsInTheChainedAuditLog,PASS,STD
+EXT-0061,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Contrat — Création et paramétrage,dz.dnd.erp.purchasing.SupplierManagementIT#contractValidatedByAnotherUserDrivesTheOrderPriceAboveTheConsultationThreshold,PASS,STD
+EXT-0062,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Contrat — Contrôle et validation,dz.dnd.erp.purchasing.SupplierManagementIT#contractValidatedByAnotherUserDrivesTheOrderPriceAboveTheConsultationThreshold,PASS,STD
+EXT-0063,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Contrat — Historique et traçabilité,dz.dnd.erp.purchasing.SupplierManagementIT#contractValidatedByAnotherUserDrivesTheOrderPriceAboveTheConsultationThreshold,PASS,STD
+EXT-0064,REQUIREMENT,SHOULD,Achats,"purchasing, importtransit, supplierportal",Réception — Création et paramétrage,dz.dnd.erp.purchasing.ProcureToPayIT#requisitionApprovedOrderedReceivedInTwoDeliveriesInvoicedAndPosted,PASS,STD
+EXT-0065,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Réception — Contrôle et validation,dz.dnd.erp.purchasing.ProcureToPayIT#requisitionApprovedOrderedReceivedInTwoDeliveriesInvoicedAndPosted,PASS,STD
+EXT-0066,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Réception — Historique et traçabilité,dz.dnd.erp.purchasing.ProcureToPayIT#requisitionApprovedOrderedReceivedInTwoDeliveriesInvoicedAndPosted,PASS,STD
+EXT-0067,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Réception partielle — Création et paramétrage,dz.dnd.erp.purchasing.ProcureToPayIT#requisitionApprovedOrderedReceivedInTwoDeliveriesInvoicedAndPosted,PASS,STD
+EXT-0068,REQUIREMENT,SHOULD,Achats,"purchasing, importtransit, supplierportal",Réception partielle — Contrôle et validation,dz.dnd.erp.purchasing.ProcureToPayIT#requisitionApprovedOrderedReceivedInTwoDeliveriesInvoicedAndPosted,PASS,STD
+EXT-0069,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Réception partielle — Historique et traçabilité,dz.dnd.erp.purchasing.ProcureToPayIT#requisitionApprovedOrderedReceivedInTwoDeliveriesInvoicedAndPosted,PASS,STD
+EXT-0070,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Réception qualité — Création et paramétrage,dz.dnd.erp.purchasing.ProcureToPayIT#qualityControlledReceiptStaysInQuarantineUntilAQualityDecision,PASS,STD
+EXT-0071,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Réception qualité — Contrôle et validation,dz.dnd.erp.purchasing.ProcureToPayIT#qualityControlledReceiptStaysInQuarantineUntilAQualityDecision,PASS,STD
+EXT-0072,REQUIREMENT,SHOULD,Achats,"purchasing, importtransit, supplierportal",Réception qualité — Historique et traçabilité,dz.dnd.erp.purchasing.ProcureToPayIT#qualityControlledReceiptStaysInQuarantineUntilAQualityDecision,PASS,STD
+EXT-0073,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Facture — Création et paramétrage,dz.dnd.erp.purchasing.ProcureToPayIT#requisitionApprovedOrderedReceivedInTwoDeliveriesInvoicedAndPosted,PASS,STD
+EXT-0074,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Facture — Contrôle et validation,dz.dnd.erp.purchasing.ProcureToPayIT#requisitionApprovedOrderedReceivedInTwoDeliveriesInvoicedAndPosted,PASS,STD
+EXT-0075,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Facture — Historique et traçabilité,dz.dnd.erp.purchasing.ProcureToPayIT#requisitionApprovedOrderedReceivedInTwoDeliveriesInvoicedAndPosted,PASS,STD
+EXT-0076,REQUIREMENT,SHOULD,Achats,"purchasing, importtransit, supplierportal",Rapprochement — Création et paramétrage,dz.dnd.erp.purchasing.ProcureToPayIT#pci5PriceDeviationAboveThresholdBlocksTheBapUntilAcceptedOrCredited,PASS,STD
+EXT-0077,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Rapprochement — Contrôle et validation,dz.dnd.erp.purchasing.ProcureToPayIT#pci5ExceptionAcceptedByAnotherUserWithAReason ; dz.dnd.erp.purchasing.ProcureToPayIT#pci5PriceDeviationAboveThresholdBlocksTheBapUntilAcceptedOrCredited,PASS,STD
+EXT-0078,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Rapprochement — Historique et traçabilité,dz.dnd.erp.purchasing.ProcureToPayIT#pci5PriceDeviationAboveThresholdBlocksTheBapUntilAcceptedOrCredited,PASS,STD
+EXT-0079,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Avoir — Création et paramétrage,dz.dnd.erp.purchasing.ProcureToPayIT#pci5PriceDeviationAboveThresholdBlocksTheBapUntilAcceptedOrCredited,PASS,STD
+EXT-0080,REQUIREMENT,SHOULD,Achats,"purchasing, importtransit, supplierportal",Avoir — Contrôle et validation,dz.dnd.erp.purchasing.ProcureToPayIT#pci5PriceDeviationAboveThresholdBlocksTheBapUntilAcceptedOrCredited,PASS,STD
+EXT-0081,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Avoir — Historique et traçabilité,dz.dnd.erp.purchasing.ProcureToPayIT#pci5PriceDeviationAboveThresholdBlocksTheBapUntilAcceptedOrCredited,PASS,STD
+EXT-0082,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Évaluation fournisseur — Création et paramétrage,dz.dnd.erp.purchasing.SupplierManagementIT#supplierIsEvaluatedFromDeliveriesQualityAndInvoicesWithPriceHistoryAndAlerts,PASS,STD
+EXT-0083,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Évaluation fournisseur — Contrôle et validation,dz.dnd.erp.purchasing.SupplierManagementIT#supplierIsEvaluatedFromDeliveriesQualityAndInvoicesWithPriceHistoryAndAlerts,PASS,STD
+EXT-0084,REQUIREMENT,SHOULD,Achats,"purchasing, importtransit, supplierportal",Évaluation fournisseur — Historique et traçabilité,dz.dnd.erp.purchasing.SupplierManagementIT#supplierIsEvaluatedFromDeliveriesQualityAndInvoicesWithPriceHistoryAndAlerts,PASS,STD
+EXT-0085,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Prix historiques — Création et paramétrage,dz.dnd.erp.purchasing.SupplierManagementIT#supplierIsEvaluatedFromDeliveriesQualityAndInvoicesWithPriceHistoryAndAlerts,PASS,STD
+EXT-0086,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Prix historiques — Contrôle et validation,dz.dnd.erp.purchasing.SupplierManagementIT#supplierIsEvaluatedFromDeliveriesQualityAndInvoicesWithPriceHistoryAndAlerts,PASS,STD
+EXT-0087,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Prix historiques — Historique et traçabilité,dz.dnd.erp.purchasing.SupplierManagementIT#supplierIsEvaluatedFromDeliveriesQualityAndInvoicesWithPriceHistoryAndAlerts,PASS,STD
+EXT-0088,REQUIREMENT,SHOULD,Achats,"purchasing, importtransit, supplierportal",Alertes — Création et paramétrage,dz.dnd.erp.purchasing.SupplierManagementIT#supplierIsEvaluatedFromDeliveriesQualityAndInvoicesWithPriceHistoryAndAlerts,PASS,STD
+EXT-0089,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Alertes — Contrôle et validation,dz.dnd.erp.purchasing.SupplierManagementIT#supplierIsEvaluatedFromDeliveriesQualityAndInvoicesWithPriceHistoryAndAlerts,PASS,STD
+EXT-0090,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Alertes — Historique et traçabilité,dz.dnd.erp.purchasing.SupplierManagementIT#supplierIsEvaluatedFromDeliveriesQualityAndInvoicesWithPriceHistoryAndAlerts,PASS,STD
+EXT-0091,REQUIREMENT,MUST,Commercial,"sales, crm, pos, logistics, customerportal",Client — Création et paramétrage,dz.dnd.erp.masterdata.PartnerIT#legalIdentifiersAreMandatoryCheckedAndUnique,PASS,STD
+EXT-0092,REQUIREMENT,SHOULD,Commercial,"sales, crm, pos, logistics, customerportal",Client — Contrôle et validation,dz.dnd.erp.masterdata.PartnerIT#legalIdentifiersAreMandatoryCheckedAndUnique ; dz.dnd.erp.masterdata.PartnerIT#partnerValidationIsDoneByAnotherUser,PASS,STD
+EXT-0093,REQUIREMENT,MUST,Commercial,"sales, crm, pos, logistics, customerportal",Client — Historique et traçabilité,dz.dnd.erp.masterdata.PartnerIT#ribRequiresAValidKeyAndACallBackByAnotherUser,PARTIAL,
+EXT-0094,REQUIREMENT,MUST,Commercial,"sales, crm, pos, logistics, customerportal",Adresse — Création et paramétrage,dz.dnd.erp.masterdata.PartnerIT#legalIdentifiersAreMandatoryCheckedAndUnique,PASS,STD
 EXT-0095,REQUIREMENT,MUST,Commercial,"sales, crm, pos, logistics, customerportal",Adresse — Contrôle et validation,,NOT_COVERED,
 EXT-0096,REQUIREMENT,SHOULD,Commercial,"sales, crm, pos, logistics, customerportal",Adresse — Historique et traçabilité,,NOT_COVERED,
 EXT-0097,REQUIREMENT,MUST,Commercial,"sales, crm, pos, logistics, customerportal",Tarif — Création et paramétrage,,NOT_COVERED,
@@ -272,20 +272,20 @@ EXT-0132,REQUIREMENT,SHOULD,Commercial,"sales, crm, pos, logistics, customerport
 EXT-0133,REQUIREMENT,MUST,Commercial,"sales, crm, pos, logistics, customerportal",Analyse — Création et paramétrage,,NOT_COVERED,
 EXT-0134,REQUIREMENT,MUST,Commercial,"sales, crm, pos, logistics, customerportal",Analyse — Contrôle et validation,,NOT_COVERED,
 EXT-0135,REQUIREMENT,MUST,Commercial,"sales, crm, pos, logistics, customerportal",Analyse — Historique et traçabilité,,NOT_COVERED,
-EXT-0136,REQUIREMENT,SHOULD,Stock,"inventory, warehouse",Article — Création et paramétrage,,NOT_COVERED,
-EXT-0137,REQUIREMENT,MUST,Stock,"inventory, warehouse",Article — Contrôle et validation,,NOT_COVERED,
-EXT-0138,REQUIREMENT,MUST,Stock,"inventory, warehouse",Article — Historique et traçabilité,,NOT_COVERED,
-EXT-0139,REQUIREMENT,MUST,Stock,"inventory, warehouse",Unité — Création et paramétrage,,NOT_COVERED,
-EXT-0140,REQUIREMENT,SHOULD,Stock,"inventory, warehouse",Unité — Contrôle et validation,,NOT_COVERED,
-EXT-0141,REQUIREMENT,MUST,Stock,"inventory, warehouse",Unité — Historique et traçabilité,,NOT_COVERED,
+EXT-0136,REQUIREMENT,SHOULD,Stock,"inventory, warehouse",Article — Création et paramétrage,dz.dnd.erp.masterdata.ItemIT#duplicatesAreDetectedAndGtinCheckDigitsVerified ; dz.dnd.erp.masterdata.ItemIT#familiesFormAnUnlimitedTreeAndSearchIncludesDescendants ; dz.dnd.erp.masterdata.ItemIT#itemIsUnusableUntilValidatedByTheDataOwnerWhoMustNotBeTheCreator ; dz.dnd.erp.masterdata.MasterdataImportIT#itemMigrationFileWithRejectionsIsIdempotent ; [~EXT-0136] [~EXT-0137] [~EXT-0139] item created by a buyer is validated by its data owner,PASS,STD
+EXT-0137,REQUIREMENT,MUST,Stock,"inventory, warehouse",Article — Contrôle et validation,dz.dnd.erp.masterdata.ItemIT#duplicatesAreDetectedAndGtinCheckDigitsVerified ; dz.dnd.erp.masterdata.ItemIT#itemIsUnusableUntilValidatedByTheDataOwnerWhoMustNotBeTheCreator ; [~EXT-0136] [~EXT-0137] [~EXT-0139] item created by a buyer is validated by its data owner,PASS,STD
+EXT-0138,REQUIREMENT,MUST,Stock,"inventory, warehouse",Article — Historique et traçabilité,dz.dnd.erp.masterdata.ItemIT#itemIsUnusableUntilValidatedByTheDataOwnerWhoMustNotBeTheCreator,PASS,STD
+EXT-0139,REQUIREMENT,MUST,Stock,"inventory, warehouse",Unité — Création et paramétrage,dz.dnd.erp.masterdata.DualQuantityIT#catchWeightItemsRequireARealWeightWithinTolerance ; dz.dnd.erp.masterdata.DualQuantityIT#fixedWeightItemsDeriveTheWeightAndUnitsConvert ; [~EXT-0136] [~EXT-0137] [~EXT-0139] item created by a buyer is validated by its data owner,PASS,STD
+EXT-0140,REQUIREMENT,SHOULD,Stock,"inventory, warehouse",Unité — Contrôle et validation,dz.dnd.erp.masterdata.DualQuantityIT#catchWeightItemsRequireARealWeightWithinTolerance,PASS,STD
+EXT-0141,REQUIREMENT,MUST,Stock,"inventory, warehouse",Unité — Historique et traçabilité,dz.dnd.erp.masterdata.DualQuantityIT#fixedWeightItemsDeriveTheWeightAndUnitsConvert,PASS,STD
 EXT-0142,REQUIREMENT,MUST,Stock,"inventory, warehouse",Lot — Création et paramétrage,,NOT_COVERED,
 EXT-0143,REQUIREMENT,MUST,Stock,"inventory, warehouse",Lot — Contrôle et validation,,NOT_COVERED,
 EXT-0144,REQUIREMENT,SHOULD,Stock,"inventory, warehouse",Lot — Historique et traçabilité,,NOT_COVERED,
 EXT-0145,REQUIREMENT,MUST,Stock,"inventory, warehouse",DLC — Création et paramétrage,,NOT_COVERED,
 EXT-0146,REQUIREMENT,MUST,Stock,"inventory, warehouse",DLC — Contrôle et validation,,NOT_COVERED,
 EXT-0147,REQUIREMENT,MUST,Stock,"inventory, warehouse",DLC — Historique et traçabilité,,NOT_COVERED,
-EXT-0148,REQUIREMENT,SHOULD,Stock,"inventory, warehouse",Emplacement — Création et paramétrage,,NOT_COVERED,
-EXT-0149,REQUIREMENT,MUST,Stock,"inventory, warehouse",Emplacement — Contrôle et validation,,NOT_COVERED,
+EXT-0148,REQUIREMENT,SHOULD,Stock,"inventory, warehouse",Emplacement — Création et paramétrage,dz.dnd.erp.masterdata.LogisticsIT#coldStoresQuarantineAndAddressedLocations,PASS,STD
+EXT-0149,REQUIREMENT,MUST,Stock,"inventory, warehouse",Emplacement — Contrôle et validation,dz.dnd.erp.masterdata.LogisticsIT#coldStoresQuarantineAndAddressedLocations,PASS,STD
 EXT-0150,REQUIREMENT,MUST,Stock,"inventory, warehouse",Emplacement — Historique et traçabilité,,NOT_COVERED,
 EXT-0151,REQUIREMENT,MUST,Stock,"inventory, warehouse",Statut — Création et paramétrage,,NOT_COVERED,
 EXT-0152,REQUIREMENT,SHOULD,Stock,"inventory, warehouse",Statut — Contrôle et validation,,NOT_COVERED,
@@ -536,21 +536,21 @@ EXT-0396,REQUIREMENT,MUST,BI,bi,Data model — Historique et traçabilité,,NOT_
 EXT-0397,REQUIREMENT,MUST,BI,bi,Performance — Création et paramétrage,,NOT_COVERED,
 EXT-0398,REQUIREMENT,MUST,BI,bi,Performance — Contrôle et validation,,NOT_COVERED,
 EXT-0399,REQUIREMENT,SHOULD,BI,bi,Performance — Historique et traçabilité,,NOT_COVERED,
-EXT-0400,REQUIREMENT,MUST,DSI,"platform, integration",Utilisateur — Création et paramétrage,,NOT_COVERED,
-EXT-0401,REQUIREMENT,MUST,DSI,"platform, integration",Utilisateur — Contrôle et validation,,NOT_COVERED,
-EXT-0402,REQUIREMENT,MUST,DSI,"platform, integration",Utilisateur — Historique et traçabilité,,NOT_COVERED,
-EXT-0403,REQUIREMENT,SHOULD,DSI,"platform, integration",Rôle — Création et paramétrage,,NOT_COVERED,
-EXT-0404,REQUIREMENT,MUST,DSI,"platform, integration",Rôle — Contrôle et validation,,NOT_COVERED,
-EXT-0405,REQUIREMENT,MUST,DSI,"platform, integration",Rôle — Historique et traçabilité,,NOT_COVERED,
+EXT-0400,REQUIREMENT,MUST,DSI,"platform, integration",Utilisateur — Création et paramétrage,dz.dnd.erp.platform.internal.iam.IamIT#expiredUsersAndAssignmentsGrantNothing,PASS,STD
+EXT-0401,REQUIREMENT,MUST,DSI,"platform, integration",Utilisateur — Contrôle et validation,dz.dnd.erp.platform.internal.iam.IamIT#expiredUsersAndAssignmentsGrantNothing,PASS,STD
+EXT-0402,REQUIREMENT,MUST,DSI,"platform, integration",Utilisateur — Historique et traçabilité,dz.dnd.erp.platform.internal.iam.IamIT#accessReviewCampaignRevokesAndProducesMinutes,PASS,STD
+EXT-0403,REQUIREMENT,SHOULD,DSI,"platform, integration",Rôle — Création et paramétrage,dz.dnd.erp.platform.internal.iam.IamIT#rbacGrantsOnlyTheRolePermissions,PASS,STD
+EXT-0404,REQUIREMENT,MUST,DSI,"platform, integration",Rôle — Contrôle et validation,dz.dnd.erp.platform.internal.iam.IamIT#assignmentsAreLimitedToTheirPerimeter ; dz.dnd.erp.platform.internal.iam.IamIT#blockingConflictNeedsOverrideApprovedByAnotherSecurityAdmin ; dz.dnd.erp.platform.internal.iam.IamIT#everyDeliveredRoleIsFreeOfBlockingConflictsOnItsOwn ; dz.dnd.erp.platform.internal.iam.IamIT#executionSodRefusesSameActor ; dz.dnd.erp.platform.internal.iam.IamIT#rbacGrantsOnlyTheRolePermissions ; dz.dnd.erp.platform.internal.iam.IamIT#sodBlocksIncompatibleRoleAtAssignment ; dz.dnd.erp.platform.internal.iam.IamIT#ssoRolesInConflictAreNotImportedAtFirstLogin ; dz.dnd.erp.platform.internal.workflow.WorkflowIT#requesterCannotApproveTheirOwnRequestEvenWithTheRole ; [~D09] [~EXT-0404] a blocking SoD conflict is shown and assignment is disabled,PASS,STD
+EXT-0405,REQUIREMENT,MUST,DSI,"platform, integration",Rôle — Historique et traçabilité,dz.dnd.erp.platform.internal.iam.IamIT#accessReviewCampaignRevokesAndProducesMinutes ; dz.dnd.erp.platform.internal.iam.IamIT#blockingConflictNeedsOverrideApprovedByAnotherSecurityAdmin,PASS,STD
 EXT-0406,REQUIREMENT,MUST,DSI,"platform, integration",SSO — Création et paramétrage,,NOT_COVERED,
 EXT-0407,REQUIREMENT,SHOULD,DSI,"platform, integration",SSO — Contrôle et validation,,NOT_COVERED,
 EXT-0408,REQUIREMENT,MUST,DSI,"platform, integration",SSO — Historique et traçabilité,,NOT_COVERED,
 EXT-0409,REQUIREMENT,MUST,DSI,"platform, integration",MFA — Création et paramétrage,,NOT_COVERED,
 EXT-0410,REQUIREMENT,MUST,DSI,"platform, integration",MFA — Contrôle et validation,,NOT_COVERED,
 EXT-0411,REQUIREMENT,SHOULD,DSI,"platform, integration",MFA — Historique et traçabilité,,NOT_COVERED,
-EXT-0412,REQUIREMENT,MUST,DSI,"platform, integration",Audit — Création et paramétrage,,NOT_COVERED,
-EXT-0413,REQUIREMENT,MUST,DSI,"platform, integration",Audit — Contrôle et validation,,NOT_COVERED,
-EXT-0414,REQUIREMENT,MUST,DSI,"platform, integration",Audit — Historique et traçabilité,,NOT_COVERED,
+EXT-0412,REQUIREMENT,MUST,DSI,"platform, integration",Audit — Création et paramétrage,dz.dnd.erp.platform.internal.audit.AuditChainIT#everyEntryIsChainedAndTheChainVerifies,PASS,STD
+EXT-0413,REQUIREMENT,MUST,DSI,"platform, integration",Audit — Contrôle et validation,dz.dnd.erp.platform.internal.audit.AuditChainIT#auditLogIsAppendOnly ; dz.dnd.erp.platform.internal.audit.AuditChainIT#tamperingByADatabaseAdministratorIsDetected,PASS,STD
+EXT-0414,REQUIREMENT,MUST,DSI,"platform, integration",Audit — Historique et traçabilité,dz.dnd.erp.platform.internal.audit.AuditChainIT#everyEntryIsChainedAndTheChainVerifies ; [~SCE-040] [~EXT-0414] the audit log is searchable and its hash chain verifies,PASS,STD
 EXT-0415,REQUIREMENT,SHOULD,DSI,"platform, integration",API — Création et paramétrage,dz.dnd.erp.ErpApplicationIT#exportsOpenApiDocument,PARTIAL,
 EXT-0416,REQUIREMENT,MUST,DSI,"platform, integration",API — Contrôle et validation,dz.dnd.erp.KeycloakSsoIT#demoUserLogsInThroughKeycloakAndApiMapsAnnexGRole ; dz.dnd.erp.KeycloakSsoIT#tamperedTokenIsRejected ; dz.dnd.erp.platform.internal.security.KeycloakRoleConverterTest#mapsRealmAndClientRolesToAuthorities ; dz.dnd.erp.platform.internal.web.PlatformWebIT#apiRejectsAnonymousCalls ; dz.dnd.erp.platform.internal.web.PlatformWebIT#meReturnsTokenIdentityAndRoles ; [~EXT-0416] anonymous visitor is redirected to Keycloak and signs in,PARTIAL,
 EXT-0417,REQUIREMENT,MUST,DSI,"platform, integration",API — Historique et traçabilité,,NOT_COVERED,
@@ -564,31 +564,31 @@ EXT-0424,REQUIREMENT,MUST,DSI,"platform, integration",PRA — Création et param
 EXT-0425,REQUIREMENT,MUST,DSI,"platform, integration",PRA — Contrôle et validation,,NOT_COVERED,
 EXT-0426,REQUIREMENT,MUST,DSI,"platform, integration",PRA — Historique et traçabilité,,NOT_COVERED,
 EXT-0427,REQUIREMENT,SHOULD,DSI,"platform, integration",Environnements — Création et paramétrage,,NOT_COVERED,
-EXT-0428,REQUIREMENT,MUST,DSI,"platform, integration",Environnements — Contrôle et validation,,NOT_COVERED,
+EXT-0428,REQUIREMENT,MUST,DSI,"platform, integration",Environnements — Contrôle et validation,dz.dnd.erp.platform.internal.transport.TransportIT#signedPackageShowsADiffAndRefusesTampering,PARTIAL,
 EXT-0429,REQUIREMENT,MUST,DSI,"platform, integration",Environnements — Historique et traçabilité,,NOT_COVERED,
-EXT-0430,REQUIREMENT,MUST,DSI,"platform, integration",Transport — Création et paramétrage,,NOT_COVERED,
-EXT-0431,REQUIREMENT,SHOULD,DSI,"platform, integration",Transport — Contrôle et validation,,NOT_COVERED,
-EXT-0432,REQUIREMENT,MUST,DSI,"platform, integration",Transport — Historique et traçabilité,,NOT_COVERED,
+EXT-0430,REQUIREMENT,MUST,DSI,"platform, integration",Transport — Création et paramétrage,dz.dnd.erp.platform.internal.transport.TransportIT#signedPackageShowsADiffAndRefusesTampering,PASS,STD
+EXT-0431,REQUIREMENT,SHOULD,DSI,"platform, integration",Transport — Contrôle et validation,dz.dnd.erp.platform.internal.transport.TransportIT#signedPackageShowsADiffAndRefusesTampering,PASS,STD
+EXT-0432,REQUIREMENT,MUST,DSI,"platform, integration",Transport — Historique et traçabilité,dz.dnd.erp.platform.internal.transport.TransportIT#signedPackageShowsADiffAndRefusesTampering,PASS,STD
 EXT-0433,REQUIREMENT,MUST,DSI,"platform, integration",Versioning — Création et paramétrage,,NOT_COVERED,
 EXT-0434,REQUIREMENT,MUST,DSI,"platform, integration",Versioning — Contrôle et validation,,NOT_COVERED,
 EXT-0435,REQUIREMENT,SHOULD,DSI,"platform, integration",Versioning — Historique et traçabilité,,NOT_COVERED,
-EXT-0436,REQUIREMENT,MUST,DSI,"platform, integration",Support — Création et paramétrage,,NOT_COVERED,
-EXT-0437,REQUIREMENT,MUST,DSI,"platform, integration",Support — Contrôle et validation,,NOT_COVERED,
-EXT-0438,REQUIREMENT,MUST,DSI,"platform, integration",Support — Historique et traçabilité,,NOT_COVERED,
-EXT-0439,REQUIREMENT,SHOULD,DSI,"platform, integration",Réversibilité — Création et paramétrage,,NOT_COVERED,
+EXT-0436,REQUIREMENT,MUST,DSI,"platform, integration",Support — Création et paramétrage,dz.dnd.erp.platform.internal.helpdesk.HelpdeskIT#ticketsFollowSlaEscalationAndStatistics,PASS,STD
+EXT-0437,REQUIREMENT,MUST,DSI,"platform, integration",Support — Contrôle et validation,dz.dnd.erp.platform.internal.helpdesk.HelpdeskIT#ticketsFollowSlaEscalationAndStatistics,PASS,STD
+EXT-0438,REQUIREMENT,MUST,DSI,"platform, integration",Support — Historique et traçabilité,dz.dnd.erp.platform.internal.helpdesk.HelpdeskIT#ticketsFollowSlaEscalationAndStatistics,PASS,STD
+EXT-0439,REQUIREMENT,SHOULD,DSI,"platform, integration",Réversibilité — Création et paramétrage,dz.dnd.erp.masterdata.MasterdataImportIT#itemMigrationFileWithRejectionsIsIdempotent ; dz.dnd.erp.platform.internal.exchange.ImportIT#simulationValidatesWithoutPersistingAndCommitIsIdempotent,PARTIAL,
 EXT-0440,REQUIREMENT,MUST,DSI,"platform, integration",Réversibilité — Contrôle et validation,,NOT_COVERED,
 EXT-0441,REQUIREMENT,MUST,DSI,"platform, integration",Réversibilité — Historique et traçabilité,,NOT_COVERED,
 EXT-0442,REQUIREMENT,MUST,DSI,"platform, integration",Documentation — Création et paramétrage,dz.dnd.erp.ErpApplicationIT#exportsOpenApiDocument ; dz.dnd.erp.ModularityTest#modulesRespectTheirBoundaries ; dz.dnd.erp.ModularityTest#writesModuleDocumentation,PARTIAL,
 EXT-0443,REQUIREMENT,SHOULD,DSI,"platform, integration",Documentation — Contrôle et validation,,NOT_COVERED,
 EXT-0444,REQUIREMENT,MUST,DSI,"platform, integration",Documentation — Historique et traçabilité,,NOT_COVERED,
-SCE-001,SCENARIO,MUST,Achats,"purchasing, importtransit, supplierportal","Créer une DA, appliquer le seuil d'approbation, transformer en commande.",,NOT_COVERED,
-SCE-002,SCENARIO,MUST,Achats,"purchasing, importtransit, supplierportal","Sélectionner fournisseurs, comparer offres, enregistrer décision.",,NOT_COVERED,
-SCE-003,SCENARIO,MUST,Achats,"purchasing, importtransit, supplierportal","Réceptionner une partie, conserver le reliquat et suivre l'engagement.",,NOT_COVERED,
-SCE-004,SCENARIO,MUST,Achats,"purchasing, importtransit, supplierportal","Comparer commande, réception et facture; traiter un écart.",,NOT_COVERED,
+SCE-001,SCENARIO,MUST,Achats,"purchasing, importtransit, supplierportal","Créer une DA, appliquer le seuil d'approbation, transformer en commande.","dz.dnd.erp.platform.internal.workflow.WorkflowIT#smallAmountOnlyNeedsTheManager ; dz.dnd.erp.platform.internal.workflow.WorkflowIT#thresholdsAddTheDfcThenTheDg ; dz.dnd.erp.purchasing.ProcureToPayIT#pci0RequisitionNeedsCostCentreJustificationAndSpecifications ; dz.dnd.erp.purchasing.ProcureToPayIT#requisitionApprovedOrderedReceivedInTwoDeliveriesInvoicedAndPosted ; [D01] [SCE-001] [SCE-003] [SCE-004] requisition, approval, order, partial receipts, invoice exception and BAP",PASS,STD
+SCE-002,SCENARIO,MUST,Achats,"purchasing, importtransit, supplierportal","Sélectionner fournisseurs, comparer offres, enregistrer décision.","dz.dnd.erp.purchasing.ProcureToPayIT#pci2ConsultationNeedsThreeQuotesAboveThresholdAndADecision ; [SCE-002] consultation with three quotes, comparison and motivated award",PASS,STD
+SCE-003,SCENARIO,MUST,Achats,"purchasing, importtransit, supplierportal","Réceptionner une partie, conserver le reliquat et suivre l'engagement.","dz.dnd.erp.purchasing.ProcureToPayIT#requisitionApprovedOrderedReceivedInTwoDeliveriesInvoicedAndPosted ; [D01] [SCE-001] [SCE-003] [SCE-004] requisition, approval, order, partial receipts, invoice exception and BAP",PASS,STD
+SCE-004,SCENARIO,MUST,Achats,"purchasing, importtransit, supplierportal","Comparer commande, réception et facture; traiter un écart.","dz.dnd.erp.purchasing.ProcureToPayIT#pci5ExceptionAcceptedByAnotherUserWithAReason ; dz.dnd.erp.purchasing.ProcureToPayIT#pci5PriceDeviationAboveThresholdBlocksTheBapUntilAcceptedOrCredited ; [D01] [SCE-001] [SCE-003] [SCE-004] requisition, approval, order, partial receipts, invoice exception and BAP",PASS,STD
 SCE-005,SCENARIO,MUST,Finance,"finance, budget, assets, tax, consolidation","Contrôler les données, comptabiliser et générer l'échéancier.",,NOT_COVERED,
 SCE-006,SCENARIO,MUST,Finance,"finance, budget, assets, tax, consolidation","Enregistrer un règlement, lettrer et analyser le solde.",,NOT_COVERED,
 SCE-007,SCENARIO,MUST,Finance,"finance, budget, assets, tax, consolidation","Contrôler les écritures, anomalies et états avant clôture.",,NOT_COVERED,
-SCE-008,SCENARIO,MUST,Trésorerie,treasury,"Importer relevé, rapprocher automatiquement puis traiter exceptions.",,NOT_COVERED,
+SCE-008,SCENARIO,MUST,Trésorerie,treasury,"Importer relevé, rapprocher automatiquement puis traiter exceptions.","dz.dnd.erp.treasury.TreasuryIT#supplierPaymentIsDoubleSignedExecutedLetteredAndReconciled ; [D07] [SCE-008] [~TRS-018] invoice, double-signed payment, statement import, reconciliation and reporting",PASS,STD
 SCE-009,SCENARIO,MUST,Commercial,"sales, crm, pos, logistics, customerportal",Appliquer une grille tarifaire et un workflow de remise.,,NOT_COVERED,
 SCE-010,SCENARIO,MUST,Commercial,"sales, crm, pos, logistics, customerportal","Gérer disponibilité, allocation et reliquat.",,NOT_COVERED,
 SCE-011,SCENARIO,MUST,Commercial,"sales, crm, pos, logistics, customerportal",Créer un avoir avec justification et impact comptable.,,NOT_COVERED,
@@ -620,6 +620,6 @@ SCE-036,SCENARIO,MUST,BI,bi,"Présenter KPI, filtres, drill-down et export.",,NO
 SCE-037,SCENARIO,MUST,BI,bi,"Analyser valeur, rotation, péremption et écarts.",,NOT_COVERED,
 SCE-038,SCENARIO,MUST,BI,bi,"Analyser rendement, volumes, rebuts et arrêts.",,NOT_COVERED,
 SCE-039,SCENARIO,MUST,BI,bi,"Analyser préventif, MTBF, MTTR et coûts.",,NOT_COVERED,
-SCE-040,SCENARIO,MUST,DSI,"platform, integration","Créer compte, rôle, durée et tracer validation.",,NOT_COVERED,
-SCE-041,SCENARIO,MUST,DSI,"platform, integration","Extraire droits, identifier conflits et valider corrections.",,NOT_COVERED,
+SCE-040,SCENARIO,MUST,DSI,"platform, integration","Créer compte, rôle, durée et tracer validation.",[~SCE-040] [~EXT-0414] the audit log is searchable and its hash chain verifies,PARTIAL,
+SCE-041,SCENARIO,MUST,DSI,"platform, integration","Extraire droits, identifier conflits et valider corrections.",dz.dnd.erp.platform.internal.iam.IamIT#accessReviewCampaignRevokesAndProducesMinutes,PASS,STD
 SCE-042,SCENARIO,MUST,DSI,"platform, integration","Détecter erreur, journaliser, alerter et rejouer si possible.",,NOT_COVERED,

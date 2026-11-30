@@ -1,11 +1,6 @@
 import { Routes } from '@angular/router';
 
-/** helpdesk feature area (delivered in phase 1). */
+/** ERP support tickets (P1-P4, SLA). */
 export const routes: Routes = [
-  {
-    path: '',
-    loadComponent: () =>
-      import('../module-placeholder/module-placeholder').then((m) => m.ModulePlaceholder),
-    data: { domain: 'helpdesk', phase: 1 },
-  },
+  { path: '', loadComponent: () => import('./helpdesk').then((m) => m.Helpdesk) },
 ];

@@ -9,6 +9,7 @@ export const routes: Routes = [
     canActivate: [authGuard],
     children: [
       { path: '', pathMatch: 'full', loadComponent: () => import('./features/home/home').then((m) => m.Home) },
+      { path: 'inbox', loadComponent: () => import('./features/inbox/inbox').then((m) => m.Inbox) },
       { path: 'masterdata', loadChildren: () => import('./features/masterdata/masterdata.routes').then((m) => m.routes) },
       { path: 'admin', loadChildren: () => import('./features/admin/admin.routes').then((m) => m.routes) },
       { path: 'dms', loadChildren: () => import('./features/dms/dms.routes').then((m) => m.routes) },
