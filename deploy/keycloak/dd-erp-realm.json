@@ -268,6 +268,24 @@
         }
       },
       {
+        "name": "TREASURER",
+        "description": "Trésorier",
+        "attributes": {
+          "label_fr": [
+            "Trésorier"
+          ],
+          "label_ar": [
+            "أمين الخزينة"
+          ],
+          "label_en": [
+            "Treasurer"
+          ],
+          "annex": [
+            "G"
+          ]
+        }
+      },
+      {
         "name": "ACCOUNTANT",
         "description": "Comptable",
         "attributes": {
@@ -852,6 +870,33 @@
       ],
       "realmRoles": [
         "MANAGEMENT_CONTROLLER",
+        "default-roles-dd-erp"
+      ]
+    },
+    {
+      "username": "tresorier",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Karima",
+      "lastName": "Tresor",
+      "email": "tresorier@demo.dd-erp.local",
+      "attributes": {
+        "locale": [
+          "fr"
+        ],
+        "demo": [
+          "true"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "DemoErp2026!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "TREASURER",
         "default-roles-dd-erp"
       ]
     },

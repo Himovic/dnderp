@@ -20,6 +20,12 @@
   <modules>
     <module>platform</module>
     <module>masterdata</module>
+    <module>finance</module>
+    <module>treasury</module>
+    <module>tax</module>
+    <module>assets</module>
+    <module>budget</module>
+    <module>consolidation</module>
     <module>app</module>
   </modules>
 
@@ -32,7 +38,7 @@
     <archunit.version>1.4.1</archunit.version>
     <testcontainers-keycloak.version>3.9.1</testcontainers-keycloak.version>
     <shedlock.version>6.10.0</shedlock.version>
-    <minio.version>8.5.17</minio.version>
+    <minio.version>8.6.0</minio.version>
     <poi.version>5.4.1</poi.version>
     <commons-csv.version>1.14.1</commons-csv.version>
     <checkstyle.version>10.26.1</checkstyle.version>
@@ -42,6 +48,10 @@
     <tomcat.version>10.1.59</tomcat.version>
     <jackson-bom.version>2.21.7</jackson-bom.version>
     <postgresql.version>42.7.12</postgresql.version>
+    <!-- Transitive security overrides (MinIO client dependencies) -->
+    <bouncycastle.version>1.87</bouncycastle.version>
+    <guava.version>33.8.0-jre</guava.version>
+    <snappy.version>1.1.10.12</snappy.version>
     <!-- Skip static analysis locally with -Dquick -->
     <checkstyle.skip>false</checkstyle.skip>
     <spotbugs.skip>false</spotbugs.skip>
@@ -73,6 +83,36 @@
         <version>${project.version}</version>
       </dependency>
       <dependency>
+        <groupId>dz.dnd.erp</groupId>
+        <artifactId>finance</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>dz.dnd.erp</groupId>
+        <artifactId>treasury</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>dz.dnd.erp</groupId>
+        <artifactId>tax</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>dz.dnd.erp</groupId>
+        <artifactId>assets</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>dz.dnd.erp</groupId>
+        <artifactId>budget</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>dz.dnd.erp</groupId>
+        <artifactId>consolidation</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
         <groupId>org.springdoc</groupId>
         <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
         <version>${springdoc.version}</version>
@@ -96,6 +136,21 @@
         <groupId>io.minio</groupId>
         <artifactId>minio</artifactId>
         <version>${minio.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.bouncycastle</groupId>
+        <artifactId>bcprov-jdk18on</artifactId>
+        <version>${bouncycastle.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.google.guava</groupId>
+        <artifactId>guava</artifactId>
+        <version>${guava.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.xerial.snappy</groupId>
+        <artifactId>snappy-java</artifactId>
+        <version>${snappy.version}</version>
       </dependency>
       <dependency>
         <groupId>org.apache.poi</groupId>

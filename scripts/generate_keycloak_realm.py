@@ -25,6 +25,7 @@ ROLES = [
     ("KEY_USER_MAINTENANCE", "Key User Maintenance", "مستخدم رئيسي - الصيانة", "Maintenance key user", "ku-maintenance", "Sofiane", "Maintenance"),
     ("KEY_USER_HR", "Key User RH", "مستخدم رئيسي - الموارد البشرية", "HR key user", "ku-rh", "Amel", "Rh"),
     ("MANAGEMENT_CONTROLLER", "Contrôleur de gestion", "مراقب التسيير", "Management controller", "cdg", "Walid", "Controle"),
+    ("TREASURER", "Trésorier", "أمين الخزينة", "Treasurer", "tresorier", "Karima", "Tresor"),
     ("ACCOUNTANT", "Comptable", "محاسب", "Accountant", "comptable", "Amina", "Comptable"),
     ("BUYER", "Acheteur", "مشتري", "Buyer", "acheteur", "Mourad", "Acheteur"),
     ("SALES_REP", "Commercial", "مندوب مبيعات", "Sales representative", "commercial", "Ilyes", "Vente"),
