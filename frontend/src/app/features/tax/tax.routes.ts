@@ -1,11 +1,6 @@
 import { Routes } from '@angular/router';
 
-/** tax feature area (delivered in phase 2). */
+/** Taxes: dated rate tables (no code change) and G50 preparatory statement. */
 export const routes: Routes = [
-  {
-    path: '',
-    loadComponent: () =>
-      import('../module-placeholder/module-placeholder').then((m) => m.ModulePlaceholder),
-    data: { domain: 'tax', phase: 2 },
-  },
+  { path: '', loadComponent: () => import('./tax-page').then((m) => m.TaxPage) },
 ];

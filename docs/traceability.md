@@ -8,34 +8,34 @@ Statuts : **PASS** (exigence couverte par au moins un test complet, tous les tes
 
 | Périmètre | PASS | PARTIAL | FAIL | NOT_RUN | NOT_COVERED | Total |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Exigences (toutes) | 33 | 25 | 0 | 0 | 515 | 573 |
-| dont MUST | 25 | 16 | 0 | 0 | 360 | 401 |
-| Scénarios SCE | 1 | 2 | 0 | 0 | 39 | 42 |
-| Démonstrations D01-D09 | 0 | 1 | 0 | 0 | 8 | 9 |
+| Exigences (toutes) | 77 | 23 | 0 | 0 | 473 | 573 |
+| dont MUST | 56 | 17 | 0 | 0 | 328 | 401 |
+| Scénarios SCE | 2 | 2 | 0 | 0 | 38 | 42 |
+| Démonstrations D01-D09 | 1 | 1 | 0 | 0 | 7 | 9 |
 
 ## Détail
 
 | ID | Priorité | Domaine | Module(s) | Exigence | Tests | Statut |
 | --- | --- | --- | --- | --- | --- | --- |
-| FIN-001 | MUST | Finance | finance, budget, assets, tax, consolidation | Le système doit gérer la comptabilité générale avec journaux, périodes et contrôles de cohérence. | — | NOT_COVERED |
-| FIN-002 | MUST | Finance | finance, budget, assets, tax, consolidation | Le système doit gérer plusieurs axes analytiques et permettre l’affectation automatique ou manuelle. | — | NOT_COVERED |
-| FIN-003 | MUST | Finance | finance, budget, assets, tax, consolidation | Le système doit gérer les comptes clients et fournisseurs avec échéanciers. | — | NOT_COVERED |
-| FIN-004 | MUST | Finance | finance, budget, assets, tax, consolidation | Le système doit permettre les lettrages et le suivi des soldes. | — | NOT_COVERED |
-| FIN-005 | MUST | Finance | finance, budget, assets, tax, consolidation | Le système doit gérer les clôtures périodiques avec contrôles et droits adaptés. | — | NOT_COVERED |
-| FIN-006 | SHOULD | Finance | finance, budget, assets, tax, consolidation | Le système doit produire les états et balances nécessaires au pilotage. | — | NOT_COVERED |
-| FIN-007 | MUST | Finance | finance, budget, assets, tax, consolidation | Le système doit conserver l’historique des écritures et modifications. | `AuditChainIT#everyEntryIsChainedAndTheChainVerifies` (partiel) | PARTIAL |
-| FIN-008 | SHOULD | Finance | finance, budget, assets, tax, consolidation | Le système doit gérer les pièces justificatives associées aux opérations. | `DocumentIT#attachVersionSearchAndIntegrity` (partiel)<br>`DocumentIT#documentsAreVersionedSearchableAndRetained` (partiel) | PARTIAL |
-| FIN-009 | COULD | Finance | finance, budget, assets, tax, consolidation | Le système doit permettre des workflows de validation financière. | `WorkflowIT#smallAmountOnlyNeedsTheManager` (partiel)<br>`WorkflowIT#thresholdsAddTheDfcThenTheDg` (partiel) | PARTIAL |
-| FIN-010 | MUST | Finance | finance, budget, assets, tax, consolidation | Le système doit gérer les imputations et contrôles budgétaires. | — | NOT_COVERED |
-| FIN-011 | SHOULD | Finance | finance, budget, assets, tax, consolidation | Le système doit gérer les immobilisations et amortissements. | — | NOT_COVERED |
+| FIN-001 | MUST | Finance | finance, budget, assets, tax, consolidation | Le système doit gérer la comptabilité générale avec journaux, périodes et contrôles de cohérence. | `LedgerIT#manualEntryIsBalancedNumberedAndValidatedByAnotherAccountant` | PASS |
+| FIN-002 | MUST | Finance | finance, budget, assets, tax, consolidation | Le système doit gérer plusieurs axes analytiques et permettre l’affectation automatique ou manuelle. | `LedgerIT#analyticIsMandatoryOnClassSixAndDistributedByKeys` | PASS |
+| FIN-003 | MUST | Finance | finance, budget, assets, tax, consolidation | Le système doit gérer les comptes clients et fournisseurs avec échéanciers. | `LedgerIT#postingSchemeLetteringAgedBalanceAndReversal` | PASS |
+| FIN-004 | MUST | Finance | finance, budget, assets, tax, consolidation | Le système doit permettre les lettrages et le suivi des soldes. | `LedgerIT#postingSchemeLetteringAgedBalanceAndReversal` | PASS |
+| FIN-005 | MUST | Finance | finance, budget, assets, tax, consolidation | Le système doit gérer les clôtures périodiques avec contrôles et droits adaptés. | `LedgerIT#statementsBalanceAndMonthlyClosingBlocksOnDraftsThenLocksThePeriod` (partiel) | PARTIAL |
+| FIN-006 | SHOULD | Finance | finance, budget, assets, tax, consolidation | Le système doit produire les états et balances nécessaires au pilotage. | `ConsolidationIT#intercompanyIsEliminatedAndBalancesAreConvertedToEuro` (partiel)<br>`ConsolidationIT#reciprocalMismatchIsReported` (partiel)<br>`LedgerIT#statementsBalanceAndMonthlyClosingBlocksOnDraftsThenLocksThePeriod` | PASS |
+| FIN-007 | MUST | Finance | finance, budget, assets, tax, consolidation | Le système doit conserver l’historique des écritures et modifications. | `LedgerIT#postingSchemeLetteringAgedBalanceAndReversal` (partiel)<br>`AuditChainIT#everyEntryIsChainedAndTheChainVerifies` (partiel) | PARTIAL |
+| FIN-008 | SHOULD | Finance | finance, budget, assets, tax, consolidation | Le système doit gérer les pièces justificatives associées aux opérations. | `LedgerIT#journalRequiringSupportingDocumentsAboveAThreshold`<br>`DocumentIT#attachVersionSearchAndIntegrity` (partiel)<br>`DocumentIT#documentsAreVersionedSearchableAndRetained` (partiel) | PASS |
+| FIN-009 | COULD | Finance | finance, budget, assets, tax, consolidation | Le système doit permettre des workflows de validation financière. | `LedgerIT#manualEntryIsBalancedNumberedAndValidatedByAnotherAccountant` (partiel)<br>`WorkflowIT#smallAmountOnlyNeedsTheManager` (partiel)<br>`WorkflowIT#thresholdsAddTheDfcThenTheDg` (partiel) | PARTIAL |
+| FIN-010 | MUST | Finance | finance, budget, assets, tax, consolidation | Le système doit gérer les imputations et contrôles budgétaires. | `BudgetIT#commitmentsAreControlledAgainstTheReferenceBudget` | PASS |
+| FIN-011 | SHOULD | Finance | finance, budget, assets, tax, consolidation | Le système doit gérer les immobilisations et amortissements. | `AssetIT#assetIsCommissionedDepreciatedTransferredAndDisposed`<br>`DepreciationScheduleTest#decliningUsesTheCoefficientThenSwitchesToLinear` (partiel)<br>`DepreciationScheduleTest#linearIsProrataTemporisAndFullyDepreciates` (partiel) | PASS |
 | FIN-012 | SHOULD | Finance | finance, budget, assets, tax, consolidation | Le système doit permettre l’analyse des écarts et des coûts. | — | NOT_COVERED |
-| TRS-013 | MUST | Trésorerie | treasury | Gestion des comptes bancaires et mandats. | `PartnerIT#ribRequiresAValidKeyAndACallBackByAnotherUser` (partiel) | PARTIAL |
-| TRS-014 | MUST | Trésorerie | treasury | Import des relevés bancaires. | — | NOT_COVERED |
-| TRS-015 | MUST | Trésorerie | treasury | Rapprochement bancaire. | — | NOT_COVERED |
-| TRS-016 | SHOULD | Trésorerie | treasury | Prévisions de trésorerie. | — | NOT_COVERED |
-| TRS-017 | MUST | Trésorerie | treasury | Suivi des règlements et échéances. | — | NOT_COVERED |
-| TRS-018 | SHOULD | Trésorerie | treasury | Workflows de paiement. | — | NOT_COVERED |
-| TRS-019 | MUST | Trésorerie | treasury | Traçabilité des validations bancaires. | — | NOT_COVERED |
+| TRS-013 | MUST | Trésorerie | treasury | Gestion des comptes bancaires et mandats. | `PartnerIT#ribRequiresAValidKeyAndACallBackByAnotherUser` (partiel)<br>`TreasuryIT#supplierPaymentIsDoubleSignedExecutedLetteredAndReconciled`<br>`TreasuryIT#unverifiedOrRecentlyChangedRibIsRefused` | PASS |
+| TRS-014 | MUST | Trésorerie | treasury | Import des relevés bancaires. | `TreasuryIT#supplierPaymentIsDoubleSignedExecutedLetteredAndReconciled` | PASS |
+| TRS-015 | MUST | Trésorerie | treasury | Rapprochement bancaire. | `TreasuryIT#supplierPaymentIsDoubleSignedExecutedLetteredAndReconciled` | PASS |
+| TRS-016 | SHOULD | Trésorerie | treasury | Prévisions de trésorerie. | `TreasuryIT#forecastCombinesDueDatesManualLinesAndActuals` | PASS |
+| TRS-017 | MUST | Trésorerie | treasury | Suivi des règlements et échéances. | `TreasuryIT#supplierPaymentIsDoubleSignedExecutedLetteredAndReconciled`<br>`TreasuryIT#unverifiedOrRecentlyChangedRibIsRefused` | PASS |
+| TRS-018 | SHOULD | Trésorerie | treasury | Workflows de paiement. | `TreasuryIT#supplierPaymentIsDoubleSignedExecutedLetteredAndReconciled`<br>`[D07] [SCE-008] [~TRS-018] invoice, double-signed payment, statement import, reconciliation and reporting` (partiel) | PASS |
+| TRS-019 | MUST | Trésorerie | treasury | Traçabilité des validations bancaires. | `TreasuryIT#supplierPaymentIsDoubleSignedExecutedLetteredAndReconciled` | PASS |
 | ACH-020 | SHOULD | Achats | purchasing, importtransit, supplierportal | Demandes d’achat et workflow. | `WorkflowIT#smallAmountOnlyNeedsTheManager` (partiel)<br>`WorkflowIT#thresholdsAddTheDfcThenTheDg` (partiel) | PARTIAL |
 | ACH-021 | COULD | Achats | purchasing, importtransit, supplierportal | Consultations et comparatif fournisseurs. | — | NOT_COVERED |
 | ACH-022 | MUST | Achats | purchasing, importtransit, supplierportal | Commandes d’achat. | — | NOT_COVERED |
@@ -152,53 +152,53 @@ Statuts : **PASS** (exigence couverte par au moins un test complet, tous les tes
 | D04 | MUST | Démonstration | e2e | Production — Créer OF, consommer matières, déclarer production, rendement, rebut et lot fini. | — | NOT_COVERED |
 | D05 | MUST | Démonstration | e2e | Qualité — Bloquer un lot, réaliser contrôle, créer NC, CAPA et libérer le stock. | — | NOT_COVERED |
 | D06 | MUST | Démonstration | e2e | Maintenance — Créer OT préventif, réserver pièce, intervenir, clôturer et analyser coût. | — | NOT_COVERED |
-| D07 | MUST | Démonstration | e2e | Finance — Facture, règlement, rapprochement, analytique et reporting. | — | NOT_COVERED |
+| D07 | MUST | Démonstration | e2e | Finance — Facture, règlement, rapprochement, analytique et reporting. | `TreasuryIT#supplierPaymentIsDoubleSignedExecutedLetteredAndReconciled` (partiel)<br>`[D07] [SCE-008] [~TRS-018] invoice, double-signed payment, statement import, reconciliation and reporting` | PASS |
 | D08 | MUST | Démonstration | e2e | Dashboard — Présenter KPI DG et KPI métier avec drill- down. | — | NOT_COVERED |
 | D09 | MUST | Démonstration | e2e | Administration — Créer rôle, appliquer droits, auditer une modification et produire le journal. | `[~D09] [~EXT-0404] a blocking SoD conflict is shown and assignment is disabled` (partiel) | PARTIAL |
-| EXT-0001 | MUST | Finance | finance, budget, assets, tax, consolidation | Gestion périodes — Création et paramétrage | — | NOT_COVERED |
-| EXT-0002 | MUST | Finance | finance, budget, assets, tax, consolidation | Gestion périodes — Contrôle et validation | — | NOT_COVERED |
+| EXT-0001 | MUST | Finance | finance, budget, assets, tax, consolidation | Gestion périodes — Création et paramétrage | `LedgerIT#statementsBalanceAndMonthlyClosingBlocksOnDraftsThenLocksThePeriod` | PASS |
+| EXT-0002 | MUST | Finance | finance, budget, assets, tax, consolidation | Gestion périodes — Contrôle et validation | `LedgerIT#statementsBalanceAndMonthlyClosingBlocksOnDraftsThenLocksThePeriod` | PASS |
 | EXT-0003 | MUST | Finance | finance, budget, assets, tax, consolidation | Gestion périodes — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0004 | SHOULD | Finance | finance, budget, assets, tax, consolidation | Journaux — Création et paramétrage | — | NOT_COVERED |
-| EXT-0005 | MUST | Finance | finance, budget, assets, tax, consolidation | Journaux — Contrôle et validation | — | NOT_COVERED |
+| EXT-0004 | SHOULD | Finance | finance, budget, assets, tax, consolidation | Journaux — Création et paramétrage | `LedgerIT#manualEntryIsBalancedNumberedAndValidatedByAnotherAccountant` | PASS |
+| EXT-0005 | MUST | Finance | finance, budget, assets, tax, consolidation | Journaux — Contrôle et validation | `LedgerIT#manualEntryIsBalancedNumberedAndValidatedByAnotherAccountant` | PASS |
 | EXT-0006 | MUST | Finance | finance, budget, assets, tax, consolidation | Journaux — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0007 | MUST | Finance | finance, budget, assets, tax, consolidation | Numérotation — Création et paramétrage | `NumberingIT#formatIsParameterisable` (partiel) | PARTIAL |
-| EXT-0008 | SHOULD | Finance | finance, budget, assets, tax, consolidation | Numérotation — Contrôle et validation | `NumberingIT#concurrentAllocationsAreGaplessAndRollbackReleasesTheNumber` (partiel)<br>`NumberingIT#formatIsParameterisable` (partiel) | PARTIAL |
+| EXT-0007 | MUST | Finance | finance, budget, assets, tax, consolidation | Numérotation — Création et paramétrage | `LedgerIT#manualEntryIsBalancedNumberedAndValidatedByAnotherAccountant`<br>`NumberingIT#formatIsParameterisable` (partiel) | PASS |
+| EXT-0008 | SHOULD | Finance | finance, budget, assets, tax, consolidation | Numérotation — Contrôle et validation | `LedgerIT#manualEntryIsBalancedNumberedAndValidatedByAnotherAccountant`<br>`NumberingIT#concurrentAllocationsAreGaplessAndRollbackReleasesTheNumber` (partiel)<br>`NumberingIT#formatIsParameterisable` (partiel) | PASS |
 | EXT-0009 | MUST | Finance | finance, budget, assets, tax, consolidation | Numérotation — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0010 | MUST | Finance | finance, budget, assets, tax, consolidation | Écritures récurrentes — Création et paramétrage | — | NOT_COVERED |
-| EXT-0011 | MUST | Finance | finance, budget, assets, tax, consolidation | Écritures récurrentes — Contrôle et validation | — | NOT_COVERED |
-| EXT-0012 | SHOULD | Finance | finance, budget, assets, tax, consolidation | Écritures récurrentes — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0013 | MUST | Finance | finance, budget, assets, tax, consolidation | Écritures d’extourne — Création et paramétrage | — | NOT_COVERED |
-| EXT-0014 | MUST | Finance | finance, budget, assets, tax, consolidation | Écritures d’extourne — Contrôle et validation | — | NOT_COVERED |
-| EXT-0015 | MUST | Finance | finance, budget, assets, tax, consolidation | Écritures d’extourne — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0016 | SHOULD | Finance | finance, budget, assets, tax, consolidation | Lettrage — Création et paramétrage | — | NOT_COVERED |
-| EXT-0017 | MUST | Finance | finance, budget, assets, tax, consolidation | Lettrage — Contrôle et validation | — | NOT_COVERED |
+| EXT-0010 | MUST | Finance | finance, budget, assets, tax, consolidation | Écritures récurrentes — Création et paramétrage | `LedgerIT#recurringEntriesAreGeneratedAsDraftsAndReversalsAreLinked` | PASS |
+| EXT-0011 | MUST | Finance | finance, budget, assets, tax, consolidation | Écritures récurrentes — Contrôle et validation | `LedgerIT#recurringEntriesAreGeneratedAsDraftsAndReversalsAreLinked` | PASS |
+| EXT-0012 | SHOULD | Finance | finance, budget, assets, tax, consolidation | Écritures récurrentes — Historique et traçabilité | `LedgerIT#recurringEntriesAreGeneratedAsDraftsAndReversalsAreLinked` | PASS |
+| EXT-0013 | MUST | Finance | finance, budget, assets, tax, consolidation | Écritures d’extourne — Création et paramétrage | `LedgerIT#recurringEntriesAreGeneratedAsDraftsAndReversalsAreLinked` | PASS |
+| EXT-0014 | MUST | Finance | finance, budget, assets, tax, consolidation | Écritures d’extourne — Contrôle et validation | `LedgerIT#recurringEntriesAreGeneratedAsDraftsAndReversalsAreLinked` | PASS |
+| EXT-0015 | MUST | Finance | finance, budget, assets, tax, consolidation | Écritures d’extourne — Historique et traçabilité | `LedgerIT#recurringEntriesAreGeneratedAsDraftsAndReversalsAreLinked` | PASS |
+| EXT-0016 | SHOULD | Finance | finance, budget, assets, tax, consolidation | Lettrage — Création et paramétrage | `LedgerIT#postingSchemeLetteringAgedBalanceAndReversal` | PASS |
+| EXT-0017 | MUST | Finance | finance, budget, assets, tax, consolidation | Lettrage — Contrôle et validation | `LedgerIT#postingSchemeLetteringAgedBalanceAndReversal` | PASS |
 | EXT-0018 | MUST | Finance | finance, budget, assets, tax, consolidation | Lettrage — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0019 | MUST | Finance | finance, budget, assets, tax, consolidation | Balance âgée — Création et paramétrage | — | NOT_COVERED |
+| EXT-0019 | MUST | Finance | finance, budget, assets, tax, consolidation | Balance âgée — Création et paramétrage | `LedgerIT#postingSchemeLetteringAgedBalanceAndReversal` | PASS |
 | EXT-0020 | SHOULD | Finance | finance, budget, assets, tax, consolidation | Balance âgée — Contrôle et validation | — | NOT_COVERED |
 | EXT-0021 | MUST | Finance | finance, budget, assets, tax, consolidation | Balance âgée — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0022 | MUST | Finance | finance, budget, assets, tax, consolidation | Échéancier — Création et paramétrage | — | NOT_COVERED |
+| EXT-0022 | MUST | Finance | finance, budget, assets, tax, consolidation | Échéancier — Création et paramétrage | `LedgerIT#postingSchemeLetteringAgedBalanceAndReversal` | PASS |
 | EXT-0023 | MUST | Finance | finance, budget, assets, tax, consolidation | Échéancier — Contrôle et validation | — | NOT_COVERED |
 | EXT-0024 | SHOULD | Finance | finance, budget, assets, tax, consolidation | Échéancier — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0025 | MUST | Finance | finance, budget, assets, tax, consolidation | TVA — Création et paramétrage | — | NOT_COVERED |
-| EXT-0026 | MUST | Finance | finance, budget, assets, tax, consolidation | TVA — Contrôle et validation | — | NOT_COVERED |
-| EXT-0027 | MUST | Finance | finance, budget, assets, tax, consolidation | TVA — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0028 | SHOULD | Finance | finance, budget, assets, tax, consolidation | Analytique — Création et paramétrage | — | NOT_COVERED |
-| EXT-0029 | MUST | Finance | finance, budget, assets, tax, consolidation | Analytique — Contrôle et validation | — | NOT_COVERED |
+| EXT-0025 | MUST | Finance | finance, budget, assets, tax, consolidation | TVA — Création et paramétrage | `TaxIT#ratesAndBracketsAreDatedParametersWithHistory` | PASS |
+| EXT-0026 | MUST | Finance | finance, budget, assets, tax, consolidation | TVA — Contrôle et validation | `TaxIT#g50IsPreparedFromTheLedgerAndVatIsSettled` | PASS |
+| EXT-0027 | MUST | Finance | finance, budget, assets, tax, consolidation | TVA — Historique et traçabilité | `TaxIT#ratesAndBracketsAreDatedParametersWithHistory` | PASS |
+| EXT-0028 | SHOULD | Finance | finance, budget, assets, tax, consolidation | Analytique — Création et paramétrage | `LedgerIT#analyticIsMandatoryOnClassSixAndDistributedByKeys` | PASS |
+| EXT-0029 | MUST | Finance | finance, budget, assets, tax, consolidation | Analytique — Contrôle et validation | `LedgerIT#analyticIsMandatoryOnClassSixAndDistributedByKeys` | PASS |
 | EXT-0030 | MUST | Finance | finance, budget, assets, tax, consolidation | Analytique — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0031 | MUST | Finance | finance, budget, assets, tax, consolidation | Budgets — Création et paramétrage | — | NOT_COVERED |
-| EXT-0032 | SHOULD | Finance | finance, budget, assets, tax, consolidation | Budgets — Contrôle et validation | — | NOT_COVERED |
-| EXT-0033 | MUST | Finance | finance, budget, assets, tax, consolidation | Budgets — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0034 | MUST | Finance | finance, budget, assets, tax, consolidation | Immobilisations — Création et paramétrage | — | NOT_COVERED |
-| EXT-0035 | MUST | Finance | finance, budget, assets, tax, consolidation | Immobilisations — Contrôle et validation | — | NOT_COVERED |
-| EXT-0036 | SHOULD | Finance | finance, budget, assets, tax, consolidation | Immobilisations — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0037 | MUST | Finance | finance, budget, assets, tax, consolidation | Clôture — Création et paramétrage | — | NOT_COVERED |
-| EXT-0038 | MUST | Finance | finance, budget, assets, tax, consolidation | Clôture — Contrôle et validation | — | NOT_COVERED |
-| EXT-0039 | MUST | Finance | finance, budget, assets, tax, consolidation | Clôture — Historique et traçabilité | — | NOT_COVERED |
+| EXT-0031 | MUST | Finance | finance, budget, assets, tax, consolidation | Budgets — Création et paramétrage | `BudgetIT#commitmentsAreControlledAgainstTheReferenceBudget`<br>`BudgetIT#revisionReplacesTheReferenceAndWarnModeLetsCommitmentsThrough` (partiel) | PASS |
+| EXT-0032 | SHOULD | Finance | finance, budget, assets, tax, consolidation | Budgets — Contrôle et validation | `BudgetIT#commitmentsAreControlledAgainstTheReferenceBudget`<br>`BudgetIT#revisionReplacesTheReferenceAndWarnModeLetsCommitmentsThrough` (partiel) | PASS |
+| EXT-0033 | MUST | Finance | finance, budget, assets, tax, consolidation | Budgets — Historique et traçabilité | `BudgetIT#commitmentsAreControlledAgainstTheReferenceBudget` | PASS |
+| EXT-0034 | MUST | Finance | finance, budget, assets, tax, consolidation | Immobilisations — Création et paramétrage | `AssetIT#assetIsCommissionedDepreciatedTransferredAndDisposed`<br>`DepreciationScheduleTest#decliningUsesTheCoefficientThenSwitchesToLinear` (partiel)<br>`DepreciationScheduleTest#linearIsProrataTemporisAndFullyDepreciates` (partiel) | PASS |
+| EXT-0035 | MUST | Finance | finance, budget, assets, tax, consolidation | Immobilisations — Contrôle et validation | `AssetIT#assetIsCommissionedDepreciatedTransferredAndDisposed`<br>`AssetIT#physicalInventoryListsMissingAndMovedAssets` (partiel) | PASS |
+| EXT-0036 | SHOULD | Finance | finance, budget, assets, tax, consolidation | Immobilisations — Historique et traçabilité | `AssetIT#assetIsCommissionedDepreciatedTransferredAndDisposed` | PASS |
+| EXT-0037 | MUST | Finance | finance, budget, assets, tax, consolidation | Clôture — Création et paramétrage | `LedgerIT#statementsBalanceAndMonthlyClosingBlocksOnDraftsThenLocksThePeriod` (partiel) | PARTIAL |
+| EXT-0038 | MUST | Finance | finance, budget, assets, tax, consolidation | Clôture — Contrôle et validation | `LedgerIT#statementsBalanceAndMonthlyClosingBlocksOnDraftsThenLocksThePeriod` (partiel) | PARTIAL |
+| EXT-0039 | MUST | Finance | finance, budget, assets, tax, consolidation | Clôture — Historique et traçabilité | `LedgerIT#statementsBalanceAndMonthlyClosingBlocksOnDraftsThenLocksThePeriod` (partiel) | PARTIAL |
 | EXT-0040 | SHOULD | Finance | finance, budget, assets, tax, consolidation | Audit — Création et paramétrage | — | NOT_COVERED |
 | EXT-0041 | MUST | Finance | finance, budget, assets, tax, consolidation | Audit — Contrôle et validation | — | NOT_COVERED |
 | EXT-0042 | MUST | Finance | finance, budget, assets, tax, consolidation | Audit — Historique et traçabilité | `AuditChainIT#everyEntryIsChainedAndTheChainVerifies` (partiel) | PARTIAL |
-| EXT-0043 | MUST | Finance | finance, budget, assets, tax, consolidation | Pièces jointes — Création et paramétrage | `DocumentIT#attachVersionSearchAndIntegrity` (partiel)<br>`DocumentIT#documentsAreVersionedSearchableAndRetained` (partiel) | PARTIAL |
-| EXT-0044 | SHOULD | Finance | finance, budget, assets, tax, consolidation | Pièces jointes — Contrôle et validation | `DocumentIT#attachVersionSearchAndIntegrity` (partiel)<br>`DocumentIT#documentsAreVersionedSearchableAndRetained` (partiel)<br>`DocumentIT#legalRetentionPreventsDeletion` (partiel) | PARTIAL |
+| EXT-0043 | MUST | Finance | finance, budget, assets, tax, consolidation | Pièces jointes — Création et paramétrage | `LedgerIT#journalRequiringSupportingDocumentsAboveAThreshold`<br>`DocumentIT#attachVersionSearchAndIntegrity` (partiel)<br>`DocumentIT#documentsAreVersionedSearchableAndRetained` (partiel) | PASS |
+| EXT-0044 | SHOULD | Finance | finance, budget, assets, tax, consolidation | Pièces jointes — Contrôle et validation | `LedgerIT#journalRequiringSupportingDocumentsAboveAThreshold`<br>`DocumentIT#attachVersionSearchAndIntegrity` (partiel)<br>`DocumentIT#documentsAreVersionedSearchableAndRetained` (partiel)<br>`DocumentIT#legalRetentionPreventsDeletion` (partiel) | PASS |
 | EXT-0045 | MUST | Finance | finance, budget, assets, tax, consolidation | Pièces jointes — Historique et traçabilité | `DocumentIT#attachVersionSearchAndIntegrity` (partiel)<br>`DocumentIT#documentsAreVersionedSearchableAndRetained` (partiel) | PARTIAL |
 | EXT-0046 | MUST | Achats | purchasing, importtransit, supplierportal | Demande — Création et paramétrage | — | NOT_COVERED |
 | EXT-0047 | MUST | Achats | purchasing, importtransit, supplierportal | Demande — Contrôle et validation | — | NOT_COVERED |
@@ -606,7 +606,7 @@ Statuts : **PASS** (exigence couverte par au moins un test complet, tous les tes
 | SCE-005 | MUST | Finance | finance, budget, assets, tax, consolidation | Contrôler les données, comptabiliser et générer l'échéancier. | — | NOT_COVERED |
 | SCE-006 | MUST | Finance | finance, budget, assets, tax, consolidation | Enregistrer un règlement, lettrer et analyser le solde. | — | NOT_COVERED |
 | SCE-007 | MUST | Finance | finance, budget, assets, tax, consolidation | Contrôler les écritures, anomalies et états avant clôture. | — | NOT_COVERED |
-| SCE-008 | MUST | Trésorerie | treasury | Importer relevé, rapprocher automatiquement puis traiter exceptions. | — | NOT_COVERED |
+| SCE-008 | MUST | Trésorerie | treasury | Importer relevé, rapprocher automatiquement puis traiter exceptions. | `TreasuryIT#supplierPaymentIsDoubleSignedExecutedLetteredAndReconciled`<br>`[D07] [SCE-008] [~TRS-018] invoice, double-signed payment, statement import, reconciliation and reporting` | PASS |
 | SCE-009 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Appliquer une grille tarifaire et un workflow de remise. | — | NOT_COVERED |
 | SCE-010 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Gérer disponibilité, allocation et reliquat. | — | NOT_COVERED |
 | SCE-011 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Créer un avoir avec justification et impact comptable. | — | NOT_COVERED |

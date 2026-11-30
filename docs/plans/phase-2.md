@@ -18,3 +18,23 @@ Cycle comptable complet, clôture mensuelle avec contrôles, rapprochement banca
 - Comptabilisation automatique synchrone via `Ledger.post(PostingRequest)` dans la transaction du
   document source, selon le schéma paramétré de l'événement (aucun compte codé en dur).
 - Montants en DZD scale 2 ; devises avec cours daté (type SPOT/MOYEN/CLÔTURE).
+- Rôle `TREASURER` et signataires sous mandat (ADR 0009) ; consolidation intégrale/proportionnelle,
+  conversion clôture/moyen, éliminations paramétrées (ADR 0010).
+- Contrôles PCI paramétrables ajoutés : `TRS_RIB_RECENT_CHANGE` (WARN), `BUDGET_EXCEEDED` (BLOCK),
+  `CONSO_IC_MISMATCH` (WARN, seuil 1) ; règles d'exécution `TRS_PAYMENT_DOUBLE_SIGNATURE`,
+  `TRS_RIB_ENTRY_SIGNATURE`, `TRS_MANDATE_SELF_GRANT`, `ASSET_VALIDATION`, `ASSET_DISPOSAL`,
+  `BUDGET_VALIDATION`, `BUDGET_OVERRIDE` ; contrôles de clôture contribués par les modules
+  (`TRS_BANK_RECONCILED`, `ASSETS_DEPRECIATION_POSTED`).
+
+## Tests d'acceptation
+| Critère | Tests |
+| --- | --- |
+| Cycle comptable (saisie, validation par un autre comptable, extourne, lettrage, analytique) | `LedgerIT` |
+| Clôture mensuelle avec contrôles bloquants | `LedgerIT`, `TreasuryIT` (rapprochement), `AssetIT` (dotations) |
+| Rapprochement bancaire (import, automatique, exceptions, état) | `TreasuryIT`, E2E `[SCE-008]` |
+| Paiements à double signature, anti-fraude RIB | `TreasuryIT` (3 tests), E2E D07 |
+| Fiscalité (TVA, timbre, IRG, G50, liquidation) | `TaxIT` |
+| Immobilisations (linéaire/dégressif, cession, inventaire) | `DepreciationScheduleTest`, `AssetIT` |
+| Budgets (versions, contrôle bloquant/alerte, dépassement autorisé) | `BudgetIT` |
+| Consolidation (conversion, éliminations, minoritaires, écart intra-groupe) | `ConsolidationIT` |
+| D07 — facture, règlement, rapprochement, analytique, reporting | E2E `phase2-finance` |

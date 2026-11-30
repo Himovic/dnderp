@@ -7,8 +7,8 @@ Suivi par phase (plan §11). Le détail exigence par exigence est généré dans
 | --- | --- | --- |
 | 0 | Squelette, CI, docker-compose, Modulith + ArchUnit, shell Angular FR/AR/EN, SSO | ✅ Terminée |
 | 1 | Socle `platform` + `masterdata` | ✅ Terminée — critères verts localement |
-| 2 | Finance, trésorerie, fiscalité, immobilisations, budgets | ⏳ Suivante |
-| 3 | Achats + import/transit + portail fournisseur | — |
+| 2 | Finance, trésorerie, fiscalité, immobilisations, budgets, consolidation | ✅ Terminée — critères verts localement |
+| 3 | Achats + import/transit + portail fournisseur | ⏳ Suivante |
 | 4 | Stocks + entrepôt + mobile + étiquettes | — |
 | 5 | Ventes + CRM + portail client + logistique + POS | — |
 | 6 | Production + APS + bétail vif | — |
@@ -90,3 +90,58 @@ frontend 6 (Vitest) + ESLint ; E2E 9 scénarios Playwright sur la stack compose.
 **Points ouverts** : MFA conditionnel (rôles `mfa_required` marqués, flux Keycloak en phase 12) ;
 OCR des pièces (phase 11) ; écrans d'administration des circuits de workflow et des paramètres
 (API disponibles).
+
+## Phase 2 — détail
+
+**Critères d'acceptation (verts)** — voir `docs/plans/phase-2.md` (tableau des tests d'acceptation) :
+cycle comptable complet, clôture mensuelle avec contrôles bloquants contribués par les modules,
+rapprochement bancaire, états SCF, démonstration D07 de bout en bout (E2E `phase2-finance`).
+
+**Livré**
+- `finance` : plan SCF (modèle) et plans multiples, exercices/périodes avec fermeture par module,
+  journaux paramétrables, écritures équilibrées et numérotées sans trou, validation par un autre
+  comptable, immuabilité et extourne, écritures récurrentes, lettrage auto/manuel avec tolérance,
+  axes analytiques illimités et clés de répartition (100 %), schémas de comptabilisation paramétrables
+  par événement, cours de change datés (SPOT/AVERAGE/CLOSING), balances, grand livre, journaux,
+  balance âgée, bilan, TCR, flux de trésorerie, clôture avec check-list (`ClosingCheck`), table de
+  passage vers le plan groupe. API `Ledger`.
+- `tax` : taxes et taux datés (TVA 19/9/0, timbre espèces à tranches, IBS, IRG à barème progressif,
+  retenue à la source, TAP désactivée), ajout/retrait sans code, G50 préparatoire, liquidation TVA.
+  API `TaxEngine`.
+- `treasury` : comptes bancaires, mandats plafonnés, formats de relevé paramétrables, import idempotent,
+  rapprochement automatique (montant, date ± N jours, référence) et exceptions, état de rapprochement,
+  propositions de paiement → ordres à double signature, anti-fraude RIB, fichier de virement,
+  lettrage, chèques/effets, prévisions hebdomadaires prévu/réalisé.
+- `assets` : registre, catégories paramétrables, plans linéaire (prorata temporis) et dégressif
+  (coefficients, bascule linéaire), mise en service (SoD), dotations mensuelles, transferts, cessions
+  avec dotation complémentaire, inventaire physique (manquants, déplacés).
+- `budget` : versions et révisions (référence unique par exercice), validation (SoD), contrôle
+  budgétaire des engagements (`BudgetControl`, règle `BUDGET_EXCEEDED` BLOCK/WARN, horizon YEAR/YTD),
+  autorisations de dépassement, budget/réalisé.
+- `consolidation` : périmètres illimités, intégration globale/proportionnelle, minoritaires, conversion
+  DZD→EUR (clôture/moyen, écart de conversion), éliminations intra-groupe paramétrées avec contrôle
+  d'écart, exécutions conservées et export CSV.
+- Rôle `TREASURER`, mandataires (`EXECUTIVE`, `KEY_USER_FINANCE`) et règles d'exécution (ADR 0009) ;
+  utilisateurs de démo `tresorier`, `daf`, `chef-comptable`.
+- Frontend : comptabilité (écritures, saisie, validation, extourne, états, clôtures, paramétrage),
+  trésorerie (paiements, ordre de virement, rapprochement, prévisions, comptes), fiscalité (taxes,
+  G50), immobilisations (registre, mise en service, dotations), budgets, consolidation.
+- Démonstration D07 : `docs/demo/D07-finance.md`.
+
+**Tests** : backend 84 (platform 40, masterdata 10, finance 6, treasury 3, tax 2, assets 4, budget 2,
+consolidation 2, app 15) + Checkstyle/SpotBugs/ArchUnit/Modulith ; frontend 8 (Vitest) + ESLint ;
+E2E 10 scénarios Playwright (dont D07, rejouable sur les mêmes données).
+
+**Traçabilité** : 77 exigences PASS (56 MUST), 23 PARTIAL, 0 FAIL ; D07, SCE-008, TRS-013 à TRS-019,
+FIN-001..004/006/008/010/011 et EXT-0025..0036 au vert. Restent partiels en finance : clôture annuelle
+(EXT-0037..0039), workflows financiers (FIN-009), analyse des écarts de coûts (FIN-012, avec la
+production en phase 6).
+
+**Corrections transverses** : provisionnement SSO sérialisé par utilisateur (requêtes parallèles de la
+première connexion) ; `DataTable` annule la requête en cours à chaque rechargement (réponse tardive) ;
+les écrans chargent leurs données quand la société courante est résolue.
+
+**Points ouverts** : la comptabilisation des factures fournisseurs/clients viendra des modules
+achats/ventes (phases 3 et 5) — en phase 2 elles sont saisies en écritures manuelles ou via `Ledger` ;
+mise en équivalence non demandée (ADR 0010) ; formats de relevés propres à chaque banque algérienne à
+ajouter par paramétrage ; barème de timbre à confirmer avec la loi de finances en vigueur.

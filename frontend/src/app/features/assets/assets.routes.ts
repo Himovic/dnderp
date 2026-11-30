@@ -1,11 +1,6 @@
 import { Routes } from '@angular/router';
 
-/** assets feature area (delivered in phase 2). */
+/** Fixed assets: register, commissioning, depreciation runs, disposals, physical inventory. */
 export const routes: Routes = [
-  {
-    path: '',
-    loadComponent: () =>
-      import('../module-placeholder/module-placeholder').then((m) => m.ModulePlaceholder),
-    data: { domain: 'assets', phase: 2 },
-  },
+  { path: '', loadComponent: () => import('./register').then((m) => m.Register) },
 ];

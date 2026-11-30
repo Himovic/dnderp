@@ -1,23 +1,23 @@
 id,kind,priority,domain,module,requirement,tests,status,code_reponse
-FIN-001,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation","Le système doit gérer la comptabilité générale avec journaux, périodes et contrôles de cohérence.",,NOT_COVERED,
-FIN-002,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Le système doit gérer plusieurs axes analytiques et permettre l’affectation automatique ou manuelle.,,NOT_COVERED,
-FIN-003,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Le système doit gérer les comptes clients et fournisseurs avec échéanciers.,,NOT_COVERED,
-FIN-004,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Le système doit permettre les lettrages et le suivi des soldes.,,NOT_COVERED,
-FIN-005,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Le système doit gérer les clôtures périodiques avec contrôles et droits adaptés.,,NOT_COVERED,
-FIN-006,REQUIREMENT,SHOULD,Finance,"finance, budget, assets, tax, consolidation",Le système doit produire les états et balances nécessaires au pilotage.,,NOT_COVERED,
-FIN-007,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Le système doit conserver l’historique des écritures et modifications.,dz.dnd.erp.platform.internal.audit.AuditChainIT#everyEntryIsChainedAndTheChainVerifies,PARTIAL,
-FIN-008,REQUIREMENT,SHOULD,Finance,"finance, budget, assets, tax, consolidation",Le système doit gérer les pièces justificatives associées aux opérations.,dz.dnd.erp.platform.internal.dms.DocumentIT#attachVersionSearchAndIntegrity ; dz.dnd.erp.platform.internal.dms.DocumentIT#documentsAreVersionedSearchableAndRetained,PARTIAL,
-FIN-009,REQUIREMENT,COULD,Finance,"finance, budget, assets, tax, consolidation",Le système doit permettre des workflows de validation financière.,dz.dnd.erp.platform.internal.workflow.WorkflowIT#smallAmountOnlyNeedsTheManager ; dz.dnd.erp.platform.internal.workflow.WorkflowIT#thresholdsAddTheDfcThenTheDg,PARTIAL,
-FIN-010,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Le système doit gérer les imputations et contrôles budgétaires.,,NOT_COVERED,
-FIN-011,REQUIREMENT,SHOULD,Finance,"finance, budget, assets, tax, consolidation",Le système doit gérer les immobilisations et amortissements.,,NOT_COVERED,
+FIN-001,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation","Le système doit gérer la comptabilité générale avec journaux, périodes et contrôles de cohérence.",dz.dnd.erp.finance.LedgerIT#manualEntryIsBalancedNumberedAndValidatedByAnotherAccountant,PASS,STD
+FIN-002,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Le système doit gérer plusieurs axes analytiques et permettre l’affectation automatique ou manuelle.,dz.dnd.erp.finance.LedgerIT#analyticIsMandatoryOnClassSixAndDistributedByKeys,PASS,STD
+FIN-003,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Le système doit gérer les comptes clients et fournisseurs avec échéanciers.,dz.dnd.erp.finance.LedgerIT#postingSchemeLetteringAgedBalanceAndReversal,PASS,STD
+FIN-004,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Le système doit permettre les lettrages et le suivi des soldes.,dz.dnd.erp.finance.LedgerIT#postingSchemeLetteringAgedBalanceAndReversal,PASS,STD
+FIN-005,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Le système doit gérer les clôtures périodiques avec contrôles et droits adaptés.,dz.dnd.erp.finance.LedgerIT#statementsBalanceAndMonthlyClosingBlocksOnDraftsThenLocksThePeriod,PARTIAL,
+FIN-006,REQUIREMENT,SHOULD,Finance,"finance, budget, assets, tax, consolidation",Le système doit produire les états et balances nécessaires au pilotage.,dz.dnd.erp.consolidation.ConsolidationIT#intercompanyIsEliminatedAndBalancesAreConvertedToEuro ; dz.dnd.erp.consolidation.ConsolidationIT#reciprocalMismatchIsReported ; dz.dnd.erp.finance.LedgerIT#statementsBalanceAndMonthlyClosingBlocksOnDraftsThenLocksThePeriod,PASS,STD
+FIN-007,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Le système doit conserver l’historique des écritures et modifications.,dz.dnd.erp.finance.LedgerIT#postingSchemeLetteringAgedBalanceAndReversal ; dz.dnd.erp.platform.internal.audit.AuditChainIT#everyEntryIsChainedAndTheChainVerifies,PARTIAL,
+FIN-008,REQUIREMENT,SHOULD,Finance,"finance, budget, assets, tax, consolidation",Le système doit gérer les pièces justificatives associées aux opérations.,dz.dnd.erp.finance.LedgerIT#journalRequiringSupportingDocumentsAboveAThreshold ; dz.dnd.erp.platform.internal.dms.DocumentIT#attachVersionSearchAndIntegrity ; dz.dnd.erp.platform.internal.dms.DocumentIT#documentsAreVersionedSearchableAndRetained,PASS,STD
+FIN-009,REQUIREMENT,COULD,Finance,"finance, budget, assets, tax, consolidation",Le système doit permettre des workflows de validation financière.,dz.dnd.erp.finance.LedgerIT#manualEntryIsBalancedNumberedAndValidatedByAnotherAccountant ; dz.dnd.erp.platform.internal.workflow.WorkflowIT#smallAmountOnlyNeedsTheManager ; dz.dnd.erp.platform.internal.workflow.WorkflowIT#thresholdsAddTheDfcThenTheDg,PARTIAL,
+FIN-010,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Le système doit gérer les imputations et contrôles budgétaires.,dz.dnd.erp.budget.BudgetIT#commitmentsAreControlledAgainstTheReferenceBudget,PASS,STD
+FIN-011,REQUIREMENT,SHOULD,Finance,"finance, budget, assets, tax, consolidation",Le système doit gérer les immobilisations et amortissements.,dz.dnd.erp.assets.AssetIT#assetIsCommissionedDepreciatedTransferredAndDisposed ; dz.dnd.erp.assets.internal.DepreciationScheduleTest#decliningUsesTheCoefficientThenSwitchesToLinear ; dz.dnd.erp.assets.internal.DepreciationScheduleTest#linearIsProrataTemporisAndFullyDepreciates,PASS,STD
 FIN-012,REQUIREMENT,SHOULD,Finance,"finance, budget, assets, tax, consolidation",Le système doit permettre l’analyse des écarts et des coûts.,,NOT_COVERED,
-TRS-013,REQUIREMENT,MUST,Trésorerie,treasury,Gestion des comptes bancaires et mandats.,dz.dnd.erp.masterdata.PartnerIT#ribRequiresAValidKeyAndACallBackByAnotherUser,PARTIAL,
-TRS-014,REQUIREMENT,MUST,Trésorerie,treasury,Import des relevés bancaires.,,NOT_COVERED,
-TRS-015,REQUIREMENT,MUST,Trésorerie,treasury,Rapprochement bancaire.,,NOT_COVERED,
-TRS-016,REQUIREMENT,SHOULD,Trésorerie,treasury,Prévisions de trésorerie.,,NOT_COVERED,
-TRS-017,REQUIREMENT,MUST,Trésorerie,treasury,Suivi des règlements et échéances.,,NOT_COVERED,
-TRS-018,REQUIREMENT,SHOULD,Trésorerie,treasury,Workflows de paiement.,,NOT_COVERED,
-TRS-019,REQUIREMENT,MUST,Trésorerie,treasury,Traçabilité des validations bancaires.,,NOT_COVERED,
+TRS-013,REQUIREMENT,MUST,Trésorerie,treasury,Gestion des comptes bancaires et mandats.,dz.dnd.erp.masterdata.PartnerIT#ribRequiresAValidKeyAndACallBackByAnotherUser ; dz.dnd.erp.treasury.TreasuryIT#supplierPaymentIsDoubleSignedExecutedLetteredAndReconciled ; dz.dnd.erp.treasury.TreasuryIT#unverifiedOrRecentlyChangedRibIsRefused,PASS,STD
+TRS-014,REQUIREMENT,MUST,Trésorerie,treasury,Import des relevés bancaires.,dz.dnd.erp.treasury.TreasuryIT#supplierPaymentIsDoubleSignedExecutedLetteredAndReconciled,PASS,STD
+TRS-015,REQUIREMENT,MUST,Trésorerie,treasury,Rapprochement bancaire.,dz.dnd.erp.treasury.TreasuryIT#supplierPaymentIsDoubleSignedExecutedLetteredAndReconciled,PASS,STD
+TRS-016,REQUIREMENT,SHOULD,Trésorerie,treasury,Prévisions de trésorerie.,dz.dnd.erp.treasury.TreasuryIT#forecastCombinesDueDatesManualLinesAndActuals,PASS,STD
+TRS-017,REQUIREMENT,MUST,Trésorerie,treasury,Suivi des règlements et échéances.,dz.dnd.erp.treasury.TreasuryIT#supplierPaymentIsDoubleSignedExecutedLetteredAndReconciled ; dz.dnd.erp.treasury.TreasuryIT#unverifiedOrRecentlyChangedRibIsRefused,PASS,STD
+TRS-018,REQUIREMENT,SHOULD,Trésorerie,treasury,Workflows de paiement.,"dz.dnd.erp.treasury.TreasuryIT#supplierPaymentIsDoubleSignedExecutedLetteredAndReconciled ; [D07] [SCE-008] [~TRS-018] invoice, double-signed payment, statement import, reconciliation and reporting",PASS,STD
+TRS-019,REQUIREMENT,MUST,Trésorerie,treasury,Traçabilité des validations bancaires.,dz.dnd.erp.treasury.TreasuryIT#supplierPaymentIsDoubleSignedExecutedLetteredAndReconciled,PASS,STD
 ACH-020,REQUIREMENT,SHOULD,Achats,"purchasing, importtransit, supplierportal",Demandes d’achat et workflow.,dz.dnd.erp.platform.internal.workflow.WorkflowIT#smallAmountOnlyNeedsTheManager ; dz.dnd.erp.platform.internal.workflow.WorkflowIT#thresholdsAddTheDfcThenTheDg,PARTIAL,
 ACH-021,REQUIREMENT,COULD,Achats,"purchasing, importtransit, supplierportal",Consultations et comparatif fournisseurs.,,NOT_COVERED,
 ACH-022,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Commandes d’achat.,,NOT_COVERED,
@@ -134,53 +134,53 @@ D03,DEMO,MUST,Démonstration,e2e,"Traçabilité — Partir d’un lot et retrouv
 D04,DEMO,MUST,Démonstration,e2e,"Production — Créer OF, consommer matières, déclarer production, rendement, rebut et lot fini.",,NOT_COVERED,
 D05,DEMO,MUST,Démonstration,e2e,"Qualité — Bloquer un lot, réaliser contrôle, créer NC, CAPA et libérer le stock.",,NOT_COVERED,
 D06,DEMO,MUST,Démonstration,e2e,"Maintenance — Créer OT préventif, réserver pièce, intervenir, clôturer et analyser coût.",,NOT_COVERED,
-D07,DEMO,MUST,Démonstration,e2e,"Finance — Facture, règlement, rapprochement, analytique et reporting.",,NOT_COVERED,
+D07,DEMO,MUST,Démonstration,e2e,"Finance — Facture, règlement, rapprochement, analytique et reporting.","dz.dnd.erp.treasury.TreasuryIT#supplierPaymentIsDoubleSignedExecutedLetteredAndReconciled ; [D07] [SCE-008] [~TRS-018] invoice, double-signed payment, statement import, reconciliation and reporting",PASS,STD
 D08,DEMO,MUST,Démonstration,e2e,Dashboard — Présenter KPI DG et KPI métier avec drill- down.,,NOT_COVERED,
 D09,DEMO,MUST,Démonstration,e2e,"Administration — Créer rôle, appliquer droits, auditer une modification et produire le journal.",[~D09] [~EXT-0404] a blocking SoD conflict is shown and assignment is disabled,PARTIAL,
-EXT-0001,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Gestion périodes — Création et paramétrage,,NOT_COVERED,
-EXT-0002,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Gestion périodes — Contrôle et validation,,NOT_COVERED,
+EXT-0001,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Gestion périodes — Création et paramétrage,dz.dnd.erp.finance.LedgerIT#statementsBalanceAndMonthlyClosingBlocksOnDraftsThenLocksThePeriod,PASS,STD
+EXT-0002,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Gestion périodes — Contrôle et validation,dz.dnd.erp.finance.LedgerIT#statementsBalanceAndMonthlyClosingBlocksOnDraftsThenLocksThePeriod,PASS,STD
 EXT-0003,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Gestion périodes — Historique et traçabilité,,NOT_COVERED,
-EXT-0004,REQUIREMENT,SHOULD,Finance,"finance, budget, assets, tax, consolidation",Journaux — Création et paramétrage,,NOT_COVERED,
-EXT-0005,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Journaux — Contrôle et validation,,NOT_COVERED,
+EXT-0004,REQUIREMENT,SHOULD,Finance,"finance, budget, assets, tax, consolidation",Journaux — Création et paramétrage,dz.dnd.erp.finance.LedgerIT#manualEntryIsBalancedNumberedAndValidatedByAnotherAccountant,PASS,STD
+EXT-0005,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Journaux — Contrôle et validation,dz.dnd.erp.finance.LedgerIT#manualEntryIsBalancedNumberedAndValidatedByAnotherAccountant,PASS,STD
 EXT-0006,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Journaux — Historique et traçabilité,,NOT_COVERED,
-EXT-0007,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Numérotation — Création et paramétrage,dz.dnd.erp.platform.internal.numbering.NumberingIT#formatIsParameterisable,PARTIAL,
-EXT-0008,REQUIREMENT,SHOULD,Finance,"finance, budget, assets, tax, consolidation",Numérotation — Contrôle et validation,dz.dnd.erp.platform.internal.numbering.NumberingIT#concurrentAllocationsAreGaplessAndRollbackReleasesTheNumber ; dz.dnd.erp.platform.internal.numbering.NumberingIT#formatIsParameterisable,PARTIAL,
+EXT-0007,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Numérotation — Création et paramétrage,dz.dnd.erp.finance.LedgerIT#manualEntryIsBalancedNumberedAndValidatedByAnotherAccountant ; dz.dnd.erp.platform.internal.numbering.NumberingIT#formatIsParameterisable,PASS,STD
+EXT-0008,REQUIREMENT,SHOULD,Finance,"finance, budget, assets, tax, consolidation",Numérotation — Contrôle et validation,dz.dnd.erp.finance.LedgerIT#manualEntryIsBalancedNumberedAndValidatedByAnotherAccountant ; dz.dnd.erp.platform.internal.numbering.NumberingIT#concurrentAllocationsAreGaplessAndRollbackReleasesTheNumber ; dz.dnd.erp.platform.internal.numbering.NumberingIT#formatIsParameterisable,PASS,STD
 EXT-0009,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Numérotation — Historique et traçabilité,,NOT_COVERED,
-EXT-0010,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Écritures récurrentes — Création et paramétrage,,NOT_COVERED,
-EXT-0011,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Écritures récurrentes — Contrôle et validation,,NOT_COVERED,
-EXT-0012,REQUIREMENT,SHOULD,Finance,"finance, budget, assets, tax, consolidation",Écritures récurrentes — Historique et traçabilité,,NOT_COVERED,
-EXT-0013,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Écritures d’extourne — Création et paramétrage,,NOT_COVERED,
-EXT-0014,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Écritures d’extourne — Contrôle et validation,,NOT_COVERED,
-EXT-0015,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Écritures d’extourne — Historique et traçabilité,,NOT_COVERED,
-EXT-0016,REQUIREMENT,SHOULD,Finance,"finance, budget, assets, tax, consolidation",Lettrage — Création et paramétrage,,NOT_COVERED,
-EXT-0017,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Lettrage — Contrôle et validation,,NOT_COVERED,
+EXT-0010,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Écritures récurrentes — Création et paramétrage,dz.dnd.erp.finance.LedgerIT#recurringEntriesAreGeneratedAsDraftsAndReversalsAreLinked,PASS,STD
+EXT-0011,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Écritures récurrentes — Contrôle et validation,dz.dnd.erp.finance.LedgerIT#recurringEntriesAreGeneratedAsDraftsAndReversalsAreLinked,PASS,STD
+EXT-0012,REQUIREMENT,SHOULD,Finance,"finance, budget, assets, tax, consolidation",Écritures récurrentes — Historique et traçabilité,dz.dnd.erp.finance.LedgerIT#recurringEntriesAreGeneratedAsDraftsAndReversalsAreLinked,PASS,STD
+EXT-0013,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Écritures d’extourne — Création et paramétrage,dz.dnd.erp.finance.LedgerIT#recurringEntriesAreGeneratedAsDraftsAndReversalsAreLinked,PASS,STD
+EXT-0014,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Écritures d’extourne — Contrôle et validation,dz.dnd.erp.finance.LedgerIT#recurringEntriesAreGeneratedAsDraftsAndReversalsAreLinked,PASS,STD
+EXT-0015,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Écritures d’extourne — Historique et traçabilité,dz.dnd.erp.finance.LedgerIT#recurringEntriesAreGeneratedAsDraftsAndReversalsAreLinked,PASS,STD
+EXT-0016,REQUIREMENT,SHOULD,Finance,"finance, budget, assets, tax, consolidation",Lettrage — Création et paramétrage,dz.dnd.erp.finance.LedgerIT#postingSchemeLetteringAgedBalanceAndReversal,PASS,STD
+EXT-0017,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Lettrage — Contrôle et validation,dz.dnd.erp.finance.LedgerIT#postingSchemeLetteringAgedBalanceAndReversal,PASS,STD
 EXT-0018,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Lettrage — Historique et traçabilité,,NOT_COVERED,
-EXT-0019,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Balance âgée — Création et paramétrage,,NOT_COVERED,
+EXT-0019,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Balance âgée — Création et paramétrage,dz.dnd.erp.finance.LedgerIT#postingSchemeLetteringAgedBalanceAndReversal,PASS,STD
 EXT-0020,REQUIREMENT,SHOULD,Finance,"finance, budget, assets, tax, consolidation",Balance âgée — Contrôle et validation,,NOT_COVERED,
 EXT-0021,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Balance âgée — Historique et traçabilité,,NOT_COVERED,
-EXT-0022,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Échéancier — Création et paramétrage,,NOT_COVERED,
+EXT-0022,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Échéancier — Création et paramétrage,dz.dnd.erp.finance.LedgerIT#postingSchemeLetteringAgedBalanceAndReversal,PASS,STD
 EXT-0023,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Échéancier — Contrôle et validation,,NOT_COVERED,
 EXT-0024,REQUIREMENT,SHOULD,Finance,"finance, budget, assets, tax, consolidation",Échéancier — Historique et traçabilité,,NOT_COVERED,
-EXT-0025,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",TVA — Création et paramétrage,,NOT_COVERED,
-EXT-0026,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",TVA — Contrôle et validation,,NOT_COVERED,
-EXT-0027,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",TVA — Historique et traçabilité,,NOT_COVERED,
-EXT-0028,REQUIREMENT,SHOULD,Finance,"finance, budget, assets, tax, consolidation",Analytique — Création et paramétrage,,NOT_COVERED,
-EXT-0029,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Analytique — Contrôle et validation,,NOT_COVERED,
+EXT-0025,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",TVA — Création et paramétrage,dz.dnd.erp.tax.TaxIT#ratesAndBracketsAreDatedParametersWithHistory,PASS,STD
+EXT-0026,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",TVA — Contrôle et validation,dz.dnd.erp.tax.TaxIT#g50IsPreparedFromTheLedgerAndVatIsSettled,PASS,STD
+EXT-0027,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",TVA — Historique et traçabilité,dz.dnd.erp.tax.TaxIT#ratesAndBracketsAreDatedParametersWithHistory,PASS,STD
+EXT-0028,REQUIREMENT,SHOULD,Finance,"finance, budget, assets, tax, consolidation",Analytique — Création et paramétrage,dz.dnd.erp.finance.LedgerIT#analyticIsMandatoryOnClassSixAndDistributedByKeys,PASS,STD
+EXT-0029,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Analytique — Contrôle et validation,dz.dnd.erp.finance.LedgerIT#analyticIsMandatoryOnClassSixAndDistributedByKeys,PASS,STD
 EXT-0030,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Analytique — Historique et traçabilité,,NOT_COVERED,
-EXT-0031,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Budgets — Création et paramétrage,,NOT_COVERED,
-EXT-0032,REQUIREMENT,SHOULD,Finance,"finance, budget, assets, tax, consolidation",Budgets — Contrôle et validation,,NOT_COVERED,
-EXT-0033,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Budgets — Historique et traçabilité,,NOT_COVERED,
-EXT-0034,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Immobilisations — Création et paramétrage,,NOT_COVERED,
-EXT-0035,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Immobilisations — Contrôle et validation,,NOT_COVERED,
-EXT-0036,REQUIREMENT,SHOULD,Finance,"finance, budget, assets, tax, consolidation",Immobilisations — Historique et traçabilité,,NOT_COVERED,
-EXT-0037,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Clôture — Création et paramétrage,,NOT_COVERED,
-EXT-0038,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Clôture — Contrôle et validation,,NOT_COVERED,
-EXT-0039,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Clôture — Historique et traçabilité,,NOT_COVERED,
+EXT-0031,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Budgets — Création et paramétrage,dz.dnd.erp.budget.BudgetIT#commitmentsAreControlledAgainstTheReferenceBudget ; dz.dnd.erp.budget.BudgetIT#revisionReplacesTheReferenceAndWarnModeLetsCommitmentsThrough,PASS,STD
+EXT-0032,REQUIREMENT,SHOULD,Finance,"finance, budget, assets, tax, consolidation",Budgets — Contrôle et validation,dz.dnd.erp.budget.BudgetIT#commitmentsAreControlledAgainstTheReferenceBudget ; dz.dnd.erp.budget.BudgetIT#revisionReplacesTheReferenceAndWarnModeLetsCommitmentsThrough,PASS,STD
+EXT-0033,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Budgets — Historique et traçabilité,dz.dnd.erp.budget.BudgetIT#commitmentsAreControlledAgainstTheReferenceBudget,PASS,STD
+EXT-0034,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Immobilisations — Création et paramétrage,dz.dnd.erp.assets.AssetIT#assetIsCommissionedDepreciatedTransferredAndDisposed ; dz.dnd.erp.assets.internal.DepreciationScheduleTest#decliningUsesTheCoefficientThenSwitchesToLinear ; dz.dnd.erp.assets.internal.DepreciationScheduleTest#linearIsProrataTemporisAndFullyDepreciates,PASS,STD
+EXT-0035,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Immobilisations — Contrôle et validation,dz.dnd.erp.assets.AssetIT#assetIsCommissionedDepreciatedTransferredAndDisposed ; dz.dnd.erp.assets.AssetIT#physicalInventoryListsMissingAndMovedAssets,PASS,STD
+EXT-0036,REQUIREMENT,SHOULD,Finance,"finance, budget, assets, tax, consolidation",Immobilisations — Historique et traçabilité,dz.dnd.erp.assets.AssetIT#assetIsCommissionedDepreciatedTransferredAndDisposed,PASS,STD
+EXT-0037,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Clôture — Création et paramétrage,dz.dnd.erp.finance.LedgerIT#statementsBalanceAndMonthlyClosingBlocksOnDraftsThenLocksThePeriod,PARTIAL,
+EXT-0038,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Clôture — Contrôle et validation,dz.dnd.erp.finance.LedgerIT#statementsBalanceAndMonthlyClosingBlocksOnDraftsThenLocksThePeriod,PARTIAL,
+EXT-0039,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Clôture — Historique et traçabilité,dz.dnd.erp.finance.LedgerIT#statementsBalanceAndMonthlyClosingBlocksOnDraftsThenLocksThePeriod,PARTIAL,
 EXT-0040,REQUIREMENT,SHOULD,Finance,"finance, budget, assets, tax, consolidation",Audit — Création et paramétrage,,NOT_COVERED,
 EXT-0041,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Audit — Contrôle et validation,,NOT_COVERED,
 EXT-0042,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Audit — Historique et traçabilité,dz.dnd.erp.platform.internal.audit.AuditChainIT#everyEntryIsChainedAndTheChainVerifies,PARTIAL,
-EXT-0043,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Pièces jointes — Création et paramétrage,dz.dnd.erp.platform.internal.dms.DocumentIT#attachVersionSearchAndIntegrity ; dz.dnd.erp.platform.internal.dms.DocumentIT#documentsAreVersionedSearchableAndRetained,PARTIAL,
-EXT-0044,REQUIREMENT,SHOULD,Finance,"finance, budget, assets, tax, consolidation",Pièces jointes — Contrôle et validation,dz.dnd.erp.platform.internal.dms.DocumentIT#attachVersionSearchAndIntegrity ; dz.dnd.erp.platform.internal.dms.DocumentIT#documentsAreVersionedSearchableAndRetained ; dz.dnd.erp.platform.internal.dms.DocumentIT#legalRetentionPreventsDeletion,PARTIAL,
+EXT-0043,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Pièces jointes — Création et paramétrage,dz.dnd.erp.finance.LedgerIT#journalRequiringSupportingDocumentsAboveAThreshold ; dz.dnd.erp.platform.internal.dms.DocumentIT#attachVersionSearchAndIntegrity ; dz.dnd.erp.platform.internal.dms.DocumentIT#documentsAreVersionedSearchableAndRetained,PASS,STD
+EXT-0044,REQUIREMENT,SHOULD,Finance,"finance, budget, assets, tax, consolidation",Pièces jointes — Contrôle et validation,dz.dnd.erp.finance.LedgerIT#journalRequiringSupportingDocumentsAboveAThreshold ; dz.dnd.erp.platform.internal.dms.DocumentIT#attachVersionSearchAndIntegrity ; dz.dnd.erp.platform.internal.dms.DocumentIT#documentsAreVersionedSearchableAndRetained ; dz.dnd.erp.platform.internal.dms.DocumentIT#legalRetentionPreventsDeletion,PASS,STD
 EXT-0045,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Pièces jointes — Historique et traçabilité,dz.dnd.erp.platform.internal.dms.DocumentIT#attachVersionSearchAndIntegrity ; dz.dnd.erp.platform.internal.dms.DocumentIT#documentsAreVersionedSearchableAndRetained,PARTIAL,
 EXT-0046,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Demande — Création et paramétrage,,NOT_COVERED,
 EXT-0047,REQUIREMENT,MUST,Achats,"purchasing, importtransit, supplierportal",Demande — Contrôle et validation,,NOT_COVERED,
@@ -588,7 +588,7 @@ SCE-004,SCENARIO,MUST,Achats,"purchasing, importtransit, supplierportal","Compar
 SCE-005,SCENARIO,MUST,Finance,"finance, budget, assets, tax, consolidation","Contrôler les données, comptabiliser et générer l'échéancier.",,NOT_COVERED,
 SCE-006,SCENARIO,MUST,Finance,"finance, budget, assets, tax, consolidation","Enregistrer un règlement, lettrer et analyser le solde.",,NOT_COVERED,
 SCE-007,SCENARIO,MUST,Finance,"finance, budget, assets, tax, consolidation","Contrôler les écritures, anomalies et états avant clôture.",,NOT_COVERED,
-SCE-008,SCENARIO,MUST,Trésorerie,treasury,"Importer relevé, rapprocher automatiquement puis traiter exceptions.",,NOT_COVERED,
+SCE-008,SCENARIO,MUST,Trésorerie,treasury,"Importer relevé, rapprocher automatiquement puis traiter exceptions.","dz.dnd.erp.treasury.TreasuryIT#supplierPaymentIsDoubleSignedExecutedLetteredAndReconciled ; [D07] [SCE-008] [~TRS-018] invoice, double-signed payment, statement import, reconciliation and reporting",PASS,STD
 SCE-009,SCENARIO,MUST,Commercial,"sales, crm, pos, logistics, customerportal",Appliquer une grille tarifaire et un workflow de remise.,,NOT_COVERED,
 SCE-010,SCENARIO,MUST,Commercial,"sales, crm, pos, logistics, customerportal","Gérer disponibilité, allocation et reliquat.",,NOT_COVERED,
 SCE-011,SCENARIO,MUST,Commercial,"sales, crm, pos, logistics, customerportal",Créer un avoir avec justification et impact comptable.,,NOT_COVERED,

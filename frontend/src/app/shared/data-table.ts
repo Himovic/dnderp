@@ -12,7 +12,7 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatSortModule, Sort } from '@angular/material/sort';
 import { MatTableModule } from '@angular/material/table';
 import { TranslatePipe } from '@ngx-translate/core';
-import { Observable } from 'rxjs';
+import { Observable, Subscription } from 'rxjs';
 import { Page } from '../core/api/api-client';
 
 /** Column of a {@link DataTable}: a label key and a value accessor. */
@@ -82,6 +82,8 @@ export class DataTable<T> {
   protected readonly size = signal(50);
   private page = 0;
   private sort?: string;
+  /** In-flight request: a newer load cancels it, so a late response never overwrites newer rows. */
+  private pending?: Subscription;
 
   protected columnKeys(): string[] {
     return this.columns().map((c) => c.key);
@@ -111,7 +113,8 @@ export class DataTable<T> {
 
   load(): void {
     this.loading.set(true);
-    this.fetch()({ page: this.page, size: this.size(), sort: this.sort }).subscribe({
+    this.pending?.unsubscribe();
+    this.pending = this.fetch()({ page: this.page, size: this.size(), sort: this.sort }).subscribe({
       next: (p) => {
         this.rows.set(p.content);
         this.total.set(p.totalElements);

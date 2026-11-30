@@ -44,6 +44,11 @@ class ConsolidationController {
   record RuleCommand(String accountPrefix, String label) {
   }
 
+  @GetMapping("/perimeters")
+  List<Map<String, Object>> perimeters() {
+    return consolidation.perimeters();
+  }
+
   @PostMapping("/perimeters")
   Map<String, UUID> create(@RequestBody PerimeterCommand c) {
     return Map.of("id", consolidation.createPerimeter(c.code(), c.label(), c.currency()));

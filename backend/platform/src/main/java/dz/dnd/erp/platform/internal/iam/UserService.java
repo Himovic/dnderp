@@ -16,6 +16,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
@@ -35,10 +36,11 @@ public class UserService {
   private final AuditTrail audit;
   private final Notifications notifications;
   private final AuthorizationService authorization;
+  private final JdbcTemplate jdbc;
 
   UserService(UserAccountRepository accounts, AppRoleRepository roles, RoleAssignmentRepository assignments,
       AssignmentService assignmentService, AccessControl access, AuditTrail audit,
-      @Lazy Notifications notifications, AuthorizationService authorization) {
+      @Lazy Notifications notifications, AuthorizationService authorization, JdbcTemplate jdbc) {
     this.accounts = accounts;
     this.roles = roles;
     this.assignments = assignments;
@@ -47,6 +49,7 @@ public class UserService {
     this.audit = audit;
     this.notifications = notifications;
     this.authorization = authorization;
+    this.jdbc = jdbc;
   }
 
   public record UserCommand(String username, String displayName, String email, String managerUsername,
@@ -60,6 +63,12 @@ public class UserService {
   @Transactional(propagation = Propagation.REQUIRES_NEW)
   public void provision(CurrentUser user) {
     Optional<UserAccount> existing = accounts.findByUsername(user.username());
+    if (existing.isEmpty()) {
+      // Parallel first requests of a new user: the first one provisions (account and roles), the others
+      // wait for its commit and then see the account.
+      jdbc.queryForList("SELECT pg_advisory_xact_lock(hashtext(?))", "provision:" + user.username());
+      existing = accounts.findByUsername(user.username());
+    }
     if (existing.isPresent()) {
       UserAccount account = existing.get();
       if (account.getLastLoginAt() == null

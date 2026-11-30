@@ -79,6 +79,14 @@ public class ConsolidationService {
     return id;
   }
 
+  @Transactional(readOnly = true)
+  public List<Map<String, Object>> perimeters() {
+    access.require("consolidation:perimeter:read");
+    return jdbc.queryForList("SELECT p.id, p.code, p.label, p.presentation_currency, (SELECT count(*) FROM "
+        + "consolidation.perimeter_member m WHERE m.perimeter_id = p.id) AS members FROM consolidation.perimeter p "
+        + "ORDER BY p.code");
+  }
+
   public void saveMember(UUID perimeterId, UUID companyId, String method, BigDecimal ownershipPct, String currency) {
     access.require("consolidation:perimeter:update");
     jdbc.update("""

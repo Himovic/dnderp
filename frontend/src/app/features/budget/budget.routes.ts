@@ -1,11 +1,6 @@
 import { Routes } from '@angular/router';
 
-/** budget feature area (delivered in phase 2). */
+/** Budgets: versions, budget vs actual, availability. */
 export const routes: Routes = [
-  {
-    path: '',
-    loadComponent: () =>
-      import('../module-placeholder/module-placeholder').then((m) => m.ModulePlaceholder),
-    data: { domain: 'budget', phase: 2 },
-  },
+  { path: '', loadComponent: () => import('./budget-page').then((m) => m.BudgetPage) },
 ];
