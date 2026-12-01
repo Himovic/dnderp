@@ -6,7 +6,9 @@ const TONES: Record<string, string> = {
   DRAFT: 'info', SUBMITTED: 'info', ISSUED: 'info', OPEN: 'info', RECORDED: 'info', PLANNED: 'info', CONFIRMED: 'info',
   PARTIALLY_RECEIVED: 'warn', SIGNED_1: 'warn', EXCEPTION: 'warn', QUARANTINE: 'warn', PENDING: 'warn',
   IN_PROGRESS: 'warn', IN_TRANSIT: 'warn', PICKING: 'warn', RELEASED: 'info',
-  REJECTED: 'ko', CANCELLED: 'ko', BLOCKED: 'ko', NC: 'ko', EXPIRED: 'ko', DISPOSED: 'ko',
+  DISCOUNT_PENDING: 'warn', PARTIALLY_DELIVERED: 'warn', PARTIALLY_PAID: 'warn', SHIPPED: 'info', POSTED: 'info',
+  WON: 'ok', LOST: 'ko', LEAD: 'info', QUALIFIED: 'info', PROPOSAL: 'info', NEGOTIATION: 'warn', CREDITED: 'info',
+  CREDIT_BLOCKED: 'ko', FAILED: 'ko', REJECTED: 'ko', CANCELLED: 'ko', BLOCKED: 'ko', NC: 'ko', EXPIRED: 'ko', DISPOSED: 'ko',
 };
 
 /** Coloured status pill: tone derived from the technical status, label already translated. */

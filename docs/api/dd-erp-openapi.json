@@ -20,32 +20,52 @@
       "description": "Requisitions, sourcing, contracts, orders, receipts, invoices"
     },
     {
-      "name": "Fixed assets",
-      "description": "Register, depreciation, transfers, disposals, physical inventory"
-    },
-    {
       "name": "Budget",
       "description": "Budget versions, control, commitments, overruns, budget vs actual"
-    },
-    {
-      "name": "Import & transit",
-      "description": "Import files, shipments, documents, customs, landed costs"
     },
     {
       "name": "Inventory",
       "description": "Stock, lots, FEFO allocation, transfers, counts, valuation"
     },
     {
-      "name": "Warehouse (WMS)",
-      "description": "Putaway, tasks, picking, final control, shipping, cross-docking, labels"
+      "name": "Sales (O2C)",
+      "description": "Price lists, orders, credit control, deliveries, invoices, credit notes, collections"
     },
     {
       "name": "Treasury",
       "description": "Banks, statements, reconciliation, payments, cheques, forecast"
     },
     {
+      "name": "CRM",
+      "description": "Opportunities, pipeline, activities, conversion into customers"
+    },
+    {
+      "name": "Fixed assets",
+      "description": "Register, depreciation, transfers, disposals, physical inventory"
+    },
+    {
+      "name": "Points of sale",
+      "description": "Shop registers, cash sessions, tickets, Z validation"
+    },
+    {
+      "name": "Import & transit",
+      "description": "Import files, shipments, documents, customs, landed costs"
+    },
+    {
+      "name": "Warehouse (WMS)",
+      "description": "Putaway, tasks, picking, final control, shipping, cross-docking, labels"
+    },
+    {
+      "name": "Logistics",
+      "description": "Fleet, delivery trips, proof of delivery, cold chain"
+    },
+    {
       "name": "Supplier portal",
       "description": "Supplier self-service (own orders, invoices, payments)"
+    },
+    {
+      "name": "Customer portal",
+      "description": "Customer self-service: catalogue prices, orders, invoices, statement"
     }
   ],
   "paths": {
@@ -121,6 +141,51 @@
         "responses": {
           "200": {
             "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/sales/price-lists/{id}/prices": {
+      "put": {
+        "tags": [
+          "Sales (O2C)"
+        ],
+        "operationId": "prices",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/PriceLine"
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
           }
         }
       }
@@ -2452,6 +2517,807 @@
         }
       }
     },
+    "/api/v1/sales/price-lists/{id}/activate": {
+      "post": {
+        "tags": [
+          "Sales (O2C)"
+        ],
+        "summary": "Activate a price list (another user than its author)",
+        "operationId": "activate",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sales/orders/{id}/submit": {
+      "post": {
+        "tags": [
+          "Sales (O2C)"
+        ],
+        "summary": "Discount grid and credit controls, then system allocation (FEFO)",
+        "operationId": "submit_1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sales/orders/{id}/release-credit": {
+      "post": {
+        "tags": [
+          "Sales (O2C)"
+        ],
+        "operationId": "releaseCredit",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Reason"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sales/orders/{id}/invoice": {
+      "post": {
+        "tags": [
+          "Sales (O2C)"
+        ],
+        "summary": "Invoice the delivered (signed) delivery notes of an order",
+        "operationId": "invoice",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sales/orders/{id}/cancel": {
+      "post": {
+        "tags": [
+          "Sales (O2C)"
+        ],
+        "operationId": "cancel_1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Reason"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sales/orders/{id}/approve-discount": {
+      "post": {
+        "tags": [
+          "Sales (O2C)"
+        ],
+        "operationId": "approveDiscount",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Comment"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sales/orders/{id}/allocate": {
+      "post": {
+        "tags": [
+          "Sales (O2C)"
+        ],
+        "summary": "Allocate back-orders on the stock now available",
+        "operationId": "allocate",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sales/invoices/{id}/credit-notes": {
+      "post": {
+        "tags": [
+          "Sales (O2C)"
+        ],
+        "operationId": "creditNote",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreditNoteCommand"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sales/deliveries/{id}/pod": {
+      "post": {
+        "tags": [
+          "Sales (O2C)"
+        ],
+        "summary": "Proof of delivery: signatory and scan of the signed delivery note",
+        "operationId": "pod",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "signedBy",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "remarks",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sales/credit-notes/{id}/validate": {
+      "post": {
+        "tags": [
+          "Sales (O2C)"
+        ],
+        "operationId": "validateCreditNote",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sales/companies/{companyId}/receipts": {
+      "get": {
+        "tags": [
+          "Sales (O2C)"
+        ],
+        "operationId": "receipts",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Sales (O2C)"
+        ],
+        "operationId": "receive",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReceiptCommand"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sales/companies/{companyId}/promotions": {
+      "post": {
+        "tags": [
+          "Sales (O2C)"
+        ],
+        "operationId": "promotion",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Promotion"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sales/companies/{companyId}/price-lists": {
+      "get": {
+        "tags": [
+          "Sales (O2C)"
+        ],
+        "operationId": "priceLists",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Sales (O2C)"
+        ],
+        "operationId": "createPriceList",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PriceListCommand"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sales/companies/{companyId}/orders": {
+      "get": {
+        "tags": [
+          "Sales (O2C)"
+        ],
+        "operationId": "orders_1",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "customerId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Sales (O2C)"
+        ],
+        "operationId": "createOrder",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrderRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sales/companies/{companyId}/dunning": {
+      "post": {
+        "tags": [
+          "Sales (O2C)"
+        ],
+        "operationId": "dunning",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sales/companies/{companyId}/discount-rules": {
+      "post": {
+        "tags": [
+          "Sales (O2C)"
+        ],
+        "operationId": "discountRule",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DiscountRule"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/purchasing/rfqs": {
       "post": {
         "tags": [
@@ -2574,7 +3440,7 @@
           "Purchasing (P2P)"
         ],
         "summary": "Submit a requisition to its approval circuit (thresholds are parameters)",
-        "operationId": "submit_1",
+        "operationId": "submit_2",
         "parameters": [
           {
             "name": "id",
@@ -2675,7 +3541,7 @@
           "Purchasing (P2P)"
         ],
         "summary": "Record a goods receipt (partial receipts allowed, quality quarantine)",
-        "operationId": "receive",
+        "operationId": "receive_1",
         "parameters": [
           {
             "name": "id",
@@ -2828,7 +3694,7 @@
         "tags": [
           "Purchasing (P2P)"
         ],
-        "operationId": "creditNote",
+        "operationId": "creditNote_1",
         "parameters": [
           {
             "name": "id",
@@ -3111,7 +3977,7 @@
         "tags": [
           "Purchasing (P2P)"
         ],
-        "operationId": "orders_1",
+        "operationId": "orders_2",
         "parameters": [
           {
             "name": "companyId",
@@ -3178,7 +4044,7 @@
           "Purchasing (P2P)"
         ],
         "summary": "Issue a purchase order from an approved requisition",
-        "operationId": "createOrder",
+        "operationId": "createOrder_1",
         "parameters": [
           {
             "name": "companyId",
@@ -3343,6 +4209,252 @@
                   "additionalProperties": {
                     "type": "string",
                     "format": "uuid"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/pos/sessions/{id}/validate": {
+      "post": {
+        "tags": [
+          "Points of sale"
+        ],
+        "summary": "Z: validation by another user, posting of sales, cost and cash variance",
+        "operationId": "validate",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Reason"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/pos/sessions/{id}/tickets": {
+      "post": {
+        "tags": [
+          "Points of sale"
+        ],
+        "summary": "Sell (idempotent on clientRef for offline terminals)",
+        "operationId": "sell",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TicketCommand"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/pos/sessions/{id}/close": {
+      "post": {
+        "tags": [
+          "Points of sale"
+        ],
+        "operationId": "close",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Amount"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/pos/registers/{id}/sessions": {
+      "post": {
+        "tags": [
+          "Points of sale"
+        ],
+        "operationId": "open",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Amount"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/pos/companies/{companyId}/registers": {
+      "get": {
+        "tags": [
+          "Points of sale"
+        ],
+        "operationId": "registers",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Points of sale"
+        ],
+        "operationId": "addRegister",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterCommand"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": {}
                   }
                 }
               }
@@ -3881,7 +4993,7 @@
         "tags": [
           "Platform - Segregation of duties"
         ],
-        "operationId": "open",
+        "operationId": "open_1",
         "requestBody": {
           "content": {
             "application/json": {
@@ -3911,7 +5023,7 @@
         "tags": [
           "Platform - Segregation of duties"
         ],
-        "operationId": "close",
+        "operationId": "close_1",
         "parameters": [
           {
             "name": "id",
@@ -4266,7 +5378,7 @@
         "tags": [
           "Platform - Helpdesk"
         ],
-        "operationId": "open_1",
+        "operationId": "open_2",
         "requestBody": {
           "content": {
             "application/json": {
@@ -5243,7 +6355,7 @@
         "tags": [
           "Master data - Partners"
         ],
-        "operationId": "validate",
+        "operationId": "validate_1",
         "parameters": [
           {
             "name": "id",
@@ -5552,7 +6664,7 @@
           "Master data - Items and units"
         ],
         "summary": "Data owner validation (creator cannot validate)",
-        "operationId": "validate_1",
+        "operationId": "validate_2",
         "parameters": [
           {
             "name": "id",
@@ -5583,7 +6695,7 @@
         "tags": [
           "Master data - Items and units"
         ],
-        "operationId": "submit_2",
+        "operationId": "submit_3",
         "parameters": [
           {
             "name": "id",
@@ -5788,6 +6900,444 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/FamilyDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/logistics/trips/{id}/temperatures": {
+      "post": {
+        "tags": [
+          "Logistics"
+        ],
+        "operationId": "temperature",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Temperature"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/logistics/trips/{id}/depart": {
+      "post": {
+        "tags": [
+          "Logistics"
+        ],
+        "operationId": "depart",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/logistics/trips/{id}/close": {
+      "post": {
+        "tags": [
+          "Logistics"
+        ],
+        "operationId": "close_2",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Close"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/logistics/trips/{id}/acknowledge-excursion": {
+      "post": {
+        "tags": [
+          "Logistics"
+        ],
+        "operationId": "acknowledge",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Reason"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/logistics/stops/{id}/fail": {
+      "post": {
+        "tags": [
+          "Logistics"
+        ],
+        "operationId": "fail",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Reason"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/logistics/stops/{id}/deliver": {
+      "post": {
+        "tags": [
+          "Logistics"
+        ],
+        "operationId": "deliver",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "signedBy",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "remarks",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/logistics/companies/{companyId}/vehicles": {
+      "post": {
+        "tags": [
+          "Logistics"
+        ],
+        "operationId": "vehicle",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VehicleCommand"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/logistics/companies/{companyId}/trips": {
+      "get": {
+        "tags": [
+          "Logistics"
+        ],
+        "operationId": "list_2",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Logistics"
+        ],
+        "operationId": "plan",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TripCommand"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/logistics/companies/{companyId}/drivers": {
+      "post": {
+        "tags": [
+          "Logistics"
+        ],
+        "operationId": "driver",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DriverCommand"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
                 }
               }
             }
@@ -6587,7 +8137,7 @@
           "Import & transit"
         ],
         "summary": "Close the file: allocate and capitalise landed costs",
-        "operationId": "close_1",
+        "operationId": "close_3",
         "parameters": [
           {
             "name": "id",
@@ -6825,7 +8375,7 @@
           "Finance"
         ],
         "summary": "Run the closing check-list and close the period when no blocking control fails",
-        "operationId": "close_2",
+        "operationId": "close_4",
         "parameters": [
           {
             "name": "id",
@@ -7141,7 +8691,7 @@
         "tags": [
           "Finance"
         ],
-        "operationId": "validate_2",
+        "operationId": "validate_3",
         "parameters": [
           {
             "name": "id",
@@ -7408,6 +8958,464 @@
         }
       }
     },
+    "/api/v1/customerportal/me/orders": {
+      "get": {
+        "tags": [
+          "Customer portal"
+        ],
+        "operationId": "orders_3",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageResponseOrderSummary"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Customer portal"
+        ],
+        "operationId": "place",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PortalOrder"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/customerportal/companies/{companyId}/accounts": {
+      "get": {
+        "tags": [
+          "Customer portal"
+        ],
+        "operationId": "accounts_1",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Customer portal"
+        ],
+        "operationId": "grant_1",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Grant"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/customerportal/accounts/{username}/revoke": {
+      "post": {
+        "tags": [
+          "Customer portal"
+        ],
+        "operationId": "revoke_1",
+        "parameters": [
+          {
+            "name": "username",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Reason"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/crm/opportunities/{id}/stage": {
+      "post": {
+        "tags": [
+          "CRM"
+        ],
+        "operationId": "stage",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Stage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/crm/opportunities/{id}/convert": {
+      "post": {
+        "tags": [
+          "CRM"
+        ],
+        "summary": "Convert into a customer (draft partner validated by the data owner); the opportunity is won",
+        "operationId": "convert",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Conversion"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/crm/opportunities/{id}/activities": {
+      "post": {
+        "tags": [
+          "CRM"
+        ],
+        "operationId": "activity",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ActivityCommand"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/crm/companies/{companyId}/opportunities": {
+      "get": {
+        "tags": [
+          "CRM"
+        ],
+        "operationId": "list_3",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "stage",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "mine",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "CRM"
+        ],
+        "operationId": "create_4",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OpportunityCommand"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/crm/activities/{id}/done": {
+      "post": {
+        "tags": [
+          "CRM"
+        ],
+        "operationId": "done",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Outcome"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/consolidation/perimeters": {
       "get": {
         "tags": [
@@ -7435,7 +9443,7 @@
         "tags": [
           "Consolidation"
         ],
-        "operationId": "create_4",
+        "operationId": "create_5",
         "requestBody": {
           "content": {
             "application/json": {
@@ -7621,7 +9629,7 @@
         "tags": [
           "Budget"
         ],
-        "operationId": "submit_3",
+        "operationId": "submit_4",
         "parameters": [
           {
             "name": "id",
@@ -7746,7 +9754,7 @@
         "tags": [
           "Budget"
         ],
-        "operationId": "create_5",
+        "operationId": "create_6",
         "parameters": [
           {
             "name": "companyId",
@@ -7878,7 +9886,7 @@
         "tags": [
           "Fixed assets"
         ],
-        "operationId": "close_3",
+        "operationId": "close_5",
         "parameters": [
           {
             "name": "id",
@@ -8000,7 +10008,7 @@
         "tags": [
           "Fixed assets"
         ],
-        "operationId": "create_6",
+        "operationId": "create_7",
         "parameters": [
           {
             "name": "companyId",
@@ -8143,7 +10151,7 @@
           "Fixed assets"
         ],
         "summary": "Commission an asset (another user than the creator): schedule and optional acquisition",
-        "operationId": "activate",
+        "operationId": "activate_1",
         "parameters": [
           {
             "name": "id",
@@ -8723,7 +10731,7 @@
         "tags": [
           "Supplier portal"
         ],
-        "operationId": "orders_2",
+        "operationId": "orders_4",
         "parameters": [
           {
             "name": "page",
@@ -8901,7 +10909,7 @@
         "tags": [
           "Supplier portal"
         ],
-        "operationId": "accounts_1",
+        "operationId": "accounts_2",
         "parameters": [
           {
             "name": "companyId",
@@ -8910,6 +10918,497 @@
             "schema": {
               "type": "string",
               "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sales/price-lists/{id}": {
+      "get": {
+        "tags": [
+          "Sales (O2C)"
+        ],
+        "operationId": "priceList",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sales/orders/{id}": {
+      "get": {
+        "tags": [
+          "Sales (O2C)"
+        ],
+        "operationId": "order_2",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sales/invoices/{id}": {
+      "get": {
+        "tags": [
+          "Sales (O2C)"
+        ],
+        "operationId": "invoiceDetail",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sales/deliveries/{id}": {
+      "get": {
+        "tags": [
+          "Sales (O2C)"
+        ],
+        "operationId": "delivery",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sales/credit-notes/{id}": {
+      "get": {
+        "tags": [
+          "Sales (O2C)"
+        ],
+        "operationId": "creditNoteDetail",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sales/companies/{companyId}/price": {
+      "get": {
+        "tags": [
+          "Sales (O2C)"
+        ],
+        "summary": "Applicable price of an item for a customer",
+        "operationId": "price",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "customerId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "itemId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sales/companies/{companyId}/invoices": {
+      "get": {
+        "tags": [
+          "Sales (O2C)"
+        ],
+        "operationId": "invoices_1",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sales/companies/{companyId}/grid": {
+      "get": {
+        "tags": [
+          "Sales (O2C)"
+        ],
+        "operationId": "grid",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sales/companies/{companyId}/deliveries": {
+      "get": {
+        "tags": [
+          "Sales (O2C)"
+        ],
+        "operationId": "deliveries",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sales/companies/{companyId}/credit-notes": {
+      "get": {
+        "tags": [
+          "Sales (O2C)"
+        ],
+        "operationId": "creditNotes",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sales/companies/{companyId}/backorders": {
+      "get": {
+        "tags": [
+          "Sales (O2C)"
+        ],
+        "operationId": "backorders",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sales/companies/{companyId}/aging": {
+      "get": {
+        "tags": [
+          "Sales (O2C)"
+        ],
+        "operationId": "aging",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "asOf",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date"
             }
           }
         ],
@@ -9035,7 +11534,7 @@
         "tags": [
           "Purchasing (P2P)"
         ],
-        "operationId": "order_2",
+        "operationId": "order_3",
         "parameters": [
           {
             "name": "id",
@@ -9067,7 +11566,7 @@
         "tags": [
           "Purchasing (P2P)"
         ],
-        "operationId": "invoice",
+        "operationId": "invoice_1",
         "parameters": [
           {
             "name": "id",
@@ -9254,7 +11753,7 @@
         "tags": [
           "Purchasing (P2P)"
         ],
-        "operationId": "invoices_1",
+        "operationId": "invoices_2",
         "parameters": [
           {
             "name": "companyId",
@@ -9313,7 +11812,7 @@
         "tags": [
           "Purchasing (P2P)"
         ],
-        "operationId": "backorders",
+        "operationId": "backorders_1",
         "parameters": [
           {
             "name": "companyId",
@@ -9387,6 +11886,89 @@
                     "type": "object",
                     "additionalProperties": {}
                   }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/pos/sessions/{id}": {
+      "get": {
+        "tags": [
+          "Points of sale"
+        ],
+        "operationId": "session",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/pos/companies/{companyId}/sessions": {
+      "get": {
+        "tags": [
+          "Points of sale"
+        ],
+        "operationId": "sessions",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageResponseMapStringObject"
                 }
               }
             }
@@ -10235,7 +12817,7 @@
         "tags": [
           "Platform - Numbering"
         ],
-        "operationId": "list_2",
+        "operationId": "list_4",
         "parameters": [
           {
             "name": "companyId",
@@ -10502,7 +13084,7 @@
         "tags": [
           "Master data - Items and units"
         ],
-        "operationId": "convert",
+        "operationId": "convert_1",
         "parameters": [
           {
             "name": "id",
@@ -10614,6 +13196,104 @@
           {
             "name": "companyId",
             "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/logistics/trips/{id}": {
+      "get": {
+        "tags": [
+          "Logistics"
+        ],
+        "operationId": "get_2",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/logistics/companies/{companyId}/to-route": {
+      "get": {
+        "tags": [
+          "Logistics"
+        ],
+        "operationId": "toRoute",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DeliveryView"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/logistics/companies/{companyId}/fleet": {
+      "get": {
+        "tags": [
+          "Logistics"
+        ],
+        "operationId": "fleet",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
             "required": true,
             "schema": {
               "type": "string",
@@ -11809,6 +14489,248 @@
         }
       }
     },
+    "/api/v1/customerportal/me": {
+      "get": {
+        "tags": [
+          "Customer portal"
+        ],
+        "operationId": "profile",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/customerportal/me/statement": {
+      "get": {
+        "tags": [
+          "Customer portal"
+        ],
+        "operationId": "statement_1",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/customerportal/me/price": {
+      "get": {
+        "tags": [
+          "Customer portal"
+        ],
+        "operationId": "price_1",
+        "parameters": [
+          {
+            "name": "itemId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/customerportal/me/orders/{id}": {
+      "get": {
+        "tags": [
+          "Customer portal"
+        ],
+        "operationId": "order_4",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderSummary"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/customerportal/me/invoices": {
+      "get": {
+        "tags": [
+          "Customer portal"
+        ],
+        "operationId": "invoices_3",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/InvoiceSummary"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/customerportal/me/catalogue": {
+      "get": {
+        "tags": [
+          "Customer portal"
+        ],
+        "operationId": "catalogue",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CatalogueItem"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/crm/opportunities/{id}": {
+      "get": {
+        "tags": [
+          "CRM"
+        ],
+        "operationId": "get_3",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/crm/companies/{companyId}/pipeline": {
+      "get": {
+        "tags": [
+          "CRM"
+        ],
+        "operationId": "pipeline",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/crm/activities/mine": {
+      "get": {
+        "tags": [
+          "CRM"
+        ],
+        "operationId": "myActivities",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/consolidation/runs/{runId}": {
       "get": {
         "tags": [
@@ -12208,7 +15130,7 @@
         "tags": [
           "Platform - Users, roles and assignments"
         ],
-        "operationId": "revoke_1",
+        "operationId": "revoke_2",
         "parameters": [
           {
             "name": "id",
@@ -12267,6 +15189,21 @@
           "partnerId": {
             "type": "string",
             "format": "uuid"
+          }
+        }
+      },
+      "PriceLine": {
+        "type": "object",
+        "properties": {
+          "itemId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "unitPrice": {
+            "type": "number"
+          },
+          "priceBasis": {
+            "type": "string"
           }
         }
       },
@@ -13569,6 +16506,205 @@
           }
         }
       },
+      "Comment": {
+        "type": "object",
+        "properties": {
+          "comment": {
+            "type": "string"
+          }
+        }
+      },
+      "CreditLine": {
+        "type": "object",
+        "properties": {
+          "invoiceLineId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "qtyPrimary": {
+            "type": "number"
+          }
+        }
+      },
+      "CreditNoteCommand": {
+        "type": "object",
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CreditLine"
+            }
+          }
+        }
+      },
+      "ReceiptCommand": {
+        "type": "object",
+        "properties": {
+          "customerId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "amount": {
+            "type": "number"
+          },
+          "method": {
+            "type": "string"
+          },
+          "bankAccount": {
+            "type": "string"
+          },
+          "reference": {
+            "type": "string"
+          },
+          "invoiceIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        }
+      },
+      "Promotion": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "itemId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "pct": {
+            "type": "number"
+          },
+          "validFrom": {
+            "type": "string",
+            "format": "date"
+          },
+          "validTo": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      },
+      "PriceListCommand": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "priceGroup": {
+            "type": "string"
+          },
+          "customerId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "validFrom": {
+            "type": "string",
+            "format": "date"
+          },
+          "validTo": {
+            "type": "string",
+            "format": "date"
+          },
+          "prices": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PriceLine"
+            }
+          }
+        }
+      },
+      "OrderLine": {
+        "type": "object",
+        "properties": {
+          "itemId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "qtyPrimary": {
+            "type": "number"
+          },
+          "qtySecondary": {
+            "type": "number"
+          },
+          "unitPrice": {
+            "type": "number"
+          },
+          "discountPct": {
+            "type": "number"
+          }
+        }
+      },
+      "OrderRequest": {
+        "type": "object",
+        "properties": {
+          "customerId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "channel": {
+            "type": "string"
+          },
+          "customerReference": {
+            "type": "string"
+          },
+          "requestedDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "deliveryAddress": {
+            "type": "string"
+          },
+          "costCenter": {
+            "type": "string"
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderLine"
+            }
+          }
+        }
+      },
+      "DiscountRule": {
+        "type": "object",
+        "properties": {
+          "priceGroup": {
+            "type": "string"
+          },
+          "itemId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "maxPct": {
+            "type": "number"
+          },
+          "validFrom": {
+            "type": "string",
+            "format": "date"
+          },
+          "validTo": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      },
       "RfqCommand": {
         "type": "object",
         "properties": {
@@ -13642,50 +16778,6 @@
           }
         }
       },
-      "ReceiptCommand": {
-        "type": "object",
-        "properties": {
-          "deliveredAt": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "deliveryNote": {
-            "type": "string"
-          },
-          "lines": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/ReceiptLineCommand"
-            }
-          }
-        }
-      },
-      "ReceiptLineCommand": {
-        "type": "object",
-        "properties": {
-          "poLineId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "qtyPrimary": {
-            "type": "number"
-          },
-          "qtySecondary": {
-            "type": "number"
-          },
-          "lotNumber": {
-            "type": "string"
-          },
-          "expiryDate": {
-            "type": "string",
-            "format": "date"
-          },
-          "locationId": {
-            "type": "string",
-            "format": "uuid"
-          }
-        }
-      },
       "InvoiceCommand": {
         "type": "object",
         "properties": {
@@ -13727,27 +16819,6 @@
           },
           "unitPrice": {
             "type": "number"
-          }
-        }
-      },
-      "CreditNoteCommand": {
-        "type": "object",
-        "properties": {
-          "supplierNumber": {
-            "type": "string"
-          },
-          "date": {
-            "type": "string",
-            "format": "date"
-          },
-          "netByPoLine": {
-            "type": "object",
-            "additionalProperties": {
-              "type": "number"
-            }
-          },
-          "reason": {
-            "type": "string"
           }
         }
       },
@@ -13874,6 +16945,70 @@
           },
           "minQty": {
             "type": "number"
+          }
+        }
+      },
+      "TicketCommand": {
+        "type": "object",
+        "properties": {
+          "lines": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TicketLine"
+            }
+          },
+          "payment": {
+            "type": "string"
+          },
+          "clientRef": {
+            "type": "string"
+          }
+        }
+      },
+      "TicketLine": {
+        "type": "object",
+        "properties": {
+          "itemId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "qtyPrimary": {
+            "type": "number"
+          },
+          "qtySecondary": {
+            "type": "number"
+          }
+        }
+      },
+      "Amount": {
+        "type": "object",
+        "properties": {
+          "amount": {
+            "type": "number"
+          }
+        }
+      },
+      "RegisterCommand": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "locationCode": {
+            "type": "string"
+          },
+          "customerId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "cashAccount": {
+            "type": "string"
+          },
+          "costCenter": {
+            "type": "string"
           }
         }
       },
@@ -14375,23 +17510,6 @@
           }
         }
       },
-      "TicketCommand": {
-        "type": "object",
-        "properties": {
-          "title": {
-            "type": "string"
-          },
-          "description": {
-            "type": "string"
-          },
-          "priority": {
-            "type": "string"
-          },
-          "category": {
-            "type": "string"
-          }
-        }
-      },
       "TicketDto": {
         "type": "object",
         "properties": {
@@ -14883,6 +18001,92 @@
           }
         }
       },
+      "Temperature": {
+        "type": "object",
+        "properties": {
+          "temperature": {
+            "type": "number"
+          }
+        }
+      },
+      "Close": {
+        "type": "object",
+        "properties": {
+          "km": {
+            "type": "number"
+          }
+        }
+      },
+      "VehicleCommand": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "plate": {
+            "type": "string"
+          },
+          "capacityKg": {
+            "type": "number"
+          },
+          "refrigerated": {
+            "type": "boolean"
+          },
+          "tempMin": {
+            "type": "number"
+          },
+          "tempMax": {
+            "type": "number"
+          },
+          "costPerKm": {
+            "type": "number"
+          }
+        }
+      },
+      "TripCommand": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "vehicleId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "driverId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "deliveryIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        }
+      },
+      "DriverCommand": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "license": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          },
+          "username": {
+            "type": "string"
+          }
+        }
+      },
       "ReceivedLine": {
         "type": "object",
         "properties": {
@@ -14932,14 +18136,6 @@
             "type": "string"
           },
           "reason": {
-            "type": "string"
-          }
-        }
-      },
-      "Comment": {
-        "type": "object",
-        "properties": {
-          "comment": {
             "type": "string"
           }
         }
@@ -15464,6 +18660,145 @@
           },
           "active": {
             "type": "boolean"
+          }
+        }
+      },
+      "PortalLine": {
+        "type": "object",
+        "properties": {
+          "itemId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "qtyPrimary": {
+            "type": "number"
+          }
+        }
+      },
+      "PortalOrder": {
+        "type": "object",
+        "properties": {
+          "customerReference": {
+            "type": "string"
+          },
+          "requestedDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "deliveryAddress": {
+            "type": "string"
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PortalLine"
+            }
+          }
+        }
+      },
+      "Grant": {
+        "type": "object",
+        "properties": {
+          "username": {
+            "type": "string"
+          },
+          "partnerId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "Stage": {
+        "type": "object",
+        "properties": {
+          "stage": {
+            "type": "string"
+          },
+          "comment": {
+            "type": "string"
+          }
+        }
+      },
+      "Conversion": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "legalName": {
+            "type": "string"
+          },
+          "legalForm": {
+            "type": "string"
+          },
+          "rc": {
+            "type": "string"
+          },
+          "nif": {
+            "type": "string"
+          },
+          "nis": {
+            "type": "string"
+          },
+          "paymentTermsDays": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "priceGroup": {
+            "type": "string"
+          }
+        }
+      },
+      "ActivityCommand": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "dueAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "OpportunityCommand": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "prospectName": {
+            "type": "string"
+          },
+          "contactName": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "number"
+          },
+          "expectedClose": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      },
+      "Outcome": {
+        "type": "object",
+        "properties": {
+          "outcome": {
+            "type": "string"
           }
         }
       },
@@ -16315,6 +19650,38 @@
           }
         }
       },
+      "DeliveryView": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "companyId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "number": {
+            "type": "string"
+          },
+          "orderNumber": {
+            "type": "string"
+          },
+          "customerId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "customerName": {
+            "type": "string"
+          },
+          "deliveryAddress": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      },
       "LocationView": {
         "type": "object",
         "properties": {
@@ -16568,6 +19935,111 @@
           "totalPages": {
             "type": "integer",
             "format": "int32"
+          }
+        }
+      },
+      "OrderSummary": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "number": {
+            "type": "string"
+          },
+          "orderDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "status": {
+            "type": "string"
+          },
+          "customerReference": {
+            "type": "string"
+          },
+          "gross": {
+            "type": "number"
+          }
+        }
+      },
+      "PageResponseOrderSummary": {
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderSummary"
+            }
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "size": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalElements": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "totalPages": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "InvoiceSummary": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "number": {
+            "type": "string"
+          },
+          "invoiceDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "dueDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "gross": {
+            "type": "number"
+          },
+          "open": {
+            "type": "number"
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "CatalogueItem": {
+        "type": "object",
+        "properties": {
+          "itemId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "unitPrice": {
+            "type": "number"
+          },
+          "priceBasis": {
+            "type": "string"
           }
         }
       },

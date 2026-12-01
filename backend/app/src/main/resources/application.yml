@@ -26,7 +26,7 @@ spring:
         order_inserts: true
         order_updates: true
   messages:
-    basename: i18n/platform_messages,i18n/masterdata_messages,i18n/finance_messages,i18n/treasury_messages,i18n/tax_messages,i18n/assets_messages,i18n/budget_messages,i18n/consolidation_messages,i18n/purchasing_messages,i18n/importtransit_messages,i18n/supplierportal_messages,i18n/inventory_messages,i18n/warehouse_messages
+    basename: i18n/platform_messages,i18n/masterdata_messages,i18n/finance_messages,i18n/treasury_messages,i18n/tax_messages,i18n/assets_messages,i18n/budget_messages,i18n/consolidation_messages,i18n/purchasing_messages,i18n/importtransit_messages,i18n/supplierportal_messages,i18n/inventory_messages,i18n/warehouse_messages,i18n/sales_messages,i18n/crm_messages,i18n/logistics_messages,i18n/pos_messages,i18n/customerportal_messages
     fallback-to-system-locale: false
     encoding: UTF-8
   modulith:

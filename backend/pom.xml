@@ -31,6 +31,11 @@
     <module>supplierportal</module>
     <module>inventory</module>
     <module>warehouse</module>
+    <module>sales</module>
+    <module>crm</module>
+    <module>logistics</module>
+    <module>pos</module>
+    <module>customerportal</module>
     <module>app</module>
   </modules>
 
@@ -135,6 +140,31 @@
       <dependency>
         <groupId>dz.dnd.erp</groupId>
         <artifactId>warehouse</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>dz.dnd.erp</groupId>
+        <artifactId>sales</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>dz.dnd.erp</groupId>
+        <artifactId>crm</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>dz.dnd.erp</groupId>
+        <artifactId>logistics</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>dz.dnd.erp</groupId>
+        <artifactId>pos</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>dz.dnd.erp</groupId>
+        <artifactId>customerportal</artifactId>
         <version>${project.version}</version>
       </dependency>
       <dependency>

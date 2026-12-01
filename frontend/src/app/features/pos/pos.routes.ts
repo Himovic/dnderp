@@ -1,11 +1,9 @@
 import { Routes } from '@angular/router';
 
-/** pos feature area (delivered in phase 5). */
+/** Points of sale: registers, cashier screen, closing count and Z validation. */
 export const routes: Routes = [
-  {
-    path: '',
-    loadComponent: () =>
-      import('../module-placeholder/module-placeholder').then((m) => m.ModulePlaceholder),
-    data: { domain: 'pos', phase: 5 },
-  },
+  { path: '', loadComponent: () => import('./registers').then((m) => m.Registers) },
+  { path: 'sessions/:id', loadComponent: () => import('./cashier').then((m) => m.Cashier) },
 ];
+
+export type Row = Record<string, unknown>;

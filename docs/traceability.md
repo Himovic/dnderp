@@ -8,10 +8,10 @@ Statuts : **PASS** (exigence couverte par au moins un test complet, tous les tes
 
 | Périmètre | PASS | PARTIAL | FAIL | NOT_RUN | NOT_COVERED | Total |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Exigences (toutes) | 178 | 21 | 0 | 0 | 374 | 573 |
-| dont MUST | 126 | 15 | 0 | 0 | 260 | 401 |
-| Scénarios SCE | 16 | 0 | 0 | 1 | 25 | 42 |
-| Démonstrations D01-D09 | 1 | 1 | 0 | 2 | 5 | 9 |
+| Exigences (toutes) | 222 | 24 | 0 | 0 | 327 | 573 |
+| dont MUST | 157 | 18 | 0 | 0 | 226 | 401 |
+| Scénarios SCE | 22 | 0 | 0 | 1 | 19 | 42 |
+| Démonstrations D01-D09 | 2 | 1 | 0 | 2 | 4 | 9 |
 
 ## Détail
 
@@ -46,23 +46,23 @@ Statuts : **PASS** (exigence couverte par au moins un test complet, tous les tes
 | ACH-027 | MUST | Achats | purchasing, importtransit, supplierportal | Évaluation fournisseurs. | `SupplierManagementIT#supplierIsEvaluatedFromDeliveriesQualityAndInvoicesWithPriceHistoryAndAlerts` | PASS |
 | ACH-028 | SHOULD | Achats | purchasing, importtransit, supplierportal | Historique des prix. | `SupplierManagementIT#supplierIsEvaluatedFromDeliveriesQualityAndInvoicesWithPriceHistoryAndAlerts` | PASS |
 | ACH-029 | MUST | Achats | purchasing, importtransit, supplierportal | Alertes d’échéances. | `SupplierManagementIT#supplierIsEvaluatedFromDeliveriesQualityAndInvoicesWithPriceHistoryAndAlerts` | PASS |
-| VEN-030 | SHOULD | Commercial | sales, crm, pos, logistics, customerportal | Commandes clients. | — | NOT_COVERED |
-| VEN-031 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Gestion des tarifs. | — | NOT_COVERED |
-| VEN-032 | SHOULD | Commercial | sales, crm, pos, logistics, customerportal | Remises et promotions. | — | NOT_COVERED |
-| VEN-033 | COULD | Commercial | sales, crm, pos, logistics, customerportal | Disponibilité et allocation stock. | `WarehouseIT#pickListIsAllocatedFefoPickedByScanControlledByAnotherUserAndShippedWithItsCostPosted` | PASS |
-| VEN-034 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Préparation et livraison. | `WarehouseIT#pickListIsAllocatedFefoPickedByScanControlledByAnotherUserAndShippedWithItsCostPosted` | PASS |
-| VEN-035 | SHOULD | Commercial | sales, crm, pos, logistics, customerportal | Facturation. | — | NOT_COVERED |
-| VEN-036 | SHOULD | Commercial | sales, crm, pos, logistics, customerportal | Avoirs. | — | NOT_COVERED |
-| VEN-037 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Encaissements. | — | NOT_COVERED |
-| VEN-038 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Historique client. | — | NOT_COVERED |
-| VEN-039 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Blocage selon règles de crédit. | — | NOT_COVERED |
-| VEN-040 | SHOULD | Commercial | sales, crm, pos, logistics, customerportal | Gestion des reliquats. | — | NOT_COVERED |
+| VEN-030 | SHOULD | Commercial | sales, crm, pos, logistics, customerportal | Commandes clients. | `CustomerPortalIT#customerOrdersThroughTheSameControlsAndSeesOnlyItsOwnDocuments` (partiel)<br>`PosIT#shopSaleIssuesFefoFromTheShopAndTheZIsValidatedByAnotherUserWithItsVariance` (partiel)<br>`OrderToCashIT#orderAllocatedFefoPreparedDeliveredWithProofInvoicedAndCollected`<br>`[~VEN-030] [~VEN-038] the customer orders from the portal at its prices and sees only its own documents` (partiel) | PASS |
+| VEN-031 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Gestion des tarifs. | `DemoSeedIT#salesDemoHasAnActivePriceListAGridARegisterAFleetAndAPortalAccount` (partiel)<br>`OrderToCashIT#orderAllocatedFefoPreparedDeliveredWithProofInvoicedAndCollected` | PASS |
+| VEN-032 | SHOULD | Commercial | sales, crm, pos, logistics, customerportal | Remises et promotions. | `DemoSeedIT#salesDemoHasAnActivePriceListAGridARegisterAFleetAndAPortalAccount` (partiel)<br>`OrderToCashIT#priceIsTheListPriceAndADiscountAboveTheGridNeedsSalesManagement` | PASS |
+| VEN-033 | COULD | Commercial | sales, crm, pos, logistics, customerportal | Disponibilité et allocation stock. | `OrderToCashIT#orderAllocatedFefoPreparedDeliveredWithProofInvoicedAndCollected`<br>`WarehouseIT#pickListIsAllocatedFefoPickedByScanControlledByAnotherUserAndShippedWithItsCostPosted` | PASS |
+| VEN-034 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Préparation et livraison. | `LogisticsIT#tripDeliversWithProofAndAColdChainBreakBlocksClosingUntilQualityAcknowledges`<br>`OrderToCashIT#orderAllocatedFefoPreparedDeliveredWithProofInvoicedAndCollected`<br>`WarehouseIT#pickListIsAllocatedFefoPickedByScanControlledByAnotherUserAndShippedWithItsCostPosted` | PASS |
+| VEN-035 | SHOULD | Commercial | sales, crm, pos, logistics, customerportal | Facturation. | `OrderToCashIT#orderAllocatedFefoPreparedDeliveredWithProofInvoicedAndCollected` | PASS |
+| VEN-036 | SHOULD | Commercial | sales, crm, pos, logistics, customerportal | Avoirs. | `OrderToCashIT#creditNoteIsJustifiedValidatedByAnotherUserAndPosted` | PASS |
+| VEN-037 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Encaissements. | `PosIT#shopSaleIssuesFefoFromTheShopAndTheZIsValidatedByAnotherUserWithItsVariance` (partiel)<br>`PosIT#theCashierCannotValidateTheirOwnSession` (partiel)<br>`OrderToCashIT#orderAllocatedFefoPreparedDeliveredWithProofInvoicedAndCollected`<br>`[~VEN-037] [~STK-055] shop sale on a weighed item, closing count and Z validated by the shop manager` (partiel) | PASS |
+| VEN-038 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Historique client. | `CustomerPortalIT#customerOrdersThroughTheSameControlsAndSeesOnlyItsOwnDocuments` (partiel)<br>`OrderToCashIT#agedBalanceAndDunningOfOverdueInvoices` (partiel)<br>`[~VEN-030] [~VEN-038] the customer orders from the portal at its prices and sees only its own documents` (partiel) | PARTIAL |
+| VEN-039 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Blocage selon règles de crédit. | `OrderToCashIT#orderAboveTheCreditLimitIsBlockedAndOnlyCreditManagementReleasesIt` | PASS |
+| VEN-040 | SHOULD | Commercial | sales, crm, pos, logistics, customerportal | Gestion des reliquats. | `OrderToCashIT#shortageCreatesABackorderAllocatedWhenStockArrives` | PASS |
 | STK-050 | MUST | Stock | inventory, warehouse | Multi-sites et multi-entrepôts. | `DemoSeedIT#demoCompanyWithFourteenColdRoomsShopsItemsAndPartners` (partiel)<br>`StockLedgerIT#purchaseReceiptCreatesQuarantinedDualUnitLotReleasedByQualityAndValuedLikeTheLedger`<br>`LogisticsIT#coldStoresQuarantineAndAddressedLocations`<br>`OrganizationIT#algerianCalendarSkipsFridaySaturdayAndHolidays` (partiel) | PASS |
 | STK-051 | MUST | Stock | inventory, warehouse | Gestion des emplacements. | `DemoSeedIT#demoCompanyWithFourteenColdRoomsShopsItemsAndPartners` (partiel)<br>`StockLedgerIT#purchaseReceiptCreatesQuarantinedDualUnitLotReleasedByQualityAndValuedLikeTheLedger`<br>`LogisticsIT#coldStoresQuarantineAndAddressedLocations`<br>`WarehouseIT#receivedLotGetsAPutawayTaskToACompatibleColdRoomConfirmedByScanAndALabel` | PASS |
 | STK-052 | SHOULD | Stock | inventory, warehouse | Gestion des lots. | `StockLedgerIT#purchaseReceiptCreatesQuarantinedDualUnitLotReleasedByQualityAndValuedLikeTheLedger` | PASS |
 | STK-053 | MUST | Stock | inventory, warehouse | Gestion DLC/DDM. | `StockLedgerIT#purchaseReceiptCreatesQuarantinedDualUnitLotReleasedByQualityAndValuedLikeTheLedger` | PASS |
 | STK-054 | SHOULD | Stock | inventory, warehouse | Traçabilité des mouvements. | `LotQualityIT#lotTraceShowsOriginMovementsAndDownstreamDocumentsAndScrapAboveThresholdIsReservedToDirection`<br>`StockLedgerIT#purchaseReceiptCreatesQuarantinedDualUnitLotReleasedByQualityAndValuedLikeTheLedger` | PASS |
-| STK-055 | MUST | Stock | inventory, warehouse | Réservations. | `StockLedgerIT#allocationFollowsFefoAndIssuingALaterLotWithoutReservationIsRefused` | PASS |
+| STK-055 | MUST | Stock | inventory, warehouse | Réservations. | `StockLedgerIT#allocationFollowsFefoAndIssuingALaterLotWithoutReservationIsRefused`<br>`PosIT#shopSaleIssuesFefoFromTheShopAndTheZIsValidatedByAnotherUserWithItsVariance` (partiel)<br>`[~VEN-037] [~STK-055] shop sale on a weighed item, closing count and Z validated by the shop manager` (partiel) | PASS |
 | STK-056 | SHOULD | Stock | inventory, warehouse | Transferts. | `TransferCountIT#interSiteTransferIsShippedFefoReceivedAndATransitLossIsPostedWithItsReason` | PASS |
 | STK-057 | COULD | Stock | inventory, warehouse | Inventaires tournants. | `TransferCountIT#blindCycleCountIsValidatedByAnotherUserAndTheDifferenceIsPosted` | PASS |
 | STK-058 | MUST | Stock | inventory, warehouse | Inventaire annuel. | `TransferCountIT#annualCountSynchronisedFromMobileIsIdempotentAndLargeDifferencesNeedTheDirection` | PASS |
@@ -147,7 +147,7 @@ Statuts : **PASS** (exigence couverte par au moins un test complet, tous les tes
 | DSI-167 | SHOULD | DSI | platform, integration | Gestion des incidents. | `HelpdeskIT#ticketsFollowSlaEscalationAndStatistics` | PASS |
 | DSI-168 | SHOULD | DSI | platform, integration | Documentation technique. | `ErpApplicationIT#exportsOpenApiDocument` (partiel) | PARTIAL |
 | D01 | MUST | Démonstration | e2e | Procure-to-Pay — Créer une DA, approuver, commander, réceptionner, contrôler facture et comptabiliser. | `[D01] [SCE-001] [SCE-003] [SCE-004] requisition, approval, order, partial receipts, invoice exception and BAP` | NOT_RUN |
-| D02 | MUST | Démonstration | e2e | Order-to-Cash — Créer une commande, allouer, préparer, livrer, facturer et suivre l’encaissement. | — | NOT_COVERED |
+| D02 | MUST | Démonstration | e2e | Order-to-Cash — Créer une commande, allouer, préparer, livrer, facturer et suivre l’encaissement. | `OrderToCashIT#orderAllocatedFefoPreparedDeliveredWithProofInvoicedAndCollected`<br>`[D02] [SCE-005] [SCE-006] [SCE-009] [SCE-011] order with discount approval, FEFO preparation, trip with proof of delivery, invoice, credit note and lettered receipt` | PASS |
 | D03 | MUST | Démonstration | e2e | Traçabilité — Partir d’un lot et retrouver origine, mouvements, clients et documents associés. | `LotQualityIT#lotTraceShowsOriginMovementsAndDownstreamDocumentsAndScrapAboveThresholdIsReservedToDirection`<br>`[D03] [SCE-015] [SCE-016] [SCE-018] [SCE-019] [SCE-020] [~SCE-017] opening stock, blocked lot, expiry, FEFO picking by scan, blind control, shipment and lot trace` | PASS |
 | D04 | MUST | Démonstration | e2e | Production — Créer OF, consommer matières, déclarer production, rendement, rebut et lot fini. | — | NOT_COVERED |
 | D05 | MUST | Démonstration | e2e | Qualité — Bloquer un lot, réaliser contrôle, créer NC, CAPA et libérer le stock. | — | NOT_COVERED |
@@ -245,51 +245,51 @@ Statuts : **PASS** (exigence couverte par au moins un test complet, tous les tes
 | EXT-0088 | SHOULD | Achats | purchasing, importtransit, supplierportal | Alertes — Création et paramétrage | `SupplierManagementIT#supplierIsEvaluatedFromDeliveriesQualityAndInvoicesWithPriceHistoryAndAlerts` | PASS |
 | EXT-0089 | MUST | Achats | purchasing, importtransit, supplierportal | Alertes — Contrôle et validation | `SupplierManagementIT#supplierIsEvaluatedFromDeliveriesQualityAndInvoicesWithPriceHistoryAndAlerts` | PASS |
 | EXT-0090 | MUST | Achats | purchasing, importtransit, supplierportal | Alertes — Historique et traçabilité | `SupplierManagementIT#supplierIsEvaluatedFromDeliveriesQualityAndInvoicesWithPriceHistoryAndAlerts` | PASS |
-| EXT-0091 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Client — Création et paramétrage | `PartnerIT#legalIdentifiersAreMandatoryCheckedAndUnique` | PASS |
-| EXT-0092 | SHOULD | Commercial | sales, crm, pos, logistics, customerportal | Client — Contrôle et validation | `PartnerIT#legalIdentifiersAreMandatoryCheckedAndUnique`<br>`PartnerIT#partnerValidationIsDoneByAnotherUser` | PASS |
-| EXT-0093 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Client — Historique et traçabilité | `PartnerIT#ribRequiresAValidKeyAndACallBackByAnotherUser` (partiel) | PARTIAL |
+| EXT-0091 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Client — Création et paramétrage | `CrmIT#opportunityIsQualifiedWorkedAndConvertedIntoACustomerValidatedByTheDataOwner`<br>`PartnerIT#legalIdentifiersAreMandatoryCheckedAndUnique` | PASS |
+| EXT-0092 | SHOULD | Commercial | sales, crm, pos, logistics, customerportal | Client — Contrôle et validation | `CrmIT#opportunityIsQualifiedWorkedAndConvertedIntoACustomerValidatedByTheDataOwner`<br>`PartnerIT#legalIdentifiersAreMandatoryCheckedAndUnique`<br>`PartnerIT#partnerValidationIsDoneByAnotherUser` | PASS |
+| EXT-0093 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Client — Historique et traçabilité | `CrmIT#opportunityIsQualifiedWorkedAndConvertedIntoACustomerValidatedByTheDataOwner`<br>`PartnerIT#ribRequiresAValidKeyAndACallBackByAnotherUser` (partiel) | PASS |
 | EXT-0094 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Adresse — Création et paramétrage | `PartnerIT#legalIdentifiersAreMandatoryCheckedAndUnique` | PASS |
 | EXT-0095 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Adresse — Contrôle et validation | — | NOT_COVERED |
 | EXT-0096 | SHOULD | Commercial | sales, crm, pos, logistics, customerportal | Adresse — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0097 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Tarif — Création et paramétrage | — | NOT_COVERED |
-| EXT-0098 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Tarif — Contrôle et validation | — | NOT_COVERED |
-| EXT-0099 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Tarif — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0100 | SHOULD | Commercial | sales, crm, pos, logistics, customerportal | Remise — Création et paramétrage | — | NOT_COVERED |
-| EXT-0101 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Remise — Contrôle et validation | — | NOT_COVERED |
-| EXT-0102 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Remise — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0103 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Promotion — Création et paramétrage | — | NOT_COVERED |
-| EXT-0104 | SHOULD | Commercial | sales, crm, pos, logistics, customerportal | Promotion — Contrôle et validation | — | NOT_COVERED |
-| EXT-0105 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Promotion — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0106 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Commande — Création et paramétrage | — | NOT_COVERED |
-| EXT-0107 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Commande — Contrôle et validation | — | NOT_COVERED |
-| EXT-0108 | SHOULD | Commercial | sales, crm, pos, logistics, customerportal | Commande — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0109 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Réservation — Création et paramétrage | — | NOT_COVERED |
-| EXT-0110 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Réservation — Contrôle et validation | — | NOT_COVERED |
-| EXT-0111 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Réservation — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0112 | SHOULD | Commercial | sales, crm, pos, logistics, customerportal | Crédit — Création et paramétrage | — | NOT_COVERED |
-| EXT-0113 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Crédit — Contrôle et validation | — | NOT_COVERED |
-| EXT-0114 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Crédit — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0115 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Reliquat — Création et paramétrage | — | NOT_COVERED |
-| EXT-0116 | SHOULD | Commercial | sales, crm, pos, logistics, customerportal | Reliquat — Contrôle et validation | — | NOT_COVERED |
-| EXT-0117 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Reliquat — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0118 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Préparation — Création et paramétrage | — | NOT_COVERED |
-| EXT-0119 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Préparation — Contrôle et validation | — | NOT_COVERED |
+| EXT-0097 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Tarif — Création et paramétrage | `OrderToCashIT#orderAllocatedFefoPreparedDeliveredWithProofInvoicedAndCollected` | PASS |
+| EXT-0098 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Tarif — Contrôle et validation | `OrderToCashIT#orderAllocatedFefoPreparedDeliveredWithProofInvoicedAndCollected` | PASS |
+| EXT-0099 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Tarif — Historique et traçabilité | `OrderToCashIT#orderAllocatedFefoPreparedDeliveredWithProofInvoicedAndCollected` | PASS |
+| EXT-0100 | SHOULD | Commercial | sales, crm, pos, logistics, customerportal | Remise — Création et paramétrage | `OrderToCashIT#priceIsTheListPriceAndADiscountAboveTheGridNeedsSalesManagement` | PASS |
+| EXT-0101 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Remise — Contrôle et validation | `OrderToCashIT#priceIsTheListPriceAndADiscountAboveTheGridNeedsSalesManagement` | PASS |
+| EXT-0102 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Remise — Historique et traçabilité | `OrderToCashIT#priceIsTheListPriceAndADiscountAboveTheGridNeedsSalesManagement` | PASS |
+| EXT-0103 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Promotion — Création et paramétrage | `OrderToCashIT#priceIsTheListPriceAndADiscountAboveTheGridNeedsSalesManagement` | PASS |
+| EXT-0104 | SHOULD | Commercial | sales, crm, pos, logistics, customerportal | Promotion — Contrôle et validation | `OrderToCashIT#priceIsTheListPriceAndADiscountAboveTheGridNeedsSalesManagement` | PASS |
+| EXT-0105 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Promotion — Historique et traçabilité | `OrderToCashIT#priceIsTheListPriceAndADiscountAboveTheGridNeedsSalesManagement` | PASS |
+| EXT-0106 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Commande — Création et paramétrage | `OrderToCashIT#orderAllocatedFefoPreparedDeliveredWithProofInvoicedAndCollected` | PASS |
+| EXT-0107 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Commande — Contrôle et validation | `OrderToCashIT#orderAllocatedFefoPreparedDeliveredWithProofInvoicedAndCollected` | PASS |
+| EXT-0108 | SHOULD | Commercial | sales, crm, pos, logistics, customerportal | Commande — Historique et traçabilité | `OrderToCashIT#orderAllocatedFefoPreparedDeliveredWithProofInvoicedAndCollected` | PASS |
+| EXT-0109 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Réservation — Création et paramétrage | `OrderToCashIT#orderAllocatedFefoPreparedDeliveredWithProofInvoicedAndCollected` | PASS |
+| EXT-0110 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Réservation — Contrôle et validation | `OrderToCashIT#orderAllocatedFefoPreparedDeliveredWithProofInvoicedAndCollected` | PASS |
+| EXT-0111 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Réservation — Historique et traçabilité | `OrderToCashIT#orderAllocatedFefoPreparedDeliveredWithProofInvoicedAndCollected` | PASS |
+| EXT-0112 | SHOULD | Commercial | sales, crm, pos, logistics, customerportal | Crédit — Création et paramétrage | `OrderToCashIT#orderAboveTheCreditLimitIsBlockedAndOnlyCreditManagementReleasesIt` | PASS |
+| EXT-0113 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Crédit — Contrôle et validation | `OrderToCashIT#orderAboveTheCreditLimitIsBlockedAndOnlyCreditManagementReleasesIt` | PASS |
+| EXT-0114 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Crédit — Historique et traçabilité | `OrderToCashIT#orderAboveTheCreditLimitIsBlockedAndOnlyCreditManagementReleasesIt` | PASS |
+| EXT-0115 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Reliquat — Création et paramétrage | `OrderToCashIT#shortageCreatesABackorderAllocatedWhenStockArrives` | PASS |
+| EXT-0116 | SHOULD | Commercial | sales, crm, pos, logistics, customerportal | Reliquat — Contrôle et validation | `OrderToCashIT#shortageCreatesABackorderAllocatedWhenStockArrives` | PASS |
+| EXT-0117 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Reliquat — Historique et traçabilité | `OrderToCashIT#shortageCreatesABackorderAllocatedWhenStockArrives` | PASS |
+| EXT-0118 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Préparation — Création et paramétrage | `OrderToCashIT#orderAllocatedFefoPreparedDeliveredWithProofInvoicedAndCollected` | PASS |
+| EXT-0119 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Préparation — Contrôle et validation | `OrderToCashIT#orderAllocatedFefoPreparedDeliveredWithProofInvoicedAndCollected` | PASS |
 | EXT-0120 | SHOULD | Commercial | sales, crm, pos, logistics, customerportal | Préparation — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0121 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Livraison — Création et paramétrage | — | NOT_COVERED |
-| EXT-0122 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Livraison — Contrôle et validation | — | NOT_COVERED |
-| EXT-0123 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Livraison — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0124 | SHOULD | Commercial | sales, crm, pos, logistics, customerportal | Facture — Création et paramétrage | — | NOT_COVERED |
-| EXT-0125 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Facture — Contrôle et validation | — | NOT_COVERED |
-| EXT-0126 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Facture — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0127 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Avoir — Création et paramétrage | — | NOT_COVERED |
-| EXT-0128 | SHOULD | Commercial | sales, crm, pos, logistics, customerportal | Avoir — Contrôle et validation | — | NOT_COVERED |
-| EXT-0129 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Avoir — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0130 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Encaissement — Création et paramétrage | — | NOT_COVERED |
-| EXT-0131 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Encaissement — Contrôle et validation | — | NOT_COVERED |
-| EXT-0132 | SHOULD | Commercial | sales, crm, pos, logistics, customerportal | Encaissement — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0133 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Analyse — Création et paramétrage | — | NOT_COVERED |
-| EXT-0134 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Analyse — Contrôle et validation | — | NOT_COVERED |
-| EXT-0135 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Analyse — Historique et traçabilité | — | NOT_COVERED |
+| EXT-0121 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Livraison — Création et paramétrage | `OrderToCashIT#orderAllocatedFefoPreparedDeliveredWithProofInvoicedAndCollected` | PASS |
+| EXT-0122 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Livraison — Contrôle et validation | `OrderToCashIT#orderAllocatedFefoPreparedDeliveredWithProofInvoicedAndCollected` | PASS |
+| EXT-0123 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Livraison — Historique et traçabilité | `OrderToCashIT#orderAllocatedFefoPreparedDeliveredWithProofInvoicedAndCollected` | PASS |
+| EXT-0124 | SHOULD | Commercial | sales, crm, pos, logistics, customerportal | Facture — Création et paramétrage | `OrderToCashIT#orderAllocatedFefoPreparedDeliveredWithProofInvoicedAndCollected` | PASS |
+| EXT-0125 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Facture — Contrôle et validation | `OrderToCashIT#orderAllocatedFefoPreparedDeliveredWithProofInvoicedAndCollected` | PASS |
+| EXT-0126 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Facture — Historique et traçabilité | `OrderToCashIT#orderAllocatedFefoPreparedDeliveredWithProofInvoicedAndCollected` | PASS |
+| EXT-0127 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Avoir — Création et paramétrage | `OrderToCashIT#creditNoteIsJustifiedValidatedByAnotherUserAndPosted` | PASS |
+| EXT-0128 | SHOULD | Commercial | sales, crm, pos, logistics, customerportal | Avoir — Contrôle et validation | `OrderToCashIT#creditNoteIsJustifiedValidatedByAnotherUserAndPosted` | PASS |
+| EXT-0129 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Avoir — Historique et traçabilité | `OrderToCashIT#creditNoteIsJustifiedValidatedByAnotherUserAndPosted` | PASS |
+| EXT-0130 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Encaissement — Création et paramétrage | `OrderToCashIT#orderAllocatedFefoPreparedDeliveredWithProofInvoicedAndCollected` | PASS |
+| EXT-0131 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Encaissement — Contrôle et validation | `OrderToCashIT#orderAllocatedFefoPreparedDeliveredWithProofInvoicedAndCollected` | PASS |
+| EXT-0132 | SHOULD | Commercial | sales, crm, pos, logistics, customerportal | Encaissement — Historique et traçabilité | `OrderToCashIT#orderAllocatedFefoPreparedDeliveredWithProofInvoicedAndCollected` | PASS |
+| EXT-0133 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Analyse — Création et paramétrage | `OrderToCashIT#agedBalanceAndDunningOfOverdueInvoices` (partiel) | PARTIAL |
+| EXT-0134 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Analyse — Contrôle et validation | `OrderToCashIT#agedBalanceAndDunningOfOverdueInvoices` (partiel) | PARTIAL |
+| EXT-0135 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Analyse — Historique et traçabilité | `OrderToCashIT#agedBalanceAndDunningOfOverdueInvoices` (partiel) | PARTIAL |
 | EXT-0136 | SHOULD | Stock | inventory, warehouse | Article — Création et paramétrage | `ItemIT#duplicatesAreDetectedAndGtinCheckDigitsVerified` (partiel)<br>`ItemIT#familiesFormAnUnlimitedTreeAndSearchIncludesDescendants` (partiel)<br>`ItemIT#itemIsUnusableUntilValidatedByTheDataOwnerWhoMustNotBeTheCreator`<br>`MasterdataImportIT#itemMigrationFileWithRejectionsIsIdempotent` (partiel)<br>`[~EXT-0136] [~EXT-0137] [~EXT-0139] item created by a buyer is validated by its data owner` (partiel) | PASS |
 | EXT-0137 | MUST | Stock | inventory, warehouse | Article — Contrôle et validation | `ItemIT#duplicatesAreDetectedAndGtinCheckDigitsVerified` (partiel)<br>`ItemIT#itemIsUnusableUntilValidatedByTheDataOwnerWhoMustNotBeTheCreator`<br>`[~EXT-0136] [~EXT-0137] [~EXT-0139] item created by a buyer is validated by its data owner` (partiel) | PASS |
 | EXT-0138 | MUST | Stock | inventory, warehouse | Article — Historique et traçabilité | `ItemIT#itemIsUnusableUntilValidatedByTheDataOwnerWhoMustNotBeTheCreator` | PASS |
@@ -584,9 +584,9 @@ Statuts : **PASS** (exigence couverte par au moins un test complet, tous les tes
 | EXT-0427 | SHOULD | DSI | platform, integration | Environnements — Création et paramétrage | — | NOT_COVERED |
 | EXT-0428 | MUST | DSI | platform, integration | Environnements — Contrôle et validation | `TransportIT#signedPackageShowsADiffAndRefusesTampering` (partiel) | PARTIAL |
 | EXT-0429 | MUST | DSI | platform, integration | Environnements — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0430 | MUST | DSI | platform, integration | Transport — Création et paramétrage | `TransportIT#signedPackageShowsADiffAndRefusesTampering` | PASS |
-| EXT-0431 | SHOULD | DSI | platform, integration | Transport — Contrôle et validation | `TransportIT#signedPackageShowsADiffAndRefusesTampering` | PASS |
-| EXT-0432 | MUST | DSI | platform, integration | Transport — Historique et traçabilité | `TransportIT#signedPackageShowsADiffAndRefusesTampering` | PASS |
+| EXT-0430 | MUST | DSI | platform, integration | Transport — Création et paramétrage | `LogisticsIT#tripDeliversWithProofAndAColdChainBreakBlocksClosingUntilQualityAcknowledges`<br>`TransportIT#signedPackageShowsADiffAndRefusesTampering` | PASS |
+| EXT-0431 | SHOULD | DSI | platform, integration | Transport — Contrôle et validation | `LogisticsIT#tripDeliversWithProofAndAColdChainBreakBlocksClosingUntilQualityAcknowledges`<br>`TransportIT#signedPackageShowsADiffAndRefusesTampering` | PASS |
+| EXT-0432 | MUST | DSI | platform, integration | Transport — Historique et traçabilité | `LogisticsIT#tripDeliversWithProofAndAColdChainBreakBlocksClosingUntilQualityAcknowledges`<br>`TransportIT#signedPackageShowsADiffAndRefusesTampering` | PASS |
 | EXT-0433 | MUST | DSI | platform, integration | Versioning — Création et paramétrage | — | NOT_COVERED |
 | EXT-0434 | MUST | DSI | platform, integration | Versioning — Contrôle et validation | — | NOT_COVERED |
 | EXT-0435 | SHOULD | DSI | platform, integration | Versioning — Historique et traçabilité | — | NOT_COVERED |
@@ -603,14 +603,14 @@ Statuts : **PASS** (exigence couverte par au moins un test complet, tous les tes
 | SCE-002 | MUST | Achats | purchasing, importtransit, supplierportal | Sélectionner fournisseurs, comparer offres, enregistrer décision. | `ProcureToPayIT#pci2ConsultationNeedsThreeQuotesAboveThresholdAndADecision`<br>`[SCE-002] consultation with three quotes, comparison and motivated award` | PASS |
 | SCE-003 | MUST | Achats | purchasing, importtransit, supplierportal | Réceptionner une partie, conserver le reliquat et suivre l'engagement. | `ProcureToPayIT#requisitionApprovedOrderedReceivedInTwoDeliveriesInvoicedAndPosted`<br>`[D01] [SCE-001] [SCE-003] [SCE-004] requisition, approval, order, partial receipts, invoice exception and BAP` | PASS |
 | SCE-004 | MUST | Achats | purchasing, importtransit, supplierportal | Comparer commande, réception et facture; traiter un écart. | `ProcureToPayIT#pci5ExceptionAcceptedByAnotherUserWithAReason`<br>`ProcureToPayIT#pci5PriceDeviationAboveThresholdBlocksTheBapUntilAcceptedOrCredited`<br>`[D01] [SCE-001] [SCE-003] [SCE-004] requisition, approval, order, partial receipts, invoice exception and BAP` | PASS |
-| SCE-005 | MUST | Finance | finance, budget, assets, tax, consolidation | Contrôler les données, comptabiliser et générer l'échéancier. | — | NOT_COVERED |
-| SCE-006 | MUST | Finance | finance, budget, assets, tax, consolidation | Enregistrer un règlement, lettrer et analyser le solde. | — | NOT_COVERED |
+| SCE-005 | MUST | Finance | finance, budget, assets, tax, consolidation | Contrôler les données, comptabiliser et générer l'échéancier. | `OrderToCashIT#orderAllocatedFefoPreparedDeliveredWithProofInvoicedAndCollected`<br>`[D02] [SCE-005] [SCE-006] [SCE-009] [SCE-011] order with discount approval, FEFO preparation, trip with proof of delivery, invoice, credit note and lettered receipt` | PASS |
+| SCE-006 | MUST | Finance | finance, budget, assets, tax, consolidation | Enregistrer un règlement, lettrer et analyser le solde. | `OrderToCashIT#orderAllocatedFefoPreparedDeliveredWithProofInvoicedAndCollected`<br>`[D02] [SCE-005] [SCE-006] [SCE-009] [SCE-011] order with discount approval, FEFO preparation, trip with proof of delivery, invoice, credit note and lettered receipt` | PASS |
 | SCE-007 | MUST | Finance | finance, budget, assets, tax, consolidation | Contrôler les écritures, anomalies et états avant clôture. | — | NOT_COVERED |
 | SCE-008 | MUST | Trésorerie | treasury | Importer relevé, rapprocher automatiquement puis traiter exceptions. | `TreasuryIT#supplierPaymentIsDoubleSignedExecutedLetteredAndReconciled`<br>`[D07] [SCE-008] [~TRS-018] invoice, double-signed payment, statement import, reconciliation and reporting` | PASS |
-| SCE-009 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Appliquer une grille tarifaire et un workflow de remise. | — | NOT_COVERED |
-| SCE-010 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Gérer disponibilité, allocation et reliquat. | — | NOT_COVERED |
-| SCE-011 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Créer un avoir avec justification et impact comptable. | — | NOT_COVERED |
-| SCE-012 | MUST | CRM | CRM | Créer, qualifier, planifier activités et convertir en client. | — | NOT_COVERED |
+| SCE-009 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Appliquer une grille tarifaire et un workflow de remise. | `OrderToCashIT#priceIsTheListPriceAndADiscountAboveTheGridNeedsSalesManagement`<br>`[D02] [SCE-005] [SCE-006] [SCE-009] [SCE-011] order with discount approval, FEFO preparation, trip with proof of delivery, invoice, credit note and lettered receipt` | PASS |
+| SCE-010 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Gérer disponibilité, allocation et reliquat. | `OrderToCashIT#shortageCreatesABackorderAllocatedWhenStockArrives` | PASS |
+| SCE-011 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Créer un avoir avec justification et impact comptable. | `OrderToCashIT#creditNoteIsJustifiedValidatedByAnotherUserAndPosted`<br>`[D02] [SCE-005] [SCE-006] [SCE-009] [SCE-011] order with discount approval, FEFO preparation, trip with proof of delivery, invoice, credit note and lettered receipt` | PASS |
+| SCE-012 | MUST | CRM | CRM | Créer, qualifier, planifier activités et convertir en client. | `CrmIT#opportunityIsQualifiedWorkedAndConvertedIntoACustomerValidatedByTheDataOwner`<br>`[SCE-012] opportunity qualified, worked and converted into a customer pending data-owner validation` | PASS |
 | SCE-013 | MUST | Stocks | Stocks | Créer, expédier, réceptionner et tracer le transfert. | `TransferCountIT#interSiteTransferIsShippedFefoReceivedAndATransitLossIsPostedWithItsReason` | PASS |
 | SCE-014 | MUST | Stocks | Stocks | Sélectionner emplacements, compter, analyser écarts et valider. | `TransferCountIT#blindCycleCountIsValidatedByAnotherUserAndTheDifferenceIsPosted`<br>`[SCE-014] [~SCE-022] [~STK-059] blind cycle count validated by the controller with the difference posted` | PASS |
 | SCE-015 | MUST | Stocks | Stocks | Bloquer un lot qualité et empêcher son allocation. | `LotQualityIT#blockedLotLeavesItsAllocationsAndReleaseNeedsTwoDistinctQualityValidators`<br>`[D03] [SCE-015] [SCE-016] [SCE-018] [SCE-019] [SCE-020] [~SCE-017] opening stock, blocked lot, expiry, FEFO picking by scan, blind control, shipment and lot trace` | PASS |

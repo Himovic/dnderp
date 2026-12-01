@@ -10,8 +10,8 @@ Suivi par phase (plan §11). Le détail exigence par exigence est généré dans
 | 2 | Finance, trésorerie, fiscalité, immobilisations, budgets, consolidation | ✅ Terminée — critères verts localement |
 | 3 | Achats + import/transit + portail fournisseur | ✅ Terminée — critères verts localement |
 | 4 | Stocks + entrepôt + mobile + étiquettes | ✅ Terminée — critères verts localement |
-| 5 | Ventes + CRM + portail client + logistique + POS | ⏳ Suivante |
-| 6 | Production + APS + bétail vif | — |
+| 5 | Ventes + CRM + portail client + logistique + POS | ✅ Terminée — critères verts localement |
+| 6 | Production + APS + bétail vif | ⏳ Suivante |
 | 7 | Qualité + HACCP + chaîne du froid | — |
 | 8 | Maintenance | — |
 | 9 | RH + paie + notes de frais | — |
@@ -222,3 +222,36 @@ SCE-022 et EXT-0142 à EXT-0180 au vert.
 **Points ouverts** : GTIN des articles (AI 01/02) à ajouter à la fiche article ; impression directe sur
 imprimantes réseau (le ZPL est téléchargé) ; utilisateur qualité supplémentaire de démo pour finaliser la
 double libération en E2E (couverte par les tests d'intégration).
+
+## Phase 5 — détail
+
+**Critères d'acceptation** — voir `docs/plans/phase-5.md` : cycle Order-to-Cash complet avec PCI 0 à 7 bloquants
+(test nominal + test de violation), CRM, tournées avec preuve de livraison et chaîne du froid, caisses des magasins,
+portail client cloisonné ; D02, SCE-005, SCE-006, SCE-009 à SCE-012 verts.
+
+**Livré**
+- `sales` : tarifs datés (client, groupe, général) activés par un autre utilisateur, barème de remises et
+  promotions, commandes (prix du tarif imposé, remise hors barème validée par la Direction commerciale, encours et
+  échus → blocage automatique levé par le crédit), allocation FEFO par le système avec reliquats, BL issus de
+  l'expédition WMS et preuve de livraison (scan du BL émargé), factures construites depuis les BL (RC/NIF), avoirs
+  motivés validés par un autre utilisateur, encaissements lettrés, balance âgée et relances planifiées.
+- `crm` : opportunités, étapes et probabilités paramétrées, qualification obligatoire, activités, pipeline pondéré,
+  conversion en client (tiers brouillon via `PartnerOnboarding`).
+- `logistics` : flotte, chauffeurs, tournées, émargement à l'arrêt, relevés de température et blocage de clôture
+  en cas de rupture non acquittée par la qualité, coût kilométrique.
+- `pos` : caisses des magasins, sessions avec fond de caisse, tickets en double unité idempotents (hors ligne),
+  sortie FEFO de l'emplacement magasin, comptage, Z validé par un autre utilisateur avec justification des écarts,
+  comptabilisation des ventes, du coût et de l'écart.
+- `customerportal` : compte relié à un client, catalogue à ses prix, commande soumise aux mêmes contrôles, commandes,
+  factures et relevé.
+- Finance : schémas `POS_DAILY_SALES`, `POS_CASH_VARIANCE` ; plateforme V10 (rôles O2C, rôle `CUSTOMER_PORTAL`, règles
+  SoD d'exécution, retrait du joker logistique du chef d'équipe) ; démo : tarif général, barème, promotion, magasin
+  Corso et sa caisse, camion frigorifique, compte `client-gros` (ADR 0013, `docs/demo/D02-order-to-cash.md`).
+- Frontend : commandes, détail (soumission, validations, reliquats, BL et émargement, facturation), factures (avoirs,
+  encaissement), recouvrement, tarifs ; pipeline CRM et opportunité ; tournées ; caisse ; espace client.
+
+**Tests** : sales 6, crm 1, logistics 1, pos 2, customerportal 1 tests d'intégration (nominal + violation par
+contrôle), app 17 ; E2E 18 scénarios Playwright dont `phase5-sales` (D02, SCE-009, SCE-011, SCE-012, caisse, portail).
+
+**Points ouverts** : retours marchandises avec réintégration en stock (avoir sans retour physique aujourd'hui) ;
+impression des documents commerciaux (PDF) ; relances par e-mail/SMS (notifications internes aujourd'hui).

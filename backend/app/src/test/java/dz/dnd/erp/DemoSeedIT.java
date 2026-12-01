@@ -30,8 +30,19 @@ class DemoSeedIT {
     assertThat(count("SELECT count(*) FROM masterdata.storage_zone WHERE kind = 'QUARANTINE'")).isEqualTo(1);
     assertThat(count("SELECT count(*) FROM masterdata.location")).isGreaterThan(800);
     assertThat(count("SELECT count(*) FROM masterdata.item WHERE status = 'ACTIVE'")).isEqualTo(18);
-    assertThat(count("SELECT count(*) FROM masterdata.partner WHERE status = 'ACTIVE'")).isEqualTo(6);
+    assertThat(count("SELECT count(*) FROM masterdata.partner WHERE status = 'ACTIVE'")).isEqualTo(7);
     assertThat(count("SELECT count(*) FROM platform.workflow_step")).isGreaterThanOrEqualTo(3);
+  }
+
+  @Test
+  @Requirement(value = {"VEN-031", "VEN-032"}, partial = true)
+  void salesDemoHasAnActivePriceListAGridARegisterAFleetAndAPortalAccount() {
+    assertThat(count("SELECT count(*) FROM sales.price WHERE price_list_id IN (SELECT id FROM sales.price_list WHERE "
+        + "status = 'ACTIVE')")).isEqualTo(11);
+    assertThat(count("SELECT count(*) FROM sales.discount_rule")).isEqualTo(2);
+    assertThat(count("SELECT count(*) FROM pos.register")).isEqualTo(1);
+    assertThat(count("SELECT count(*) FROM logistics.vehicle WHERE refrigerated")).isEqualTo(1);
+    assertThat(count("SELECT count(*) FROM customerportal.portal_account")).isEqualTo(1);
   }
 
   @Test

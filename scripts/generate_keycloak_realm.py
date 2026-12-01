@@ -37,12 +37,14 @@ ROLES = [
     ("HR_MANAGER", "Manager RH", "مدير الموارد البشرية", "HR manager", "manager-rh", "Leila", "Ressources"),
     ("EXECUTIVE", "Direction", "الإدارة العامة", "Executive management", "direction", "Mohamed", "Direction"),
     ("SUPPLIER_PORTAL", "Fournisseur (portail)", "مورد (البوابة)", "Supplier (portal)", None, None, None),
+    ("CUSTOMER_PORTAL", "Client (portail)", "زبون (البوابة)", "Customer (portal)", None, None, None),
     ("AUDITOR", "Auditeur (lecture seule globale)", "مدقق (قراءة فقط)", "Auditor (global read-only)", "auditeur", "Djamel", "Audit"),
 ]
 
 # Second users for the two-person rules of the demonstrations (validation ≠ preparation, double signature)
 EXTRA_USERS = [
     ("SUPPLIER_PORTAL", "fournisseur-emb", "Salim", "Emballages"),
+    ("CUSTOMER_PORTAL", "client-gros", "Yacine", "Grossiste"),
     ("ACCOUNTANT", "chef-comptable", "Rania", "ChefComptable"),
     ("KEY_USER_FINANCE", "daf", "Kamel", "Daf"),
 ]

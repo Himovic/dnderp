@@ -484,6 +484,24 @@
         }
       },
       {
+        "name": "CUSTOMER_PORTAL",
+        "description": "Client (portail)",
+        "attributes": {
+          "label_fr": [
+            "Client (portail)"
+          ],
+          "label_ar": [
+            "زبون (البوابة)"
+          ],
+          "label_en": [
+            "Customer (portal)"
+          ],
+          "annex": [
+            "G"
+          ]
+        }
+      },
+      {
         "name": "AUDITOR",
         "description": "Auditeur (lecture seule globale)",
         "attributes": {
@@ -1239,6 +1257,33 @@
       ],
       "realmRoles": [
         "SUPPLIER_PORTAL",
+        "default-roles-dd-erp"
+      ]
+    },
+    {
+      "username": "client-gros",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Yacine",
+      "lastName": "Grossiste",
+      "email": "client-gros@demo.dd-erp.local",
+      "attributes": {
+        "locale": [
+          "fr"
+        ],
+        "demo": [
+          "true"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "DemoErp2026!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "CUSTOMER_PORTAL",
         "default-roles-dd-erp"
       ]
     },
