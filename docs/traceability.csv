@@ -41,7 +41,7 @@ VEN-039,REQUIREMENT,MUST,Commercial,"sales, crm, pos, logistics, customerportal"
 VEN-040,REQUIREMENT,SHOULD,Commercial,"sales, crm, pos, logistics, customerportal",Gestion des reliquats.,dz.dnd.erp.sales.OrderToCashIT#shortageCreatesABackorderAllocatedWhenStockArrives,PASS,STD
 STK-050,REQUIREMENT,MUST,Stock,"inventory, warehouse",Multi-sites et multi-entrepôts.,dz.dnd.erp.DemoSeedIT#demoCompanyWithFourteenColdRoomsShopsItemsAndPartners ; dz.dnd.erp.inventory.StockLedgerIT#purchaseReceiptCreatesQuarantinedDualUnitLotReleasedByQualityAndValuedLikeTheLedger ; dz.dnd.erp.masterdata.LogisticsIT#coldStoresQuarantineAndAddressedLocations ; dz.dnd.erp.platform.internal.organization.OrganizationIT#algerianCalendarSkipsFridaySaturdayAndHolidays,PASS,STD
 STK-051,REQUIREMENT,MUST,Stock,"inventory, warehouse",Gestion des emplacements.,dz.dnd.erp.DemoSeedIT#demoCompanyWithFourteenColdRoomsShopsItemsAndPartners ; dz.dnd.erp.inventory.StockLedgerIT#purchaseReceiptCreatesQuarantinedDualUnitLotReleasedByQualityAndValuedLikeTheLedger ; dz.dnd.erp.masterdata.LogisticsIT#coldStoresQuarantineAndAddressedLocations ; dz.dnd.erp.warehouse.WarehouseIT#receivedLotGetsAPutawayTaskToACompatibleColdRoomConfirmedByScanAndALabel,PASS,STD
-STK-052,REQUIREMENT,SHOULD,Stock,"inventory, warehouse",Gestion des lots.,dz.dnd.erp.inventory.StockLedgerIT#purchaseReceiptCreatesQuarantinedDualUnitLotReleasedByQualityAndValuedLikeTheLedger,PASS,STD
+STK-052,REQUIREMENT,SHOULD,Stock,"inventory, warehouse",Gestion des lots.,dz.dnd.erp.inventory.StockLedgerIT#purchaseReceiptCreatesQuarantinedDualUnitLotReleasedByQualityAndValuedLikeTheLedger ; dz.dnd.erp.livestock.LivestockIT#animalsArePurchasedInspectedSlaughteredIntoATraceableCarcassLotOrSoldAlive,PASS,STD
 STK-053,REQUIREMENT,MUST,Stock,"inventory, warehouse",Gestion DLC/DDM.,dz.dnd.erp.inventory.StockLedgerIT#purchaseReceiptCreatesQuarantinedDualUnitLotReleasedByQualityAndValuedLikeTheLedger,PASS,STD
 STK-054,REQUIREMENT,SHOULD,Stock,"inventory, warehouse",Traçabilité des mouvements.,dz.dnd.erp.inventory.LotQualityIT#lotTraceShowsOriginMovementsAndDownstreamDocumentsAndScrapAboveThresholdIsReservedToDirection ; dz.dnd.erp.inventory.StockLedgerIT#purchaseReceiptCreatesQuarantinedDualUnitLotReleasedByQualityAndValuedLikeTheLedger,PASS,STD
 STK-055,REQUIREMENT,MUST,Stock,"inventory, warehouse",Réservations.,"dz.dnd.erp.inventory.StockLedgerIT#allocationFollowsFefoAndIssuingALaterLotWithoutReservationIsRefused ; dz.dnd.erp.pos.PosIT#shopSaleIssuesFefoFromTheShopAndTheZIsValidatedByAnotherUserWithItsVariance ; [~VEN-037] [~STK-055] shop sale on a weighed item, closing count and Z validated by the shop manager",PASS,STD
@@ -53,19 +53,19 @@ STK-060,REQUIREMENT,SHOULD,Stock,"inventory, warehouse",Valorisation des stocks.
 STK-061,REQUIREMENT,MUST,Stock,"inventory, warehouse",Stocks bloqués / qualité en double unité de mesure.,dz.dnd.erp.inventory.StockLedgerIT#purchaseReceiptCreatesQuarantinedDualUnitLotReleasedByQualityAndValuedLikeTheLedger ; dz.dnd.erp.inventory.StockLedgerIT#qualityRejectionReturnsTheGoodsAndKeepsStockEqualToTheLedger ; dz.dnd.erp.masterdata.DualQuantityIT#catchWeightItemsRequireARealWeightWithinTolerance,PASS,STD
 STK-062,REQUIREMENT,MUST,Stock,"inventory, warehouse",Alertes de péremption.,dz.dnd.erp.inventory.LotQualityIT#lotsCloseToExpiryAreListedAndExpiredLotsAreNotAllocatable,PASS,STD
 STK-063,REQUIREMENT,MUST,Stock,"inventory, warehouse",Analyse des écarts.,dz.dnd.erp.inventory.TransferCountIT#blindCycleCountIsValidatedByAnotherUserAndTheDifferenceIsPosted,PASS,STD
-PRO-084,REQUIREMENT,SHOULD,Production,"production, planning, livestock",Nomenclatures.,,NOT_COVERED,
-PRO-085,REQUIREMENT,MUST,Production,"production, planning, livestock",Gammes.,,NOT_COVERED,
-PRO-086,REQUIREMENT,MUST,Production,"production, planning, livestock",Ordres de fabrication.,,NOT_COVERED,
-PRO-087,REQUIREMENT,MUST,Production,"production, planning, livestock",Planification des besoins.,,NOT_COVERED,
-PRO-088,REQUIREMENT,SHOULD,Production,"production, planning, livestock",Réservation matières.,,NOT_COVERED,
-PRO-089,REQUIREMENT,MUST,Production,"production, planning, livestock",Consommations réelles.,,NOT_COVERED,
-PRO-090,REQUIREMENT,SHOULD,Production,"production, planning, livestock",Déclarations de production.,,NOT_COVERED,
-PRO-091,REQUIREMENT,MUST,Production,"production, planning, livestock",Rendements.,,NOT_COVERED,
-PRO-092,REQUIREMENT,SHOULD,Production,"production, planning, livestock",Pertes et rebuts.,dz.dnd.erp.inventory.LotQualityIT#lotTraceShowsOriginMovementsAndDownstreamDocumentsAndScrapAboveThresholdIsReservedToDirection,PASS,STD
-PRO-093,REQUIREMENT,COULD,Production,"production, planning, livestock",Traçabilité lot amont/aval.,,NOT_COVERED,
-PRO-094,REQUIREMENT,MUST,Production,"production, planning, livestock",Contrôle qualité en production.,,NOT_COVERED,
-PRO-095,REQUIREMENT,SHOULD,Production,"production, planning, livestock",Coûts de production.,,NOT_COVERED,
-PRO-096,REQUIREMENT,SHOULD,Production,"production, planning, livestock",Stocks en cours en double unité de mesure.,,NOT_COVERED,
+PRO-084,REQUIREMENT,SHOULD,Production,"production, planning, livestock",Nomenclatures.,dz.dnd.erp.DemoSeedIT#productionDemoHasAValidatedCuttingBomWithItsRoutingAndAPen ; dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
+PRO-085,REQUIREMENT,MUST,Production,"production, planning, livestock",Gammes.,dz.dnd.erp.DemoSeedIT#productionDemoHasAValidatedCuttingBomWithItsRoutingAndAPen ; dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
+PRO-086,REQUIREMENT,MUST,Production,"production, planning, livestock",Ordres de fabrication.,dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
+PRO-087,REQUIREMENT,MUST,Production,"production, planning, livestock",Planification des besoins.,"dz.dnd.erp.planning.PlanningIT#mrpProposesMakeOrdersCapacityOverloadNeedsAMotivatedOverrideAndSchedulingIsFinite ; [~PRO-087] forecast by sales, MRP run and validation by the planner",PASS,STD
+PRO-088,REQUIREMENT,SHOULD,Production,"production, planning, livestock",Réservation matières.,dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
+PRO-089,REQUIREMENT,MUST,Production,"production, planning, livestock",Consommations réelles.,dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
+PRO-090,REQUIREMENT,SHOULD,Production,"production, planning, livestock",Déclarations de production.,dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
+PRO-091,REQUIREMENT,MUST,Production,"production, planning, livestock",Rendements.,dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
+PRO-092,REQUIREMENT,SHOULD,Production,"production, planning, livestock",Pertes et rebuts.,dz.dnd.erp.inventory.LotQualityIT#lotTraceShowsOriginMovementsAndDownstreamDocumentsAndScrapAboveThresholdIsReservedToDirection ; dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
+PRO-093,REQUIREMENT,COULD,Production,"production, planning, livestock",Traçabilité lot amont/aval.,"dz.dnd.erp.livestock.LivestockIT#animalsArePurchasedInspectedSlaughteredIntoATraceableCarcassLotOrSoldAlive ; dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance ; [~PRO-093] [~SCE-025] tagged animals bought, inspected fit and slaughtered into a traceable carcass lot",PASS,STD
+PRO-094,REQUIREMENT,MUST,Production,"production, planning, livestock",Contrôle qualité en production.,dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
+PRO-095,REQUIREMENT,SHOULD,Production,"production, planning, livestock",Coûts de production.,dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
+PRO-096,REQUIREMENT,SHOULD,Production,"production, planning, livestock",Stocks en cours en double unité de mesure.,dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
 PRO-097,REQUIREMENT,MUST,Production,"production, planning, livestock",Ordres de sous- traitance si applicable.,,NOT_COVERED,
 QUA-098,REQUIREMENT,MUST,Qualité,"quality, coldchain",Plans de contrôle réception.,,NOT_COVERED,
 QUA-099,REQUIREMENT,MUST,Qualité,"quality, coldchain",Plans de contrôle production.,,NOT_COVERED,
@@ -130,8 +130,8 @@ DSI-167,REQUIREMENT,SHOULD,DSI,"platform, integration",Gestion des incidents.,dz
 DSI-168,REQUIREMENT,SHOULD,DSI,"platform, integration",Documentation technique.,dz.dnd.erp.ErpApplicationIT#exportsOpenApiDocument,PARTIAL,
 D01,DEMO,MUST,Démonstration,e2e,"Procure-to-Pay — Créer une DA, approuver, commander, réceptionner, contrôler facture et comptabiliser.","[D01] [SCE-001] [SCE-003] [SCE-004] requisition, approval, order, partial receipts, invoice exception and BAP",NOT_RUN,
 D02,DEMO,MUST,Démonstration,e2e,"Order-to-Cash — Créer une commande, allouer, préparer, livrer, facturer et suivre l’encaissement.","dz.dnd.erp.sales.OrderToCashIT#orderAllocatedFefoPreparedDeliveredWithProofInvoicedAndCollected ; [D02] [SCE-005] [SCE-006] [SCE-009] [SCE-011] order with discount approval, FEFO preparation, trip with proof of delivery, invoice, credit note and lettered receipt",PASS,STD
-D03,DEMO,MUST,Démonstration,e2e,"Traçabilité — Partir d’un lot et retrouver origine, mouvements, clients et documents associés.","dz.dnd.erp.inventory.LotQualityIT#lotTraceShowsOriginMovementsAndDownstreamDocumentsAndScrapAboveThresholdIsReservedToDirection ; [D03] [SCE-015] [SCE-016] [SCE-018] [SCE-019] [SCE-020] [~SCE-017] opening stock, blocked lot, expiry, FEFO picking by scan, blind control, shipment and lot trace",PASS,STD
-D04,DEMO,MUST,Démonstration,e2e,"Production — Créer OF, consommer matières, déclarer production, rendement, rebut et lot fini.",,NOT_COVERED,
+D03,DEMO,MUST,Démonstration,e2e,"Traçabilité — Partir d’un lot et retrouver origine, mouvements, clients et documents associés.","dz.dnd.erp.inventory.LotQualityIT#lotTraceShowsOriginMovementsAndDownstreamDocumentsAndScrapAboveThresholdIsReservedToDirection ; dz.dnd.erp.livestock.LivestockIT#animalsArePurchasedInspectedSlaughteredIntoATraceableCarcassLotOrSoldAlive ; [D03] [SCE-015] [SCE-016] [SCE-018] [SCE-019] [SCE-020] [~SCE-017] opening stock, blocked lot, expiry, FEFO picking by scan, blind control, shipment and lot trace",PASS,STD
+D04,DEMO,MUST,Démonstration,e2e,"Production — Créer OF, consommer matières, déclarer production, rendement, rebut et lot fini.","dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance ; [D04] [SCE-023] [SCE-024] [SCE-026] cutting order launched, consumed by lot, declared with scrap, in quarantine and closed with its yield",PASS,STD
 D05,DEMO,MUST,Démonstration,e2e,"Qualité — Bloquer un lot, réaliser contrôle, créer NC, CAPA et libérer le stock.",,NOT_COVERED,
 D06,DEMO,MUST,Démonstration,e2e,"Maintenance — Créer OT préventif, réserver pièce, intervenir, clôturer et analyser coût.",,NOT_COVERED,
 D07,DEMO,MUST,Démonstration,e2e,"Finance — Facture, règlement, rapprochement, analytique et reporting.","dz.dnd.erp.treasury.TreasuryIT#supplierPaymentIsDoubleSignedExecutedLetteredAndReconciled ; [D07] [SCE-008] [~TRS-018] invoice, double-signed payment, statement import, reconciliation and reporting",PARTIAL,
@@ -317,51 +317,51 @@ EXT-0177,REQUIREMENT,MUST,Stock,"inventory, warehouse",Traçabilité — Histori
 EXT-0178,REQUIREMENT,MUST,Stock,"inventory, warehouse",Historique — Création et paramétrage,dz.dnd.erp.inventory.StockLedgerIT#purchaseReceiptCreatesQuarantinedDualUnitLotReleasedByQualityAndValuedLikeTheLedger,PASS,STD
 EXT-0179,REQUIREMENT,MUST,Stock,"inventory, warehouse",Historique — Contrôle et validation,dz.dnd.erp.inventory.StockLedgerIT#purchaseReceiptCreatesQuarantinedDualUnitLotReleasedByQualityAndValuedLikeTheLedger,PASS,STD
 EXT-0180,REQUIREMENT,SHOULD,Stock,"inventory, warehouse",Historique — Historique et traçabilité,,NOT_COVERED,
-EXT-0181,REQUIREMENT,MUST,Production,"production, planning, livestock",Nomenclature — Création et paramétrage,,NOT_COVERED,
-EXT-0182,REQUIREMENT,MUST,Production,"production, planning, livestock",Nomenclature — Contrôle et validation,,NOT_COVERED,
-EXT-0183,REQUIREMENT,SHOULD,Production,"production, planning, livestock",Nomenclature — Historique et traçabilité,,NOT_COVERED,
-EXT-0184,REQUIREMENT,MUST,Production,"production, planning, livestock",Gamme — Création et paramétrage,,NOT_COVERED,
-EXT-0185,REQUIREMENT,MUST,Production,"production, planning, livestock",Gamme — Contrôle et validation,,NOT_COVERED,
-EXT-0186,REQUIREMENT,MUST,Production,"production, planning, livestock",Gamme — Historique et traçabilité,,NOT_COVERED,
-EXT-0187,REQUIREMENT,SHOULD,Production,"production, planning, livestock",OF — Création et paramétrage,,NOT_COVERED,
-EXT-0188,REQUIREMENT,MUST,Production,"production, planning, livestock",OF — Contrôle et validation,,NOT_COVERED,
-EXT-0189,REQUIREMENT,MUST,Production,"production, planning, livestock",OF — Historique et traçabilité,,NOT_COVERED,
-EXT-0190,REQUIREMENT,MUST,Production,"production, planning, livestock",Planification — Création et paramétrage,,NOT_COVERED,
-EXT-0191,REQUIREMENT,SHOULD,Production,"production, planning, livestock",Planification — Contrôle et validation,,NOT_COVERED,
-EXT-0192,REQUIREMENT,MUST,Production,"production, planning, livestock",Planification — Historique et traçabilité,,NOT_COVERED,
-EXT-0193,REQUIREMENT,MUST,Production,"production, planning, livestock",Réservation — Création et paramétrage,,NOT_COVERED,
-EXT-0194,REQUIREMENT,MUST,Production,"production, planning, livestock",Réservation — Contrôle et validation,,NOT_COVERED,
-EXT-0195,REQUIREMENT,SHOULD,Production,"production, planning, livestock",Réservation — Historique et traçabilité,,NOT_COVERED,
-EXT-0196,REQUIREMENT,MUST,Production,"production, planning, livestock",Consommation — Création et paramétrage,,NOT_COVERED,
-EXT-0197,REQUIREMENT,MUST,Production,"production, planning, livestock",Consommation — Contrôle et validation,,NOT_COVERED,
-EXT-0198,REQUIREMENT,MUST,Production,"production, planning, livestock",Consommation — Historique et traçabilité,,NOT_COVERED,
-EXT-0199,REQUIREMENT,SHOULD,Production,"production, planning, livestock",Déclaration — Création et paramétrage,,NOT_COVERED,
-EXT-0200,REQUIREMENT,MUST,Production,"production, planning, livestock",Déclaration — Contrôle et validation,,NOT_COVERED,
-EXT-0201,REQUIREMENT,MUST,Production,"production, planning, livestock",Déclaration — Historique et traçabilité,,NOT_COVERED,
-EXT-0202,REQUIREMENT,MUST,Production,"production, planning, livestock",Rendement — Création et paramétrage,,NOT_COVERED,
-EXT-0203,REQUIREMENT,SHOULD,Production,"production, planning, livestock",Rendement — Contrôle et validation,,NOT_COVERED,
-EXT-0204,REQUIREMENT,MUST,Production,"production, planning, livestock",Rendement — Historique et traçabilité,,NOT_COVERED,
-EXT-0205,REQUIREMENT,MUST,Production,"production, planning, livestock",Rebut — Création et paramétrage,,NOT_COVERED,
-EXT-0206,REQUIREMENT,MUST,Production,"production, planning, livestock",Rebut — Contrôle et validation,,NOT_COVERED,
-EXT-0207,REQUIREMENT,SHOULD,Production,"production, planning, livestock",Rebut — Historique et traçabilité,,NOT_COVERED,
-EXT-0208,REQUIREMENT,MUST,Production,"production, planning, livestock",Sous-produit — Création et paramétrage,,NOT_COVERED,
-EXT-0209,REQUIREMENT,MUST,Production,"production, planning, livestock",Sous-produit — Contrôle et validation,,NOT_COVERED,
-EXT-0210,REQUIREMENT,MUST,Production,"production, planning, livestock",Sous-produit — Historique et traçabilité,,NOT_COVERED,
-EXT-0211,REQUIREMENT,SHOULD,Production,"production, planning, livestock",Traçabilité — Création et paramétrage,,NOT_COVERED,
-EXT-0212,REQUIREMENT,MUST,Production,"production, planning, livestock",Traçabilité — Contrôle et validation,,NOT_COVERED,
-EXT-0213,REQUIREMENT,MUST,Production,"production, planning, livestock",Traçabilité — Historique et traçabilité,,NOT_COVERED,
-EXT-0214,REQUIREMENT,MUST,Production,"production, planning, livestock",Coût — Création et paramétrage,,NOT_COVERED,
-EXT-0215,REQUIREMENT,SHOULD,Production,"production, planning, livestock",Coût — Contrôle et validation,,NOT_COVERED,
-EXT-0216,REQUIREMENT,MUST,Production,"production, planning, livestock",Coût — Historique et traçabilité,,NOT_COVERED,
-EXT-0217,REQUIREMENT,MUST,Production,"production, planning, livestock",Encours — Création et paramétrage,,NOT_COVERED,
-EXT-0218,REQUIREMENT,MUST,Production,"production, planning, livestock",Encours — Contrôle et validation,,NOT_COVERED,
-EXT-0219,REQUIREMENT,SHOULD,Production,"production, planning, livestock",Encours — Historique et traçabilité,,NOT_COVERED,
-EXT-0220,REQUIREMENT,MUST,Production,"production, planning, livestock",Qualité — Création et paramétrage,,NOT_COVERED,
-EXT-0221,REQUIREMENT,MUST,Production,"production, planning, livestock",Qualité — Contrôle et validation,,NOT_COVERED,
-EXT-0222,REQUIREMENT,MUST,Production,"production, planning, livestock",Qualité — Historique et traçabilité,,NOT_COVERED,
-EXT-0223,REQUIREMENT,SHOULD,Production,"production, planning, livestock",Clôture OF — Création et paramétrage,,NOT_COVERED,
-EXT-0224,REQUIREMENT,MUST,Production,"production, planning, livestock",Clôture OF — Contrôle et validation,,NOT_COVERED,
-EXT-0225,REQUIREMENT,MUST,Production,"production, planning, livestock",Clôture OF — Historique et traçabilité,,NOT_COVERED,
+EXT-0181,REQUIREMENT,MUST,Production,"production, planning, livestock",Nomenclature — Création et paramétrage,dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
+EXT-0182,REQUIREMENT,MUST,Production,"production, planning, livestock",Nomenclature — Contrôle et validation,dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
+EXT-0183,REQUIREMENT,SHOULD,Production,"production, planning, livestock",Nomenclature — Historique et traçabilité,dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
+EXT-0184,REQUIREMENT,MUST,Production,"production, planning, livestock",Gamme — Création et paramétrage,dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
+EXT-0185,REQUIREMENT,MUST,Production,"production, planning, livestock",Gamme — Contrôle et validation,dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
+EXT-0186,REQUIREMENT,MUST,Production,"production, planning, livestock",Gamme — Historique et traçabilité,dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
+EXT-0187,REQUIREMENT,SHOULD,Production,"production, planning, livestock",OF — Création et paramétrage,dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
+EXT-0188,REQUIREMENT,MUST,Production,"production, planning, livestock",OF — Contrôle et validation,dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
+EXT-0189,REQUIREMENT,MUST,Production,"production, planning, livestock",OF — Historique et traçabilité,dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
+EXT-0190,REQUIREMENT,MUST,Production,"production, planning, livestock",Planification — Création et paramétrage,dz.dnd.erp.planning.PlanningIT#mrpProposesMakeOrdersCapacityOverloadNeedsAMotivatedOverrideAndSchedulingIsFinite,PASS,STD
+EXT-0191,REQUIREMENT,SHOULD,Production,"production, planning, livestock",Planification — Contrôle et validation,dz.dnd.erp.planning.PlanningIT#mrpProposesMakeOrdersCapacityOverloadNeedsAMotivatedOverrideAndSchedulingIsFinite,PASS,STD
+EXT-0192,REQUIREMENT,MUST,Production,"production, planning, livestock",Planification — Historique et traçabilité,dz.dnd.erp.planning.PlanningIT#mrpProposesMakeOrdersCapacityOverloadNeedsAMotivatedOverrideAndSchedulingIsFinite,PASS,STD
+EXT-0193,REQUIREMENT,MUST,Production,"production, planning, livestock",Réservation — Création et paramétrage,dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
+EXT-0194,REQUIREMENT,MUST,Production,"production, planning, livestock",Réservation — Contrôle et validation,dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
+EXT-0195,REQUIREMENT,SHOULD,Production,"production, planning, livestock",Réservation — Historique et traçabilité,dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
+EXT-0196,REQUIREMENT,MUST,Production,"production, planning, livestock",Consommation — Création et paramétrage,dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
+EXT-0197,REQUIREMENT,MUST,Production,"production, planning, livestock",Consommation — Contrôle et validation,dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
+EXT-0198,REQUIREMENT,MUST,Production,"production, planning, livestock",Consommation — Historique et traçabilité,dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
+EXT-0199,REQUIREMENT,SHOULD,Production,"production, planning, livestock",Déclaration — Création et paramétrage,dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
+EXT-0200,REQUIREMENT,MUST,Production,"production, planning, livestock",Déclaration — Contrôle et validation,dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
+EXT-0201,REQUIREMENT,MUST,Production,"production, planning, livestock",Déclaration — Historique et traçabilité,dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
+EXT-0202,REQUIREMENT,MUST,Production,"production, planning, livestock",Rendement — Création et paramétrage,dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
+EXT-0203,REQUIREMENT,SHOULD,Production,"production, planning, livestock",Rendement — Contrôle et validation,dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
+EXT-0204,REQUIREMENT,MUST,Production,"production, planning, livestock",Rendement — Historique et traçabilité,dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
+EXT-0205,REQUIREMENT,MUST,Production,"production, planning, livestock",Rebut — Création et paramétrage,dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
+EXT-0206,REQUIREMENT,MUST,Production,"production, planning, livestock",Rebut — Contrôle et validation,dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
+EXT-0207,REQUIREMENT,SHOULD,Production,"production, planning, livestock",Rebut — Historique et traçabilité,dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
+EXT-0208,REQUIREMENT,MUST,Production,"production, planning, livestock",Sous-produit — Création et paramétrage,dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
+EXT-0209,REQUIREMENT,MUST,Production,"production, planning, livestock",Sous-produit — Contrôle et validation,dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
+EXT-0210,REQUIREMENT,MUST,Production,"production, planning, livestock",Sous-produit — Historique et traçabilité,dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
+EXT-0211,REQUIREMENT,SHOULD,Production,"production, planning, livestock",Traçabilité — Création et paramétrage,dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
+EXT-0212,REQUIREMENT,MUST,Production,"production, planning, livestock",Traçabilité — Contrôle et validation,dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
+EXT-0213,REQUIREMENT,MUST,Production,"production, planning, livestock",Traçabilité — Historique et traçabilité,dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
+EXT-0214,REQUIREMENT,MUST,Production,"production, planning, livestock",Coût — Création et paramétrage,dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
+EXT-0215,REQUIREMENT,SHOULD,Production,"production, planning, livestock",Coût — Contrôle et validation,dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
+EXT-0216,REQUIREMENT,MUST,Production,"production, planning, livestock",Coût — Historique et traçabilité,dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
+EXT-0217,REQUIREMENT,MUST,Production,"production, planning, livestock",Encours — Création et paramétrage,dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
+EXT-0218,REQUIREMENT,MUST,Production,"production, planning, livestock",Encours — Contrôle et validation,dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
+EXT-0219,REQUIREMENT,SHOULD,Production,"production, planning, livestock",Encours — Historique et traçabilité,dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
+EXT-0220,REQUIREMENT,MUST,Production,"production, planning, livestock",Qualité — Création et paramétrage,dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
+EXT-0221,REQUIREMENT,MUST,Production,"production, planning, livestock",Qualité — Contrôle et validation,dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
+EXT-0222,REQUIREMENT,MUST,Production,"production, planning, livestock",Qualité — Historique et traçabilité,dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
+EXT-0223,REQUIREMENT,SHOULD,Production,"production, planning, livestock",Clôture OF — Création et paramétrage,dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
+EXT-0224,REQUIREMENT,MUST,Production,"production, planning, livestock",Clôture OF — Contrôle et validation,dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
+EXT-0225,REQUIREMENT,MUST,Production,"production, planning, livestock",Clôture OF — Historique et traçabilité,dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
 EXT-0226,REQUIREMENT,MUST,Qualité,"quality, coldchain",Plan contrôle — Création et paramétrage,,NOT_COVERED,
 EXT-0227,REQUIREMENT,SHOULD,Qualité,"quality, coldchain",Plan contrôle — Contrôle et validation,,NOT_COVERED,
 EXT-0228,REQUIREMENT,MUST,Qualité,"quality, coldchain",Plan contrôle — Historique et traçabilité,,NOT_COVERED,
@@ -603,10 +603,10 @@ SCE-019,SCENARIO,MUST,WMS (si connecté à l’ERP),WMS (si connecté à l’ERP
 SCE-020,SCENARIO,MUST,WMS (si connecté à l’ERP),WMS (si connecté à l’ERP),Comparer préparation et colis avant expédition.,"dz.dnd.erp.warehouse.WarehouseIT#pickListIsAllocatedFefoPickedByScanControlledByAnotherUserAndShippedWithItsCostPosted ; [D03] [SCE-015] [SCE-016] [SCE-018] [SCE-019] [SCE-020] [~SCE-017] opening stock, blocked lot, expiry, FEFO picking by scan, blind control, shipment and lot trace",PASS,STD
 SCE-021,SCENARIO,MUST,WMS (si connecté à l’ERP),WMS (si connecté à l’ERP),Réceptionner une marchandise destinée à une expédition immédiate.,dz.dnd.erp.warehouse.WarehouseIT#crossDockedGoodsAreShippedFromTheReceivingDockWithoutPutaway,PASS,STD
 SCE-022,SCENARIO,MUST,Entrepôt,warehouse,Compter via terminal et synchroniser les écarts.,dz.dnd.erp.inventory.TransferCountIT#annualCountSynchronisedFromMobileIsIdempotentAndLargeDifferencesNeedTheDirection ; [SCE-014] [~SCE-022] [~STK-059] blind cycle count validated by the controller with the difference posted,PASS,STD
-SCE-023,SCENARIO,MUST,Production,"production, planning, livestock","Créer OF, réserver composants et lancer production.",,NOT_COVERED,
-SCE-024,SCENARIO,MUST,Production,"production, planning, livestock","Déclarer quantités, lots, pertes et temps.",,NOT_COVERED,
-SCE-025,SCENARIO,MUST,Production,"production, planning, livestock",Retrouver matières utilisées à partir d'un lot fini et inversement.,,NOT_COVERED,
-SCE-026,SCENARIO,MUST,Production,"production, planning, livestock",Comparer standard et réel et expliquer les écarts.,,NOT_COVERED,
+SCE-023,SCENARIO,MUST,Production,"production, planning, livestock","Créer OF, réserver composants et lancer production.","dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance ; [D04] [SCE-023] [SCE-024] [SCE-026] cutting order launched, consumed by lot, declared with scrap, in quarantine and closed with its yield",PASS,STD
+SCE-024,SCENARIO,MUST,Production,"production, planning, livestock","Déclarer quantités, lots, pertes et temps.","dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance ; [D04] [SCE-023] [SCE-024] [SCE-026] cutting order launched, consumed by lot, declared with scrap, in quarantine and closed with its yield",PASS,STD
+SCE-025,SCENARIO,MUST,Production,"production, planning, livestock",Retrouver matières utilisées à partir d'un lot fini et inversement.,"dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance ; [~PRO-093] [~SCE-025] tagged animals bought, inspected fit and slaughtered into a traceable carcass lot",PASS,STD
+SCE-026,SCENARIO,MUST,Production,"production, planning, livestock",Comparer standard et réel et expliquer les écarts.,"dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance ; [D04] [SCE-023] [SCE-024] [SCE-026] cutting order launched, consumed by lot, declared with scrap, in quarantine and closed with its yield",PASS,STD
 SCE-027,SCENARIO,MUST,Qualité,"quality, coldchain",Appliquer plan de contrôle et décider libération/blocage.,,NOT_COVERED,
 SCE-028,SCENARIO,MUST,Qualité,"quality, coldchain","Créer NC, analyser cause, affecter action et clôturer.",,NOT_COVERED,
 SCE-029,SCENARIO,MUST,Qualité,"quality, coldchain","Planifier audit, constats, actions et preuves.",,NOT_COVERED,

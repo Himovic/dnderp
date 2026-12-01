@@ -280,7 +280,8 @@ SCE-026 verts.
 - Frontend : OF (liste, détail avec lancement, consommation, déclarations, fin, clôture), nomenclatures, rendements,
   planification (prévisions, CBN, charge, ordonnancement), cheptel (achat, inspection, abattage).
 
-**Tests** : `ProductionOrderIT`, `PlanningIT`, `LivestockIT` (nominal + violation par contrôle), `DemoSeedIT` ;
+**Tests (verts en local, 01/12/2026)** : `mvn -B install` complet (Checkstyle, SpotBugs) ; `ProductionOrderIT`, `PlanningIT`,
+`LivestockIT` (nominal + violation par contrôle), `DemoSeedIT` ; E2E 21/21 ; traçabilité 279 PASS / 0 FAIL ;
 E2E `phase6-production` (D04, SCE-023, SCE-024, SCE-026, planification, bétail vif).
 
 **Points ouverts** : CBN multi-niveaux (un niveau aujourd'hui) ; ordres de sous-traitance (PRO-097) ; pilotage des

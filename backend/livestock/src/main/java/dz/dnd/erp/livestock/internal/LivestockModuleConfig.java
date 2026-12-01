@@ -22,9 +22,13 @@ class LivestockModuleConfig {
   PermissionCatalog livestockPermissions() {
     return () -> {
       List<PermissionDefinition> list = new ArrayList<>();
-      String[][] resources = {{"config", "Paramétrage bétail (parcs)"}, {"animal", "Animaux"}, {"purchase", "Achats "
-          + "de vif"},
-        {"inspection", "Inspections vétérinaires"}, {"slaughter", "Abattage"}, {"sale", "Ventes de vif"}};
+      String[][] resources = {
+          {"config", "Paramétrage bétail (parcs)"},
+          {"animal", "Animaux"},
+          {"purchase", "Achats de vif"},
+          {"inspection", "Inspections vétérinaires"},
+          {"slaughter", "Abattage"},
+          {"sale", "Ventes de vif"}};
       for (String[] r : resources) {
         list.addAll(PermissionCatalog.crud("livestock", r[0], r[1]));
       }

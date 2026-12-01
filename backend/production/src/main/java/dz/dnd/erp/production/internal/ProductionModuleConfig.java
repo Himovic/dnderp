@@ -23,11 +23,14 @@ class ProductionModuleConfig {
   PermissionCatalog productionPermissions() {
     return () -> {
       List<PermissionDefinition> list = new ArrayList<>();
-      String[][] resources = {{"config", "Paramétrage production"}, {"bom", "Nomenclatures"}, {"routing", "Gammes "
-          + "et postes"},
-        {"order", "Ordres de fabrication"}, {"consumption", "Consommations"}, {"declaration", "Déclarations de "
-            + "production"},
-        {"costing", "Clôture et coûts de production"}};
+      String[][] resources = {
+          {"config", "Paramétrage production"},
+          {"bom", "Nomenclatures"},
+          {"routing", "Gammes et postes"},
+          {"order", "Ordres de fabrication"},
+          {"consumption", "Consommations"},
+          {"declaration", "Déclarations de production"},
+          {"costing", "Clôture et coûts de production"}};
       for (String[] r : resources) {
         list.addAll(PermissionCatalog.crud("production", r[0], r[1]));
       }

@@ -8,10 +8,10 @@ Statuts : **PASS** (exigence couverte par au moins un test complet, tous les tes
 
 | Périmètre | PASS | PARTIAL | FAIL | NOT_RUN | NOT_COVERED | Total |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Exigences (toutes) | 222 | 24 | 0 | 0 | 327 | 573 |
-| dont MUST | 157 | 18 | 0 | 0 | 226 | 401 |
-| Scénarios SCE | 22 | 0 | 0 | 1 | 19 | 42 |
-| Démonstrations D01-D09 | 2 | 1 | 0 | 2 | 4 | 9 |
+| Exigences (toutes) | 279 | 24 | 0 | 0 | 270 | 573 |
+| dont MUST | 197 | 18 | 0 | 0 | 186 | 401 |
+| Scénarios SCE | 26 | 0 | 0 | 1 | 15 | 42 |
+| Démonstrations D01-D09 | 3 | 1 | 0 | 2 | 3 | 9 |
 
 ## Détail
 
@@ -59,7 +59,7 @@ Statuts : **PASS** (exigence couverte par au moins un test complet, tous les tes
 | VEN-040 | SHOULD | Commercial | sales, crm, pos, logistics, customerportal | Gestion des reliquats. | `OrderToCashIT#shortageCreatesABackorderAllocatedWhenStockArrives` | PASS |
 | STK-050 | MUST | Stock | inventory, warehouse | Multi-sites et multi-entrepôts. | `DemoSeedIT#demoCompanyWithFourteenColdRoomsShopsItemsAndPartners` (partiel)<br>`StockLedgerIT#purchaseReceiptCreatesQuarantinedDualUnitLotReleasedByQualityAndValuedLikeTheLedger`<br>`LogisticsIT#coldStoresQuarantineAndAddressedLocations`<br>`OrganizationIT#algerianCalendarSkipsFridaySaturdayAndHolidays` (partiel) | PASS |
 | STK-051 | MUST | Stock | inventory, warehouse | Gestion des emplacements. | `DemoSeedIT#demoCompanyWithFourteenColdRoomsShopsItemsAndPartners` (partiel)<br>`StockLedgerIT#purchaseReceiptCreatesQuarantinedDualUnitLotReleasedByQualityAndValuedLikeTheLedger`<br>`LogisticsIT#coldStoresQuarantineAndAddressedLocations`<br>`WarehouseIT#receivedLotGetsAPutawayTaskToACompatibleColdRoomConfirmedByScanAndALabel` | PASS |
-| STK-052 | SHOULD | Stock | inventory, warehouse | Gestion des lots. | `StockLedgerIT#purchaseReceiptCreatesQuarantinedDualUnitLotReleasedByQualityAndValuedLikeTheLedger` | PASS |
+| STK-052 | SHOULD | Stock | inventory, warehouse | Gestion des lots. | `StockLedgerIT#purchaseReceiptCreatesQuarantinedDualUnitLotReleasedByQualityAndValuedLikeTheLedger`<br>`LivestockIT#animalsArePurchasedInspectedSlaughteredIntoATraceableCarcassLotOrSoldAlive` (partiel) | PASS |
 | STK-053 | MUST | Stock | inventory, warehouse | Gestion DLC/DDM. | `StockLedgerIT#purchaseReceiptCreatesQuarantinedDualUnitLotReleasedByQualityAndValuedLikeTheLedger` | PASS |
 | STK-054 | SHOULD | Stock | inventory, warehouse | Traçabilité des mouvements. | `LotQualityIT#lotTraceShowsOriginMovementsAndDownstreamDocumentsAndScrapAboveThresholdIsReservedToDirection`<br>`StockLedgerIT#purchaseReceiptCreatesQuarantinedDualUnitLotReleasedByQualityAndValuedLikeTheLedger` | PASS |
 | STK-055 | MUST | Stock | inventory, warehouse | Réservations. | `StockLedgerIT#allocationFollowsFefoAndIssuingALaterLotWithoutReservationIsRefused`<br>`PosIT#shopSaleIssuesFefoFromTheShopAndTheZIsValidatedByAnotherUserWithItsVariance` (partiel)<br>`[~VEN-037] [~STK-055] shop sale on a weighed item, closing count and Z validated by the shop manager` (partiel) | PASS |
@@ -71,19 +71,19 @@ Statuts : **PASS** (exigence couverte par au moins un test complet, tous les tes
 | STK-061 | MUST | Stock | inventory, warehouse | Stocks bloqués / qualité en double unité de mesure. | `StockLedgerIT#purchaseReceiptCreatesQuarantinedDualUnitLotReleasedByQualityAndValuedLikeTheLedger`<br>`StockLedgerIT#qualityRejectionReturnsTheGoodsAndKeepsStockEqualToTheLedger`<br>`DualQuantityIT#catchWeightItemsRequireARealWeightWithinTolerance` (partiel) | PASS |
 | STK-062 | MUST | Stock | inventory, warehouse | Alertes de péremption. | `LotQualityIT#lotsCloseToExpiryAreListedAndExpiredLotsAreNotAllocatable` | PASS |
 | STK-063 | MUST | Stock | inventory, warehouse | Analyse des écarts. | `TransferCountIT#blindCycleCountIsValidatedByAnotherUserAndTheDifferenceIsPosted` | PASS |
-| PRO-084 | SHOULD | Production | production, planning, livestock | Nomenclatures. | — | NOT_COVERED |
-| PRO-085 | MUST | Production | production, planning, livestock | Gammes. | — | NOT_COVERED |
-| PRO-086 | MUST | Production | production, planning, livestock | Ordres de fabrication. | — | NOT_COVERED |
-| PRO-087 | MUST | Production | production, planning, livestock | Planification des besoins. | — | NOT_COVERED |
-| PRO-088 | SHOULD | Production | production, planning, livestock | Réservation matières. | — | NOT_COVERED |
-| PRO-089 | MUST | Production | production, planning, livestock | Consommations réelles. | — | NOT_COVERED |
-| PRO-090 | SHOULD | Production | production, planning, livestock | Déclarations de production. | — | NOT_COVERED |
-| PRO-091 | MUST | Production | production, planning, livestock | Rendements. | — | NOT_COVERED |
-| PRO-092 | SHOULD | Production | production, planning, livestock | Pertes et rebuts. | `LotQualityIT#lotTraceShowsOriginMovementsAndDownstreamDocumentsAndScrapAboveThresholdIsReservedToDirection` | PASS |
-| PRO-093 | COULD | Production | production, planning, livestock | Traçabilité lot amont/aval. | — | NOT_COVERED |
-| PRO-094 | MUST | Production | production, planning, livestock | Contrôle qualité en production. | — | NOT_COVERED |
-| PRO-095 | SHOULD | Production | production, planning, livestock | Coûts de production. | — | NOT_COVERED |
-| PRO-096 | SHOULD | Production | production, planning, livestock | Stocks en cours en double unité de mesure. | — | NOT_COVERED |
+| PRO-084 | SHOULD | Production | production, planning, livestock | Nomenclatures. | `DemoSeedIT#productionDemoHasAValidatedCuttingBomWithItsRoutingAndAPen` (partiel)<br>`ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
+| PRO-085 | MUST | Production | production, planning, livestock | Gammes. | `DemoSeedIT#productionDemoHasAValidatedCuttingBomWithItsRoutingAndAPen` (partiel)<br>`ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
+| PRO-086 | MUST | Production | production, planning, livestock | Ordres de fabrication. | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
+| PRO-087 | MUST | Production | production, planning, livestock | Planification des besoins. | `PlanningIT#mrpProposesMakeOrdersCapacityOverloadNeedsAMotivatedOverrideAndSchedulingIsFinite`<br>`[~PRO-087] forecast by sales, MRP run and validation by the planner` (partiel) | PASS |
+| PRO-088 | SHOULD | Production | production, planning, livestock | Réservation matières. | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
+| PRO-089 | MUST | Production | production, planning, livestock | Consommations réelles. | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
+| PRO-090 | SHOULD | Production | production, planning, livestock | Déclarations de production. | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
+| PRO-091 | MUST | Production | production, planning, livestock | Rendements. | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
+| PRO-092 | SHOULD | Production | production, planning, livestock | Pertes et rebuts. | `LotQualityIT#lotTraceShowsOriginMovementsAndDownstreamDocumentsAndScrapAboveThresholdIsReservedToDirection`<br>`ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
+| PRO-093 | COULD | Production | production, planning, livestock | Traçabilité lot amont/aval. | `LivestockIT#animalsArePurchasedInspectedSlaughteredIntoATraceableCarcassLotOrSoldAlive` (partiel)<br>`ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance`<br>`[~PRO-093] [~SCE-025] tagged animals bought, inspected fit and slaughtered into a traceable carcass lot` (partiel) | PASS |
+| PRO-094 | MUST | Production | production, planning, livestock | Contrôle qualité en production. | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
+| PRO-095 | SHOULD | Production | production, planning, livestock | Coûts de production. | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
+| PRO-096 | SHOULD | Production | production, planning, livestock | Stocks en cours en double unité de mesure. | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
 | PRO-097 | MUST | Production | production, planning, livestock | Ordres de sous- traitance si applicable. | — | NOT_COVERED |
 | QUA-098 | MUST | Qualité | quality, coldchain | Plans de contrôle réception. | — | NOT_COVERED |
 | QUA-099 | MUST | Qualité | quality, coldchain | Plans de contrôle production. | — | NOT_COVERED |
@@ -148,8 +148,8 @@ Statuts : **PASS** (exigence couverte par au moins un test complet, tous les tes
 | DSI-168 | SHOULD | DSI | platform, integration | Documentation technique. | `ErpApplicationIT#exportsOpenApiDocument` (partiel) | PARTIAL |
 | D01 | MUST | Démonstration | e2e | Procure-to-Pay — Créer une DA, approuver, commander, réceptionner, contrôler facture et comptabiliser. | `[D01] [SCE-001] [SCE-003] [SCE-004] requisition, approval, order, partial receipts, invoice exception and BAP` | NOT_RUN |
 | D02 | MUST | Démonstration | e2e | Order-to-Cash — Créer une commande, allouer, préparer, livrer, facturer et suivre l’encaissement. | `OrderToCashIT#orderAllocatedFefoPreparedDeliveredWithProofInvoicedAndCollected`<br>`[D02] [SCE-005] [SCE-006] [SCE-009] [SCE-011] order with discount approval, FEFO preparation, trip with proof of delivery, invoice, credit note and lettered receipt` | PASS |
-| D03 | MUST | Démonstration | e2e | Traçabilité — Partir d’un lot et retrouver origine, mouvements, clients et documents associés. | `LotQualityIT#lotTraceShowsOriginMovementsAndDownstreamDocumentsAndScrapAboveThresholdIsReservedToDirection`<br>`[D03] [SCE-015] [SCE-016] [SCE-018] [SCE-019] [SCE-020] [~SCE-017] opening stock, blocked lot, expiry, FEFO picking by scan, blind control, shipment and lot trace` | PASS |
-| D04 | MUST | Démonstration | e2e | Production — Créer OF, consommer matières, déclarer production, rendement, rebut et lot fini. | — | NOT_COVERED |
+| D03 | MUST | Démonstration | e2e | Traçabilité — Partir d’un lot et retrouver origine, mouvements, clients et documents associés. | `LotQualityIT#lotTraceShowsOriginMovementsAndDownstreamDocumentsAndScrapAboveThresholdIsReservedToDirection`<br>`LivestockIT#animalsArePurchasedInspectedSlaughteredIntoATraceableCarcassLotOrSoldAlive` (partiel)<br>`[D03] [SCE-015] [SCE-016] [SCE-018] [SCE-019] [SCE-020] [~SCE-017] opening stock, blocked lot, expiry, FEFO picking by scan, blind control, shipment and lot trace` | PASS |
+| D04 | MUST | Démonstration | e2e | Production — Créer OF, consommer matières, déclarer production, rendement, rebut et lot fini. | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance`<br>`[D04] [SCE-023] [SCE-024] [SCE-026] cutting order launched, consumed by lot, declared with scrap, in quarantine and closed with its yield` | PASS |
 | D05 | MUST | Démonstration | e2e | Qualité — Bloquer un lot, réaliser contrôle, créer NC, CAPA et libérer le stock. | — | NOT_COVERED |
 | D06 | MUST | Démonstration | e2e | Maintenance — Créer OT préventif, réserver pièce, intervenir, clôturer et analyser coût. | — | NOT_COVERED |
 | D07 | MUST | Démonstration | e2e | Finance — Facture, règlement, rapprochement, analytique et reporting. | `TreasuryIT#supplierPaymentIsDoubleSignedExecutedLetteredAndReconciled` (partiel)<br>`[D07] [SCE-008] [~TRS-018] invoice, double-signed payment, statement import, reconciliation and reporting` | PARTIAL |
@@ -335,51 +335,51 @@ Statuts : **PASS** (exigence couverte par au moins un test complet, tous les tes
 | EXT-0178 | MUST | Stock | inventory, warehouse | Historique — Création et paramétrage | `StockLedgerIT#purchaseReceiptCreatesQuarantinedDualUnitLotReleasedByQualityAndValuedLikeTheLedger` | PASS |
 | EXT-0179 | MUST | Stock | inventory, warehouse | Historique — Contrôle et validation | `StockLedgerIT#purchaseReceiptCreatesQuarantinedDualUnitLotReleasedByQualityAndValuedLikeTheLedger` | PASS |
 | EXT-0180 | SHOULD | Stock | inventory, warehouse | Historique — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0181 | MUST | Production | production, planning, livestock | Nomenclature — Création et paramétrage | — | NOT_COVERED |
-| EXT-0182 | MUST | Production | production, planning, livestock | Nomenclature — Contrôle et validation | — | NOT_COVERED |
-| EXT-0183 | SHOULD | Production | production, planning, livestock | Nomenclature — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0184 | MUST | Production | production, planning, livestock | Gamme — Création et paramétrage | — | NOT_COVERED |
-| EXT-0185 | MUST | Production | production, planning, livestock | Gamme — Contrôle et validation | — | NOT_COVERED |
-| EXT-0186 | MUST | Production | production, planning, livestock | Gamme — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0187 | SHOULD | Production | production, planning, livestock | OF — Création et paramétrage | — | NOT_COVERED |
-| EXT-0188 | MUST | Production | production, planning, livestock | OF — Contrôle et validation | — | NOT_COVERED |
-| EXT-0189 | MUST | Production | production, planning, livestock | OF — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0190 | MUST | Production | production, planning, livestock | Planification — Création et paramétrage | — | NOT_COVERED |
-| EXT-0191 | SHOULD | Production | production, planning, livestock | Planification — Contrôle et validation | — | NOT_COVERED |
-| EXT-0192 | MUST | Production | production, planning, livestock | Planification — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0193 | MUST | Production | production, planning, livestock | Réservation — Création et paramétrage | — | NOT_COVERED |
-| EXT-0194 | MUST | Production | production, planning, livestock | Réservation — Contrôle et validation | — | NOT_COVERED |
-| EXT-0195 | SHOULD | Production | production, planning, livestock | Réservation — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0196 | MUST | Production | production, planning, livestock | Consommation — Création et paramétrage | — | NOT_COVERED |
-| EXT-0197 | MUST | Production | production, planning, livestock | Consommation — Contrôle et validation | — | NOT_COVERED |
-| EXT-0198 | MUST | Production | production, planning, livestock | Consommation — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0199 | SHOULD | Production | production, planning, livestock | Déclaration — Création et paramétrage | — | NOT_COVERED |
-| EXT-0200 | MUST | Production | production, planning, livestock | Déclaration — Contrôle et validation | — | NOT_COVERED |
-| EXT-0201 | MUST | Production | production, planning, livestock | Déclaration — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0202 | MUST | Production | production, planning, livestock | Rendement — Création et paramétrage | — | NOT_COVERED |
-| EXT-0203 | SHOULD | Production | production, planning, livestock | Rendement — Contrôle et validation | — | NOT_COVERED |
-| EXT-0204 | MUST | Production | production, planning, livestock | Rendement — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0205 | MUST | Production | production, planning, livestock | Rebut — Création et paramétrage | — | NOT_COVERED |
-| EXT-0206 | MUST | Production | production, planning, livestock | Rebut — Contrôle et validation | — | NOT_COVERED |
-| EXT-0207 | SHOULD | Production | production, planning, livestock | Rebut — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0208 | MUST | Production | production, planning, livestock | Sous-produit — Création et paramétrage | — | NOT_COVERED |
-| EXT-0209 | MUST | Production | production, planning, livestock | Sous-produit — Contrôle et validation | — | NOT_COVERED |
-| EXT-0210 | MUST | Production | production, planning, livestock | Sous-produit — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0211 | SHOULD | Production | production, planning, livestock | Traçabilité — Création et paramétrage | — | NOT_COVERED |
-| EXT-0212 | MUST | Production | production, planning, livestock | Traçabilité — Contrôle et validation | — | NOT_COVERED |
-| EXT-0213 | MUST | Production | production, planning, livestock | Traçabilité — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0214 | MUST | Production | production, planning, livestock | Coût — Création et paramétrage | — | NOT_COVERED |
-| EXT-0215 | SHOULD | Production | production, planning, livestock | Coût — Contrôle et validation | — | NOT_COVERED |
-| EXT-0216 | MUST | Production | production, planning, livestock | Coût — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0217 | MUST | Production | production, planning, livestock | Encours — Création et paramétrage | — | NOT_COVERED |
-| EXT-0218 | MUST | Production | production, planning, livestock | Encours — Contrôle et validation | — | NOT_COVERED |
-| EXT-0219 | SHOULD | Production | production, planning, livestock | Encours — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0220 | MUST | Production | production, planning, livestock | Qualité — Création et paramétrage | — | NOT_COVERED |
-| EXT-0221 | MUST | Production | production, planning, livestock | Qualité — Contrôle et validation | — | NOT_COVERED |
-| EXT-0222 | MUST | Production | production, planning, livestock | Qualité — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0223 | SHOULD | Production | production, planning, livestock | Clôture OF — Création et paramétrage | — | NOT_COVERED |
-| EXT-0224 | MUST | Production | production, planning, livestock | Clôture OF — Contrôle et validation | — | NOT_COVERED |
-| EXT-0225 | MUST | Production | production, planning, livestock | Clôture OF — Historique et traçabilité | — | NOT_COVERED |
+| EXT-0181 | MUST | Production | production, planning, livestock | Nomenclature — Création et paramétrage | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
+| EXT-0182 | MUST | Production | production, planning, livestock | Nomenclature — Contrôle et validation | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
+| EXT-0183 | SHOULD | Production | production, planning, livestock | Nomenclature — Historique et traçabilité | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
+| EXT-0184 | MUST | Production | production, planning, livestock | Gamme — Création et paramétrage | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
+| EXT-0185 | MUST | Production | production, planning, livestock | Gamme — Contrôle et validation | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
+| EXT-0186 | MUST | Production | production, planning, livestock | Gamme — Historique et traçabilité | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
+| EXT-0187 | SHOULD | Production | production, planning, livestock | OF — Création et paramétrage | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
+| EXT-0188 | MUST | Production | production, planning, livestock | OF — Contrôle et validation | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
+| EXT-0189 | MUST | Production | production, planning, livestock | OF — Historique et traçabilité | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
+| EXT-0190 | MUST | Production | production, planning, livestock | Planification — Création et paramétrage | `PlanningIT#mrpProposesMakeOrdersCapacityOverloadNeedsAMotivatedOverrideAndSchedulingIsFinite` | PASS |
+| EXT-0191 | SHOULD | Production | production, planning, livestock | Planification — Contrôle et validation | `PlanningIT#mrpProposesMakeOrdersCapacityOverloadNeedsAMotivatedOverrideAndSchedulingIsFinite` | PASS |
+| EXT-0192 | MUST | Production | production, planning, livestock | Planification — Historique et traçabilité | `PlanningIT#mrpProposesMakeOrdersCapacityOverloadNeedsAMotivatedOverrideAndSchedulingIsFinite` | PASS |
+| EXT-0193 | MUST | Production | production, planning, livestock | Réservation — Création et paramétrage | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
+| EXT-0194 | MUST | Production | production, planning, livestock | Réservation — Contrôle et validation | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
+| EXT-0195 | SHOULD | Production | production, planning, livestock | Réservation — Historique et traçabilité | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
+| EXT-0196 | MUST | Production | production, planning, livestock | Consommation — Création et paramétrage | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
+| EXT-0197 | MUST | Production | production, planning, livestock | Consommation — Contrôle et validation | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
+| EXT-0198 | MUST | Production | production, planning, livestock | Consommation — Historique et traçabilité | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
+| EXT-0199 | SHOULD | Production | production, planning, livestock | Déclaration — Création et paramétrage | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
+| EXT-0200 | MUST | Production | production, planning, livestock | Déclaration — Contrôle et validation | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
+| EXT-0201 | MUST | Production | production, planning, livestock | Déclaration — Historique et traçabilité | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
+| EXT-0202 | MUST | Production | production, planning, livestock | Rendement — Création et paramétrage | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
+| EXT-0203 | SHOULD | Production | production, planning, livestock | Rendement — Contrôle et validation | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
+| EXT-0204 | MUST | Production | production, planning, livestock | Rendement — Historique et traçabilité | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
+| EXT-0205 | MUST | Production | production, planning, livestock | Rebut — Création et paramétrage | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
+| EXT-0206 | MUST | Production | production, planning, livestock | Rebut — Contrôle et validation | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
+| EXT-0207 | SHOULD | Production | production, planning, livestock | Rebut — Historique et traçabilité | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
+| EXT-0208 | MUST | Production | production, planning, livestock | Sous-produit — Création et paramétrage | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
+| EXT-0209 | MUST | Production | production, planning, livestock | Sous-produit — Contrôle et validation | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
+| EXT-0210 | MUST | Production | production, planning, livestock | Sous-produit — Historique et traçabilité | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
+| EXT-0211 | SHOULD | Production | production, planning, livestock | Traçabilité — Création et paramétrage | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
+| EXT-0212 | MUST | Production | production, planning, livestock | Traçabilité — Contrôle et validation | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
+| EXT-0213 | MUST | Production | production, planning, livestock | Traçabilité — Historique et traçabilité | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
+| EXT-0214 | MUST | Production | production, planning, livestock | Coût — Création et paramétrage | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
+| EXT-0215 | SHOULD | Production | production, planning, livestock | Coût — Contrôle et validation | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
+| EXT-0216 | MUST | Production | production, planning, livestock | Coût — Historique et traçabilité | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
+| EXT-0217 | MUST | Production | production, planning, livestock | Encours — Création et paramétrage | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
+| EXT-0218 | MUST | Production | production, planning, livestock | Encours — Contrôle et validation | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
+| EXT-0219 | SHOULD | Production | production, planning, livestock | Encours — Historique et traçabilité | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
+| EXT-0220 | MUST | Production | production, planning, livestock | Qualité — Création et paramétrage | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
+| EXT-0221 | MUST | Production | production, planning, livestock | Qualité — Contrôle et validation | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
+| EXT-0222 | MUST | Production | production, planning, livestock | Qualité — Historique et traçabilité | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
+| EXT-0223 | SHOULD | Production | production, planning, livestock | Clôture OF — Création et paramétrage | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
+| EXT-0224 | MUST | Production | production, planning, livestock | Clôture OF — Contrôle et validation | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
+| EXT-0225 | MUST | Production | production, planning, livestock | Clôture OF — Historique et traçabilité | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
 | EXT-0226 | MUST | Qualité | quality, coldchain | Plan contrôle — Création et paramétrage | — | NOT_COVERED |
 | EXT-0227 | SHOULD | Qualité | quality, coldchain | Plan contrôle — Contrôle et validation | — | NOT_COVERED |
 | EXT-0228 | MUST | Qualité | quality, coldchain | Plan contrôle — Historique et traçabilité | — | NOT_COVERED |
@@ -621,10 +621,10 @@ Statuts : **PASS** (exigence couverte par au moins un test complet, tous les tes
 | SCE-020 | MUST | WMS (si connecté à l’ERP) | WMS (si connecté à l’ERP) | Comparer préparation et colis avant expédition. | `WarehouseIT#pickListIsAllocatedFefoPickedByScanControlledByAnotherUserAndShippedWithItsCostPosted`<br>`[D03] [SCE-015] [SCE-016] [SCE-018] [SCE-019] [SCE-020] [~SCE-017] opening stock, blocked lot, expiry, FEFO picking by scan, blind control, shipment and lot trace` | PASS |
 | SCE-021 | MUST | WMS (si connecté à l’ERP) | WMS (si connecté à l’ERP) | Réceptionner une marchandise destinée à une expédition immédiate. | `WarehouseIT#crossDockedGoodsAreShippedFromTheReceivingDockWithoutPutaway` | PASS |
 | SCE-022 | MUST | Entrepôt | warehouse | Compter via terminal et synchroniser les écarts. | `TransferCountIT#annualCountSynchronisedFromMobileIsIdempotentAndLargeDifferencesNeedTheDirection`<br>`[SCE-014] [~SCE-022] [~STK-059] blind cycle count validated by the controller with the difference posted` (partiel) | PASS |
-| SCE-023 | MUST | Production | production, planning, livestock | Créer OF, réserver composants et lancer production. | — | NOT_COVERED |
-| SCE-024 | MUST | Production | production, planning, livestock | Déclarer quantités, lots, pertes et temps. | — | NOT_COVERED |
-| SCE-025 | MUST | Production | production, planning, livestock | Retrouver matières utilisées à partir d'un lot fini et inversement. | — | NOT_COVERED |
-| SCE-026 | MUST | Production | production, planning, livestock | Comparer standard et réel et expliquer les écarts. | — | NOT_COVERED |
+| SCE-023 | MUST | Production | production, planning, livestock | Créer OF, réserver composants et lancer production. | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance`<br>`[D04] [SCE-023] [SCE-024] [SCE-026] cutting order launched, consumed by lot, declared with scrap, in quarantine and closed with its yield` | PASS |
+| SCE-024 | MUST | Production | production, planning, livestock | Déclarer quantités, lots, pertes et temps. | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance`<br>`[D04] [SCE-023] [SCE-024] [SCE-026] cutting order launched, consumed by lot, declared with scrap, in quarantine and closed with its yield` | PASS |
+| SCE-025 | MUST | Production | production, planning, livestock | Retrouver matières utilisées à partir d'un lot fini et inversement. | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance`<br>`[~PRO-093] [~SCE-025] tagged animals bought, inspected fit and slaughtered into a traceable carcass lot` (partiel) | PASS |
+| SCE-026 | MUST | Production | production, planning, livestock | Comparer standard et réel et expliquer les écarts. | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance`<br>`[D04] [SCE-023] [SCE-024] [SCE-026] cutting order launched, consumed by lot, declared with scrap, in quarantine and closed with its yield` | PASS |
 | SCE-027 | MUST | Qualité | quality, coldchain | Appliquer plan de contrôle et décider libération/blocage. | — | NOT_COVERED |
 | SCE-028 | MUST | Qualité | quality, coldchain | Créer NC, analyser cause, affecter action et clôturer. | — | NOT_COVERED |
 | SCE-029 | MUST | Qualité | quality, coldchain | Planifier audit, constats, actions et preuves. | — | NOT_COVERED |
