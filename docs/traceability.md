@@ -8,10 +8,10 @@ Statuts : **PASS** (exigence couverte par au moins un test complet, tous les tes
 
 | Périmètre | PASS | PARTIAL | FAIL | NOT_RUN | NOT_COVERED | Total |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Exigences (toutes) | 132 | 19 | 0 | 0 | 422 | 573 |
-| dont MUST | 95 | 14 | 0 | 0 | 292 | 401 |
-| Scénarios SCE | 6 | 1 | 0 | 0 | 35 | 42 |
-| Démonstrations D01-D09 | 2 | 1 | 0 | 0 | 6 | 9 |
+| Exigences (toutes) | 178 | 21 | 0 | 0 | 374 | 573 |
+| dont MUST | 126 | 15 | 0 | 0 | 260 | 401 |
+| Scénarios SCE | 16 | 0 | 0 | 1 | 25 | 42 |
+| Démonstrations D01-D09 | 1 | 1 | 0 | 2 | 5 | 9 |
 
 ## Détail
 
@@ -40,7 +40,7 @@ Statuts : **PASS** (exigence couverte par au moins un test complet, tous les tes
 | ACH-021 | COULD | Achats | purchasing, importtransit, supplierportal | Consultations et comparatif fournisseurs. | `ProcureToPayIT#pci2ConsultationNeedsThreeQuotesAboveThresholdAndADecision` | PASS |
 | ACH-022 | MUST | Achats | purchasing, importtransit, supplierportal | Commandes d’achat. | `ImportFileIT#importFileIsDomiciledDocumentedClearedAndItsLandedCostsCapitalised` (partiel)<br>`ProcureToPayIT#requisitionApprovedOrderedReceivedInTwoDeliveriesInvoicedAndPosted` | PASS |
 | ACH-023 | SHOULD | Achats | purchasing, importtransit, supplierportal | Gestion des contrats et conditions. | `SupplierManagementIT#contractValidatedByAnotherUserDrivesTheOrderPriceAboveTheConsultationThreshold` | PASS |
-| ACH-024 | SHOULD | Achats | purchasing, importtransit, supplierportal | Réceptions quantitatives et qualitatives. | `ImportFileIT#importFileIsDomiciledDocumentedClearedAndItsLandedCostsCapitalised` (partiel)<br>`ProcureToPayIT#qualityControlledReceiptStaysInQuarantineUntilAQualityDecision`<br>`ProcureToPayIT#requisitionApprovedOrderedReceivedInTwoDeliveriesInvoicedAndPosted` | PASS |
+| ACH-024 | SHOULD | Achats | purchasing, importtransit, supplierportal | Réceptions quantitatives et qualitatives. | `ImportFileIT#importFileIsDomiciledDocumentedClearedAndItsLandedCostsCapitalised` (partiel)<br>`StockLedgerIT#qualityRejectionReturnsTheGoodsAndKeepsStockEqualToTheLedger`<br>`ProcureToPayIT#qualityControlledReceiptStaysInQuarantineUntilAQualityDecision`<br>`ProcureToPayIT#requisitionApprovedOrderedReceivedInTwoDeliveriesInvoicedAndPosted` | PASS |
 | ACH-025 | MUST | Achats | purchasing, importtransit, supplierportal | Gestion des reliquats. | `ProcureToPayIT#requisitionApprovedOrderedReceivedInTwoDeliveriesInvoicedAndPosted` | PASS |
 | ACH-026 | MUST | Achats | purchasing, importtransit, supplierportal | Contrôle commande- réception- facture. | `ProcureToPayIT#pci5PriceDeviationAboveThresholdBlocksTheBapUntilAcceptedOrCredited`<br>`ProcureToPayIT#requisitionApprovedOrderedReceivedInTwoDeliveriesInvoicedAndPosted` | PASS |
 | ACH-027 | MUST | Achats | purchasing, importtransit, supplierportal | Évaluation fournisseurs. | `SupplierManagementIT#supplierIsEvaluatedFromDeliveriesQualityAndInvoicesWithPriceHistoryAndAlerts` | PASS |
@@ -49,28 +49,28 @@ Statuts : **PASS** (exigence couverte par au moins un test complet, tous les tes
 | VEN-030 | SHOULD | Commercial | sales, crm, pos, logistics, customerportal | Commandes clients. | — | NOT_COVERED |
 | VEN-031 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Gestion des tarifs. | — | NOT_COVERED |
 | VEN-032 | SHOULD | Commercial | sales, crm, pos, logistics, customerportal | Remises et promotions. | — | NOT_COVERED |
-| VEN-033 | COULD | Commercial | sales, crm, pos, logistics, customerportal | Disponibilité et allocation stock. | — | NOT_COVERED |
-| VEN-034 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Préparation et livraison. | — | NOT_COVERED |
+| VEN-033 | COULD | Commercial | sales, crm, pos, logistics, customerportal | Disponibilité et allocation stock. | `WarehouseIT#pickListIsAllocatedFefoPickedByScanControlledByAnotherUserAndShippedWithItsCostPosted` | PASS |
+| VEN-034 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Préparation et livraison. | `WarehouseIT#pickListIsAllocatedFefoPickedByScanControlledByAnotherUserAndShippedWithItsCostPosted` | PASS |
 | VEN-035 | SHOULD | Commercial | sales, crm, pos, logistics, customerportal | Facturation. | — | NOT_COVERED |
 | VEN-036 | SHOULD | Commercial | sales, crm, pos, logistics, customerportal | Avoirs. | — | NOT_COVERED |
 | VEN-037 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Encaissements. | — | NOT_COVERED |
 | VEN-038 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Historique client. | — | NOT_COVERED |
 | VEN-039 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Blocage selon règles de crédit. | — | NOT_COVERED |
 | VEN-040 | SHOULD | Commercial | sales, crm, pos, logistics, customerportal | Gestion des reliquats. | — | NOT_COVERED |
-| STK-050 | MUST | Stock | inventory, warehouse | Multi-sites et multi-entrepôts. | `DemoSeedIT#demoCompanyWithFourteenColdRoomsShopsItemsAndPartners` (partiel)<br>`LogisticsIT#coldStoresQuarantineAndAddressedLocations`<br>`OrganizationIT#algerianCalendarSkipsFridaySaturdayAndHolidays` (partiel) | PASS |
-| STK-051 | MUST | Stock | inventory, warehouse | Gestion des emplacements. | `DemoSeedIT#demoCompanyWithFourteenColdRoomsShopsItemsAndPartners` (partiel)<br>`LogisticsIT#coldStoresQuarantineAndAddressedLocations` | PASS |
-| STK-052 | SHOULD | Stock | inventory, warehouse | Gestion des lots. | — | NOT_COVERED |
-| STK-053 | MUST | Stock | inventory, warehouse | Gestion DLC/DDM. | — | NOT_COVERED |
-| STK-054 | SHOULD | Stock | inventory, warehouse | Traçabilité des mouvements. | — | NOT_COVERED |
-| STK-055 | MUST | Stock | inventory, warehouse | Réservations. | — | NOT_COVERED |
-| STK-056 | SHOULD | Stock | inventory, warehouse | Transferts. | — | NOT_COVERED |
-| STK-057 | COULD | Stock | inventory, warehouse | Inventaires tournants. | — | NOT_COVERED |
-| STK-058 | MUST | Stock | inventory, warehouse | Inventaire annuel. | — | NOT_COVERED |
-| STK-059 | SHOULD | Stock | inventory, warehouse | Ajustements avec validation. | — | NOT_COVERED |
-| STK-060 | SHOULD | Stock | inventory, warehouse | Valorisation des stocks. | — | NOT_COVERED |
-| STK-061 | MUST | Stock | inventory, warehouse | Stocks bloqués / qualité en double unité de mesure. | `DualQuantityIT#catchWeightItemsRequireARealWeightWithinTolerance` (partiel) | PARTIAL |
-| STK-062 | MUST | Stock | inventory, warehouse | Alertes de péremption. | — | NOT_COVERED |
-| STK-063 | MUST | Stock | inventory, warehouse | Analyse des écarts. | — | NOT_COVERED |
+| STK-050 | MUST | Stock | inventory, warehouse | Multi-sites et multi-entrepôts. | `DemoSeedIT#demoCompanyWithFourteenColdRoomsShopsItemsAndPartners` (partiel)<br>`StockLedgerIT#purchaseReceiptCreatesQuarantinedDualUnitLotReleasedByQualityAndValuedLikeTheLedger`<br>`LogisticsIT#coldStoresQuarantineAndAddressedLocations`<br>`OrganizationIT#algerianCalendarSkipsFridaySaturdayAndHolidays` (partiel) | PASS |
+| STK-051 | MUST | Stock | inventory, warehouse | Gestion des emplacements. | `DemoSeedIT#demoCompanyWithFourteenColdRoomsShopsItemsAndPartners` (partiel)<br>`StockLedgerIT#purchaseReceiptCreatesQuarantinedDualUnitLotReleasedByQualityAndValuedLikeTheLedger`<br>`LogisticsIT#coldStoresQuarantineAndAddressedLocations`<br>`WarehouseIT#receivedLotGetsAPutawayTaskToACompatibleColdRoomConfirmedByScanAndALabel` | PASS |
+| STK-052 | SHOULD | Stock | inventory, warehouse | Gestion des lots. | `StockLedgerIT#purchaseReceiptCreatesQuarantinedDualUnitLotReleasedByQualityAndValuedLikeTheLedger` | PASS |
+| STK-053 | MUST | Stock | inventory, warehouse | Gestion DLC/DDM. | `StockLedgerIT#purchaseReceiptCreatesQuarantinedDualUnitLotReleasedByQualityAndValuedLikeTheLedger` | PASS |
+| STK-054 | SHOULD | Stock | inventory, warehouse | Traçabilité des mouvements. | `LotQualityIT#lotTraceShowsOriginMovementsAndDownstreamDocumentsAndScrapAboveThresholdIsReservedToDirection`<br>`StockLedgerIT#purchaseReceiptCreatesQuarantinedDualUnitLotReleasedByQualityAndValuedLikeTheLedger` | PASS |
+| STK-055 | MUST | Stock | inventory, warehouse | Réservations. | `StockLedgerIT#allocationFollowsFefoAndIssuingALaterLotWithoutReservationIsRefused` | PASS |
+| STK-056 | SHOULD | Stock | inventory, warehouse | Transferts. | `TransferCountIT#interSiteTransferIsShippedFefoReceivedAndATransitLossIsPostedWithItsReason` | PASS |
+| STK-057 | COULD | Stock | inventory, warehouse | Inventaires tournants. | `TransferCountIT#blindCycleCountIsValidatedByAnotherUserAndTheDifferenceIsPosted` | PASS |
+| STK-058 | MUST | Stock | inventory, warehouse | Inventaire annuel. | `TransferCountIT#annualCountSynchronisedFromMobileIsIdempotentAndLargeDifferencesNeedTheDirection` | PASS |
+| STK-059 | SHOULD | Stock | inventory, warehouse | Ajustements avec validation. | `TransferCountIT#blindCycleCountIsValidatedByAnotherUserAndTheDifferenceIsPosted`<br>`[SCE-014] [~SCE-022] [~STK-059] blind cycle count validated by the controller with the difference posted` (partiel) | PASS |
+| STK-060 | SHOULD | Stock | inventory, warehouse | Valorisation des stocks. | `StockLedgerIT#openingStockImportIsPostedAndIdempotent` (partiel)<br>`StockLedgerIT#purchaseReceiptCreatesQuarantinedDualUnitLotReleasedByQualityAndValuedLikeTheLedger` (partiel) | PARTIAL |
+| STK-061 | MUST | Stock | inventory, warehouse | Stocks bloqués / qualité en double unité de mesure. | `StockLedgerIT#purchaseReceiptCreatesQuarantinedDualUnitLotReleasedByQualityAndValuedLikeTheLedger`<br>`StockLedgerIT#qualityRejectionReturnsTheGoodsAndKeepsStockEqualToTheLedger`<br>`DualQuantityIT#catchWeightItemsRequireARealWeightWithinTolerance` (partiel) | PASS |
+| STK-062 | MUST | Stock | inventory, warehouse | Alertes de péremption. | `LotQualityIT#lotsCloseToExpiryAreListedAndExpiredLotsAreNotAllocatable` | PASS |
+| STK-063 | MUST | Stock | inventory, warehouse | Analyse des écarts. | `TransferCountIT#blindCycleCountIsValidatedByAnotherUserAndTheDifferenceIsPosted` | PASS |
 | PRO-084 | SHOULD | Production | production, planning, livestock | Nomenclatures. | — | NOT_COVERED |
 | PRO-085 | MUST | Production | production, planning, livestock | Gammes. | — | NOT_COVERED |
 | PRO-086 | MUST | Production | production, planning, livestock | Ordres de fabrication. | — | NOT_COVERED |
@@ -79,7 +79,7 @@ Statuts : **PASS** (exigence couverte par au moins un test complet, tous les tes
 | PRO-089 | MUST | Production | production, planning, livestock | Consommations réelles. | — | NOT_COVERED |
 | PRO-090 | SHOULD | Production | production, planning, livestock | Déclarations de production. | — | NOT_COVERED |
 | PRO-091 | MUST | Production | production, planning, livestock | Rendements. | — | NOT_COVERED |
-| PRO-092 | SHOULD | Production | production, planning, livestock | Pertes et rebuts. | — | NOT_COVERED |
+| PRO-092 | SHOULD | Production | production, planning, livestock | Pertes et rebuts. | `LotQualityIT#lotTraceShowsOriginMovementsAndDownstreamDocumentsAndScrapAboveThresholdIsReservedToDirection` | PASS |
 | PRO-093 | COULD | Production | production, planning, livestock | Traçabilité lot amont/aval. | — | NOT_COVERED |
 | PRO-094 | MUST | Production | production, planning, livestock | Contrôle qualité en production. | — | NOT_COVERED |
 | PRO-095 | SHOULD | Production | production, planning, livestock | Coûts de production. | — | NOT_COVERED |
@@ -88,7 +88,7 @@ Statuts : **PASS** (exigence couverte par au moins un test complet, tous les tes
 | QUA-098 | MUST | Qualité | quality, coldchain | Plans de contrôle réception. | — | NOT_COVERED |
 | QUA-099 | MUST | Qualité | quality, coldchain | Plans de contrôle production. | — | NOT_COVERED |
 | QUA-100 | SHOULD | Qualité | quality, coldchain | Contrôle expédition. | — | NOT_COVERED |
-| QUA-101 | MUST | Qualité | quality, coldchain | Critères par produit / lot. | — | NOT_COVERED |
+| QUA-101 | MUST | Qualité | quality, coldchain | Critères par produit / lot. | `LotQualityIT#nonConformingLotIsIsolatedInTheNcZone` | PASS |
 | QUA-102 | SHOULD | Qualité | quality, coldchain | Blocage et libération des stocks. | — | NOT_COVERED |
 | QUA-103 | MUST | Qualité | quality, coldchain | Gestion des non- conformités. | — | NOT_COVERED |
 | QUA-104 | SHOULD | Qualité | quality, coldchain | Actions correctives. | — | NOT_COVERED |
@@ -146,15 +146,15 @@ Statuts : **PASS** (exigence couverte par au moins un test complet, tous les tes
 | DSI-166 | MUST | DSI | platform, integration | Exports d’administration. | — | NOT_COVERED |
 | DSI-167 | SHOULD | DSI | platform, integration | Gestion des incidents. | `HelpdeskIT#ticketsFollowSlaEscalationAndStatistics` | PASS |
 | DSI-168 | SHOULD | DSI | platform, integration | Documentation technique. | `ErpApplicationIT#exportsOpenApiDocument` (partiel) | PARTIAL |
-| D01 | MUST | Démonstration | e2e | Procure-to-Pay — Créer une DA, approuver, commander, réceptionner, contrôler facture et comptabiliser. | `[D01] [SCE-001] [SCE-003] [SCE-004] requisition, approval, order, partial receipts, invoice exception and BAP` | PASS |
+| D01 | MUST | Démonstration | e2e | Procure-to-Pay — Créer une DA, approuver, commander, réceptionner, contrôler facture et comptabiliser. | `[D01] [SCE-001] [SCE-003] [SCE-004] requisition, approval, order, partial receipts, invoice exception and BAP` | NOT_RUN |
 | D02 | MUST | Démonstration | e2e | Order-to-Cash — Créer une commande, allouer, préparer, livrer, facturer et suivre l’encaissement. | — | NOT_COVERED |
-| D03 | MUST | Démonstration | e2e | Traçabilité — Partir d’un lot et retrouver origine, mouvements, clients et documents associés. | — | NOT_COVERED |
+| D03 | MUST | Démonstration | e2e | Traçabilité — Partir d’un lot et retrouver origine, mouvements, clients et documents associés. | `LotQualityIT#lotTraceShowsOriginMovementsAndDownstreamDocumentsAndScrapAboveThresholdIsReservedToDirection`<br>`[D03] [SCE-015] [SCE-016] [SCE-018] [SCE-019] [SCE-020] [~SCE-017] opening stock, blocked lot, expiry, FEFO picking by scan, blind control, shipment and lot trace` | PASS |
 | D04 | MUST | Démonstration | e2e | Production — Créer OF, consommer matières, déclarer production, rendement, rebut et lot fini. | — | NOT_COVERED |
 | D05 | MUST | Démonstration | e2e | Qualité — Bloquer un lot, réaliser contrôle, créer NC, CAPA et libérer le stock. | — | NOT_COVERED |
 | D06 | MUST | Démonstration | e2e | Maintenance — Créer OT préventif, réserver pièce, intervenir, clôturer et analyser coût. | — | NOT_COVERED |
-| D07 | MUST | Démonstration | e2e | Finance — Facture, règlement, rapprochement, analytique et reporting. | `TreasuryIT#supplierPaymentIsDoubleSignedExecutedLetteredAndReconciled` (partiel)<br>`[D07] [SCE-008] [~TRS-018] invoice, double-signed payment, statement import, reconciliation and reporting` | PASS |
+| D07 | MUST | Démonstration | e2e | Finance — Facture, règlement, rapprochement, analytique et reporting. | `TreasuryIT#supplierPaymentIsDoubleSignedExecutedLetteredAndReconciled` (partiel)<br>`[D07] [SCE-008] [~TRS-018] invoice, double-signed payment, statement import, reconciliation and reporting` | PARTIAL |
 | D08 | MUST | Démonstration | e2e | Dashboard — Présenter KPI DG et KPI métier avec drill- down. | — | NOT_COVERED |
-| D09 | MUST | Démonstration | e2e | Administration — Créer rôle, appliquer droits, auditer une modification et produire le journal. | `[~D09] [~EXT-0404] a blocking SoD conflict is shown and assignment is disabled` (partiel) | PARTIAL |
+| D09 | MUST | Démonstration | e2e | Administration — Créer rôle, appliquer droits, auditer une modification et produire le journal. | `[~D09] [~EXT-0404] a blocking SoD conflict is shown and assignment is disabled` (partiel) | NOT_RUN |
 | EXT-0001 | MUST | Finance | finance, budget, assets, tax, consolidation | Gestion périodes — Création et paramétrage | `LedgerIT#statementsBalanceAndMonthlyClosingBlocksOnDraftsThenLocksThePeriod` | PASS |
 | EXT-0002 | MUST | Finance | finance, budget, assets, tax, consolidation | Gestion périodes — Contrôle et validation | `LedgerIT#statementsBalanceAndMonthlyClosingBlocksOnDraftsThenLocksThePeriod` | PASS |
 | EXT-0003 | MUST | Finance | finance, budget, assets, tax, consolidation | Gestion périodes — Historique et traçabilité | — | NOT_COVERED |
@@ -296,44 +296,44 @@ Statuts : **PASS** (exigence couverte par au moins un test complet, tous les tes
 | EXT-0139 | MUST | Stock | inventory, warehouse | Unité — Création et paramétrage | `DualQuantityIT#catchWeightItemsRequireARealWeightWithinTolerance`<br>`DualQuantityIT#fixedWeightItemsDeriveTheWeightAndUnitsConvert`<br>`[~EXT-0136] [~EXT-0137] [~EXT-0139] item created by a buyer is validated by its data owner` (partiel) | PASS |
 | EXT-0140 | SHOULD | Stock | inventory, warehouse | Unité — Contrôle et validation | `DualQuantityIT#catchWeightItemsRequireARealWeightWithinTolerance` | PASS |
 | EXT-0141 | MUST | Stock | inventory, warehouse | Unité — Historique et traçabilité | `DualQuantityIT#fixedWeightItemsDeriveTheWeightAndUnitsConvert` | PASS |
-| EXT-0142 | MUST | Stock | inventory, warehouse | Lot — Création et paramétrage | — | NOT_COVERED |
+| EXT-0142 | MUST | Stock | inventory, warehouse | Lot — Création et paramétrage | `StockLedgerIT#purchaseReceiptCreatesQuarantinedDualUnitLotReleasedByQualityAndValuedLikeTheLedger` | PASS |
 | EXT-0143 | MUST | Stock | inventory, warehouse | Lot — Contrôle et validation | — | NOT_COVERED |
 | EXT-0144 | SHOULD | Stock | inventory, warehouse | Lot — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0145 | MUST | Stock | inventory, warehouse | DLC — Création et paramétrage | — | NOT_COVERED |
-| EXT-0146 | MUST | Stock | inventory, warehouse | DLC — Contrôle et validation | — | NOT_COVERED |
-| EXT-0147 | MUST | Stock | inventory, warehouse | DLC — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0148 | SHOULD | Stock | inventory, warehouse | Emplacement — Création et paramétrage | `LogisticsIT#coldStoresQuarantineAndAddressedLocations` | PASS |
-| EXT-0149 | MUST | Stock | inventory, warehouse | Emplacement — Contrôle et validation | `LogisticsIT#coldStoresQuarantineAndAddressedLocations` | PASS |
-| EXT-0150 | MUST | Stock | inventory, warehouse | Emplacement — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0151 | MUST | Stock | inventory, warehouse | Statut — Création et paramétrage | — | NOT_COVERED |
-| EXT-0152 | SHOULD | Stock | inventory, warehouse | Statut — Contrôle et validation | — | NOT_COVERED |
-| EXT-0153 | MUST | Stock | inventory, warehouse | Statut — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0154 | MUST | Stock | inventory, warehouse | Blocage — Création et paramétrage | — | NOT_COVERED |
-| EXT-0155 | MUST | Stock | inventory, warehouse | Blocage — Contrôle et validation | — | NOT_COVERED |
-| EXT-0156 | SHOULD | Stock | inventory, warehouse | Blocage — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0157 | MUST | Stock | inventory, warehouse | Réservation — Création et paramétrage | — | NOT_COVERED |
-| EXT-0158 | MUST | Stock | inventory, warehouse | Réservation — Contrôle et validation | — | NOT_COVERED |
-| EXT-0159 | MUST | Stock | inventory, warehouse | Réservation — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0160 | SHOULD | Stock | inventory, warehouse | Transfert — Création et paramétrage | — | NOT_COVERED |
-| EXT-0161 | MUST | Stock | inventory, warehouse | Transfert — Contrôle et validation | — | NOT_COVERED |
-| EXT-0162 | MUST | Stock | inventory, warehouse | Transfert — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0163 | MUST | Stock | inventory, warehouse | Inventaire — Création et paramétrage | — | NOT_COVERED |
-| EXT-0164 | SHOULD | Stock | inventory, warehouse | Inventaire — Contrôle et validation | — | NOT_COVERED |
-| EXT-0165 | MUST | Stock | inventory, warehouse | Inventaire — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0166 | MUST | Stock | inventory, warehouse | Ajustement — Création et paramétrage | — | NOT_COVERED |
-| EXT-0167 | MUST | Stock | inventory, warehouse | Ajustement — Contrôle et validation | — | NOT_COVERED |
-| EXT-0168 | SHOULD | Stock | inventory, warehouse | Ajustement — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0169 | MUST | Stock | inventory, warehouse | Valorisation — Création et paramétrage | — | NOT_COVERED |
-| EXT-0170 | MUST | Stock | inventory, warehouse | Valorisation — Contrôle et validation | — | NOT_COVERED |
+| EXT-0145 | MUST | Stock | inventory, warehouse | DLC — Création et paramétrage | `StockLedgerIT#purchaseReceiptCreatesQuarantinedDualUnitLotReleasedByQualityAndValuedLikeTheLedger` | PASS |
+| EXT-0146 | MUST | Stock | inventory, warehouse | DLC — Contrôle et validation | `LotQualityIT#lotsCloseToExpiryAreListedAndExpiredLotsAreNotAllocatable` | PASS |
+| EXT-0147 | MUST | Stock | inventory, warehouse | DLC — Historique et traçabilité | `LotQualityIT#lotsCloseToExpiryAreListedAndExpiredLotsAreNotAllocatable` | PASS |
+| EXT-0148 | SHOULD | Stock | inventory, warehouse | Emplacement — Création et paramétrage | `StockLedgerIT#purchaseReceiptCreatesQuarantinedDualUnitLotReleasedByQualityAndValuedLikeTheLedger`<br>`LogisticsIT#coldStoresQuarantineAndAddressedLocations` | PASS |
+| EXT-0149 | MUST | Stock | inventory, warehouse | Emplacement — Contrôle et validation | `LogisticsIT#coldStoresQuarantineAndAddressedLocations`<br>`WarehouseIT#receivedLotGetsAPutawayTaskToACompatibleColdRoomConfirmedByScanAndALabel` | PASS |
+| EXT-0150 | MUST | Stock | inventory, warehouse | Emplacement — Historique et traçabilité | `WarehouseIT#receivedLotGetsAPutawayTaskToACompatibleColdRoomConfirmedByScanAndALabel` | PASS |
+| EXT-0151 | MUST | Stock | inventory, warehouse | Statut — Création et paramétrage | `LotQualityIT#nonConformingLotIsIsolatedInTheNcZone` (partiel)<br>`StockLedgerIT#purchaseReceiptCreatesQuarantinedDualUnitLotReleasedByQualityAndValuedLikeTheLedger` | PASS |
+| EXT-0152 | SHOULD | Stock | inventory, warehouse | Statut — Contrôle et validation | `LotQualityIT#blockedLotLeavesItsAllocationsAndReleaseNeedsTwoDistinctQualityValidators` | PASS |
+| EXT-0153 | MUST | Stock | inventory, warehouse | Statut — Historique et traçabilité | `LotQualityIT#blockedLotLeavesItsAllocationsAndReleaseNeedsTwoDistinctQualityValidators` | PASS |
+| EXT-0154 | MUST | Stock | inventory, warehouse | Blocage — Création et paramétrage | `LotQualityIT#blockedLotLeavesItsAllocationsAndReleaseNeedsTwoDistinctQualityValidators` | PASS |
+| EXT-0155 | MUST | Stock | inventory, warehouse | Blocage — Contrôle et validation | `LotQualityIT#blockedLotLeavesItsAllocationsAndReleaseNeedsTwoDistinctQualityValidators` | PASS |
+| EXT-0156 | SHOULD | Stock | inventory, warehouse | Blocage — Historique et traçabilité | `LotQualityIT#blockedLotLeavesItsAllocationsAndReleaseNeedsTwoDistinctQualityValidators` | PASS |
+| EXT-0157 | MUST | Stock | inventory, warehouse | Réservation — Création et paramétrage | `StockLedgerIT#allocationFollowsFefoAndIssuingALaterLotWithoutReservationIsRefused` | PASS |
+| EXT-0158 | MUST | Stock | inventory, warehouse | Réservation — Contrôle et validation | `StockLedgerIT#allocationFollowsFefoAndIssuingALaterLotWithoutReservationIsRefused` | PASS |
+| EXT-0159 | MUST | Stock | inventory, warehouse | Réservation — Historique et traçabilité | `StockLedgerIT#allocationFollowsFefoAndIssuingALaterLotWithoutReservationIsRefused` | PASS |
+| EXT-0160 | SHOULD | Stock | inventory, warehouse | Transfert — Création et paramétrage | `TransferCountIT#interSiteTransferIsShippedFefoReceivedAndATransitLossIsPostedWithItsReason` | PASS |
+| EXT-0161 | MUST | Stock | inventory, warehouse | Transfert — Contrôle et validation | `TransferCountIT#interSiteTransferIsShippedFefoReceivedAndATransitLossIsPostedWithItsReason` | PASS |
+| EXT-0162 | MUST | Stock | inventory, warehouse | Transfert — Historique et traçabilité | `TransferCountIT#interSiteTransferIsShippedFefoReceivedAndATransitLossIsPostedWithItsReason` | PASS |
+| EXT-0163 | MUST | Stock | inventory, warehouse | Inventaire — Création et paramétrage | `TransferCountIT#blindCycleCountIsValidatedByAnotherUserAndTheDifferenceIsPosted` | PASS |
+| EXT-0164 | SHOULD | Stock | inventory, warehouse | Inventaire — Contrôle et validation | `TransferCountIT#blindCycleCountIsValidatedByAnotherUserAndTheDifferenceIsPosted` | PASS |
+| EXT-0165 | MUST | Stock | inventory, warehouse | Inventaire — Historique et traçabilité | `TransferCountIT#blindCycleCountIsValidatedByAnotherUserAndTheDifferenceIsPosted` | PASS |
+| EXT-0166 | MUST | Stock | inventory, warehouse | Ajustement — Création et paramétrage | `TransferCountIT#blindCycleCountIsValidatedByAnotherUserAndTheDifferenceIsPosted` | PASS |
+| EXT-0167 | MUST | Stock | inventory, warehouse | Ajustement — Contrôle et validation | `TransferCountIT#blindCycleCountIsValidatedByAnotherUserAndTheDifferenceIsPosted` | PASS |
+| EXT-0168 | SHOULD | Stock | inventory, warehouse | Ajustement — Historique et traçabilité | `TransferCountIT#blindCycleCountIsValidatedByAnotherUserAndTheDifferenceIsPosted` | PASS |
+| EXT-0169 | MUST | Stock | inventory, warehouse | Valorisation — Création et paramétrage | `StockLedgerIT#openingStockImportIsPostedAndIdempotent` (partiel) | PARTIAL |
+| EXT-0170 | MUST | Stock | inventory, warehouse | Valorisation — Contrôle et validation | `StockLedgerIT#openingStockImportIsPostedAndIdempotent` (partiel) | PARTIAL |
 | EXT-0171 | MUST | Stock | inventory, warehouse | Valorisation — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0172 | SHOULD | Stock | inventory, warehouse | Péremption — Création et paramétrage | — | NOT_COVERED |
-| EXT-0173 | MUST | Stock | inventory, warehouse | Péremption — Contrôle et validation | — | NOT_COVERED |
+| EXT-0172 | SHOULD | Stock | inventory, warehouse | Péremption — Création et paramétrage | `LotQualityIT#lotsCloseToExpiryAreListedAndExpiredLotsAreNotAllocatable` | PASS |
+| EXT-0173 | MUST | Stock | inventory, warehouse | Péremption — Contrôle et validation | `LotQualityIT#lotsCloseToExpiryAreListedAndExpiredLotsAreNotAllocatable` | PASS |
 | EXT-0174 | MUST | Stock | inventory, warehouse | Péremption — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0175 | MUST | Stock | inventory, warehouse | Traçabilité — Création et paramétrage | — | NOT_COVERED |
-| EXT-0176 | SHOULD | Stock | inventory, warehouse | Traçabilité — Contrôle et validation | — | NOT_COVERED |
-| EXT-0177 | MUST | Stock | inventory, warehouse | Traçabilité — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0178 | MUST | Stock | inventory, warehouse | Historique — Création et paramétrage | — | NOT_COVERED |
-| EXT-0179 | MUST | Stock | inventory, warehouse | Historique — Contrôle et validation | — | NOT_COVERED |
+| EXT-0175 | MUST | Stock | inventory, warehouse | Traçabilité — Création et paramétrage | `LotQualityIT#lotTraceShowsOriginMovementsAndDownstreamDocumentsAndScrapAboveThresholdIsReservedToDirection` | PASS |
+| EXT-0176 | SHOULD | Stock | inventory, warehouse | Traçabilité — Contrôle et validation | `LotQualityIT#lotTraceShowsOriginMovementsAndDownstreamDocumentsAndScrapAboveThresholdIsReservedToDirection` | PASS |
+| EXT-0177 | MUST | Stock | inventory, warehouse | Traçabilité — Historique et traçabilité | `LotQualityIT#lotTraceShowsOriginMovementsAndDownstreamDocumentsAndScrapAboveThresholdIsReservedToDirection` | PASS |
+| EXT-0178 | MUST | Stock | inventory, warehouse | Historique — Création et paramétrage | `StockLedgerIT#purchaseReceiptCreatesQuarantinedDualUnitLotReleasedByQualityAndValuedLikeTheLedger` | PASS |
+| EXT-0179 | MUST | Stock | inventory, warehouse | Historique — Contrôle et validation | `StockLedgerIT#purchaseReceiptCreatesQuarantinedDualUnitLotReleasedByQualityAndValuedLikeTheLedger` | PASS |
 | EXT-0180 | SHOULD | Stock | inventory, warehouse | Historique — Historique et traçabilité | — | NOT_COVERED |
 | EXT-0181 | MUST | Production | production, planning, livestock | Nomenclature — Création et paramétrage | — | NOT_COVERED |
 | EXT-0182 | MUST | Production | production, planning, livestock | Nomenclature — Contrôle et validation | — | NOT_COVERED |
@@ -521,7 +521,7 @@ Statuts : **PASS** (exigence couverte par au moins un test complet, tous les tes
 | EXT-0364 | MUST | BI | bi | Production — Création et paramétrage | — | NOT_COVERED |
 | EXT-0365 | MUST | BI | bi | Production — Contrôle et validation | — | NOT_COVERED |
 | EXT-0366 | MUST | BI | bi | Production — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0367 | SHOULD | BI | bi | WMS — Création et paramétrage | — | NOT_COVERED |
+| EXT-0367 | SHOULD | BI | bi | WMS — Création et paramétrage | `WarehouseIT#pickListIsAllocatedFefoPickedByScanControlledByAnotherUserAndShippedWithItsCostPosted` | PASS |
 | EXT-0368 | MUST | BI | bi | WMS — Contrôle et validation | — | NOT_COVERED |
 | EXT-0369 | MUST | BI | bi | WMS — Historique et traçabilité | — | NOT_COVERED |
 | EXT-0370 | MUST | BI | bi | Qualité — Création et paramétrage | — | NOT_COVERED |
@@ -611,16 +611,16 @@ Statuts : **PASS** (exigence couverte par au moins un test complet, tous les tes
 | SCE-010 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Gérer disponibilité, allocation et reliquat. | — | NOT_COVERED |
 | SCE-011 | MUST | Commercial | sales, crm, pos, logistics, customerportal | Créer un avoir avec justification et impact comptable. | — | NOT_COVERED |
 | SCE-012 | MUST | CRM | CRM | Créer, qualifier, planifier activités et convertir en client. | — | NOT_COVERED |
-| SCE-013 | MUST | Stocks | Stocks | Créer, expédier, réceptionner et tracer le transfert. | — | NOT_COVERED |
-| SCE-014 | MUST | Stocks | Stocks | Sélectionner emplacements, compter, analyser écarts et valider. | — | NOT_COVERED |
-| SCE-015 | MUST | Stocks | Stocks | Bloquer un lot qualité et empêcher son allocation. | — | NOT_COVERED |
-| SCE-016 | MUST | Stocks | Stocks | Identifier les lots proches DLC et déclencher des alertes. | — | NOT_COVERED |
-| SCE-017 | MUST | Entrepôt | warehouse | Réceptionner lot, contrôler, étiqueter et adresser. | — | NOT_COVERED |
-| SCE-018 | MUST | WMS (si connecté à l’ERP) | WMS (si connecté à l’ERP) | Préparer une commande en respectant la DLC et les règles FEFO. | — | NOT_COVERED |
-| SCE-019 | MUST | WMS (si connecté à l’ERP) | WMS (si connecté à l’ERP) | Scanner emplacement, article, lot et quantité puis confirmer. | — | NOT_COVERED |
-| SCE-020 | MUST | WMS (si connecté à l’ERP) | WMS (si connecté à l’ERP) | Comparer préparation et colis avant expédition. | — | NOT_COVERED |
-| SCE-021 | MUST | WMS (si connecté à l’ERP) | WMS (si connecté à l’ERP) | Réceptionner une marchandise destinée à une expédition immédiate. | — | NOT_COVERED |
-| SCE-022 | MUST | Entrepôt | warehouse | Compter via terminal et synchroniser les écarts. | — | NOT_COVERED |
+| SCE-013 | MUST | Stocks | Stocks | Créer, expédier, réceptionner et tracer le transfert. | `TransferCountIT#interSiteTransferIsShippedFefoReceivedAndATransitLossIsPostedWithItsReason` | PASS |
+| SCE-014 | MUST | Stocks | Stocks | Sélectionner emplacements, compter, analyser écarts et valider. | `TransferCountIT#blindCycleCountIsValidatedByAnotherUserAndTheDifferenceIsPosted`<br>`[SCE-014] [~SCE-022] [~STK-059] blind cycle count validated by the controller with the difference posted` | PASS |
+| SCE-015 | MUST | Stocks | Stocks | Bloquer un lot qualité et empêcher son allocation. | `LotQualityIT#blockedLotLeavesItsAllocationsAndReleaseNeedsTwoDistinctQualityValidators`<br>`[D03] [SCE-015] [SCE-016] [SCE-018] [SCE-019] [SCE-020] [~SCE-017] opening stock, blocked lot, expiry, FEFO picking by scan, blind control, shipment and lot trace` | PASS |
+| SCE-016 | MUST | Stocks | Stocks | Identifier les lots proches DLC et déclencher des alertes. | `LotQualityIT#lotsCloseToExpiryAreListedAndExpiredLotsAreNotAllocatable`<br>`[D03] [SCE-015] [SCE-016] [SCE-018] [SCE-019] [SCE-020] [~SCE-017] opening stock, blocked lot, expiry, FEFO picking by scan, blind control, shipment and lot trace` | PASS |
+| SCE-017 | MUST | Entrepôt | warehouse | Réceptionner lot, contrôler, étiqueter et adresser. | `StockLedgerIT#purchaseReceiptCreatesQuarantinedDualUnitLotReleasedByQualityAndValuedLikeTheLedger` (partiel)<br>`WarehouseIT#receivedLotGetsAPutawayTaskToACompatibleColdRoomConfirmedByScanAndALabel`<br>`Gs1Test#ssccCheckDigitAndElementStringFollowGs1` (partiel)<br>`[D03] [SCE-015] [SCE-016] [SCE-018] [SCE-019] [SCE-020] [~SCE-017] opening stock, blocked lot, expiry, FEFO picking by scan, blind control, shipment and lot trace` (partiel) | PASS |
+| SCE-018 | MUST | WMS (si connecté à l’ERP) | WMS (si connecté à l’ERP) | Préparer une commande en respectant la DLC et les règles FEFO. | `StockLedgerIT#allocationFollowsFefoAndIssuingALaterLotWithoutReservationIsRefused`<br>`WarehouseIT#pickListIsAllocatedFefoPickedByScanControlledByAnotherUserAndShippedWithItsCostPosted`<br>`[D03] [SCE-015] [SCE-016] [SCE-018] [SCE-019] [SCE-020] [~SCE-017] opening stock, blocked lot, expiry, FEFO picking by scan, blind control, shipment and lot trace` | PASS |
+| SCE-019 | MUST | WMS (si connecté à l’ERP) | WMS (si connecté à l’ERP) | Scanner emplacement, article, lot et quantité puis confirmer. | `WarehouseIT#pickListIsAllocatedFefoPickedByScanControlledByAnotherUserAndShippedWithItsCostPosted`<br>`[D03] [SCE-015] [SCE-016] [SCE-018] [SCE-019] [SCE-020] [~SCE-017] opening stock, blocked lot, expiry, FEFO picking by scan, blind control, shipment and lot trace` | PASS |
+| SCE-020 | MUST | WMS (si connecté à l’ERP) | WMS (si connecté à l’ERP) | Comparer préparation et colis avant expédition. | `WarehouseIT#pickListIsAllocatedFefoPickedByScanControlledByAnotherUserAndShippedWithItsCostPosted`<br>`[D03] [SCE-015] [SCE-016] [SCE-018] [SCE-019] [SCE-020] [~SCE-017] opening stock, blocked lot, expiry, FEFO picking by scan, blind control, shipment and lot trace` | PASS |
+| SCE-021 | MUST | WMS (si connecté à l’ERP) | WMS (si connecté à l’ERP) | Réceptionner une marchandise destinée à une expédition immédiate. | `WarehouseIT#crossDockedGoodsAreShippedFromTheReceivingDockWithoutPutaway` | PASS |
+| SCE-022 | MUST | Entrepôt | warehouse | Compter via terminal et synchroniser les écarts. | `TransferCountIT#annualCountSynchronisedFromMobileIsIdempotentAndLargeDifferencesNeedTheDirection`<br>`[SCE-014] [~SCE-022] [~STK-059] blind cycle count validated by the controller with the difference posted` (partiel) | PASS |
 | SCE-023 | MUST | Production | production, planning, livestock | Créer OF, réserver composants et lancer production. | — | NOT_COVERED |
 | SCE-024 | MUST | Production | production, planning, livestock | Déclarer quantités, lots, pertes et temps. | — | NOT_COVERED |
 | SCE-025 | MUST | Production | production, planning, livestock | Retrouver matières utilisées à partir d'un lot fini et inversement. | — | NOT_COVERED |
@@ -638,6 +638,6 @@ Statuts : **PASS** (exigence couverte par au moins un test complet, tous les tes
 | SCE-037 | MUST | BI | bi | Analyser valeur, rotation, péremption et écarts. | — | NOT_COVERED |
 | SCE-038 | MUST | BI | bi | Analyser rendement, volumes, rebuts et arrêts. | — | NOT_COVERED |
 | SCE-039 | MUST | BI | bi | Analyser préventif, MTBF, MTTR et coûts. | — | NOT_COVERED |
-| SCE-040 | MUST | DSI | platform, integration | Créer compte, rôle, durée et tracer validation. | `[~SCE-040] [~EXT-0414] the audit log is searchable and its hash chain verifies` (partiel) | PARTIAL |
+| SCE-040 | MUST | DSI | platform, integration | Créer compte, rôle, durée et tracer validation. | `[~SCE-040] [~EXT-0414] the audit log is searchable and its hash chain verifies` (partiel) | NOT_RUN |
 | SCE-041 | MUST | DSI | platform, integration | Extraire droits, identifier conflits et valider corrections. | `IamIT#accessReviewCampaignRevokesAndProducesMinutes` | PASS |
 | SCE-042 | MUST | DSI | platform, integration | Détecter erreur, journaliser, alerter et rejouer si possible. | — | NOT_COVERED |

@@ -29,6 +29,8 @@
     <module>purchasing</module>
     <module>importtransit</module>
     <module>supplierportal</module>
+    <module>inventory</module>
+    <module>warehouse</module>
     <module>app</module>
   </modules>
 
@@ -123,6 +125,16 @@
       <dependency>
         <groupId>dz.dnd.erp</groupId>
         <artifactId>supplierportal</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>dz.dnd.erp</groupId>
+        <artifactId>inventory</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>dz.dnd.erp</groupId>
+        <artifactId>warehouse</artifactId>
         <version>${project.version}</version>
       </dependency>
       <dependency>

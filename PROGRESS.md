@@ -9,8 +9,8 @@ Suivi par phase (plan §11). Le détail exigence par exigence est généré dans
 | 1 | Socle `platform` + `masterdata` | ✅ Terminée — critères verts localement |
 | 2 | Finance, trésorerie, fiscalité, immobilisations, budgets, consolidation | ✅ Terminée — critères verts localement |
 | 3 | Achats + import/transit + portail fournisseur | ✅ Terminée — critères verts localement |
-| 4 | Stocks + entrepôt + mobile + étiquettes | ⏳ Suivante |
-| 5 | Ventes + CRM + portail client + logistique + POS | — |
+| 4 | Stocks + entrepôt + mobile + étiquettes | ✅ Terminée — critères verts localement |
+| 5 | Ventes + CRM + portail client + logistique + POS | ⏳ Suivante |
 | 6 | Production + APS + bétail vif | — |
 | 7 | Qualité + HACCP + chaîne du froid | — |
 | 8 | Maintenance | — |
@@ -184,3 +184,41 @@ EXT-0046 à EXT-0090 au vert.
 **Points ouverts** : les mouvements physiques de stock issus des réceptions arrivent avec le module
 `inventory` (phase 4, événement `GoodsReceived`) ; la revalorisation des lots par les coûts d'approche
 également (`LandedCostsAllocated`) ; formats d'échange EDI avec les transitaires à paramétrer.
+
+## Phase 4 — détail
+
+**Critères d'acceptation** — voir `docs/plans/phase-4.md` : grand livre de stock immuable en double unité,
+lots avec statut qualité (blocage, double validation de libération, non-conformité, rebut au seuil), FEFO
+bloquant, transferts inter-sites avec pertes en transit, inventaires tournants/annuels à l'aveugle validés par
+un autre utilisateur, valorisation CUMP égale à la comptabilité (contrôle de clôture), WMS (rangement,
+préparation par scan, contrôle final, cross-docking), étiquettes GS1-128, terminal mobile hors ligne ;
+D03 et SCE-013 à SCE-022.
+
+**Livré**
+- `inventory` : lots (origine, DLC calculée par la durée de vie), mouvements immuables, soldes article × lot ×
+  emplacement (pièces, poids réel, réservé), CUMP par article, réservations FEFO, sorties (`INV_FEFO_OVERRIDE`),
+  blocage / libération à deux valideurs / NC / rebut (`INV_SCRAP_THRESHOLD`), alertes de péremption
+  planifiées, traçabilité amont/aval, transferts inter-sites, inventaires (SoD `INV_ADJUSTMENT`, seuil
+  `INV_ADJUSTMENT_VALUE`), consommation sur centre de coût, reprise du stock initial (import
+  `inventory.opening-stock`), contrôle de clôture `INV_STOCK_EQUALS_LEDGER` ; écouteurs des réceptions,
+  décisions qualité et frais d'approche.
+- `warehouse` : règles de rangement, tâches confirmées par scan (`WMS_TEMPERATURE_CLASS`), listes de
+  préparation FEFO, prélèvement par scan (`WMS_WRONG_LOT`), contrôle final à l'aveugle par un autre
+  utilisateur (`O2C_PICKING_CONTROL`, `WMS_CONTROL_MISMATCH`), expédition comptabilisée (`GOODS_ISSUE`),
+  cross-docking, étiquettes SSCC GS1-128 en ZPL et PDF ; API `WarehouseOrders` / `WarehouseEvents.Shipped`.
+- Finance : schémas `INVENTORY_OPENING`, `GOODS_ISSUE`. Masterdata : recherche indexée d'un emplacement par
+  code. Rôles (migration platform V9) : statut des lots réservé à la qualité, rebut au-delà du seuil et gros
+  écarts d'inventaire à la Direction, contrôle final au chef d'équipe entrepôt (ADR 0012).
+- Frontend : stock, lots et traçabilité, péremption, transferts, inventaires, valorisation ; tâches
+  d'entrepôt, préparation et contrôle, étiquettes, terminal mobile (file hors ligne, scan clavier/caméra).
+  Démonstration D03 : `docs/demo/D03-traceability.md`.
+
+**Tests** : inventory 11 et warehouse 5 tests d'intégration/unitaires (nominal + violation pour chaque contrôle
+bloquant), app 16 ; E2E 14 scénarios Playwright dont `phase4-inventory` (D03, SCE-014 à SCE-020).
+
+**Traçabilité** : 178 exigences PASS (126 MUST), 21 partielles, 0 FAIL ; STK-050 à STK-063, D03, SCE-013 à
+SCE-022 et EXT-0142 à EXT-0180 au vert.
+
+**Points ouverts** : GTIN des articles (AI 01/02) à ajouter à la fiche article ; impression directe sur
+imprimantes réseau (le ZPL est téléchargé) ; utilisateur qualité supplémentaire de démo pour finaliser la
+double libération en E2E (couverte par les tests d'intégration).

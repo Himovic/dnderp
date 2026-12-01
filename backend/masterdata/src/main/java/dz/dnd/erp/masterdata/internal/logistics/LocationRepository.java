@@ -12,5 +12,11 @@ interface LocationRepository extends JpaRepository<Location, UUID> {
 
   Optional<Location> findByZoneIdAndCode(UUID zoneId, String code);
 
+  @org.springframework.data.jpa.repository.Query("SELECT l FROM Location l WHERE l.code = :code AND l.zoneId IN "
+      + "(SELECT z.id FROM StorageZone z WHERE z.warehouseId IN (SELECT w.id FROM Warehouse w WHERE w.companyId = "
+      + ":companyId))")
+  java.util.List<Location> findByCompanyAndCode(@org.springframework.data.repository.query.Param("companyId")
+      UUID companyId, @org.springframework.data.repository.query.Param("code") String code);
+
   java.util.List<Location> findByZoneIdIn(Collection<UUID> zoneIds);
 }

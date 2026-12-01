@@ -128,11 +128,6 @@ public class LogisticsService implements LogisticsDirectory {
     return warehouses.findByCompanyIdAndCode(companyId, code);
   }
 
-  @Transactional(readOnly = true)
-  public Optional<Location> locationByCode(UUID zoneId, String code) {
-    return locations.findByZoneIdAndCode(zoneId, code);
-  }
-
   // ---------------------------------------------------------------- LogisticsDirectory
 
   @Override
@@ -159,9 +154,7 @@ public class LogisticsService implements LogisticsDirectory {
   @Override
   @Transactional(readOnly = true)
   public Optional<LocationView> locationByCode(UUID companyId, String code) {
-    return warehouses.findAll().stream().filter(w -> companyId.equals(w.getCompanyId()))
-        .flatMap(w -> zones.findByWarehouseIdOrderByCode(w.getId()).stream())
-        .flatMap(z -> locations.findByZoneIdAndCode(z.getId(), code).stream()).findFirst().map(this::view);
+    return locations.findByCompanyAndCode(companyId, code).stream().findFirst().map(this::view);
   }
 
   @Override
