@@ -2,6 +2,7 @@ package dz.dnd.erp.production.internal.web;
 
 import dz.dnd.erp.platform.api.PageResponse;
 import dz.dnd.erp.production.internal.ProductionService;
+import dz.dnd.erp.production.internal.ScaleService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import java.math.BigDecimal;
@@ -23,9 +24,11 @@ import org.springframework.web.bind.annotation.RestController;
 class ProductionController {
 
   private final ProductionService production;
+  private final ScaleService scales;
 
-  ProductionController(ProductionService production) {
+  ProductionController(ProductionService production, ScaleService scales) {
     this.production = production;
+    this.scales = scales;
   }
 
   record Workcenter(String code, String name, BigDecimal hoursPerDay, BigDecimal costPerHour) {
@@ -34,7 +37,8 @@ class ProductionController {
   record OrderCommand(UUID bomId, BigDecimal qty, LocalDate start, String costCenter) {
   }
 
-  record Consume(UUID itemId, String lotNumber, UUID locationId, BigDecimal qtyPrimary, BigDecimal qtySecondary) {
+  record Consume(UUID itemId, String lotNumber, UUID locationId, BigDecimal qtyPrimary, BigDecimal qtySecondary,
+      UUID scaleReadingId) {
   }
 
   @GetMapping("/companies/{companyId}/workcenters")
@@ -80,6 +84,54 @@ class ProductionController {
     return production.get(production.createOrder(companyId, c.bomId(), c.qty(), c.start(), c.costCenter()));
   }
 
+  record SubcontractCommand(UUID bomId, BigDecimal qty, LocalDate start, String costCenter, UUID subcontractorId,
+      BigDecimal serviceUnitPrice, String reference) {
+  }
+
+  @PostMapping("/companies/{companyId}/subcontract-orders")
+  @Operation(summary = "Subcontracting order: components issued to a validated supplier, service capitalised")
+  Map<String, Object> subcontract(@PathVariable UUID companyId, @RequestBody SubcontractCommand c) {
+    return production.get(production.createSubcontractOrder(companyId, c.bomId(), c.qty(), c.start(), c.costCenter(),
+        c.subcontractorId(), c.serviceUnitPrice(), c.reference()));
+  }
+
+  record ScaleCommand(String code, String name, UUID workcenterId, BigDecimal capacityKg, LocalDate calibratedOn,
+      Integer calibrationDays) {
+  }
+
+  record Reading(BigDecimal grossKg, BigDecimal tareKg, boolean stable) {
+  }
+
+  @GetMapping("/companies/{companyId}/scales")
+  List<Map<String, Object>> scales(@PathVariable UUID companyId) {
+    return scales.scales(companyId);
+  }
+
+  @PostMapping("/companies/{companyId}/scales")
+  Map<String, Object> addScale(@PathVariable UUID companyId, @RequestBody ScaleCommand c) {
+    return Map.of("id", scales.addScale(companyId, c.code(), c.name(), c.workcenterId(), c.capacityKg(),
+        c.calibratedOn(), c.calibrationDays()));
+  }
+
+  @PostMapping("/scales/{id}/calibration")
+  @Operation(summary = "Record a calibration certificate (restarts the calibration period)")
+  void calibrate(@PathVariable UUID id, @RequestParam LocalDate on) {
+    scales.calibrate(id, on);
+  }
+
+  @PostMapping("/scales/{id}/readings")
+  @Operation(summary = "Reading pushed by the scale gateway: stable, within capacity, calibration not overdue")
+  Map<String, Object> reading(@PathVariable UUID id, @RequestBody Reading r) {
+    return Map.of("id", scales.record(id, r.grossKg(), r.tareKg(), r.stable()));
+  }
+
+  @GetMapping("/scales/{id}/readings")
+  PageResponse<Map<String, Object>> readings(@PathVariable UUID id,
+      @RequestParam(defaultValue = "true") boolean unusedOnly, @RequestParam(defaultValue = "0") int page,
+      @RequestParam(defaultValue = "50") int size) {
+    return scales.readings(id, unusedOnly, page, size);
+  }
+
   @GetMapping("/orders/{id}")
   Map<String, Object> order(@PathVariable UUID id) {
     return production.get(id);
@@ -93,7 +145,8 @@ class ProductionController {
 
   @PostMapping("/orders/{id}/consumptions")
   Map<String, Object> consume(@PathVariable UUID id, @RequestBody Consume c) {
-    return production.consume(id, c.itemId(), c.lotNumber(), c.locationId(), c.qtyPrimary(), c.qtySecondary());
+    return production.consume(id, c.itemId(), c.lotNumber(), c.locationId(), c.qtyPrimary(), c.qtySecondary(),
+        c.scaleReadingId());
   }
 
   @PostMapping("/orders/{id}/declarations")

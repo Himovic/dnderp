@@ -7,8 +7,9 @@ export const routes: Routes = [
   { path: 'orders/:id', loadComponent: () => import('./order-detail').then((m) => m.ProductionOrderDetail) },
   { path: 'boms', loadComponent: () => import('./boms').then((m) => m.Boms) },
   { path: 'yields', loadComponent: () => import('./yields').then((m) => m.Yields) },
+  { path: 'scales', loadComponent: () => import('./scales').then((m) => m.Scales) },
 ];
 
-export const PRD_TABS = ['orders', 'boms', 'yields'];
+export const PRD_TABS = ['orders', 'boms', 'yields', 'scales'];
 
 export type Row = Record<string, unknown>;

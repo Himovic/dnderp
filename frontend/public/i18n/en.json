@@ -925,7 +925,20 @@
       "DRAFT": "Draft",
       "ACTIVE": "Validated",
       "ARCHIVED": "Archived"
-    }
+    },
+    "subcontractor": "Subcontractor",
+    "servicePrice": "Service price / unit",
+    "scale": "Weighing",
+    "typedWeight": "Typed weight",
+    "scales": "Scales",
+    "scalesHint": "Connected scales, calibration by quality and readings",
+    "capacity": "Capacity (kg)",
+    "calibrationDue": "Calibration due",
+    "calibrate": "Calibrated today",
+    "reading": "Reading",
+    "gross": "Gross",
+    "tare": "Tare",
+    "readingRecorded": "Reading recorded"
   },
   "pln": {
     "title": "Planning",

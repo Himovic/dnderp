@@ -5,8 +5,10 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import dz.dnd.erp.inventory.StockService;
 import dz.dnd.erp.masterdata.internal.item.Item;
+import dz.dnd.erp.platform.api.BusinessException;
 import dz.dnd.erp.production.internal.ProductionService;
 import dz.dnd.erp.production.internal.ProductionService.BomLine;
+import dz.dnd.erp.production.internal.ScaleService;
 import dz.dnd.erp.sales.SalesIntegrationTest;
 import dz.dnd.erp.testsupport.Requirement;
 import java.math.BigDecimal;
@@ -122,5 +124,118 @@ class ProductionOrderIT extends SalesIntegrationTest {
     assertThat(list(production.genealogy(cutLot), "upstream")).extracting(g -> g.get("lot_id")).contains(carcassLotId);
     assertThat(list(production.genealogy(carcassLotId), "downstream")).extracting(g -> g.get("lot_id"))
         .contains(cutLot);
+  }
+
+  /** Validated cutting BOM of a carcass into cuts and bones, with 2 carcasses (560 kg) in stock. */
+  private UUID cuttingBom(UUID carcass, UUID bones, String carcassLot) {
+    users.as(unique("ku-stock"), "KEY_USER_INVENTORY");
+    stock.receive(new StockService.Receipt(site.company(), carcass, carcassLot, LocalDate.now().plusDays(6), null,
+        site.loc("CF01-03"), new BigDecimal("2"), new BigDecimal("560"), new BigDecimal("280000"), "31", "AVAILABLE",
+        "OPENING", "test", null, "Opening", unique("op")));
+    users.as(unique("ku-prod"), "KEY_USER_PRODUCTION");
+    UUID bom = production.createBom(site.company(), new ProductionService.BomCommand(unique("DECOUPE"),
+        "Découpe carcasse bovine", "DISASSEMBLY", carcass, BigDecimal.ONE, List.of(
+            new BomLine(carcass, "INPUT", BigDecimal.ONE, null, null, true),
+            new BomLine(cut, "OUTPUT", new BigDecimal("39"), new BigDecimal("0.70"), new BigDecimal("0.85"), null),
+            new BomLine(bones, "BYPRODUCT", new BigDecimal("56"), new BigDecimal("0.20"), new BigDecimal("0.15"), null),
+            new BomLine(null, "WASTE", BigDecimal.ZERO, new BigDecimal("0.10"), BigDecimal.ZERO, null)), List.of()));
+    users.as(unique("cdg"), "MANAGEMENT_CONTROLLER");
+    production.validateBom(bom);
+    return bom;
+  }
+
+  @Test
+  @Requirement({"PRO-097"})
+  void subcontractingOrderIssuesComponentsToAValidatedSupplierAndCapitalisesTheServiceInTheOutputs() {
+    newSalesSite();
+    UUID carcass = carcass(site.company());
+    UUID bones = bones();
+    String carcassLot = unique("CARC");
+    UUID bom = cuttingBom(carcass, bones, carcassLot);
+    UUID subcontractor = supplier(site.company(), "Découpe sous-traitée");
+    UUID notASupplier = customer("1000000");
+
+    String planner = unique("plan");
+    users.as(planner, "PRODUCTION_PLANNER");
+    assertThatThrownBy(() -> production.createSubcontractOrder(site.company(), bom, new BigDecimal("2"), null, "PROD",
+        notASupplier, new BigDecimal("15000"), null)).isInstanceOf(BusinessException.class);
+    assertThatThrownBy(() -> production.createSubcontractOrder(site.company(), bom, new BigDecimal("2"), null, "PROD",
+        subcontractor, null, null)).hasMessage("PRD_SERVICE_PRICE_REQUIRED");
+    UUID order = production.createSubcontractOrder(site.company(), bom, new BigDecimal("2"), null, "PROD",
+        subcontractor, new BigDecimal("15000"), "BC-ST-1");
+    // the launch controls of an internal order apply (another user than the creator)
+    assertThatThrownBy(() -> production.release(order)).hasMessage("SOD_P2PR_ORDER_LAUNCH");
+    String lead = unique("lead");
+    users.as(lead, "PRODUCTION_LEAD");
+    production.release(order);
+    users.as(actors.storekeeper(), "STOREKEEPER");
+    production.consume(order, carcass, carcassLot, site.loc("CF01-03"), new BigDecimal("2"), new BigDecimal("560"));
+
+    // outputs returned by the subcontractor: the service is accrued (408) and capitalised in their cost
+    users.as(lead, "PRODUCTION_LEAD");
+    production.declare(order, new ProductionService.Declaration("OUTPUT", cut, new BigDecimal("78"),
+        new BigDecimal("392"), null, null));
+    Map<String, Object> o = production.declare(order, new ProductionService.Declaration("OUTPUT", bones,
+        new BigDecimal("112"), null, null, null));
+    assertThat((BigDecimal) o.get("service_value")).isEqualByComparingTo("30000");
+    assertThat(books(site.company(), "408")).isEqualByComparingTo("-30000");
+    assertThat((BigDecimal) o.get("output_value")).isEqualByComparingTo("310000");
+    assertThat(o.get("subcontractor_name")).asString().contains("Découpe sous-traitée");
+    production.declare(order, new ProductionService.Declaration("SCRAP", null, null, new BigDecimal("56"), null,
+        "Déchets de découpe chez le sous-traitant"));
+    production.complete(order);
+    users.as(unique("cdg"), "MANAGEMENT_CONTROLLER");
+    production.close(order);
+    assertThat(books(site.company(), "33")).isEqualByComparingTo("0");
+  }
+
+  @Autowired
+  ScaleService scales;
+
+  @Test
+  @Requirement(value = {"PRO-089", "PRO-090", "QUA-101"}, partial = true)
+  void weightsComeFromACalibratedScaleReadingUsedOnceAndTypedWeightsCanBeRefused() {
+    newSalesSite();
+    UUID carcass = carcass(site.company());
+    UUID bones = bones();
+    String carcassLot = unique("CARC");
+    UUID bom = cuttingBom(carcass, bones, carcassLot);
+    users.as(unique("ku-prod"), "KEY_USER_PRODUCTION");
+    UUID scale = scales.addScale(site.company(), unique("BAL"), "Balance au sol", null, new BigDecimal("600"),
+        LocalDate.now().minusYears(2), 365);
+    String lead = unique("lead");
+    users.as(lead, "PRODUCTION_LEAD");
+    // calibration overdue: reading refused until quality records a calibration
+    assertThatThrownBy(() -> scales.record(scale, new BigDecimal("570"), BigDecimal.TEN, true))
+        .hasMessage("PRD_SCALE_CALIBRATION_OVERDUE");
+    assertThatThrownBy(() -> scales.calibrate(scale, LocalDate.now())).hasMessage("ACCESS_DENIED");
+    users.as(unique("qa"), "QUALITY_MANAGER");
+    scales.calibrate(scale, LocalDate.now());
+    users.as(lead, "PRODUCTION_LEAD");
+    assertThatThrownBy(() -> scales.record(scale, new BigDecimal("570"), BigDecimal.TEN, false))
+        .hasMessage("PRD_SCALE_READING_INVALID");
+    assertThatThrownBy(() -> scales.record(scale, new BigDecimal("700"), BigDecimal.TEN, true))
+        .hasMessage("PRD_SCALE_READING_INVALID");
+
+    String planner = unique("plan");
+    users.as(planner, "PRODUCTION_PLANNER");
+    UUID order = production.createOrder(site.company(), bom, new BigDecimal("2"), LocalDate.now(), "PROD");
+    users.as(lead, "PRODUCTION_LEAD");
+    production.release(order);
+    // the company requires connected weighing: a typed weight is refused
+    jdbc.update("INSERT INTO platform.control_rule (id, code, company_id, mode, description, created_at, created_by, "
+        + "updated_at, updated_by) VALUES (gen_random_uuid(), 'PRD_SCALE_READING_REQUIRED', ?, 'BLOCK', 'test', now(), "
+        + "'test', now(), 'test')", site.company());
+    users.as(actors.storekeeper(), "STOREKEEPER");
+    assertThatThrownBy(() -> production.consume(order, carcass, carcassLot, site.loc("CF01-03"), new BigDecimal("2"),
+        new BigDecimal("560"))).hasMessage("PRD_SCALE_READING_REQUIRED");
+    UUID reading = scales.record(scale, new BigDecimal("571.5"), new BigDecimal("11.5"), true);
+    Map<String, Object> o = production.consume(order, carcass, carcassLot, site.loc("CF01-03"), new BigDecimal("2"),
+        new BigDecimal("999"), reading);
+    assertThat((BigDecimal) o.get("input_weight")).as("the scale wins over the typed weight").isEqualByComparingTo(
+        "560");
+    users.as(lead, "PRODUCTION_LEAD");
+    assertThatThrownBy(() -> production.declare(order, new ProductionService.Declaration("OUTPUT", cut,
+        new BigDecimal("78"), new BigDecimal("390"), null, null, reading))).hasMessage("PRD_SCALE_READING_USED");
   }
 }

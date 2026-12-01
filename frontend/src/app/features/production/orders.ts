@@ -10,6 +10,7 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { ApiClient, Page } from '../../core/api/api-client';
 import { CompanyContext } from '../../core/context/company-context';
 import { Column, DataTable, PageRequest } from '../../shared/data-table';
+import { Lookup } from '../../shared/lookup';
 import { Notify } from '../../shared/notify';
 import { PageHeader } from '../../shared/page-header';
 import { TabNav } from '../../shared/tab-nav';
@@ -34,6 +35,12 @@ import { PRD_TABS, Row } from './production.routes';
         <input matInput type="number" [(ngModel)]="quantity" data-testid="of-qty" /></mat-form-field>
       <mat-form-field appearance="outline" class="small"><mat-label>{{ 'fin.costCenter' | translate }}</mat-label>
         <input matInput [(ngModel)]="costCenter" data-testid="of-cc" /></mat-form-field>
+      <mat-form-field appearance="outline" class="small"><mat-label>{{ 'prd.subcontractor' | translate }}</mat-label>
+        <input matInput [(ngModel)]="subcontractor" data-testid="of-subcontractor" /></mat-form-field>
+      @if (subcontractor) {
+        <mat-form-field appearance="outline" class="small"><mat-label>{{ 'prd.servicePrice' | translate }}</mat-label>
+          <input matInput type="number" [(ngModel)]="servicePrice" data-testid="of-service-price" /></mat-form-field>
+      }
       <button mat-flat-button (click)="create()" data-testid="of-create"><mat-icon>add</mat-icon>{{ 'common.new' | translate }}</button>
     </section>
     @if (company.current()) {
@@ -55,6 +62,9 @@ export class ProductionOrders {
   protected bom = '';
   protected quantity: number | null = null;
   protected costCenter = '';
+  protected subcontractor = '';
+  protected servicePrice: number | null = null;
+  private readonly lookup = inject(Lookup);
   protected readonly columns: Column<Row>[] = [
     { key: 'number', label: 'fin.number', value: (o) => o['number'] as string },
     { key: 'item', label: 'pur.item', value: (o) => `${o['item_code'] ?? ''} — ${o['item_name'] ?? ''}` },
@@ -77,9 +87,20 @@ export class ProductionOrders {
     });
   }
 
-  create(): void {
-    this.api.post<Row>(`production/companies/${this.company.current()?.id}/orders`, { bomId: this.bom, qty: this.quantity,
-      start: null, costCenter: this.costCenter || null }).subscribe({
+  async create(): Promise<void> {
+    const company = this.company.current()?.id;
+    const body: Row = { bomId: this.bom, qty: this.quantity, start: null, costCenter: this.costCenter || null };
+    let path = `production/companies/${company}/orders`;
+    if (this.subcontractor) {
+      const subcontractorId = await this.lookup.partner(this.subcontractor);
+      if (!subcontractorId) {
+        this.notify.error({ error: { code: 'NOT_FOUND' } });
+        return;
+      }
+      Object.assign(body, { subcontractorId, serviceUnitPrice: this.servicePrice });
+      path = `production/companies/${company}/subcontract-orders`;
+    }
+    this.api.post<Row>(path, body).subscribe({
       next: (o) => this.router.navigate(['/production/orders', o['id']]), error: (e) => this.notify.error(e) });
   }
 

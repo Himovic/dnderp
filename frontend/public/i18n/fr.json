@@ -925,7 +925,20 @@
       "DRAFT": "Brouillon",
       "ACTIVE": "Validée",
       "ARCHIVED": "Archivée"
-    }
+    },
+    "subcontractor": "Sous-traitant",
+    "servicePrice": "Prix prestation / unité",
+    "scale": "Pesée",
+    "typedWeight": "Poids saisi",
+    "scales": "Balances",
+    "scalesHint": "Balances connectées, étalonnage par la qualité et pesées",
+    "capacity": "Portée (kg)",
+    "calibrationDue": "Étalonnage dû le",
+    "calibrate": "Étalonné ce jour",
+    "reading": "Pesée",
+    "gross": "Brut",
+    "tare": "Tare",
+    "readingRecorded": "Pesée enregistrée"
   },
   "pln": {
     "title": "Planification",

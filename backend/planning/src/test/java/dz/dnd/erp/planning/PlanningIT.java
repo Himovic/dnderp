@@ -77,4 +77,61 @@ class PlanningIT extends SalesIntegrationTest {
       assertThat(LocalDate.parse((String) s.get("end"))).isAfter(LocalDate.parse((String) s.get("start")));
     });
   }
+
+  private UUID item(String code) {
+    users.as(unique("buyer-md"), "BUYER");
+    Item it = items.create(site.company(), unique(code), new Item.Attributes(code, null, null, "FINISHED", "KG", "KG",
+        "KG", false, null, null, "FROZEN", null, null, 365, "DDM", true, "FEFO", "TVA19", "PRODUIT"), List.of(),
+        List.of());
+    items.submit(it.getId());
+    users.as(unique("ku-stock"), "KEY_USER_INVENTORY");
+    items.validateItem(it.getId());
+    return it.getId();
+  }
+
+  private void assembly(UUID output, UUID input, String qtyPerUnit) {
+    users.as(unique("ku-prod"), "KEY_USER_PRODUCTION");
+    UUID bom = production.createBom(site.company(), new ProductionService.BomCommand(unique("ASM"), "Assemblage",
+        "ASSEMBLY", output, BigDecimal.ONE, List.of(new ProductionService.BomLine(input, "INPUT", new BigDecimal(
+            qtyPerUnit), null, null, true)), List.of()));
+    users.as(unique("cdg"), "MANAGEMENT_CONTROLLER");
+    production.validateBom(bom);
+  }
+
+  @Test
+  @Requirement({"PRO-087", "PRO-084"})
+  void multiLevelExplosionNetsEachLevelWithItsOwnIndependentDemandAndRefusesCycles() {
+    newSalesSite();
+    UUID finished = item("PF");
+    UUID semi = item("SF");
+    UUID raw = item("MP");
+    assembly(finished, semi, "2");
+    assembly(semi, raw, "0.5");
+    users.as(rep, "SALES_REP");
+    planning.saveForecasts(site.company(), List.of(new PlanningService.ForecastLine(finished, LocalDate.now(),
+        new BigDecimal("10")), new PlanningService.ForecastLine(semi, LocalDate.now(), new BigDecimal("4"))));
+    users.as(unique("planner"), "PRODUCTION_PLANNER");
+    Map<String, Object> r = planning.get(planning.run(site.company(), LocalDate.now().plusMonths(1)));
+    Map<UUID, Map<String, Object>> byItem = new java.util.HashMap<>();
+    list(r, "orders").forEach(o -> byItem.put((UUID) o.get("item_id"), o));
+    assertThat(byItem.get(finished).get("kind")).isEqualTo("MAKE");
+    assertThat((BigDecimal) byItem.get(finished).get("qty")).isEqualByComparingTo("10");
+    // level 1: 10 x 2 dependent + 4 independent
+    assertThat(byItem.get(semi).get("kind")).isEqualTo("MAKE");
+    assertThat((BigDecimal) byItem.get(semi).get("qty")).isEqualByComparingTo("24");
+    // level 2: no BOM -> purchase of 24 x 0.5
+    assertThat(byItem.get(raw).get("kind")).isEqualTo("BUY");
+    assertThat((BigDecimal) byItem.get(raw).get("qty")).isEqualByComparingTo("12");
+
+    // a cyclic structure is refused instead of looping
+    UUID a = item("CYA");
+    UUID b = item("CYB");
+    assembly(a, b, "1");
+    assembly(b, a, "1");
+    users.as(rep, "SALES_REP");
+    planning.saveForecasts(site.company(), List.of(new PlanningService.ForecastLine(a, LocalDate.now(),
+        BigDecimal.ONE)));
+    users.as(unique("planner"), "PRODUCTION_PLANNER");
+    assertThatThrownBy(() -> planning.run(site.company(), null)).hasMessage("PLN_BOM_CYCLE");
+  }
 }

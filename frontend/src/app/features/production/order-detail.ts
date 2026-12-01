@@ -26,7 +26,8 @@ import { PRD_TABS, Row } from './production.routes';
     <erp-tab-nav base="production" prefix="prd" [tabs]="tabs" />
     @if (order(); as o) {
       <erp-page-header [title]="o['number'] + ''" icon="precision_manufacturing"
-        [subtitle]="o['item_code'] + ' — ' + o['item_name'] + ' · ' + o['bom_code'] + ' · ' + fmt(o['qty_planned'])">
+        [subtitle]="o['item_code'] + ' — ' + o['item_name'] + ' · ' + o['bom_code'] + ' · ' + fmt(o['qty_planned'])
+          + (o['subcontractor_name'] ? ' · ' + ('prd.subcontractor' | translate) + ' ' + o['subcontractor_name'] : '')">
         <erp-status data-testid="of-status" [status]="o['status']" [label]="'prd.status.' + o['status'] | translate" />
       </erp-page-header>
       <div class="kpis">
@@ -42,6 +43,22 @@ import { PRD_TABS, Row } from './production.routes';
       <section class="erp-card actions">
         @if (o['status'] === 'CREATED') {
           <button mat-flat-button (click)="act('release')" data-testid="of-release"><mat-icon>play_arrow</mat-icon>{{ 'prd.release' | translate }}</button>
+        }
+        @if ((o['status'] === 'RELEASED' || o['status'] === 'IN_PROGRESS') && scales().length) {
+          <div class="row" data-testid="of-scale">
+            <strong>{{ 'prd.scale' | translate }}</strong>
+            <select [ngModel]="scale" (ngModelChange)="pickScale($event)" data-testid="scale-select">
+              <option value="">{{ 'prd.typedWeight' | translate }}</option>
+              @for (b of scales(); track b['id']) { <option [value]="b['id']">{{ b['code'] }} — {{ b['name'] }}</option> }
+            </select>
+            @if (scale) {
+              <select [(ngModel)]="reading" data-testid="scale-reading">
+                <option value="">—</option>
+                @for (r of readings(); track r['id']) { <option [value]="r['id']">{{ fmt(r['net_kg']) }} kg · {{ time(r['read_at']) }}</option> }
+              </select>
+              <button mat-button (click)="pickScale(scale)"><mat-icon>refresh</mat-icon></button>
+            }
+          </div>
         }
         @if (o['status'] === 'RELEASED' || o['status'] === 'IN_PROGRESS') {
           <div class="row" data-testid="of-consume-form">
@@ -118,6 +135,10 @@ export class ProductionOrderDetail {
   protected dWeight: number | null = null;
   protected dMinutes: number | null = null;
   protected dReason = '';
+  protected readonly scales = signal<Row[]>([]);
+  protected readonly readings = signal<Row[]>([]);
+  protected scale = '';
+  protected reading = '';
   protected readonly lineColumns: SimpleColumn<Row>[] = [
     { key: 'role', label: 'prd.role', value: (l) => l['role'] },
     { key: 'item', label: 'pur.item', value: (l) => l['item_code'] ?? '—' },
@@ -151,12 +172,44 @@ export class ProductionOrderDetail {
     });
   }
 
+  private loadScales(): void {
+    const c = this.company.current()?.id;
+    if (c) {
+      this.api.get<Row[]>(`production/companies/${c}/scales`).subscribe({
+        next: (s) => this.scales.set(s.filter((x) => x['active'])), error: () => this.scales.set([]) });
+    }
+  }
+
+  pickScale(id: string): void {
+    this.scale = id;
+    this.reading = '';
+    this.readings.set([]);
+    if (id) {
+      this.api.get<{ content: Row[] }>(`production/scales/${id}/readings`, { unusedOnly: true, size: 20 }).subscribe({
+        next: (p) => this.readings.set(p.content), error: (e) => this.notify.error(e) });
+    }
+  }
+
+  protected time(v: unknown): string {
+    return v ? new Date(String(v)).toLocaleTimeString() : '';
+  }
+
+  private usedReading(): string | null {
+    const r = this.reading || null;
+    this.reading = '';
+    return r;
+  }
+
   private load(id: string): void {
+    this.loadScales();
     this.api.get<Row>(`production/orders/${id}`).subscribe({ next: (o) => this.show(o), error: (e) => this.notify.error(e) });
   }
 
   private show(o: Row): void {
     this.order.set(o);
+    if (this.scale) {
+      this.pickScale(this.scale);
+    }
     this.cItem ||= (this.inputs()[0]?.['item_id'] as string) ?? '';
     this.dItem ||= (this.outputs()[0]?.['item_id'] as string) ?? '';
   }
@@ -183,7 +236,8 @@ export class ProductionOrderDetail {
       const loc = await firstValueFrom(this.api.get<Row>(`inventory/companies/${this.company.current()?.id}/locations/by-code`,
         { code: this.cLocation }));
       const o = await firstValueFrom(this.api.post<Row>(`production/orders/${this.id()}/consumptions`, { itemId: this.cItem,
-        lotNumber: this.cLot, locationId: loc['id'], qtyPrimary: this.cQty, qtySecondary: this.cWeight }));
+        lotNumber: this.cLot, locationId: loc['id'], qtyPrimary: this.cQty, qtySecondary: this.cWeight,
+        scaleReadingId: this.usedReading() }));
       this.show(o);
     } catch (e) {
       this.notify.error(e);
@@ -193,7 +247,8 @@ export class ProductionOrderDetail {
   declare(): void {
     this.api.post<Row>(`production/orders/${this.id()}/declarations`, { kind: this.dKind,
       itemId: this.dKind === 'OUTPUT' ? this.dItem : null, qtyPrimary: this.dKind === 'OUTPUT' ? this.dQty : null,
-      qtySecondary: this.dWeight, minutes: this.dMinutes, reason: this.dReason || null }).subscribe({
+      qtySecondary: this.dWeight, minutes: this.dMinutes, reason: this.dReason || null,
+      scaleReadingId: this.dKind === 'DOWNTIME' ? null : this.usedReading() }).subscribe({
       next: (o) => {
         this.show(o);
         this.dQty = null;

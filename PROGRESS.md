@@ -284,5 +284,6 @@ SCE-026 verts.
 `LivestockIT` (nominal + violation par contrôle), `DemoSeedIT` ; E2E 21/21 ; traçabilité 279 PASS / 0 FAIL ;
 E2E `phase6-production` (D04, SCE-023, SCE-024, SCE-026, planification, bétail vif).
 
-**Points ouverts** : CBN multi-niveaux (un niveau aujourd'hui) ; ordres de sous-traitance (PRO-097) ; pilotage des
-balances connectées (poids saisi aujourd'hui).
+**Compléments (01/12/2026)** : CBN multi-niveaux par code de bas niveau (refus des nomenclatures cycliques), OF de
+sous-traitance (PRO-097, prestation constatée en encours et incorporée au coût), balances connectées (pesées à usage
+unique, étalonnage échu bloquant, poids manuel interdit par paramètre) — ADR 0014 §8-10, écran Production › Balances.

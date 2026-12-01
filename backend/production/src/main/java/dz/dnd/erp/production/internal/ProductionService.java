@@ -4,6 +4,7 @@ import dz.dnd.erp.finance.Ledger;
 import dz.dnd.erp.inventory.StockService;
 import dz.dnd.erp.masterdata.DualQuantity;
 import dz.dnd.erp.masterdata.ItemCatalog;
+import dz.dnd.erp.masterdata.PartnerDirectory;
 import dz.dnd.erp.platform.api.AccessControl;
 import dz.dnd.erp.platform.api.AuditTrail;
 import dz.dnd.erp.platform.api.BusinessException;
@@ -57,7 +58,11 @@ public class ProductionService implements ProductionPlans {
   }
 
   public record Declaration(String kind, UUID itemId, BigDecimal qtyPrimary, BigDecimal qtySecondary,
-      Integer minutes, String reason) {
+      Integer minutes, String reason, UUID scaleReadingId) {
+    public Declaration(String kind, UUID itemId, BigDecimal qtyPrimary, BigDecimal qtySecondary, Integer minutes,
+        String reason) {
+      this(kind, itemId, qtyPrimary, qtySecondary, minutes, reason, null);
+    }
   }
 
   private final JdbcTemplate jdbc;
@@ -72,10 +77,13 @@ public class ProductionService implements ProductionPlans {
   private final AuditTrail audit;
   private final CurrentUserProvider users;
   private final ApplicationEventPublisher events;
+  private final PartnerDirectory partners;
+  private final ScaleService scales;
 
   ProductionService(JdbcTemplate jdbc, StockService stock, ItemCatalog items, Ledger ledger, AccessControl access,
       SegregationOfDuties sod, ControlRules rules, Parameters parameters, NumberingService numbering,
-      AuditTrail audit, CurrentUserProvider users, ApplicationEventPublisher events) {
+      AuditTrail audit, CurrentUserProvider users, ApplicationEventPublisher events, PartnerDirectory partners,
+      ScaleService scales) {
     this.jdbc = jdbc;
     this.stock = stock;
     this.items = items;
@@ -88,6 +96,8 @@ public class ProductionService implements ProductionPlans {
     this.audit = audit;
     this.users = users;
     this.events = events;
+    this.partners = partners;
+    this.scales = scales;
   }
 
   private String me() {
@@ -219,6 +229,25 @@ public class ProductionService implements ProductionPlans {
     return create(companyId, bomId, qty, start, costCenter, null);
   }
 
+  /**
+   * Subcontracting order (PRO-097): same frozen BOM and launch controls, the components are issued to a validated
+   * supplier and the agreed service (price per unit of the planned quantity) is capitalised in the outputs.
+   */
+  public UUID createSubcontractOrder(UUID companyId, UUID bomId, BigDecimal qty, LocalDate start, String costCenter,
+      UUID subcontractorId, BigDecimal serviceUnitPrice, String reference) {
+    access.require("production:subcontract:create");
+    PartnerDirectory.PartnerView sub = partners.requireUsable(subcontractorId, "SUPPLIER");
+    if (serviceUnitPrice == null || serviceUnitPrice.signum() < 0) {
+      throw new BusinessException("PRD_SERVICE_PRICE_REQUIRED");
+    }
+    UUID id = create(companyId, bomId, qty, start, costCenter, "SUBCONTRACT " + sub.code());
+    jdbc.update("UPDATE production.production_order SET subcontractor_id = ?, service_unit_price = ?, "
+        + "subcontract_reference = ? WHERE id = ?", sub.id(), serviceUnitPrice, reference, id);
+    audit.record("production", "ProductionOrder", id.toString(), "SUBCONTRACT", null, Map.of("subcontractor",
+        sub.code(), "servicePrice", serviceUnitPrice.toPlainString()), null, companyId);
+    return id;
+  }
+
   private UUID create(UUID companyId, UUID bomId, BigDecimal qty, LocalDate start, String costCenter, String source) {
     Map<String, Object> b = row("bom", bomId);
     if (!"ACTIVE".equals(b.get("status")) || !companyId.equals(b.get("company_id"))) {
@@ -295,12 +324,20 @@ public class ProductionService implements ProductionPlans {
   /** Consumption of a lot (PCI 3): the reserved FEFO lot, weighed; posted to work in progress. */
   public Map<String, Object> consume(UUID orderId, UUID itemId, String lotNumber, UUID locationId,
       BigDecimal qtyPrimary, BigDecimal qtySecondary) {
+    return consume(orderId, itemId, lotNumber, locationId, qtyPrimary, qtySecondary, null);
+  }
+
+  /** Consumption weighed on a connected scale: the reading's net weight replaces the typed weight. */
+  public Map<String, Object> consume(UUID orderId, UUID itemId, String lotNumber, UUID locationId,
+      BigDecimal qtyPrimary, BigDecimal typedWeight, UUID scaleReadingId) {
     access.require("production:consumption:create");
     Map<String, Object> o = row("production_order", orderId);
     if (!List.of("RELEASED", "IN_PROGRESS").contains(o.get("status"))) {
       throw new BusinessException(HttpStatus.CONFLICT, "PRD_ORDER_STATUS_INVALID", o.get("number"), o.get("status"));
     }
     UUID company = (UUID) o.get("company_id");
+    BigDecimal weighed = scales.use(company, scaleReadingId, "OF " + o.get("number"));
+    BigDecimal qtySecondary = weighed == null ? typedWeight : weighed;
     Map<String, Object> line = jdbc.queryForList("SELECT * FROM production.order_line WHERE order_id = ? AND "
         + "item_id = ? "
         + "AND role = 'INPUT' FOR UPDATE", orderId, itemId).stream().findFirst()
@@ -361,8 +398,20 @@ public class ProductionService implements ProductionPlans {
         + "AND role IN ('OUTPUT', 'BYPRODUCT') FOR UPDATE", orderId, d.itemId()).stream().findFirst()
         .orElseThrow(() -> new BusinessException("PRD_NOT_AN_OUTPUT"));
     ItemCatalog.ItemView item = items.requireUsable(d.itemId());
-    DualQuantity q = items.checkDualQuantity(d.itemId(), new DualQuantity(d.qtyPrimary(), d.qtySecondary()));
+    BigDecimal weighed = scales.use(company, d.scaleReadingId(), "OF " + o.get("number"));
+    DualQuantity q = items.checkDualQuantity(d.itemId(), new DualQuantity(d.qtyPrimary(), weighed == null
+        ? d.qtySecondary() : weighed));
     BigDecimal weight = q.secondary() == null ? q.primary() : q.secondary();
+    BigDecimal service = serviceShare(o, line, weight);
+    if (service.signum() > 0) {
+      ledger.post(new Ledger.PostingRequest(company, "PRODUCTION_SUBCONTRACT", LocalDate.now(),
+          (String) o.get("number"), "Sous-traitance OF " + o.get("number"), (UUID) o.get("subcontractor_id"), null,
+          Map.of("value", service), Map.of("wipAccount", wipAccount(company), "accrualAccount",
+              parameters.string("production.subcontract-accrual-account", company, "408")), Map.of(), "production",
+          "Subcontract", decl.toString()));
+      jdbc.update("UPDATE production.production_order SET service_value = service_value + ?, consumed_value = "
+          + "consumed_value + ? WHERE id = ?", service, service, orderId);
+    }
     BigDecimal value = outputValue(o, line, weight);
     String lotNumber = o.get("number") + "-" + (jdbc.queryForObject("SELECT count(*) FROM production.declaration WHERE "
         + "order_id = ? AND kind = 'OUTPUT'", Long.class, orderId) + 1);
@@ -388,16 +437,36 @@ public class ProductionService implements ProductionPlans {
     return get(orderId);
   }
 
-  /** Value of an output: its cost share of the consumed value, prorated on its expected weight (joint costing). */
-  private BigDecimal outputValue(Map<String, Object> order, Map<String, Object> line, BigDecimal weight) {
-    BigDecimal consumed = (BigDecimal) order.get("consumed_value");
+  /** Part of the expected outputs that a declared weight represents, for its cost share. */
+  private static BigDecimal costPart(Map<String, Object> order, Map<String, Object> line, BigDecimal weight) {
     BigDecimal share = line.get("cost_share") == null ? BigDecimal.ONE : (BigDecimal) line.get("cost_share");
     BigDecimal ratio = line.get("weight_ratio") == null ? BigDecimal.ONE : (BigDecimal) line.get("weight_ratio");
     BigDecimal input = (BigDecimal) order.get("input_weight");
     BigDecimal expected = input.signum() == 0 ? weight : input.multiply(ratio);
     BigDecimal part = expected.signum() == 0 ? BigDecimal.ONE : weight.divide(expected, 6, RoundingMode.HALF_UP)
         .min(BigDecimal.ONE.add(new BigDecimal("0.2")));
-    return consumed.multiply(share).multiply(part).setScale(2, RoundingMode.HALF_UP);
+    return share.multiply(part);
+  }
+
+  /** Subcontracting service accrued with an output: the agreed total times the output's cost part. */
+  private static BigDecimal serviceShare(Map<String, Object> order, Map<String, Object> line, BigDecimal weight) {
+    BigDecimal price = (BigDecimal) order.get("service_unit_price");
+    if (order.get("subcontractor_id") == null || price == null) {
+      return BigDecimal.ZERO;
+    }
+    BigDecimal total = price.multiply((BigDecimal) order.get("qty_planned"));
+    BigDecimal remaining = total.subtract((BigDecimal) order.get("service_value")).max(BigDecimal.ZERO);
+    return total.multiply(costPart(order, line, weight)).min(remaining).setScale(2, RoundingMode.HALF_UP);
+  }
+
+  /** Value of an output: its cost share of the consumed value (materials and accrued service, joint costing). */
+  private BigDecimal outputValue(Map<String, Object> order, Map<String, Object> line, BigDecimal weight) {
+    BigDecimal materials = ((BigDecimal) order.get("consumed_value")).subtract((BigDecimal) order.get(
+        "service_value"));
+    BigDecimal price = (BigDecimal) order.get("service_unit_price");
+    BigDecimal service = order.get("subcontractor_id") == null || price == null ? BigDecimal.ZERO
+        : price.multiply((BigDecimal) order.get("qty_planned"));
+    return materials.add(service).multiply(costPart(order, line, weight)).setScale(2, RoundingMode.HALF_UP);
   }
 
   String stockAccount(UUID company, ItemCatalog.ItemView item) {
@@ -487,6 +556,10 @@ public class ProductionService implements ProductionPlans {
         + "consumed_at", orderId).stream().map(this::describe).toList());
     o.put("declarations", jdbc.queryForList("SELECT * FROM production.declaration WHERE order_id = ? ORDER BY "
         + "declared_at", orderId).stream().map(this::describe).toList());
+    if (o.get("subcontractor_id") != null) {
+      partners.find((UUID) o.get("subcontractor_id")).ifPresent(p -> o.put("subcontractor_name", p.code() + " — "
+          + p.legalName()));
+    }
     return o;
   }
 

@@ -925,7 +925,20 @@
       "DRAFT": "مسودة",
       "ACTIVE": "مصادق",
       "ARCHIVED": "مؤرشفة"
-    }
+    },
+    "subcontractor": "المناول",
+    "servicePrice": "سعر الخدمة / وحدة",
+    "scale": "الوزن",
+    "typedWeight": "وزن مدخل يدويًا",
+    "scales": "الموازين",
+    "scalesHint": "موازين متصلة، معايرة من الجودة وقراءات",
+    "capacity": "السعة (كغ)",
+    "calibrationDue": "تاريخ المعايرة القادمة",
+    "calibrate": "معاير اليوم",
+    "reading": "قراءة",
+    "gross": "إجمالي",
+    "tare": "الطرح",
+    "readingRecorded": "تم تسجيل القراءة"
   },
   "pln": {
     "title": "التخطيط",

@@ -18,10 +18,15 @@ import java.math.RoundingMode;
 import java.sql.Timestamp;
 import java.time.Instant;
 import java.time.LocalDate;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.Deque;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.TreeMap;
 import java.util.UUID;
 import org.springframework.http.HttpStatus;
@@ -124,15 +129,20 @@ public class PlanningService {
     }
     Map<UUID, BigDecimal> scheduled = new LinkedHashMap<>();
     production.openOrders(companyId).forEach(o -> scheduled.merge(o.itemId(), o.qtyPlanned(), BigDecimal::add));
-    Map<UUID, BigDecimal> dependent = new LinkedHashMap<>();
-    for (Map.Entry<UUID, BigDecimal> g : gross.entrySet()) {
-      BigDecimal net = plan(id, companyId, g.getKey(), g.getValue(), scheduled, to, dependent);
-      if (net.signum() < 0) {
-        continue;
-      }
+    // Multi-level explosion: items are planned by low-level code (deepest use in any BOM), so the dependent demand of
+    // every parent is known before a component is netted. No depth limit; a BOM cycle is refused.
+    Map<UUID, Integer> lowLevel = new LinkedHashMap<>();
+    Map<UUID, Optional<ProductionPlans.BomView>> boms = new HashMap<>();
+    for (UUID item : gross.keySet()) {
+      lowLevelCodes(companyId, item, 0, new ArrayDeque<>(), lowLevel, boms);
     }
-    for (Map.Entry<UUID, BigDecimal> d : dependent.entrySet()) {
-      plan(id, companyId, d.getKey(), d.getValue(), scheduled, to, null);
+    List<UUID> order = new ArrayList<>(lowLevel.keySet());
+    order.sort(Comparator.comparing(lowLevel::get));
+    for (UUID item : order) {
+      BigDecimal demand = gross.getOrDefault(item, BigDecimal.ZERO);
+      if (demand.signum() > 0) {
+        plan(id, companyId, item, demand, scheduled, to, gross, boms.get(item));
+      }
     }
     int overloaded = (int) capacity(id).stream().filter(c -> Boolean.TRUE.equals(c.get("overloaded"))).count();
     jdbc.update("UPDATE planning.mrp_run SET overloaded_days = ? WHERE id = ?", overloaded, id);
@@ -141,8 +151,25 @@ public class PlanningService {
     return id;
   }
 
+  private void lowLevelCodes(UUID company, UUID item, int level, Deque<UUID> path, Map<UUID, Integer> lowLevel,
+      Map<UUID, Optional<ProductionPlans.BomView>> boms) {
+    if (path.contains(item)) {
+      throw new BusinessException("PLN_BOM_CYCLE", item);
+    }
+    Integer known = lowLevel.get(item);
+    if (known != null && known >= level) {
+      return;
+    }
+    lowLevel.put(item, level);
+    Optional<ProductionPlans.BomView> bom = boms.computeIfAbsent(item, i -> production.activeBomFor(company, i)
+        .filter(b -> "ASSEMBLY".equals(b.kind())));
+    path.push(item);
+    bom.ifPresent(b -> b.inputs().forEach(c -> lowLevelCodes(company, c.itemId(), level + 1, path, lowLevel, boms)));
+    path.pop();
+  }
+
   private BigDecimal plan(UUID runId, UUID company, UUID item, BigDecimal gross, Map<UUID, BigDecimal> scheduled,
-      LocalDate due, Map<UUID, BigDecimal> dependent) {
+      LocalDate due, Map<UUID, BigDecimal> dependent, Optional<ProductionPlans.BomView> assembly) {
     BigDecimal available = stock.available(company, item).stream().map(StockService.StockLine::freePrimary)
         .reduce(BigDecimal.ZERO, BigDecimal::add);
     BigDecimal sched = scheduled.getOrDefault(item, BigDecimal.ZERO);
@@ -150,7 +177,7 @@ public class PlanningService {
     if (net.signum() <= 0) {
       return net;
     }
-    var bom = production.activeBomFor(company, item).filter(b -> "ASSEMBLY".equals(b.kind()));
+    var bom = assembly;
     String kind = bom.isPresent() ? "MAKE" : "BUY";
     BigDecimal load = BigDecimal.ZERO;
     UUID workcenter = null;

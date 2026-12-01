@@ -33,6 +33,19 @@
    la valeur du cheptel au stock (`LIVESTOCK_TRANSFER`). Mortalité (`LIVESTOCK_LOSS`) et ventes de vif
    (`LIVESTOCK_SALE`, refusées pendant un délai d'attente de traitement) sont comptabilisées.
 
+8. **CBN multi-niveaux.** Les articles sont planifiés par code de bas niveau (utilisation la plus profonde dans une
+   nomenclature d'assemblage active) : la demande dépendante de tous les parents est connue avant de calculer le besoin
+   net d'un composant. Pas de limite de profondeur ; une nomenclature cyclique est refusée (`PLN_BOM_CYCLE`).
+9. **Sous-traitance (PRO-097).** Un OF de sous-traitance reprend la nomenclature figée et les contrôles d'un OF interne
+   (lancement par un autre utilisateur, réservation FEFO) ; le sous-traitant est un fournisseur validé ; les
+   composants lui sont sortis par lot ; la prestation convenue (prix × quantité planifiée) est constatée en encours
+   au fil des retours (`PRODUCTION_SUBCONTRACT`, crédit du compte paramétré `production.subcontract-accrual-account`,
+   408 par défaut, avec le tiers) et incorporée au coût des sorties. La facture du sous-traitant solde le 408.
+10. **Balances connectées.** Une passerelle enregistre des pesées stables, dans la portée de la balance ; une pesée
+   ne sert qu'une fois (consommation ou déclaration) et son poids net remplace le poids saisi. Une balance dont
+   l'étalonnage est échu refuse les pesées (`PRD_SCALE_CALIBRATION_OVERDUE`, étalonnage enregistré par la qualité,
+   Q2R PCI 0). La règle `PRD_SCALE_READING_REQUIRED` (OFF par défaut) interdit, par société, le poids saisi à la main.
+
 ## Conséquences
 Toutes les écritures passent par des schémas paramétrés (migration finance V7) ; aucun compte n'est codé en dur.
 L'API `ProductionPlans` (nomenclature active, OF ouverts, replanification, création depuis le plan) découple la
