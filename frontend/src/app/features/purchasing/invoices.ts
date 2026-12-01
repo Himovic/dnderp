@@ -42,7 +42,8 @@ export class Invoices {
     { key: 'due', label: 'pur.dueDate', value: (i) => i['due_date'] as string },
     { key: 'gross', label: 'fin.amount', value: (i) => amount(i['gross']) },
     { key: 'match', label: 'pur.matching', value: (i) => this.translate.instant('pur.match.' + i['match_status']) },
-    { key: 'status', label: 'field.status', value: (i) => this.translate.instant('pur.status.' + i['status']) },
+    { key: 'status', label: 'field.status', value: (i) => this.translate.instant('pur.status.' + i['status']),
+      status: (i) => String(i['status']) },
   ];
   protected readonly fetch = (r: PageRequest) =>
     this.api.get<Page<Row>>(`purchasing/companies/${this.company.current()?.id}/invoices`,

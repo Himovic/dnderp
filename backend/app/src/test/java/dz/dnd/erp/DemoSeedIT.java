@@ -29,9 +29,46 @@ class DemoSeedIT {
     assertThat(count("SELECT count(*) FROM masterdata.storage_zone WHERE cold_room_number IS NOT NULL")).isEqualTo(14);
     assertThat(count("SELECT count(*) FROM masterdata.storage_zone WHERE kind = 'QUARANTINE'")).isEqualTo(1);
     assertThat(count("SELECT count(*) FROM masterdata.location")).isGreaterThan(800);
-    assertThat(count("SELECT count(*) FROM masterdata.item WHERE status = 'ACTIVE'")).isEqualTo(18);
-    assertThat(count("SELECT count(*) FROM masterdata.partner WHERE status = 'ACTIVE'")).isEqualTo(6);
+    assertThat(count("SELECT count(*) FROM masterdata.item WHERE status = 'ACTIVE'")).isEqualTo(19);
+    assertThat(count("SELECT count(*) FROM masterdata.partner WHERE status = 'ACTIVE'")).isEqualTo(7);
     assertThat(count("SELECT count(*) FROM platform.workflow_step")).isGreaterThanOrEqualTo(3);
+  }
+
+  @Test
+  @Requirement(value = {"VEN-031", "VEN-032"}, partial = true)
+  void salesDemoHasAnActivePriceListAGridARegisterAFleetAndAPortalAccount() {
+    assertThat(count("SELECT count(*) FROM sales.price WHERE price_list_id IN (SELECT id FROM sales.price_list WHERE "
+        + "status = 'ACTIVE')")).isEqualTo(11);
+    assertThat(count("SELECT count(*) FROM sales.discount_rule")).isEqualTo(2);
+    assertThat(count("SELECT count(*) FROM pos.register")).isEqualTo(1);
+    assertThat(count("SELECT count(*) FROM logistics.vehicle WHERE refrigerated")).isEqualTo(1);
+    assertThat(count("SELECT count(*) FROM customerportal.portal_account")).isEqualTo(1);
+  }
+
+  @Test
+  @Requirement(value = {"PRO-084", "PRO-085"}, partial = true)
+  void productionDemoHasAValidatedCuttingBomWithItsRoutingAndAPen() {
+    assertThat(count("SELECT count(*) FROM production.bom_line WHERE bom_id IN (SELECT id FROM production.bom WHERE "
+        + "status = 'ACTIVE')")).isEqualTo(4);
+    assertThat(count("SELECT count(*) FROM production.bom_operation")).isEqualTo(1);
+    assertThat(count("SELECT count(*) FROM livestock.pen")).isEqualTo(1);
+  }
+
+  @Test
+  void qualityDemoHasCalibratedInstrumentsAnActivePlanACcpASensorAndAScale() {
+    assertThat(count("SELECT count(*) FROM quality.instrument")).isEqualTo(2);
+    assertThat(count("SELECT count(*) FROM quality.plan_characteristic WHERE plan_id IN (SELECT id FROM "
+        + "quality.control_plan WHERE status = 'ACTIVE')")).isEqualTo(3);
+    assertThat(count("SELECT count(*) FROM quality.haccp_ccp WHERE status = 'ACTIVE'")).isEqualTo(1);
+    assertThat(count("SELECT count(*) FROM coldchain.sensor_location")).isEqualTo(60);
+    assertThat(count("SELECT count(*) FROM production.scale")).isEqualTo(1);
+  }
+
+  @Test
+  void maintenanceDemoHasAnEquipmentTreePlansAndASparePart() {
+    assertThat(count("SELECT count(*) FROM maintenance.equipment")).isEqualTo(5);
+    assertThat(count("SELECT count(*) FROM maintenance.preventive_plan")).isEqualTo(2);
+    assertThat(count("SELECT count(*) FROM maintenance.spare_part")).isEqualTo(1);
   }
 
   @Test

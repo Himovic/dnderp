@@ -49,7 +49,8 @@ export class Entries {
     { key: 'reference', label: 'fin.reference', value: (e) => e.reference ?? '' },
     { key: 'description', label: 'fin.description', value: (e) => e.description },
     { key: 'debit', label: 'fin.debit', value: (e) => amount(e.totalDebit) },
-    { key: 'status', label: 'field.status', value: (e) => this.translate.instant('fin.status.' + e.status) },
+    { key: 'status', label: 'field.status', value: (e) => this.translate.instant('fin.status.' + e.status),
+      status: (e) => String(e.status) },
   ];
   protected readonly fetch = (r: PageRequest) =>
     this.api.get<Page<Entry>>('finance/entries', {

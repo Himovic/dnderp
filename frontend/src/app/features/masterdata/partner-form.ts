@@ -6,6 +6,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { ActivatedRoute, Router } from '@angular/router';
+import { StatusChip } from '../../shared/status-chip';
 import { TranslatePipe } from '@ngx-translate/core';
 import { ApiClient } from '../../core/api/api-client';
 import { CompanyContext } from '../../core/context/company-context';
@@ -48,12 +49,12 @@ interface BankAccount {
 @Component({
   selector: 'erp-partner-form',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [MdNav, MatCardModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule, FormsModule,
+  imports: [StatusChip, MdNav, MatCardModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule, FormsModule,
     TranslatePipe],
   template: `
     <erp-md-nav />
     <h1 data-testid="partner-title">{{ partner()?.code ?? ('md.newPartner' | translate) }}
-      @if (partner(); as p) { — <span data-testid="partner-status">{{ 'status.' + p.status | translate }}</span> }</h1>
+      @if (partner(); as p) { — <erp-status data-testid="partner-status" [status]="p.status" [label]="'status.' + p.status | translate" /> }</h1>
     <mat-card appearance="outlined"><mat-card-content>
       <div class="grid">
         <mat-form-field appearance="outline"><mat-label>{{ 'field.code' | translate }}</mat-label>

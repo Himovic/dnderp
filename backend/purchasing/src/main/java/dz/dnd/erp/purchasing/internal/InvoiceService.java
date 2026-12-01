@@ -240,6 +240,9 @@ public class InvoiceService {
             inv.get("supplier_number"));
       }
     }
+    if ("INVOICE".equals(inv.get("kind"))) {
+      letterAccruals((UUID) inv.get("po_id"), company, (UUID) inv.get("supplier_id"), invoiceId);
+    }
     jdbc.update("UPDATE purchasing.supplier_invoice SET status = 'APPROVED', bap_by = ?, bap_at = ?, entry_number = ?, "
         + "version = version + 1 WHERE id = ?", support.me(), PurchasingSupport.now(), entry, invoiceId);
     audit.record("purchasing", "SupplierInvoice", (String) inv.get("number"), "BAP", Map.of("status", "RECORDED"),
@@ -273,6 +276,40 @@ public class InvoiceService {
           "Écart soldé par l’avoir " + cn.get("supplier_number"), inv.get("id"));
       audit.record("purchasing", "SupplierInvoice", (String) inv.get("number"), "EXCEPTION_SETTLED", null,
           Map.of("creditNote", cn.get("number")), null, company);
+    }
+  }
+
+  /**
+   * Once an order's receipts are entirely invoiced, the 408 accrual lines of its receipts, rejections and
+   * invoices balance out: they are lettered so that only real payables remain open for the supplier.
+   */
+  private void letterAccruals(UUID poId, UUID company, UUID supplier, UUID approvedInvoiceId) {
+    List<UUID> lines = new ArrayList<>();
+    BigDecimal balance = BigDecimal.ZERO;
+    List<String[]> sources = new ArrayList<>();
+    for (Map<String, Object> r : jdbc.queryForList("SELECT DISTINCT r.id, l.receipt_account FROM purchasing.receipt r "
+        + "JOIN purchasing.po_line l ON l.po_id = r.po_id WHERE r.po_id = ?", poId)) {
+      sources.add(new String[] {"Receipt", r.get("id") + "/" + r.get("receipt_account")});
+    }
+    for (UUID rl : jdbc.queryForList("SELECT l.id FROM purchasing.receipt_line l JOIN purchasing.receipt r ON "
+        + "r.id = l.receipt_id WHERE r.po_id = ? AND l.quality_status = 'REJECTED'", UUID.class, poId)) {
+      sources.add(new String[] {"ReceiptRejection", rl.toString()});
+    }
+    for (UUID i : jdbc.queryForList("SELECT id FROM purchasing.supplier_invoice WHERE po_id = ? AND kind = 'INVOICE' "
+        + "AND (status = 'APPROVED' OR id = ?)", UUID.class, poId, approvedInvoiceId)) {
+      sources.add(new String[] {"SupplierInvoice", i.toString()});
+    }
+    for (String[] src : sources) {
+      for (Ledger.PostedLine l : ledger.findBySource(src[0], src[1]).map(Ledger.PostedEntry::lines)
+          .orElse(List.of())) {
+        if ("408".equals(l.account()) && supplier.equals(l.partnerId())) {
+          lines.add(l.lineId());
+          balance = balance.add(l.debit()).subtract(l.credit());
+        }
+      }
+    }
+    if (lines.size() > 1 && balance.signum() == 0) {
+      ledger.letter(company, lines);
     }
   }
 

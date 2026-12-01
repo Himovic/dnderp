@@ -1,11 +1,8 @@
 import { Routes } from '@angular/router';
 
-/** livestock feature area (delivered in phase 6). */
+/** Livestock: herd, purchases, inspections, slaughter and live sales. */
 export const routes: Routes = [
-  {
-    path: '',
-    loadComponent: () =>
-      import('../module-placeholder/module-placeholder').then((m) => m.ModulePlaceholder),
-    data: { domain: 'livestock', phase: 6 },
-  },
+  { path: '', loadComponent: () => import('./herd').then((m) => m.Herd) },
 ];
+
+export type Row = Record<string, unknown>;

@@ -4,6 +4,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { Router } from '@angular/router';
+import { StatusChip } from '../../shared/status-chip';
 import { TranslatePipe } from '@ngx-translate/core';
 import { ApiClient } from '../../core/api/api-client';
 import { CompanyContext } from '../../core/context/company-context';
@@ -16,13 +17,13 @@ import { Account, Entry, EntryLine, FIN_TABS, today } from './fin-api';
 @Component({
   selector: 'erp-entry-detail',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [TabNav, SimpleTable, FormsModule, MatButtonModule, MatFormFieldModule, MatInputModule, TranslatePipe],
+  imports: [StatusChip, TabNav, SimpleTable, FormsModule, MatButtonModule, MatFormFieldModule, MatInputModule, TranslatePipe],
   template: `
     <erp-tab-nav base="finance" prefix="fin" [tabs]="tabs" />
     @if (entry(); as e) {
       <h1>{{ e.number ?? ('fin.draft' | translate) }} — {{ e.description }}</h1>
       <p>
-        <span data-testid="entry-status">{{ 'fin.status.' + e.status | translate }}</span> ·
+        <erp-status data-testid="entry-status" [status]="e.status" [label]="'fin.status.' + e.status | translate" /> ·
         {{ e.date }} · {{ e.reference }} · {{ 'fin.createdBy' | translate }} {{ e.createdBy }}
         @if (e.validatedBy) { · {{ 'fin.validatedBy' | translate }} {{ e.validatedBy }} }
       </p>

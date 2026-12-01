@@ -7,6 +7,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { ActivatedRoute, Router } from '@angular/router';
+import { StatusChip } from '../../shared/status-chip';
 import { TranslatePipe } from '@ngx-translate/core';
 import { ApiClient } from '../../core/api/api-client';
 import { CompanyContext } from '../../core/context/company-context';
@@ -49,7 +50,7 @@ interface ItemDto {
 @Component({
   selector: 'erp-item-form',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [MdNav, MatCardModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatCheckboxModule,
+  imports: [StatusChip, MdNav, MatCardModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatCheckboxModule,
     MatButtonModule, FormsModule, TranslatePipe],
   templateUrl: './item-form.html',
   styles: `.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0 16px; }

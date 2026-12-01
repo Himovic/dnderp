@@ -21,6 +21,14 @@ public interface LogisticsDirectory {
 
   Optional<WarehouseView> warehouse(UUID warehouseId);
 
+  /** Location of a company by its code (scanned label). */
+  Optional<LocationView> locationByCode(UUID companyId, String code);
+
+  /** All locations of a warehouse. */
+  List<LocationView> locationsOfWarehouse(UUID warehouseId);
+
+  List<WarehouseView> warehousesOfCompany(UUID companyId);
+
   /** Locations of a warehouse in a zone kind (e.g. QUARANTINE, NC_ISOLATION). */
   List<LocationView> locationsOfKind(UUID warehouseId, String zoneKind);
 }

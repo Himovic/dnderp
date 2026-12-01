@@ -9,12 +9,12 @@ Suivi par phase (plan §11). Le détail exigence par exigence est généré dans
 | 1 | Socle `platform` + `masterdata` | ✅ Terminée — critères verts localement |
 | 2 | Finance, trésorerie, fiscalité, immobilisations, budgets, consolidation | ✅ Terminée — critères verts localement |
 | 3 | Achats + import/transit + portail fournisseur | ✅ Terminée — critères verts localement |
-| 4 | Stocks + entrepôt + mobile + étiquettes | ⏳ Suivante |
-| 5 | Ventes + CRM + portail client + logistique + POS | — |
-| 6 | Production + APS + bétail vif | — |
-| 7 | Qualité + HACCP + chaîne du froid | — |
-| 8 | Maintenance | — |
-| 9 | RH + paie + notes de frais | — |
+| 4 | Stocks + entrepôt + mobile + étiquettes | ✅ Terminée — critères verts localement |
+| 5 | Ventes + CRM + portail client + logistique + POS | ✅ Terminée — critères verts localement |
+| 6 | Production + APS + bétail vif | ✅ Terminée — critères verts localement |
+| 7 | Qualité + HACCP + chaîne du froid | ✅ Terminée — critères verts localement |
+| 8 | Maintenance | ✅ Terminée — critères verts localement |
+| 9 | RH + paie + notes de frais | ⏳ Suivante |
 | 10 | BI + KPI + alertes + Power BI | — |
 | 11 | Interfaces + console de rejeu + IA | — |
 | 12 | Durcissement sécurité / performance / PRA, Helm, documentation | — |
@@ -184,3 +184,161 @@ EXT-0046 à EXT-0090 au vert.
 **Points ouverts** : les mouvements physiques de stock issus des réceptions arrivent avec le module
 `inventory` (phase 4, événement `GoodsReceived`) ; la revalorisation des lots par les coûts d'approche
 également (`LandedCostsAllocated`) ; formats d'échange EDI avec les transitaires à paramétrer.
+
+## Phase 4 — détail
+
+**Critères d'acceptation** — voir `docs/plans/phase-4.md` : grand livre de stock immuable en double unité,
+lots avec statut qualité (blocage, double validation de libération, non-conformité, rebut au seuil), FEFO
+bloquant, transferts inter-sites avec pertes en transit, inventaires tournants/annuels à l'aveugle validés par
+un autre utilisateur, valorisation CUMP égale à la comptabilité (contrôle de clôture), WMS (rangement,
+préparation par scan, contrôle final, cross-docking), étiquettes GS1-128, terminal mobile hors ligne ;
+D03 et SCE-013 à SCE-022.
+
+**Livré**
+- `inventory` : lots (origine, DLC calculée par la durée de vie), mouvements immuables, soldes article × lot ×
+  emplacement (pièces, poids réel, réservé), CUMP par article, réservations FEFO, sorties (`INV_FEFO_OVERRIDE`),
+  blocage / libération à deux valideurs / NC / rebut (`INV_SCRAP_THRESHOLD`), alertes de péremption
+  planifiées, traçabilité amont/aval, transferts inter-sites, inventaires (SoD `INV_ADJUSTMENT`, seuil
+  `INV_ADJUSTMENT_VALUE`), consommation sur centre de coût, reprise du stock initial (import
+  `inventory.opening-stock`), contrôle de clôture `INV_STOCK_EQUALS_LEDGER` ; écouteurs des réceptions,
+  décisions qualité et frais d'approche.
+- `warehouse` : règles de rangement, tâches confirmées par scan (`WMS_TEMPERATURE_CLASS`), listes de
+  préparation FEFO, prélèvement par scan (`WMS_WRONG_LOT`), contrôle final à l'aveugle par un autre
+  utilisateur (`O2C_PICKING_CONTROL`, `WMS_CONTROL_MISMATCH`), expédition comptabilisée (`GOODS_ISSUE`),
+  cross-docking, étiquettes SSCC GS1-128 en ZPL et PDF ; API `WarehouseOrders` / `WarehouseEvents.Shipped`.
+- Finance : schémas `INVENTORY_OPENING`, `GOODS_ISSUE`. Masterdata : recherche indexée d'un emplacement par
+  code. Rôles (migration platform V9) : statut des lots réservé à la qualité, rebut au-delà du seuil et gros
+  écarts d'inventaire à la Direction, contrôle final au chef d'équipe entrepôt (ADR 0012).
+- Frontend : stock, lots et traçabilité, péremption, transferts, inventaires, valorisation ; tâches
+  d'entrepôt, préparation et contrôle, étiquettes, terminal mobile (file hors ligne, scan clavier/caméra).
+  Démonstration D03 : `docs/demo/D03-traceability.md`.
+
+**Tests** : inventory 11 et warehouse 5 tests d'intégration/unitaires (nominal + violation pour chaque contrôle
+bloquant), app 16 ; E2E 14 scénarios Playwright dont `phase4-inventory` (D03, SCE-014 à SCE-020).
+
+**Traçabilité** : 178 exigences PASS (126 MUST), 21 partielles, 0 FAIL ; STK-050 à STK-063, D03, SCE-013 à
+SCE-022 et EXT-0142 à EXT-0180 au vert.
+
+**Points ouverts** : GTIN des articles (AI 01/02) à ajouter à la fiche article ; impression directe sur
+imprimantes réseau (le ZPL est téléchargé) ; utilisateur qualité supplémentaire de démo pour finaliser la
+double libération en E2E (couverte par les tests d'intégration).
+
+## Phase 5 — détail
+
+**Critères d'acceptation** — voir `docs/plans/phase-5.md` : cycle Order-to-Cash complet avec PCI 0 à 7 bloquants
+(test nominal + test de violation), CRM, tournées avec preuve de livraison et chaîne du froid, caisses des magasins,
+portail client cloisonné ; D02, SCE-005, SCE-006, SCE-009 à SCE-012 verts.
+
+**Livré**
+- `sales` : tarifs datés (client, groupe, général) activés par un autre utilisateur, barème de remises et
+  promotions, commandes (prix du tarif imposé, remise hors barème validée par la Direction commerciale, encours et
+  échus → blocage automatique levé par le crédit), allocation FEFO par le système avec reliquats, BL issus de
+  l'expédition WMS et preuve de livraison (scan du BL émargé), factures construites depuis les BL (RC/NIF), avoirs
+  motivés validés par un autre utilisateur, encaissements lettrés, balance âgée et relances planifiées.
+- `crm` : opportunités, étapes et probabilités paramétrées, qualification obligatoire, activités, pipeline pondéré,
+  conversion en client (tiers brouillon via `PartnerOnboarding`).
+- `logistics` : flotte, chauffeurs, tournées, émargement à l'arrêt, relevés de température et blocage de clôture
+  en cas de rupture non acquittée par la qualité, coût kilométrique.
+- `pos` : caisses des magasins, sessions avec fond de caisse, tickets en double unité idempotents (hors ligne),
+  sortie FEFO de l'emplacement magasin, comptage, Z validé par un autre utilisateur avec justification des écarts,
+  comptabilisation des ventes, du coût et de l'écart.
+- `customerportal` : compte relié à un client, catalogue à ses prix, commande soumise aux mêmes contrôles, commandes,
+  factures et relevé.
+- Finance : schémas `POS_DAILY_SALES`, `POS_CASH_VARIANCE` ; plateforme V10 (rôles O2C, rôle `CUSTOMER_PORTAL`, règles
+  SoD d'exécution, retrait du joker logistique du chef d'équipe) ; démo : tarif général, barème, promotion, magasin
+  Corso et sa caisse, camion frigorifique, compte `client-gros` (ADR 0013, `docs/demo/D02-order-to-cash.md`).
+- Frontend : commandes, détail (soumission, validations, reliquats, BL et émargement, facturation), factures (avoirs,
+  encaissement), recouvrement, tarifs ; pipeline CRM et opportunité ; tournées ; caisse ; espace client.
+
+**Tests** : sales 6, crm 1, logistics 1, pos 2, customerportal 1 tests d'intégration (nominal + violation par
+contrôle), app 17 ; E2E 18 scénarios Playwright dont `phase5-sales` (D02, SCE-009, SCE-011, SCE-012, caisse, portail).
+
+**Points ouverts** : retours marchandises avec réintégration en stock (avoir sans retour physique aujourd'hui) ;
+impression des documents commerciaux (PDF) ; relances par e-mail/SMS (notifications internes aujourd'hui).
+
+## Phase 6 — détail
+
+**Critères d'acceptation** — voir `docs/plans/phase-6.md` : OF de découpe de bout en bout avec PCI P2Pr 0 à 6
+bloquants (test nominal + test de violation), CBN et capacité, bétail vif jusqu'à l'abattage ; D04, SCE-023 à
+SCE-026 verts.
+
+**Livré**
+- `production` : postes de charge, nomenclatures inversées de découpe (entrées, sorties, sous-produits, déchets avec
+  ratio de poids et part de coût) validées par un autre utilisateur, gammes ; OF figeant la nomenclature, lancement
+  par un autre utilisateur que le créateur avec réservation FEFO et refus des manquants, consommations par lot et
+  poids (encours), déclarations de sorties en quarantaine avec coûts joints, rebuts et arrêts motivés, fin d'OF
+  refusée au-delà de la perte non déclarée tolérée, clôture financière par le contrôle de gestion (rendement, écart
+  comptabilisé), généalogie des lots, rapport de rendements.
+- `planning` : prévisions mensuelles, CBN à un niveau (prévisions + demande ferme − stock − OF ouverts), ordres
+  planifiés FAB/ACHAT, charge vs capacité des postes, validation par le planificateur avec dérogation motivée,
+  affermissement en OF, ordonnancement à capacité finie.
+- `livestock` : parcs, achats d'animaux bouclés avec certificat sanitaire, pesées, inspections ante-mortem et
+  traitements (délai d'attente), mortalité, ventes de vif, abattage en lot de carcasses avec rendement carcasse.
+- Finance V7 (schémas production et bétail), plateforme V11 (rôle `PRODUCTION_LEAD` « Chef d'atelier », droits,
+  SoD `P2PR_ORDER_LAUNCH` et `P2PR_BOM_APPROVAL`), démo : postes DECOUPE-1 et HACHOIR, nomenclature DEC-CARC-BOV,
+  parc PARC-1, utilisateur `chef-atelier` (ADR 0014, `docs/demo/D04-production.md`).
+- Frontend : OF (liste, détail avec lancement, consommation, déclarations, fin, clôture), nomenclatures, rendements,
+  planification (prévisions, CBN, charge, ordonnancement), cheptel (achat, inspection, abattage).
+
+**Tests (verts en local, 01/12/2026)** : `mvn -B install` complet (Checkstyle, SpotBugs) ; `ProductionOrderIT`, `PlanningIT`,
+`LivestockIT` (nominal + violation par contrôle), `DemoSeedIT` ; E2E 21/21 ; traçabilité 279 PASS / 0 FAIL ;
+E2E `phase6-production` (D04, SCE-023, SCE-024, SCE-026, planification, bétail vif).
+
+**Compléments (01/12/2026)** : CBN multi-niveaux par code de bas niveau (refus des nomenclatures cycliques), OF de
+sous-traitance (PRO-097, prestation constatée en encours et incorporée au coût), balances connectées (pesées à usage
+unique, étalonnage échu bloquant, poids manuel interdit par paramètre) — ADR 0014 §8-10, écran Production › Balances.
+
+## Phase 7 — détail
+
+**Critères d'acceptation** — voir `docs/plans/phase-7.md` : cycle Q2R avec PCI 0 à 6 bloquants (test nominal + test de
+violation), HACCP, chaîne du froid ; D05, SCE-027 à SCE-029 verts.
+
+**Livré**
+- `quality` : instruments et étalonnage ; plans de contrôle versionnés validés par un autre utilisateur ; lots
+  d'inspection automatiques à la création d'un lot (réception, production) ou manuels ; prélèvement réservé à la
+  qualité, résultats avec instrument étalonné et réactif tracé, conformité calculée ; décision d'usage, dérogation
+  par un autre utilisateur ; garde de libération des lots (SPI inventaire `LotReleaseGuard`) ; non-conformités avec
+  isolement immédiat, décision par un autre utilisateur, rebut validé par le contrôle de gestion puis la Direction
+  au-delà de 5 M DA et comptabilisé ; CAPA (méthode, cause racine, plan validé, actions et preuves, efficacité à
+  N+3 mois par l'AQ) ; audits (constats, CAPA, preuves, clôture) ; HACCP (CCP, surveillance, écart → NC,
+  vérification, retards) ; documents qualité versionnés et approuvés ; indicateurs.
+- `coldchain` : capteurs couvrant des emplacements, relevés, excursions confirmées après tolérance (NC, alerte,
+  blocage automatique des lots paramétrable), excursions brèves, acquittement motivé, capteurs muets, registre
+  journalier.
+- Inventaire : événement `LotCreated`, API `LotQuality`, SPI `LotReleaseGuard` ; plateforme V13 (rôle
+  `QUALITY_TECHNICIAN`, droits, règles SoD d'exécution) ; démo : instruments, plan PC-LIB-01, CCP-DEC-01, capteur
+  TS-CF02, balance BAL-SOL-1, utilisateur `technicien-cq` (ADR 0015, `docs/demo/D05-quality.md`).
+- Frontend : Qualité (tableau de bord, inspections, NC, CAPA, audits, HACCP, plans et instruments, documents) et
+  Chaîne du froid (capteurs en temps réel, registre, excursions).
+
+**Tests (verts en local, 01/12/2026)** : `mvn -B install` complet (25 modules, Checkstyle, SpotBugs) ; `QualityIT` (5 scénarios : inspection et garde de libération, NC et CAPA, rebut et seuils, audit et
+documents, HACCP), `ColdChainIT` (2) ; E2E `phase7-quality` (D05, SCE-028, audit, HACCP et capteur).
+
+**Points ouverts** : passerelle IoT et balances physiques (API prête) ; plans d'échantillonnage statistiques (NQA).
+
+## Phase 8 — détail
+
+**Critères d'acceptation** — voir `docs/plans/phase-8.md` : GMAO avec PCI maintenance 0 à 7 bloquants (test nominal +
+test de violation) ; D06, SCE-030 à SCE-032 verts.
+
+**Livré**
+- `maintenance` : arborescence d'équipements sans limite de profondeur, criticité historisée, compteurs monotones ;
+  plans préventifs calendaires et par compteur avec génération unique par échéance (planifiée et à la demande) ; DI
+  qualifiées avec arrêt d'équipement, transformées en OT par un autre utilisateur ; diagnostic avec l'historique ;
+  planification des techniciens et réservation FEFO des pièces ; permis de travail et consignation ; sorties de
+  pièces par le magasin sur OT, comptabilisées, réapprovisionnement par demande d'achat au point de commande ;
+  heures, compte rendu, prestations externes (DA approuvée au-delà du seuil, bon validé par le responsable) ;
+  recette par la production ; valorisation figée et clôture ; MTBF, MTTR, disponibilité, % préventif à l'échéance,
+  coûts par équipement, charge des techniciens.
+- Achats : API `PurchaseRequisitions` (DA proposée par le système, soumise au workflow) ; finance V9
+  (`MAINTENANCE_CONSUMPTION`) ; plateforme V14 (rôle `MAINTENANCE_MANAGER`, droits, SoD `MNT_ACCEPTANCE`,
+  `MNT_CLOSING`) ; démo : arborescence de la ligne de découpe, compresseur CF02, compteur d'heures, plans PM-GRAISSAGE
+  et PM-REV500, pièce PDR-LAME avec point de commande, utilisateur `resp-maintenance` (ADR 0016,
+  `docs/demo/D06-maintenance.md`).
+- Frontend : tableau de bord (indicateurs, fiabilité, coûts), DI, OT (diagnostic, planification, permis, pièces,
+  heures, prestations, recette, clôture), équipements (arbre, compteurs, historique), préventif et planning.
+
+**Tests (verts en local, 01/12/2026)** : `mvn -B install` complet (26 modules) ; E2E 26/26 ; `MaintenanceIT` (préventif calendrier et compteur, permis, magasin, recette, clôture, coûts ; correctif,
+prestations et DA, MTBF/MTTR) ; E2E `phase8-maintenance` (D06, SCE-030 à SCE-032).
+
+**Points ouverts** : application mobile du technicien (l'API est prête) ; import des historiques GMAO existants.

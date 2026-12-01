@@ -79,7 +79,8 @@ export class Register {
     { key: 'cost', label: 'ast.cost', value: (a) => amount(a.acquisition_cost) },
     { key: 'accumulated', label: 'ast.accumulated', value: (a) => amount(a.accumulated) },
     { key: 'nbv', label: 'ast.nbv', value: (a) => amount(a.net_book_value) },
-    { key: 'status', label: 'field.status', value: (a) => this.translate.instant('ast.status.' + a.status) },
+    { key: 'status', label: 'field.status', value: (a) => this.translate.instant('ast.status.' + a.status),
+      status: (a) => String(a.status) },
   ];
   protected readonly fetch = (r: PageRequest) =>
     this.api.get<Page<AssetRow>>(`assets/companies/${this.company.current()?.id}/register`,

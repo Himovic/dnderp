@@ -4,6 +4,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { Router } from '@angular/router';
+import { StatusChip } from '../../shared/status-chip';
 import { TranslatePipe } from '@ngx-translate/core';
 import { firstValueFrom } from 'rxjs';
 import { ApiClient } from '../../core/api/api-client';
@@ -18,12 +19,12 @@ import { PUR_TABS, Row } from './purchasing.routes';
 @Component({
   selector: 'erp-requisition-detail',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [TabNav, SimpleTable, FormsModule, MatButtonModule, MatFormFieldModule, MatInputModule, TranslatePipe],
+  imports: [StatusChip, TabNav, SimpleTable, FormsModule, MatButtonModule, MatFormFieldModule, MatInputModule, TranslatePipe],
   template: `
     <erp-tab-nav base="purchasing" prefix="pur" [tabs]="tabs" />
     @if (req(); as r) {
       <h1 data-testid="req-number">{{ r['number'] }} — {{ r['description'] }}</h1>
-      <p><span data-testid="req-status">{{ 'pur.status.' + r['status'] | translate }}</span> ·
+      <p><erp-status data-testid="req-status" [status]="r['status']" [label]="'pur.status.' + r['status'] | translate" /> ·
         {{ 'fin.costCenter' | translate }} {{ r['cost_center'] }} · {{ 'pur.requester' | translate }} {{ r['requester'] }} ·
         {{ 'fin.amount' | translate }} {{ r['estimated_total'] }}</p>
       <p class="muted">{{ r['justification'] }}</p>

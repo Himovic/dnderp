@@ -48,7 +48,8 @@ export class Partners {
     { key: 'legalName', label: 'field.legalName', value: (p) => p.attributes.legalName },
     { key: 'roles', label: 'field.roles', value: (p) => p.attributes.roles.join(', ') },
     { key: 'nif', label: 'NIF', value: (p) => p.attributes.nif ?? '—' },
-    { key: 'status', label: 'field.status', value: (p) => this.translate.instant('status.' + p.status) },
+    { key: 'status', label: 'field.status', value: (p) => this.translate.instant('status.' + p.status),
+      status: (p) => String(p.status) },
   ];
   protected readonly fetch = (r: PageRequest) =>
     this.api.get<Page<PartnerRow>>('masterdata/partners', {

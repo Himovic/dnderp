@@ -484,6 +484,78 @@
         }
       },
       {
+        "name": "CUSTOMER_PORTAL",
+        "description": "Client (portail)",
+        "attributes": {
+          "label_fr": [
+            "Client (portail)"
+          ],
+          "label_ar": [
+            "زبون (البوابة)"
+          ],
+          "label_en": [
+            "Customer (portal)"
+          ],
+          "annex": [
+            "G"
+          ]
+        }
+      },
+      {
+        "name": "PRODUCTION_LEAD",
+        "description": "Chef d'atelier",
+        "attributes": {
+          "label_fr": [
+            "Chef d'atelier"
+          ],
+          "label_ar": [
+            "رئيس الورشة"
+          ],
+          "label_en": [
+            "Workshop lead"
+          ],
+          "annex": [
+            "G"
+          ]
+        }
+      },
+      {
+        "name": "QUALITY_TECHNICIAN",
+        "description": "Technicien contrôle qualité",
+        "attributes": {
+          "label_fr": [
+            "Technicien contrôle qualité"
+          ],
+          "label_ar": [
+            "تقني مراقبة الجودة"
+          ],
+          "label_en": [
+            "Quality control technician"
+          ],
+          "annex": [
+            "G"
+          ]
+        }
+      },
+      {
+        "name": "MAINTENANCE_MANAGER",
+        "description": "Responsable maintenance",
+        "attributes": {
+          "label_fr": [
+            "Responsable maintenance"
+          ],
+          "label_ar": [
+            "مسؤول الصيانة"
+          ],
+          "label_en": [
+            "Maintenance manager"
+          ],
+          "annex": [
+            "G"
+          ]
+        }
+      },
+      {
         "name": "AUDITOR",
         "description": "Auditeur (lecture seule globale)",
         "attributes": {
@@ -1189,6 +1261,87 @@
       ]
     },
     {
+      "username": "chef-atelier",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Rachid",
+      "lastName": "Atelier",
+      "email": "chef-atelier@demo.dd-erp.local",
+      "attributes": {
+        "locale": [
+          "fr"
+        ],
+        "demo": [
+          "true"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "DemoErp2026!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "PRODUCTION_LEAD",
+        "default-roles-dd-erp"
+      ]
+    },
+    {
+      "username": "technicien-cq",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Lina",
+      "lastName": "Labo",
+      "email": "technicien-cq@demo.dd-erp.local",
+      "attributes": {
+        "locale": [
+          "fr"
+        ],
+        "demo": [
+          "true"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "DemoErp2026!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "QUALITY_TECHNICIAN",
+        "default-roles-dd-erp"
+      ]
+    },
+    {
+      "username": "resp-maintenance",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Mourad",
+      "lastName": "Maintenance",
+      "email": "resp-maintenance@demo.dd-erp.local",
+      "attributes": {
+        "locale": [
+          "fr"
+        ],
+        "demo": [
+          "true"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "DemoErp2026!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "MAINTENANCE_MANAGER",
+        "default-roles-dd-erp"
+      ]
+    },
+    {
       "username": "auditeur",
       "enabled": true,
       "emailVerified": true,
@@ -1239,6 +1392,33 @@
       ],
       "realmRoles": [
         "SUPPLIER_PORTAL",
+        "default-roles-dd-erp"
+      ]
+    },
+    {
+      "username": "client-gros",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Yacine",
+      "lastName": "Grossiste",
+      "email": "client-gros@demo.dd-erp.local",
+      "attributes": {
+        "locale": [
+          "fr"
+        ],
+        "demo": [
+          "true"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "DemoErp2026!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "CUSTOMER_PORTAL",
         "default-roles-dd-erp"
       ]
     },

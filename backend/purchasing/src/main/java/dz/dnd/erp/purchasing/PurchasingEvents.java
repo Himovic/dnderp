@@ -13,7 +13,8 @@ public final class PurchasingEvents {
 
   /** A received line: quantities in the stock unit and real weight, quality status and value at PO price. */
   public record ReceivedLine(UUID receiptLineId, UUID itemId, BigDecimal qtyPrimary, BigDecimal qtySecondary,
-      String lotNumber, LocalDate expiryDate, UUID locationId, String qualityStatus, BigDecimal value) {
+      String lotNumber, LocalDate expiryDate, UUID locationId, String qualityStatus, BigDecimal value,
+      String stockAccount) {
   }
 
   /** A goods receipt was validated. */

@@ -3,6 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+import { StatusChip } from '../../shared/status-chip';
 import { TranslatePipe } from '@ngx-translate/core';
 import { ApiClient } from '../../core/api/api-client';
 import { Notify } from '../../shared/notify';
@@ -14,13 +15,13 @@ import { PUR_TABS, Row } from './purchasing.routes';
 @Component({
   selector: 'erp-invoice-detail',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [TabNav, SimpleTable, FormsModule, MatButtonModule, MatFormFieldModule, MatInputModule, TranslatePipe],
+  imports: [StatusChip, TabNav, SimpleTable, FormsModule, MatButtonModule, MatFormFieldModule, MatInputModule, TranslatePipe],
   template: `
     <erp-tab-nav base="purchasing" prefix="pur" [tabs]="tabs" />
     @if (inv(); as i) {
       <h1>{{ i['number'] }} — {{ i['supplier_number'] }}</h1>
-      <p><span data-testid="invoice-status">{{ 'pur.status.' + i['status'] | translate }}</span> ·
-        <span data-testid="invoice-match">{{ 'pur.match.' + i['match_status'] | translate }}</span> ·
+      <p><erp-status data-testid="invoice-status" [status]="i['status']" [label]="'pur.status.' + i['status'] | translate" /> ·
+        <erp-status data-testid="invoice-match" [status]="i['match_status']" [label]="'pur.match.' + i['match_status'] | translate" /> ·
         {{ 'pur.maxDeviation' | translate }} {{ i['max_deviation_pct'] }} % ·
         {{ 'fin.amount' | translate }} <span data-testid="invoice-gross">{{ fmt(i['gross']) }}</span></p>
       @if (i['match_details']) { <pre class="details" data-testid="match-details">{{ i['match_details'] }}</pre> }

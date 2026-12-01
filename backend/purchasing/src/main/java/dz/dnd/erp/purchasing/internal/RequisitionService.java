@@ -87,6 +87,20 @@ public class RequisitionService {
     return id;
   }
 
+  /** Requisition proposed by the system for another module (no permission check; validations apply). */
+  UUID propose(UUID companyId, RequisitionCommand c) {
+    validate(companyId, c);
+    UUID id = UUID.randomUUID();
+    String number = numbering.next(companyId, DOCUMENT_TYPE, LocalDate.now());
+    jdbc.update("INSERT INTO purchasing.requisition (id, company_id, number, requester, cost_center, needed_by, "
+        + "description, justification, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)", id, companyId, number,
+        support.me(), c.costCenter(), c.neededBy(), c.description(), c.justification(), PurchasingSupport.now());
+    saveLines(id, c.lines());
+    audit.record("purchasing", "Requisition", number, "PROPOSE", null, Map.of("costCenter", c.costCenter(),
+        "lines", c.lines().size()), c.justification(), companyId);
+    return id;
+  }
+
   public void update(UUID id, RequisitionCommand c) {
     access.require("purchasing:requisition:update");
     Map<String, Object> r = support.row("requisition", id, true);

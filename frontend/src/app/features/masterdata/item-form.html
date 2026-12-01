@@ -1,6 +1,6 @@
 <erp-md-nav />
 <h1 data-testid="item-title">{{ item()?.code ?? ('md.newItem' | translate) }}
-  @if (item(); as i) { — <span data-testid="item-status">{{ 'status.' + i.status | translate }}</span> }</h1>
+  @if (item(); as i) { — <erp-status data-testid="item-status" [status]="i.status" [label]="'status.' + i.status | translate" /> }</h1>
 <mat-card appearance="outlined">
   <mat-card-content>
     <div class="grid">

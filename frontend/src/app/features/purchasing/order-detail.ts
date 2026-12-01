@@ -4,6 +4,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { Router, RouterLink } from '@angular/router';
+import { StatusChip } from '../../shared/status-chip';
 import { TranslatePipe } from '@ngx-translate/core';
 import { ApiClient } from '../../core/api/api-client';
 import { Notify } from '../../shared/notify';
@@ -22,12 +23,12 @@ interface LineEntry {
 @Component({
   selector: 'erp-order-detail',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [TabNav, SimpleTable, FormsModule, MatButtonModule, MatFormFieldModule, MatInputModule, RouterLink, TranslatePipe],
+  imports: [StatusChip, TabNav, SimpleTable, FormsModule, MatButtonModule, MatFormFieldModule, MatInputModule, RouterLink, TranslatePipe],
   template: `
     <erp-tab-nav base="purchasing" prefix="pur" [tabs]="tabs" />
     @if (po(); as o) {
       <h1 data-testid="po-number">{{ o['number'] }} — {{ o['supplierName'] }}</h1>
-      <p><span data-testid="po-status">{{ 'pur.status.' + o['status'] | translate }}</span> ·
+      <p><erp-status data-testid="po-status" [status]="o['status']" [label]="'pur.status.' + o['status'] | translate" /> ·
         {{ 'fin.amount' | translate }} {{ fmt(o['total_net']) }} · {{ 'pur.buyer' | translate }} {{ o['buyer'] }}</p>
       <table class="lines" data-testid="po-lines">
         <tr><th>#</th><th>{{ 'pur.item' | translate }}</th><th>{{ 'pur.ordered' | translate }}</th>

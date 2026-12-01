@@ -128,11 +128,6 @@ public class LogisticsService implements LogisticsDirectory {
     return warehouses.findByCompanyIdAndCode(companyId, code);
   }
 
-  @Transactional(readOnly = true)
-  public Optional<Location> locationByCode(UUID zoneId, String code) {
-    return locations.findByZoneIdAndCode(zoneId, code);
-  }
-
   // ---------------------------------------------------------------- LogisticsDirectory
 
   @Override
@@ -154,6 +149,27 @@ public class LogisticsService implements LogisticsDirectory {
     List<UUID> zoneIds = zones.findByWarehouseIdOrderByCode(warehouseId).stream()
         .filter(z -> z.getKind().equals(zoneKind)).map(StorageZone::getId).toList();
     return zoneIds.isEmpty() ? List.of() : locations.findByZoneIdIn(zoneIds).stream().map(this::view).toList();
+  }
+
+  @Override
+  @Transactional(readOnly = true)
+  public Optional<LocationView> locationByCode(UUID companyId, String code) {
+    return locations.findByCompanyAndCode(companyId, code).stream().findFirst().map(this::view);
+  }
+
+  @Override
+  @Transactional(readOnly = true)
+  public List<LocationView> locationsOfWarehouse(UUID warehouseId) {
+    List<UUID> zoneIds = zones.findByWarehouseIdOrderByCode(warehouseId).stream().map(StorageZone::getId).toList();
+    return zoneIds.isEmpty() ? List.of() : locations.findByZoneIdIn(zoneIds).stream().map(this::view).toList();
+  }
+
+  @Override
+  @Transactional(readOnly = true)
+  public List<WarehouseView> warehousesOfCompany(UUID companyId) {
+    return warehouses.findAll().stream().filter(w -> companyId.equals(w.getCompanyId()))
+        .map(w -> new WarehouseView(w.getId(), w.getCompanyId(), w.getSiteId(), w.getCode(), w.getName(), w.getKind(),
+            w.isActive())).toList();
   }
 
   private LocationView view(Location l) {

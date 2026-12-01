@@ -1,14 +1,56 @@
 @use '@angular/material' as mat;
 @import 'material-symbols/outlined.css';
+@import '@fontsource-variable/inter/index.css';
+@import '@fontsource/cairo/400.css';
+@import '@fontsource/cairo/600.css';
+@import '@fontsource/cairo/700.css';
 
+/*
+ * D&D ERP design system — Material 3, light and dark schemes (toggle in the top bar),
+ * Inter for Latin scripts and Cairo for Arabic, compact density for data-heavy screens.
+ */
 html {
   color-scheme: light;
   @include mat.theme((
-    color: (primary: mat.$azure-palette, tertiary: mat.$red-palette),
-    typography: (plain-family: '"Segoe UI", "Noto Sans", "Noto Sans Arabic", Tahoma, Arial, sans-serif',
-                 brand-family: '"Segoe UI", "Noto Sans", "Noto Sans Arabic", Tahoma, Arial, sans-serif'),
-    density: 0,
+    color: (primary: mat.$azure-palette, tertiary: mat.$orange-palette, theme-type: color-scheme),
+    typography: (plain-family: 'var(--erp-font)', brand-family: 'var(--erp-font)', bold-weight: 600),
+    density: -1,
   ));
+
+  --erp-font: 'Inter Variable', 'Cairo', 'Segoe UI', system-ui, sans-serif;
+  --erp-radius: 14px;
+  --erp-radius-sm: 10px;
+  --erp-gap: 16px;
+  --erp-sidebar: 264px;
+  --erp-rail: 76px;
+  --erp-shadow: 0 1px 2px rgb(16 24 40 / 6%), 0 1px 3px rgb(16 24 40 / 8%);
+  --erp-shadow-lg: 0 12px 32px -12px rgb(16 24 40 / 25%);
+  --erp-success: #1b7f4b;
+  --erp-success-bg: #e3f5ea;
+  --erp-warning: #9a5b00;
+  --erp-warning-bg: #fff1d6;
+  --erp-danger: #b3261e;
+  --erp-danger-bg: #fde7e6;
+  --erp-info: #0b57a3;
+  --erp-info-bg: #e2eefc;
+  --erp-neutral-bg: color-mix(in srgb, var(--mat-sys-on-surface) 8%, transparent);
+}
+
+html.dark {
+  color-scheme: dark;
+  --erp-success: #7bd8a0;
+  --erp-success-bg: rgb(27 127 75 / 25%);
+  --erp-warning: #ffcf7a;
+  --erp-warning-bg: rgb(154 91 0 / 30%);
+  --erp-danger: #ffb4ab;
+  --erp-danger-bg: rgb(179 38 30 / 30%);
+  --erp-info: #a8c8ff;
+  --erp-info-bg: rgb(11 87 163 / 30%);
+  --erp-shadow: none;
+}
+
+html[dir='rtl'] {
+  --erp-font: 'Cairo', 'Inter Variable', 'Segoe UI', Tahoma, sans-serif;
 }
 
 html, body {
@@ -17,14 +59,173 @@ html, body {
 }
 
 body {
-  font-family: "Segoe UI", "Noto Sans", "Noto Sans Arabic", Tahoma, Arial, sans-serif;
+  font-family: var(--erp-font);
+  background: var(--mat-sys-surface-container-low);
+  color: var(--mat-sys-on-surface);
+  -webkit-font-smoothing: antialiased;
 }
 
 /* Material Icons ligatures are served from the self-hosted material-symbols package (no CDN). */
 .mat-icon {
   font-family: 'Material Symbols Outlined';
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
 }
 
 [dir='rtl'] .mat-icon.flip-rtl {
   transform: scaleX(-1);
+}
+
+/* ---------------------------------------------------------------- typography */
+h1 {
+  font: var(--mat-sys-headline-small);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 4px 0 16px;
+}
+h2 {
+  font: var(--mat-sys-title-medium);
+  font-weight: 600;
+  margin: 24px 0 12px;
+}
+a {
+  color: var(--mat-sys-primary);
+}
+
+/* ---------------------------------------------------------------- surfaces */
+.erp-card,
+.mat-mdc-table,
+erp-simple-table .simple,
+.mat-mdc-paginator {
+  background: var(--mat-sys-surface-container-lowest) !important;
+}
+
+.erp-card {
+  border-radius: var(--erp-radius);
+  border: 1px solid var(--mat-sys-outline-variant);
+  box-shadow: var(--erp-shadow);
+  padding: 20px;
+}
+
+/* Tables: rounded container, quiet header, row hover, tabular figures */
+.mat-mdc-table,
+erp-simple-table .simple {
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: var(--erp-radius) var(--erp-radius) 0 0;
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+}
+erp-simple-table .simple {
+  border-radius: var(--erp-radius);
+  border-collapse: separate !important;
+  border-spacing: 0;
+}
+.mat-mdc-header-cell,
+erp-simple-table th {
+  font: var(--mat-sys-label-medium) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--mat-sys-on-surface-variant) !important;
+  background: var(--mat-sys-surface-container) !important;
+}
+.mat-mdc-row:hover,
+erp-simple-table tbody tr:hover {
+  background: color-mix(in srgb, var(--mat-sys-primary) 5%, transparent);
+}
+.mat-mdc-paginator {
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-top: 0;
+  border-radius: 0 0 var(--erp-radius) var(--erp-radius);
+}
+
+/* Lightweight data tables written as plain HTML in feature screens */
+table.lines {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  background: var(--mat-sys-surface-container-lowest);
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: var(--erp-radius);
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+}
+table.lines th {
+  font: var(--mat-sys-label-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--mat-sys-on-surface-variant);
+  background: var(--mat-sys-surface-container);
+  text-align: start;
+}
+table.lines th,
+table.lines td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--mat-sys-outline-variant);
+}
+table.lines tr:last-child td {
+  border-bottom: 0;
+}
+table.lines input {
+  font: inherit;
+  padding: 6px 8px;
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 8px;
+  background: var(--mat-sys-surface);
+  color: inherit;
+}
+table.lines input:focus {
+  outline: 2px solid var(--mat-sys-primary);
+  outline-offset: -1px;
+}
+
+/* ---------------------------------------------------------------- status chips */
+.erp-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font: var(--mat-sys-label-medium);
+  background: var(--erp-neutral-bg);
+  white-space: nowrap;
+}
+.erp-status::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.8;
+}
+.erp-status.ok { color: var(--erp-success); background: var(--erp-success-bg); }
+.erp-status.warn { color: var(--erp-warning); background: var(--erp-warning-bg); }
+.erp-status.ko { color: var(--erp-danger); background: var(--erp-danger-bg); }
+.erp-status.info { color: var(--erp-info); background: var(--erp-info-bg); }
+
+/* ---------------------------------------------------------------- forms & buttons */
+.mat-mdc-form-field {
+  --mat-form-field-container-height: 44px;
+}
+.mat-mdc-unelevated-button,
+.mat-mdc-outlined-button,
+.mat-mdc-button {
+  --mat-button-filled-container-shape: 10px;
+  --mat-button-outlined-container-shape: 10px;
+  --mat-button-text-container-shape: 10px;
+}
+.mat-mdc-tab-nav-bar {
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--mat-sys-outline-variant);
+}
+
+/* Snack bars: success / error accents */
+.snack-ok { --mat-snack-bar-container-color: #1b5e3b; }
+.snack-error { --mat-snack-bar-container-color: #8c1d18; }
+
+/* Generic filter / action rows used across screens */
+.row, .filters, .actions {
+  gap: 12px !important;
+}
+
+@media print {
+  erp-shell .toolbar, erp-shell mat-sidenav { display: none !important; }
 }

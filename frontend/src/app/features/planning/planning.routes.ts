@@ -1,11 +1,8 @@
 import { Routes } from '@angular/router';
 
-/** planning feature area (delivered in phase 6). */
+/** Planning: forecasts, MRP runs with capacity check, finite-capacity schedule. */
 export const routes: Routes = [
-  {
-    path: '',
-    loadComponent: () =>
-      import('../module-placeholder/module-placeholder').then((m) => m.ModulePlaceholder),
-    data: { domain: 'planning', phase: 6 },
-  },
+  { path: '', loadComponent: () => import('./planning').then((m) => m.Planning) },
 ];
+
+export type Row = Record<string, unknown>;

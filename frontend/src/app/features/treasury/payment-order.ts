@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, effect, inject, input, signal, untracked } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
+import { StatusChip } from '../../shared/status-chip';
 import { TranslatePipe } from '@ngx-translate/core';
 import { HttpClient } from '@angular/common/http';
 import { ApiClient } from '../../core/api/api-client';
@@ -32,12 +33,12 @@ interface Order {
 @Component({
   selector: 'erp-payment-order',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [TabNav, SimpleTable, MatButtonModule, TranslatePipe],
+  imports: [StatusChip, TabNav, SimpleTable, MatButtonModule, TranslatePipe],
   template: `
     <erp-tab-nav base="treasury" prefix="trs" [tabs]="tabs" />
     @if (order(); as o) {
       <h1 data-testid="order-number">{{ o.number }}</h1>
-      <p><span data-testid="order-status">{{ 'trs.status.' + o.status | translate }}</span> ·
+      <p><erp-status data-testid="order-status" [status]="o.status" [label]="'trs.status.' + o.status | translate" /> ·
         {{ 'fin.amount' | translate }} <span data-testid="order-total">{{ fmt(o.total) }}</span> ·
         {{ o.execution_date }}
         @if (o.signer1) { · {{ 'trs.signedBy' | translate }} {{ o.signer1 }} }

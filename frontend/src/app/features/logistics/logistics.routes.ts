@@ -1,11 +1,9 @@
 import { Routes } from '@angular/router';
 
-/** logistics feature area (delivered in phase 5). */
+/** Delivery logistics: trips (planning, departure, stops with proof of delivery, cold chain, closing). */
 export const routes: Routes = [
-  {
-    path: '',
-    loadComponent: () =>
-      import('../module-placeholder/module-placeholder').then((m) => m.ModulePlaceholder),
-    data: { domain: 'logistics', phase: 5 },
-  },
+  { path: '', loadComponent: () => import('./trips').then((m) => m.Trips) },
+  { path: 'trips/:id', loadComponent: () => import('./trip-detail').then((m) => m.TripDetail) },
 ];
+
+export type Row = Record<string, unknown>;
