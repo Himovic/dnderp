@@ -79,18 +79,18 @@ QUA-106,REQUIREMENT,MUST,Qualité,"quality, coldchain",Audits.,dz.dnd.erp.qualit
 QUA-107,REQUIREMENT,SHOULD,Qualité,"quality, coldchain",Traçabilité des décisions qualité.,dz.dnd.erp.quality.QualityIT#receiptInspectionFollowsThePlanWithCalibratedInstrumentsAndGatesTheRelease,PASS,STD
 QUA-108,REQUIREMENT,SHOULD,Qualité,"quality, coldchain",HACCP / points de contrôle selon périmètre.,dz.dnd.erp.coldchain.ColdChainIT#confirmedExcursionBlocksTheStoredLotsOpensANonConformityAndIsAcknowledgedByQuality ; dz.dnd.erp.coldchain.ColdChainIT#shortExcursionClosesByItselfAndAutoBlockCanBeTurnedOffPerCompany ; dz.dnd.erp.quality.QualityIT#haccpDeviationOpensANonConformityAndRecordsAreVerifiedByQuality ; [~QUA-108] HACCP deviation recorded with its corrective action opens an NC; cold room reading shown live,PASS,STD
 QUA-109,REQUIREMENT,MUST,Qualité,"quality, coldchain",Historique et preuves documentaires.,dz.dnd.erp.quality.QualityIT#nonConformityIsolatesTheLotItsFateIsDecidedByAnotherUserAndTheCapaIsCheckedForEffectiveness,PASS,STD
-MAI-110,REQUIREMENT,MUST,Maintenance,maintenance,Référentiel des équipements.,,NOT_COVERED,
-MAI-111,REQUIREMENT,MUST,Maintenance,maintenance,Arborescence technique.,,NOT_COVERED,
-MAI-112,REQUIREMENT,SHOULD,Maintenance,maintenance,Compteurs et relevés.,,NOT_COVERED,
-MAI-113,REQUIREMENT,MUST,Maintenance,maintenance,Maintenance préventive.,,NOT_COVERED,
-MAI-114,REQUIREMENT,SHOULD,Maintenance,maintenance,Maintenance corrective.,,NOT_COVERED,
-MAI-115,REQUIREMENT,MUST,Maintenance,maintenance,Ordres de travail.,,NOT_COVERED,
-MAI-116,REQUIREMENT,SHOULD,Maintenance,maintenance,Priorités et criticité.,,NOT_COVERED,
-MAI-117,REQUIREMENT,COULD,Maintenance,maintenance,Planification des techniciens.,,NOT_COVERED,
-MAI-118,REQUIREMENT,MUST,Maintenance,maintenance,Pièces de rechange.,,NOT_COVERED,
-MAI-119,REQUIREMENT,SHOULD,Maintenance,maintenance,Historique interventions.,,NOT_COVERED,
-MAI-120,REQUIREMENT,SHOULD,Maintenance,maintenance,Coûts par équipement.,,NOT_COVERED,
-MAI-121,REQUIREMENT,MUST,Maintenance,maintenance,Indicateurs MTBF / MTTR.,,NOT_COVERED,
+MAI-110,REQUIREMENT,MUST,Maintenance,maintenance,Référentiel des équipements.,dz.dnd.erp.maintenance.MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing,PASS,STD
+MAI-111,REQUIREMENT,MUST,Maintenance,maintenance,Arborescence technique.,dz.dnd.erp.maintenance.MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing,PASS,STD
+MAI-112,REQUIREMENT,SHOULD,Maintenance,maintenance,Compteurs et relevés.,dz.dnd.erp.maintenance.MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing,PASS,STD
+MAI-113,REQUIREMENT,MUST,Maintenance,maintenance,Maintenance préventive.,dz.dnd.erp.maintenance.MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing,PASS,STD
+MAI-114,REQUIREMENT,SHOULD,Maintenance,maintenance,Maintenance corrective.,dz.dnd.erp.maintenance.MaintenanceIT#correctiveRequestBecomesAWorkOrderWithContractorServicesAndFeedsMttrAndMtbf,PASS,STD
+MAI-115,REQUIREMENT,MUST,Maintenance,maintenance,Ordres de travail.,dz.dnd.erp.maintenance.MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing,PASS,STD
+MAI-116,REQUIREMENT,SHOULD,Maintenance,maintenance,Priorités et criticité.,dz.dnd.erp.maintenance.MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing,PASS,STD
+MAI-117,REQUIREMENT,COULD,Maintenance,maintenance,Planification des techniciens.,dz.dnd.erp.maintenance.MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing,PASS,STD
+MAI-118,REQUIREMENT,MUST,Maintenance,maintenance,Pièces de rechange.,dz.dnd.erp.maintenance.MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing,PASS,STD
+MAI-119,REQUIREMENT,SHOULD,Maintenance,maintenance,Historique interventions.,dz.dnd.erp.maintenance.MaintenanceIT#correctiveRequestBecomesAWorkOrderWithContractorServicesAndFeedsMttrAndMtbf,PASS,STD
+MAI-120,REQUIREMENT,SHOULD,Maintenance,maintenance,Coûts par équipement.,dz.dnd.erp.maintenance.MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing,PASS,STD
+MAI-121,REQUIREMENT,MUST,Maintenance,maintenance,Indicateurs MTBF / MTTR.,dz.dnd.erp.maintenance.MaintenanceIT#correctiveRequestBecomesAWorkOrderWithContractorServicesAndFeedsMttrAndMtbf,PASS,STD
 MAI-122,REQUIREMENT,MUST,Maintenance,maintenance,Gestion des contrats prestataires.,,NOT_COVERED,
 MAI-123,REQUIREMENT,MUST,Maintenance,maintenance,Gestion des arrêts.,,NOT_COVERED,
 RH-124,REQUIREMENT,SHOULD,RH,"hr, payroll, expenses",Dossier salarié.,,NOT_COVERED,
@@ -133,7 +133,7 @@ D02,DEMO,MUST,Démonstration,e2e,"Order-to-Cash — Créer une commande, allouer
 D03,DEMO,MUST,Démonstration,e2e,"Traçabilité — Partir d’un lot et retrouver origine, mouvements, clients et documents associés.","dz.dnd.erp.inventory.LotQualityIT#lotTraceShowsOriginMovementsAndDownstreamDocumentsAndScrapAboveThresholdIsReservedToDirection ; dz.dnd.erp.livestock.LivestockIT#animalsArePurchasedInspectedSlaughteredIntoATraceableCarcassLotOrSoldAlive ; [D03] [SCE-015] [SCE-016] [SCE-018] [SCE-019] [SCE-020] [~SCE-017] opening stock, blocked lot, expiry, FEFO picking by scan, blind control, shipment and lot trace",PASS,STD
 D04,DEMO,MUST,Démonstration,e2e,"Production — Créer OF, consommer matières, déclarer production, rendement, rebut et lot fini.","dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance ; [D04] [SCE-023] [SCE-024] [SCE-026] cutting order launched, consumed by lot, declared with scrap, in quarantine and closed with its yield",PASS,STD
 D05,DEMO,MUST,Démonstration,e2e,"Qualité — Bloquer un lot, réaliser contrôle, créer NC, CAPA et libérer le stock.","dz.dnd.erp.quality.QualityIT#nonConformityIsolatesTheLotItsFateIsDecidedByAnotherUserAndTheCapaIsCheckedForEffectiveness ; [D05] [SCE-028] [~SCE-027] lot blocked, controlled, NC with rework and CAPA, recontrolled and released by double validation",PASS,STD
-D06,DEMO,MUST,Démonstration,e2e,"Maintenance — Créer OT préventif, réserver pièce, intervenir, clôturer et analyser coût.",,NOT_COVERED,
+D06,DEMO,MUST,Démonstration,e2e,"Maintenance — Créer OT préventif, réserver pièce, intervenir, clôturer et analyser coût.","dz.dnd.erp.maintenance.MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing ; [D06] [SCE-030] [SCE-032] counter-based preventive work order, part reserved and issued by the store, permit, acceptance, closing and costs",PASS,STD
 D07,DEMO,MUST,Démonstration,e2e,"Finance — Facture, règlement, rapprochement, analytique et reporting.","dz.dnd.erp.treasury.TreasuryIT#supplierPaymentIsDoubleSignedExecutedLetteredAndReconciled ; [D07] [SCE-008] [~TRS-018] invoice, double-signed payment, statement import, reconciliation and reporting",PARTIAL,
 D08,DEMO,MUST,Démonstration,e2e,Dashboard — Présenter KPI DG et KPI métier avec drill- down.,,NOT_COVERED,
 D09,DEMO,MUST,Démonstration,e2e,"Administration — Créer rôle, appliquer droits, auditer une modification et produire le journal.",[~D09] [~EXT-0404] a blocking SoD conflict is shown and assignment is disabled,NOT_RUN,
@@ -404,51 +404,51 @@ EXT-0264,REQUIREMENT,MUST,Qualité,"quality, coldchain",Historique — Historiqu
 EXT-0265,REQUIREMENT,MUST,Qualité,"quality, coldchain",KPI — Création et paramétrage,dz.dnd.erp.quality.QualityIT#haccpDeviationOpensANonConformityAndRecordsAreVerifiedByQuality,PASS,STD
 EXT-0266,REQUIREMENT,MUST,Qualité,"quality, coldchain",KPI — Contrôle et validation,dz.dnd.erp.quality.QualityIT#haccpDeviationOpensANonConformityAndRecordsAreVerifiedByQuality,PASS,STD
 EXT-0267,REQUIREMENT,SHOULD,Qualité,"quality, coldchain",KPI — Historique et traçabilité,dz.dnd.erp.quality.QualityIT#haccpDeviationOpensANonConformityAndRecordsAreVerifiedByQuality,PASS,STD
-EXT-0268,REQUIREMENT,MUST,Maintenance,maintenance,Équipement — Création et paramétrage,,NOT_COVERED,
-EXT-0269,REQUIREMENT,MUST,Maintenance,maintenance,Équipement — Contrôle et validation,,NOT_COVERED,
-EXT-0270,REQUIREMENT,MUST,Maintenance,maintenance,Équipement — Historique et traçabilité,,NOT_COVERED,
-EXT-0271,REQUIREMENT,SHOULD,Maintenance,maintenance,Arborescence — Création et paramétrage,,NOT_COVERED,
-EXT-0272,REQUIREMENT,MUST,Maintenance,maintenance,Arborescence — Contrôle et validation,,NOT_COVERED,
-EXT-0273,REQUIREMENT,MUST,Maintenance,maintenance,Arborescence — Historique et traçabilité,,NOT_COVERED,
-EXT-0274,REQUIREMENT,MUST,Maintenance,maintenance,Criticité — Création et paramétrage,,NOT_COVERED,
-EXT-0275,REQUIREMENT,SHOULD,Maintenance,maintenance,Criticité — Contrôle et validation,,NOT_COVERED,
-EXT-0276,REQUIREMENT,MUST,Maintenance,maintenance,Criticité — Historique et traçabilité,,NOT_COVERED,
-EXT-0277,REQUIREMENT,MUST,Maintenance,maintenance,Compteur — Création et paramétrage,,NOT_COVERED,
-EXT-0278,REQUIREMENT,MUST,Maintenance,maintenance,Compteur — Contrôle et validation,,NOT_COVERED,
-EXT-0279,REQUIREMENT,SHOULD,Maintenance,maintenance,Compteur — Historique et traçabilité,,NOT_COVERED,
-EXT-0280,REQUIREMENT,MUST,Maintenance,maintenance,Préventif — Création et paramétrage,,NOT_COVERED,
-EXT-0281,REQUIREMENT,MUST,Maintenance,maintenance,Préventif — Contrôle et validation,,NOT_COVERED,
-EXT-0282,REQUIREMENT,MUST,Maintenance,maintenance,Préventif — Historique et traçabilité,,NOT_COVERED,
-EXT-0283,REQUIREMENT,SHOULD,Maintenance,maintenance,Correctif — Création et paramétrage,,NOT_COVERED,
-EXT-0284,REQUIREMENT,MUST,Maintenance,maintenance,Correctif — Contrôle et validation,,NOT_COVERED,
-EXT-0285,REQUIREMENT,MUST,Maintenance,maintenance,Correctif — Historique et traçabilité,,NOT_COVERED,
-EXT-0286,REQUIREMENT,MUST,Maintenance,maintenance,OT — Création et paramétrage,,NOT_COVERED,
-EXT-0287,REQUIREMENT,SHOULD,Maintenance,maintenance,OT — Contrôle et validation,,NOT_COVERED,
-EXT-0288,REQUIREMENT,MUST,Maintenance,maintenance,OT — Historique et traçabilité,,NOT_COVERED,
-EXT-0289,REQUIREMENT,MUST,Maintenance,maintenance,Planning — Création et paramétrage,,NOT_COVERED,
-EXT-0290,REQUIREMENT,MUST,Maintenance,maintenance,Planning — Contrôle et validation,,NOT_COVERED,
-EXT-0291,REQUIREMENT,SHOULD,Maintenance,maintenance,Planning — Historique et traçabilité,,NOT_COVERED,
-EXT-0292,REQUIREMENT,MUST,Maintenance,maintenance,Pièce — Création et paramétrage,,NOT_COVERED,
-EXT-0293,REQUIREMENT,MUST,Maintenance,maintenance,Pièce — Contrôle et validation,,NOT_COVERED,
-EXT-0294,REQUIREMENT,MUST,Maintenance,maintenance,Pièce — Historique et traçabilité,,NOT_COVERED,
-EXT-0295,REQUIREMENT,SHOULD,Maintenance,maintenance,Prestataire — Création et paramétrage,,NOT_COVERED,
-EXT-0296,REQUIREMENT,MUST,Maintenance,maintenance,Prestataire — Contrôle et validation,,NOT_COVERED,
-EXT-0297,REQUIREMENT,MUST,Maintenance,maintenance,Prestataire — Historique et traçabilité,,NOT_COVERED,
-EXT-0298,REQUIREMENT,MUST,Maintenance,maintenance,Coût — Création et paramétrage,,NOT_COVERED,
-EXT-0299,REQUIREMENT,SHOULD,Maintenance,maintenance,Coût — Contrôle et validation,,NOT_COVERED,
-EXT-0300,REQUIREMENT,MUST,Maintenance,maintenance,Coût — Historique et traçabilité,,NOT_COVERED,
-EXT-0301,REQUIREMENT,MUST,Maintenance,maintenance,MTBF — Création et paramétrage,,NOT_COVERED,
-EXT-0302,REQUIREMENT,MUST,Maintenance,maintenance,MTBF — Contrôle et validation,,NOT_COVERED,
-EXT-0303,REQUIREMENT,SHOULD,Maintenance,maintenance,MTBF — Historique et traçabilité,,NOT_COVERED,
-EXT-0304,REQUIREMENT,MUST,Maintenance,maintenance,MTTR — Création et paramétrage,,NOT_COVERED,
-EXT-0305,REQUIREMENT,MUST,Maintenance,maintenance,MTTR — Contrôle et validation,,NOT_COVERED,
-EXT-0306,REQUIREMENT,MUST,Maintenance,maintenance,MTTR — Historique et traçabilité,,NOT_COVERED,
-EXT-0307,REQUIREMENT,SHOULD,Maintenance,maintenance,Arrêt — Création et paramétrage,,NOT_COVERED,
-EXT-0308,REQUIREMENT,MUST,Maintenance,maintenance,Arrêt — Contrôle et validation,,NOT_COVERED,
-EXT-0309,REQUIREMENT,MUST,Maintenance,maintenance,Arrêt — Historique et traçabilité,,NOT_COVERED,
-EXT-0310,REQUIREMENT,MUST,Maintenance,maintenance,Historique — Création et paramétrage,,NOT_COVERED,
-EXT-0311,REQUIREMENT,SHOULD,Maintenance,maintenance,Historique — Contrôle et validation,,NOT_COVERED,
-EXT-0312,REQUIREMENT,MUST,Maintenance,maintenance,Historique — Historique et traçabilité,,NOT_COVERED,
+EXT-0268,REQUIREMENT,MUST,Maintenance,maintenance,Équipement — Création et paramétrage,dz.dnd.erp.maintenance.MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing,PASS,STD
+EXT-0269,REQUIREMENT,MUST,Maintenance,maintenance,Équipement — Contrôle et validation,dz.dnd.erp.maintenance.MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing,PASS,STD
+EXT-0270,REQUIREMENT,MUST,Maintenance,maintenance,Équipement — Historique et traçabilité,dz.dnd.erp.maintenance.MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing,PASS,STD
+EXT-0271,REQUIREMENT,SHOULD,Maintenance,maintenance,Arborescence — Création et paramétrage,dz.dnd.erp.maintenance.MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing,PASS,STD
+EXT-0272,REQUIREMENT,MUST,Maintenance,maintenance,Arborescence — Contrôle et validation,dz.dnd.erp.maintenance.MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing,PASS,STD
+EXT-0273,REQUIREMENT,MUST,Maintenance,maintenance,Arborescence — Historique et traçabilité,dz.dnd.erp.maintenance.MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing,PASS,STD
+EXT-0274,REQUIREMENT,MUST,Maintenance,maintenance,Criticité — Création et paramétrage,dz.dnd.erp.maintenance.MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing,PASS,STD
+EXT-0275,REQUIREMENT,SHOULD,Maintenance,maintenance,Criticité — Contrôle et validation,dz.dnd.erp.maintenance.MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing,PASS,STD
+EXT-0276,REQUIREMENT,MUST,Maintenance,maintenance,Criticité — Historique et traçabilité,dz.dnd.erp.maintenance.MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing,PASS,STD
+EXT-0277,REQUIREMENT,MUST,Maintenance,maintenance,Compteur — Création et paramétrage,dz.dnd.erp.maintenance.MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing,PASS,STD
+EXT-0278,REQUIREMENT,MUST,Maintenance,maintenance,Compteur — Contrôle et validation,dz.dnd.erp.maintenance.MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing,PASS,STD
+EXT-0279,REQUIREMENT,SHOULD,Maintenance,maintenance,Compteur — Historique et traçabilité,dz.dnd.erp.maintenance.MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing,PASS,STD
+EXT-0280,REQUIREMENT,MUST,Maintenance,maintenance,Préventif — Création et paramétrage,dz.dnd.erp.maintenance.MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing,PASS,STD
+EXT-0281,REQUIREMENT,MUST,Maintenance,maintenance,Préventif — Contrôle et validation,dz.dnd.erp.maintenance.MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing,PASS,STD
+EXT-0282,REQUIREMENT,MUST,Maintenance,maintenance,Préventif — Historique et traçabilité,dz.dnd.erp.maintenance.MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing,PASS,STD
+EXT-0283,REQUIREMENT,SHOULD,Maintenance,maintenance,Correctif — Création et paramétrage,dz.dnd.erp.maintenance.MaintenanceIT#correctiveRequestBecomesAWorkOrderWithContractorServicesAndFeedsMttrAndMtbf,PASS,STD
+EXT-0284,REQUIREMENT,MUST,Maintenance,maintenance,Correctif — Contrôle et validation,dz.dnd.erp.maintenance.MaintenanceIT#correctiveRequestBecomesAWorkOrderWithContractorServicesAndFeedsMttrAndMtbf,PASS,STD
+EXT-0285,REQUIREMENT,MUST,Maintenance,maintenance,Correctif — Historique et traçabilité,dz.dnd.erp.maintenance.MaintenanceIT#correctiveRequestBecomesAWorkOrderWithContractorServicesAndFeedsMttrAndMtbf,PASS,STD
+EXT-0286,REQUIREMENT,MUST,Maintenance,maintenance,OT — Création et paramétrage,dz.dnd.erp.maintenance.MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing,PASS,STD
+EXT-0287,REQUIREMENT,SHOULD,Maintenance,maintenance,OT — Contrôle et validation,dz.dnd.erp.maintenance.MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing,PASS,STD
+EXT-0288,REQUIREMENT,MUST,Maintenance,maintenance,OT — Historique et traçabilité,dz.dnd.erp.maintenance.MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing,PASS,STD
+EXT-0289,REQUIREMENT,MUST,Maintenance,maintenance,Planning — Création et paramétrage,dz.dnd.erp.maintenance.MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing,PASS,STD
+EXT-0290,REQUIREMENT,MUST,Maintenance,maintenance,Planning — Contrôle et validation,dz.dnd.erp.maintenance.MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing,PASS,STD
+EXT-0291,REQUIREMENT,SHOULD,Maintenance,maintenance,Planning — Historique et traçabilité,dz.dnd.erp.maintenance.MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing,PASS,STD
+EXT-0292,REQUIREMENT,MUST,Maintenance,maintenance,Pièce — Création et paramétrage,dz.dnd.erp.maintenance.MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing,PASS,STD
+EXT-0293,REQUIREMENT,MUST,Maintenance,maintenance,Pièce — Contrôle et validation,dz.dnd.erp.maintenance.MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing,PASS,STD
+EXT-0294,REQUIREMENT,MUST,Maintenance,maintenance,Pièce — Historique et traçabilité,dz.dnd.erp.maintenance.MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing,PASS,STD
+EXT-0295,REQUIREMENT,SHOULD,Maintenance,maintenance,Prestataire — Création et paramétrage,dz.dnd.erp.maintenance.MaintenanceIT#correctiveRequestBecomesAWorkOrderWithContractorServicesAndFeedsMttrAndMtbf,PASS,STD
+EXT-0296,REQUIREMENT,MUST,Maintenance,maintenance,Prestataire — Contrôle et validation,dz.dnd.erp.maintenance.MaintenanceIT#correctiveRequestBecomesAWorkOrderWithContractorServicesAndFeedsMttrAndMtbf,PASS,STD
+EXT-0297,REQUIREMENT,MUST,Maintenance,maintenance,Prestataire — Historique et traçabilité,dz.dnd.erp.maintenance.MaintenanceIT#correctiveRequestBecomesAWorkOrderWithContractorServicesAndFeedsMttrAndMtbf,PASS,STD
+EXT-0298,REQUIREMENT,MUST,Maintenance,maintenance,Coût — Création et paramétrage,dz.dnd.erp.maintenance.MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing,PASS,STD
+EXT-0299,REQUIREMENT,SHOULD,Maintenance,maintenance,Coût — Contrôle et validation,dz.dnd.erp.maintenance.MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing,PASS,STD
+EXT-0300,REQUIREMENT,MUST,Maintenance,maintenance,Coût — Historique et traçabilité,dz.dnd.erp.maintenance.MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing,PASS,STD
+EXT-0301,REQUIREMENT,MUST,Maintenance,maintenance,MTBF — Création et paramétrage,dz.dnd.erp.maintenance.MaintenanceIT#correctiveRequestBecomesAWorkOrderWithContractorServicesAndFeedsMttrAndMtbf,PASS,STD
+EXT-0302,REQUIREMENT,MUST,Maintenance,maintenance,MTBF — Contrôle et validation,dz.dnd.erp.maintenance.MaintenanceIT#correctiveRequestBecomesAWorkOrderWithContractorServicesAndFeedsMttrAndMtbf,PASS,STD
+EXT-0303,REQUIREMENT,SHOULD,Maintenance,maintenance,MTBF — Historique et traçabilité,dz.dnd.erp.maintenance.MaintenanceIT#correctiveRequestBecomesAWorkOrderWithContractorServicesAndFeedsMttrAndMtbf,PASS,STD
+EXT-0304,REQUIREMENT,MUST,Maintenance,maintenance,MTTR — Création et paramétrage,dz.dnd.erp.maintenance.MaintenanceIT#correctiveRequestBecomesAWorkOrderWithContractorServicesAndFeedsMttrAndMtbf,PASS,STD
+EXT-0305,REQUIREMENT,MUST,Maintenance,maintenance,MTTR — Contrôle et validation,dz.dnd.erp.maintenance.MaintenanceIT#correctiveRequestBecomesAWorkOrderWithContractorServicesAndFeedsMttrAndMtbf,PASS,STD
+EXT-0306,REQUIREMENT,MUST,Maintenance,maintenance,MTTR — Historique et traçabilité,dz.dnd.erp.maintenance.MaintenanceIT#correctiveRequestBecomesAWorkOrderWithContractorServicesAndFeedsMttrAndMtbf,PASS,STD
+EXT-0307,REQUIREMENT,SHOULD,Maintenance,maintenance,Arrêt — Création et paramétrage,dz.dnd.erp.maintenance.MaintenanceIT#correctiveRequestBecomesAWorkOrderWithContractorServicesAndFeedsMttrAndMtbf,PASS,STD
+EXT-0308,REQUIREMENT,MUST,Maintenance,maintenance,Arrêt — Contrôle et validation,dz.dnd.erp.maintenance.MaintenanceIT#correctiveRequestBecomesAWorkOrderWithContractorServicesAndFeedsMttrAndMtbf,PASS,STD
+EXT-0309,REQUIREMENT,MUST,Maintenance,maintenance,Arrêt — Historique et traçabilité,dz.dnd.erp.maintenance.MaintenanceIT#correctiveRequestBecomesAWorkOrderWithContractorServicesAndFeedsMttrAndMtbf,PASS,STD
+EXT-0310,REQUIREMENT,MUST,Maintenance,maintenance,Historique — Création et paramétrage,dz.dnd.erp.maintenance.MaintenanceIT#correctiveRequestBecomesAWorkOrderWithContractorServicesAndFeedsMttrAndMtbf,PASS,STD
+EXT-0311,REQUIREMENT,SHOULD,Maintenance,maintenance,Historique — Contrôle et validation,dz.dnd.erp.maintenance.MaintenanceIT#correctiveRequestBecomesAWorkOrderWithContractorServicesAndFeedsMttrAndMtbf,PASS,STD
+EXT-0312,REQUIREMENT,MUST,Maintenance,maintenance,Historique — Historique et traçabilité,dz.dnd.erp.maintenance.MaintenanceIT#correctiveRequestBecomesAWorkOrderWithContractorServicesAndFeedsMttrAndMtbf,PASS,STD
 EXT-0313,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Salarié — Création et paramétrage,,NOT_COVERED,
 EXT-0314,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Salarié — Contrôle et validation,,NOT_COVERED,
 EXT-0315,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Salarié — Historique et traçabilité,,NOT_COVERED,
@@ -610,9 +610,9 @@ SCE-026,SCENARIO,MUST,Production,"production, planning, livestock",Comparer stan
 SCE-027,SCENARIO,MUST,Qualité,"quality, coldchain",Appliquer plan de contrôle et décider libération/blocage.,"dz.dnd.erp.quality.QualityIT#receiptInspectionFollowsThePlanWithCalibratedInstrumentsAndGatesTheRelease ; [D05] [SCE-028] [~SCE-027] lot blocked, controlled, NC with rework and CAPA, recontrolled and released by double validation",PASS,STD
 SCE-028,SCENARIO,MUST,Qualité,"quality, coldchain","Créer NC, analyser cause, affecter action et clôturer.","dz.dnd.erp.quality.QualityIT#nonConformityIsolatesTheLotItsFateIsDecidedByAnotherUserAndTheCapaIsCheckedForEffectiveness ; [D05] [SCE-028] [~SCE-027] lot blocked, controlled, NC with rework and CAPA, recontrolled and released by double validation",PASS,STD
 SCE-029,SCENARIO,MUST,Qualité,"quality, coldchain","Planifier audit, constats, actions et preuves.","dz.dnd.erp.quality.QualityIT#auditFindingsGetCorrectiveActionsAndTheAuditClosesWithEvidenceOnly ; [~SCE-029] audit with a major finding, its corrective action and evidence, closed by quality",PASS,STD
-SCE-030,SCENARIO,MUST,Maintenance,maintenance,Générer OT selon calendrier ou compteur.,,NOT_COVERED,
-SCE-031,SCENARIO,MUST,Maintenance,maintenance,"Créer demande, diagnostiquer, intervenir, clôturer et analyser.",,NOT_COVERED,
-SCE-032,SCENARIO,MUST,Maintenance,maintenance,"Réserver une pièce, consommer, valoriser et réapprovisionner.",,NOT_COVERED,
+SCE-030,SCENARIO,MUST,Maintenance,maintenance,Générer OT selon calendrier ou compteur.,"dz.dnd.erp.maintenance.MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing ; [D06] [SCE-030] [SCE-032] counter-based preventive work order, part reserved and issued by the store, permit, acceptance, closing and costs",PASS,STD
+SCE-031,SCENARIO,MUST,Maintenance,maintenance,"Créer demande, diagnostiquer, intervenir, clôturer et analyser.","dz.dnd.erp.maintenance.MaintenanceIT#correctiveRequestBecomesAWorkOrderWithContractorServicesAndFeedsMttrAndMtbf ; [SCE-031] corrective request with the equipment down, converted by maintenance, diagnosed, repaired and accepted",PASS,STD
+SCE-032,SCENARIO,MUST,Maintenance,maintenance,"Réserver une pièce, consommer, valoriser et réapprovisionner.","dz.dnd.erp.maintenance.MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing ; [D06] [SCE-030] [SCE-032] counter-based preventive work order, part reserved and issued by the store, permit, acceptance, closing and costs",PASS,STD
 SCE-033,SCENARIO,MUST,RH,"hr, payroll, expenses","Demander, approuver, décompter et reporter.",,NOT_COVERED,
 SCE-034,SCENARIO,MUST,RH,"hr, payroll, expenses","Identifier besoin, planifier session, enregistrer présence et évaluation.",,NOT_COVERED,
 SCE-035,SCENARIO,MUST,RH,"hr, payroll, expenses",Associer compétences au poste et identifier écarts.,,NOT_COVERED,

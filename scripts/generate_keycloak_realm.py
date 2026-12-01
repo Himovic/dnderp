@@ -41,6 +41,8 @@ ROLES = [
     ("PRODUCTION_LEAD", "Chef d'atelier", "رئيس الورشة", "Workshop lead", "chef-atelier", "Rachid", "Atelier"),
     ("QUALITY_TECHNICIAN", "Technicien contrôle qualité", "تقني مراقبة الجودة", "Quality control technician",
      "technicien-cq", "Lina", "Labo"),
+    ("MAINTENANCE_MANAGER", "Responsable maintenance", "مسؤول الصيانة", "Maintenance manager", "resp-maintenance",
+     "Mourad", "Maintenance"),
     ("AUDITOR", "Auditeur (lecture seule globale)", "مدقق (قراءة فقط)", "Auditor (global read-only)", "auditeur", "Djamel", "Audit"),
 ]
 

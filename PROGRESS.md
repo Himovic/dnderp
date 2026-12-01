@@ -13,8 +13,8 @@ Suivi par phase (plan §11). Le détail exigence par exigence est généré dans
 | 5 | Ventes + CRM + portail client + logistique + POS | ✅ Terminée — critères verts localement |
 | 6 | Production + APS + bétail vif | ✅ Terminée — critères verts localement |
 | 7 | Qualité + HACCP + chaîne du froid | ✅ Terminée — critères verts localement |
-| 8 | Maintenance | ⏳ Suivante |
-| 9 | RH + paie + notes de frais | — |
+| 8 | Maintenance | ✅ Terminée — critères verts localement |
+| 9 | RH + paie + notes de frais | ⏳ Suivante |
 | 10 | BI + KPI + alertes + Power BI | — |
 | 11 | Interfaces + console de rejeu + IA | — |
 | 12 | Durcissement sécurité / performance / PRA, Helm, documentation | — |
@@ -315,3 +315,30 @@ violation), HACCP, chaîne du froid ; D05, SCE-027 à SCE-029 verts.
 documents, HACCP), `ColdChainIT` (2) ; E2E `phase7-quality` (D05, SCE-028, audit, HACCP et capteur).
 
 **Points ouverts** : passerelle IoT et balances physiques (API prête) ; plans d'échantillonnage statistiques (NQA).
+
+## Phase 8 — détail
+
+**Critères d'acceptation** — voir `docs/plans/phase-8.md` : GMAO avec PCI maintenance 0 à 7 bloquants (test nominal +
+test de violation) ; D06, SCE-030 à SCE-032 verts.
+
+**Livré**
+- `maintenance` : arborescence d'équipements sans limite de profondeur, criticité historisée, compteurs monotones ;
+  plans préventifs calendaires et par compteur avec génération unique par échéance (planifiée et à la demande) ; DI
+  qualifiées avec arrêt d'équipement, transformées en OT par un autre utilisateur ; diagnostic avec l'historique ;
+  planification des techniciens et réservation FEFO des pièces ; permis de travail et consignation ; sorties de
+  pièces par le magasin sur OT, comptabilisées, réapprovisionnement par demande d'achat au point de commande ;
+  heures, compte rendu, prestations externes (DA approuvée au-delà du seuil, bon validé par le responsable) ;
+  recette par la production ; valorisation figée et clôture ; MTBF, MTTR, disponibilité, % préventif à l'échéance,
+  coûts par équipement, charge des techniciens.
+- Achats : API `PurchaseRequisitions` (DA proposée par le système, soumise au workflow) ; finance V9
+  (`MAINTENANCE_CONSUMPTION`) ; plateforme V14 (rôle `MAINTENANCE_MANAGER`, droits, SoD `MNT_ACCEPTANCE`,
+  `MNT_CLOSING`) ; démo : arborescence de la ligne de découpe, compresseur CF02, compteur d'heures, plans PM-GRAISSAGE
+  et PM-REV500, pièce PDR-LAME avec point de commande, utilisateur `resp-maintenance` (ADR 0016,
+  `docs/demo/D06-maintenance.md`).
+- Frontend : tableau de bord (indicateurs, fiabilité, coûts), DI, OT (diagnostic, planification, permis, pièces,
+  heures, prestations, recette, clôture), équipements (arbre, compteurs, historique), préventif et planning.
+
+**Tests (verts en local, 01/12/2026)** : `mvn -B install` complet (26 modules) ; E2E 26/26 ; `MaintenanceIT` (préventif calendrier et compteur, permis, magasin, recette, clôture, coûts ; correctif,
+prestations et DA, MTBF/MTTR) ; E2E `phase8-maintenance` (D06, SCE-030 à SCE-032).
+
+**Points ouverts** : application mobile du technicien (l'API est prête) ; import des historiques GMAO existants.

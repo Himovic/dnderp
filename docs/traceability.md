@@ -8,10 +8,10 @@ Statuts : **PASS** (exigence couverte par au moins un test complet, tous les tes
 
 | Périmètre | PASS | PARTIAL | FAIL | NOT_RUN | NOT_COVERED | Total |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Exigences (toutes) | 330 | 24 | 0 | 0 | 219 | 573 |
-| dont MUST | 232 | 18 | 0 | 0 | 151 | 401 |
-| Scénarios SCE | 29 | 0 | 0 | 1 | 12 | 42 |
-| Démonstrations D01-D09 | 4 | 1 | 0 | 2 | 2 | 9 |
+| Exigences (toutes) | 387 | 24 | 0 | 0 | 162 | 573 |
+| dont MUST | 272 | 18 | 0 | 0 | 111 | 401 |
+| Scénarios SCE | 32 | 0 | 0 | 1 | 9 | 42 |
+| Démonstrations D01-D09 | 5 | 1 | 0 | 2 | 1 | 9 |
 
 ## Détail
 
@@ -97,18 +97,18 @@ Statuts : **PASS** (exigence couverte par au moins un test complet, tous les tes
 | QUA-107 | SHOULD | Qualité | quality, coldchain | Traçabilité des décisions qualité. | `QualityIT#receiptInspectionFollowsThePlanWithCalibratedInstrumentsAndGatesTheRelease` | PASS |
 | QUA-108 | SHOULD | Qualité | quality, coldchain | HACCP / points de contrôle selon périmètre. | `ColdChainIT#confirmedExcursionBlocksTheStoredLotsOpensANonConformityAndIsAcknowledgedByQuality` (partiel)<br>`ColdChainIT#shortExcursionClosesByItselfAndAutoBlockCanBeTurnedOffPerCompany` (partiel)<br>`QualityIT#haccpDeviationOpensANonConformityAndRecordsAreVerifiedByQuality`<br>`[~QUA-108] HACCP deviation recorded with its corrective action opens an NC; cold room reading shown live` (partiel) | PASS |
 | QUA-109 | MUST | Qualité | quality, coldchain | Historique et preuves documentaires. | `QualityIT#nonConformityIsolatesTheLotItsFateIsDecidedByAnotherUserAndTheCapaIsCheckedForEffectiveness` | PASS |
-| MAI-110 | MUST | Maintenance | maintenance | Référentiel des équipements. | — | NOT_COVERED |
-| MAI-111 | MUST | Maintenance | maintenance | Arborescence technique. | — | NOT_COVERED |
-| MAI-112 | SHOULD | Maintenance | maintenance | Compteurs et relevés. | — | NOT_COVERED |
-| MAI-113 | MUST | Maintenance | maintenance | Maintenance préventive. | — | NOT_COVERED |
-| MAI-114 | SHOULD | Maintenance | maintenance | Maintenance corrective. | — | NOT_COVERED |
-| MAI-115 | MUST | Maintenance | maintenance | Ordres de travail. | — | NOT_COVERED |
-| MAI-116 | SHOULD | Maintenance | maintenance | Priorités et criticité. | — | NOT_COVERED |
-| MAI-117 | COULD | Maintenance | maintenance | Planification des techniciens. | — | NOT_COVERED |
-| MAI-118 | MUST | Maintenance | maintenance | Pièces de rechange. | — | NOT_COVERED |
-| MAI-119 | SHOULD | Maintenance | maintenance | Historique interventions. | — | NOT_COVERED |
-| MAI-120 | SHOULD | Maintenance | maintenance | Coûts par équipement. | — | NOT_COVERED |
-| MAI-121 | MUST | Maintenance | maintenance | Indicateurs MTBF / MTTR. | — | NOT_COVERED |
+| MAI-110 | MUST | Maintenance | maintenance | Référentiel des équipements. | `MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing` | PASS |
+| MAI-111 | MUST | Maintenance | maintenance | Arborescence technique. | `MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing` | PASS |
+| MAI-112 | SHOULD | Maintenance | maintenance | Compteurs et relevés. | `MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing` | PASS |
+| MAI-113 | MUST | Maintenance | maintenance | Maintenance préventive. | `MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing` | PASS |
+| MAI-114 | SHOULD | Maintenance | maintenance | Maintenance corrective. | `MaintenanceIT#correctiveRequestBecomesAWorkOrderWithContractorServicesAndFeedsMttrAndMtbf` | PASS |
+| MAI-115 | MUST | Maintenance | maintenance | Ordres de travail. | `MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing` | PASS |
+| MAI-116 | SHOULD | Maintenance | maintenance | Priorités et criticité. | `MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing` | PASS |
+| MAI-117 | COULD | Maintenance | maintenance | Planification des techniciens. | `MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing` | PASS |
+| MAI-118 | MUST | Maintenance | maintenance | Pièces de rechange. | `MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing` | PASS |
+| MAI-119 | SHOULD | Maintenance | maintenance | Historique interventions. | `MaintenanceIT#correctiveRequestBecomesAWorkOrderWithContractorServicesAndFeedsMttrAndMtbf` | PASS |
+| MAI-120 | SHOULD | Maintenance | maintenance | Coûts par équipement. | `MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing` | PASS |
+| MAI-121 | MUST | Maintenance | maintenance | Indicateurs MTBF / MTTR. | `MaintenanceIT#correctiveRequestBecomesAWorkOrderWithContractorServicesAndFeedsMttrAndMtbf` | PASS |
 | MAI-122 | MUST | Maintenance | maintenance | Gestion des contrats prestataires. | — | NOT_COVERED |
 | MAI-123 | MUST | Maintenance | maintenance | Gestion des arrêts. | — | NOT_COVERED |
 | RH-124 | SHOULD | RH | hr, payroll, expenses | Dossier salarié. | — | NOT_COVERED |
@@ -151,7 +151,7 @@ Statuts : **PASS** (exigence couverte par au moins un test complet, tous les tes
 | D03 | MUST | Démonstration | e2e | Traçabilité — Partir d’un lot et retrouver origine, mouvements, clients et documents associés. | `LotQualityIT#lotTraceShowsOriginMovementsAndDownstreamDocumentsAndScrapAboveThresholdIsReservedToDirection`<br>`LivestockIT#animalsArePurchasedInspectedSlaughteredIntoATraceableCarcassLotOrSoldAlive` (partiel)<br>`[D03] [SCE-015] [SCE-016] [SCE-018] [SCE-019] [SCE-020] [~SCE-017] opening stock, blocked lot, expiry, FEFO picking by scan, blind control, shipment and lot trace` | PASS |
 | D04 | MUST | Démonstration | e2e | Production — Créer OF, consommer matières, déclarer production, rendement, rebut et lot fini. | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance`<br>`[D04] [SCE-023] [SCE-024] [SCE-026] cutting order launched, consumed by lot, declared with scrap, in quarantine and closed with its yield` | PASS |
 | D05 | MUST | Démonstration | e2e | Qualité — Bloquer un lot, réaliser contrôle, créer NC, CAPA et libérer le stock. | `QualityIT#nonConformityIsolatesTheLotItsFateIsDecidedByAnotherUserAndTheCapaIsCheckedForEffectiveness`<br>`[D05] [SCE-028] [~SCE-027] lot blocked, controlled, NC with rework and CAPA, recontrolled and released by double validation` | PASS |
-| D06 | MUST | Démonstration | e2e | Maintenance — Créer OT préventif, réserver pièce, intervenir, clôturer et analyser coût. | — | NOT_COVERED |
+| D06 | MUST | Démonstration | e2e | Maintenance — Créer OT préventif, réserver pièce, intervenir, clôturer et analyser coût. | `MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing`<br>`[D06] [SCE-030] [SCE-032] counter-based preventive work order, part reserved and issued by the store, permit, acceptance, closing and costs` | PASS |
 | D07 | MUST | Démonstration | e2e | Finance — Facture, règlement, rapprochement, analytique et reporting. | `TreasuryIT#supplierPaymentIsDoubleSignedExecutedLetteredAndReconciled` (partiel)<br>`[D07] [SCE-008] [~TRS-018] invoice, double-signed payment, statement import, reconciliation and reporting` | PARTIAL |
 | D08 | MUST | Démonstration | e2e | Dashboard — Présenter KPI DG et KPI métier avec drill- down. | — | NOT_COVERED |
 | D09 | MUST | Démonstration | e2e | Administration — Créer rôle, appliquer droits, auditer une modification et produire le journal. | `[~D09] [~EXT-0404] a blocking SoD conflict is shown and assignment is disabled` (partiel) | NOT_RUN |
@@ -422,51 +422,51 @@ Statuts : **PASS** (exigence couverte par au moins un test complet, tous les tes
 | EXT-0265 | MUST | Qualité | quality, coldchain | KPI — Création et paramétrage | `QualityIT#haccpDeviationOpensANonConformityAndRecordsAreVerifiedByQuality` | PASS |
 | EXT-0266 | MUST | Qualité | quality, coldchain | KPI — Contrôle et validation | `QualityIT#haccpDeviationOpensANonConformityAndRecordsAreVerifiedByQuality` | PASS |
 | EXT-0267 | SHOULD | Qualité | quality, coldchain | KPI — Historique et traçabilité | `QualityIT#haccpDeviationOpensANonConformityAndRecordsAreVerifiedByQuality` | PASS |
-| EXT-0268 | MUST | Maintenance | maintenance | Équipement — Création et paramétrage | — | NOT_COVERED |
-| EXT-0269 | MUST | Maintenance | maintenance | Équipement — Contrôle et validation | — | NOT_COVERED |
-| EXT-0270 | MUST | Maintenance | maintenance | Équipement — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0271 | SHOULD | Maintenance | maintenance | Arborescence — Création et paramétrage | — | NOT_COVERED |
-| EXT-0272 | MUST | Maintenance | maintenance | Arborescence — Contrôle et validation | — | NOT_COVERED |
-| EXT-0273 | MUST | Maintenance | maintenance | Arborescence — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0274 | MUST | Maintenance | maintenance | Criticité — Création et paramétrage | — | NOT_COVERED |
-| EXT-0275 | SHOULD | Maintenance | maintenance | Criticité — Contrôle et validation | — | NOT_COVERED |
-| EXT-0276 | MUST | Maintenance | maintenance | Criticité — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0277 | MUST | Maintenance | maintenance | Compteur — Création et paramétrage | — | NOT_COVERED |
-| EXT-0278 | MUST | Maintenance | maintenance | Compteur — Contrôle et validation | — | NOT_COVERED |
-| EXT-0279 | SHOULD | Maintenance | maintenance | Compteur — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0280 | MUST | Maintenance | maintenance | Préventif — Création et paramétrage | — | NOT_COVERED |
-| EXT-0281 | MUST | Maintenance | maintenance | Préventif — Contrôle et validation | — | NOT_COVERED |
-| EXT-0282 | MUST | Maintenance | maintenance | Préventif — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0283 | SHOULD | Maintenance | maintenance | Correctif — Création et paramétrage | — | NOT_COVERED |
-| EXT-0284 | MUST | Maintenance | maintenance | Correctif — Contrôle et validation | — | NOT_COVERED |
-| EXT-0285 | MUST | Maintenance | maintenance | Correctif — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0286 | MUST | Maintenance | maintenance | OT — Création et paramétrage | — | NOT_COVERED |
-| EXT-0287 | SHOULD | Maintenance | maintenance | OT — Contrôle et validation | — | NOT_COVERED |
-| EXT-0288 | MUST | Maintenance | maintenance | OT — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0289 | MUST | Maintenance | maintenance | Planning — Création et paramétrage | — | NOT_COVERED |
-| EXT-0290 | MUST | Maintenance | maintenance | Planning — Contrôle et validation | — | NOT_COVERED |
-| EXT-0291 | SHOULD | Maintenance | maintenance | Planning — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0292 | MUST | Maintenance | maintenance | Pièce — Création et paramétrage | — | NOT_COVERED |
-| EXT-0293 | MUST | Maintenance | maintenance | Pièce — Contrôle et validation | — | NOT_COVERED |
-| EXT-0294 | MUST | Maintenance | maintenance | Pièce — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0295 | SHOULD | Maintenance | maintenance | Prestataire — Création et paramétrage | — | NOT_COVERED |
-| EXT-0296 | MUST | Maintenance | maintenance | Prestataire — Contrôle et validation | — | NOT_COVERED |
-| EXT-0297 | MUST | Maintenance | maintenance | Prestataire — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0298 | MUST | Maintenance | maintenance | Coût — Création et paramétrage | — | NOT_COVERED |
-| EXT-0299 | SHOULD | Maintenance | maintenance | Coût — Contrôle et validation | — | NOT_COVERED |
-| EXT-0300 | MUST | Maintenance | maintenance | Coût — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0301 | MUST | Maintenance | maintenance | MTBF — Création et paramétrage | — | NOT_COVERED |
-| EXT-0302 | MUST | Maintenance | maintenance | MTBF — Contrôle et validation | — | NOT_COVERED |
-| EXT-0303 | SHOULD | Maintenance | maintenance | MTBF — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0304 | MUST | Maintenance | maintenance | MTTR — Création et paramétrage | — | NOT_COVERED |
-| EXT-0305 | MUST | Maintenance | maintenance | MTTR — Contrôle et validation | — | NOT_COVERED |
-| EXT-0306 | MUST | Maintenance | maintenance | MTTR — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0307 | SHOULD | Maintenance | maintenance | Arrêt — Création et paramétrage | — | NOT_COVERED |
-| EXT-0308 | MUST | Maintenance | maintenance | Arrêt — Contrôle et validation | — | NOT_COVERED |
-| EXT-0309 | MUST | Maintenance | maintenance | Arrêt — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0310 | MUST | Maintenance | maintenance | Historique — Création et paramétrage | — | NOT_COVERED |
-| EXT-0311 | SHOULD | Maintenance | maintenance | Historique — Contrôle et validation | — | NOT_COVERED |
-| EXT-0312 | MUST | Maintenance | maintenance | Historique — Historique et traçabilité | — | NOT_COVERED |
+| EXT-0268 | MUST | Maintenance | maintenance | Équipement — Création et paramétrage | `MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing` | PASS |
+| EXT-0269 | MUST | Maintenance | maintenance | Équipement — Contrôle et validation | `MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing` | PASS |
+| EXT-0270 | MUST | Maintenance | maintenance | Équipement — Historique et traçabilité | `MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing` | PASS |
+| EXT-0271 | SHOULD | Maintenance | maintenance | Arborescence — Création et paramétrage | `MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing` | PASS |
+| EXT-0272 | MUST | Maintenance | maintenance | Arborescence — Contrôle et validation | `MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing` | PASS |
+| EXT-0273 | MUST | Maintenance | maintenance | Arborescence — Historique et traçabilité | `MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing` | PASS |
+| EXT-0274 | MUST | Maintenance | maintenance | Criticité — Création et paramétrage | `MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing` | PASS |
+| EXT-0275 | SHOULD | Maintenance | maintenance | Criticité — Contrôle et validation | `MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing` | PASS |
+| EXT-0276 | MUST | Maintenance | maintenance | Criticité — Historique et traçabilité | `MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing` | PASS |
+| EXT-0277 | MUST | Maintenance | maintenance | Compteur — Création et paramétrage | `MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing` | PASS |
+| EXT-0278 | MUST | Maintenance | maintenance | Compteur — Contrôle et validation | `MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing` | PASS |
+| EXT-0279 | SHOULD | Maintenance | maintenance | Compteur — Historique et traçabilité | `MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing` | PASS |
+| EXT-0280 | MUST | Maintenance | maintenance | Préventif — Création et paramétrage | `MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing` | PASS |
+| EXT-0281 | MUST | Maintenance | maintenance | Préventif — Contrôle et validation | `MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing` | PASS |
+| EXT-0282 | MUST | Maintenance | maintenance | Préventif — Historique et traçabilité | `MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing` | PASS |
+| EXT-0283 | SHOULD | Maintenance | maintenance | Correctif — Création et paramétrage | `MaintenanceIT#correctiveRequestBecomesAWorkOrderWithContractorServicesAndFeedsMttrAndMtbf` | PASS |
+| EXT-0284 | MUST | Maintenance | maintenance | Correctif — Contrôle et validation | `MaintenanceIT#correctiveRequestBecomesAWorkOrderWithContractorServicesAndFeedsMttrAndMtbf` | PASS |
+| EXT-0285 | MUST | Maintenance | maintenance | Correctif — Historique et traçabilité | `MaintenanceIT#correctiveRequestBecomesAWorkOrderWithContractorServicesAndFeedsMttrAndMtbf` | PASS |
+| EXT-0286 | MUST | Maintenance | maintenance | OT — Création et paramétrage | `MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing` | PASS |
+| EXT-0287 | SHOULD | Maintenance | maintenance | OT — Contrôle et validation | `MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing` | PASS |
+| EXT-0288 | MUST | Maintenance | maintenance | OT — Historique et traçabilité | `MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing` | PASS |
+| EXT-0289 | MUST | Maintenance | maintenance | Planning — Création et paramétrage | `MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing` | PASS |
+| EXT-0290 | MUST | Maintenance | maintenance | Planning — Contrôle et validation | `MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing` | PASS |
+| EXT-0291 | SHOULD | Maintenance | maintenance | Planning — Historique et traçabilité | `MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing` | PASS |
+| EXT-0292 | MUST | Maintenance | maintenance | Pièce — Création et paramétrage | `MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing` | PASS |
+| EXT-0293 | MUST | Maintenance | maintenance | Pièce — Contrôle et validation | `MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing` | PASS |
+| EXT-0294 | MUST | Maintenance | maintenance | Pièce — Historique et traçabilité | `MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing` | PASS |
+| EXT-0295 | SHOULD | Maintenance | maintenance | Prestataire — Création et paramétrage | `MaintenanceIT#correctiveRequestBecomesAWorkOrderWithContractorServicesAndFeedsMttrAndMtbf` | PASS |
+| EXT-0296 | MUST | Maintenance | maintenance | Prestataire — Contrôle et validation | `MaintenanceIT#correctiveRequestBecomesAWorkOrderWithContractorServicesAndFeedsMttrAndMtbf` | PASS |
+| EXT-0297 | MUST | Maintenance | maintenance | Prestataire — Historique et traçabilité | `MaintenanceIT#correctiveRequestBecomesAWorkOrderWithContractorServicesAndFeedsMttrAndMtbf` | PASS |
+| EXT-0298 | MUST | Maintenance | maintenance | Coût — Création et paramétrage | `MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing` | PASS |
+| EXT-0299 | SHOULD | Maintenance | maintenance | Coût — Contrôle et validation | `MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing` | PASS |
+| EXT-0300 | MUST | Maintenance | maintenance | Coût — Historique et traçabilité | `MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing` | PASS |
+| EXT-0301 | MUST | Maintenance | maintenance | MTBF — Création et paramétrage | `MaintenanceIT#correctiveRequestBecomesAWorkOrderWithContractorServicesAndFeedsMttrAndMtbf` | PASS |
+| EXT-0302 | MUST | Maintenance | maintenance | MTBF — Contrôle et validation | `MaintenanceIT#correctiveRequestBecomesAWorkOrderWithContractorServicesAndFeedsMttrAndMtbf` | PASS |
+| EXT-0303 | SHOULD | Maintenance | maintenance | MTBF — Historique et traçabilité | `MaintenanceIT#correctiveRequestBecomesAWorkOrderWithContractorServicesAndFeedsMttrAndMtbf` | PASS |
+| EXT-0304 | MUST | Maintenance | maintenance | MTTR — Création et paramétrage | `MaintenanceIT#correctiveRequestBecomesAWorkOrderWithContractorServicesAndFeedsMttrAndMtbf` | PASS |
+| EXT-0305 | MUST | Maintenance | maintenance | MTTR — Contrôle et validation | `MaintenanceIT#correctiveRequestBecomesAWorkOrderWithContractorServicesAndFeedsMttrAndMtbf` | PASS |
+| EXT-0306 | MUST | Maintenance | maintenance | MTTR — Historique et traçabilité | `MaintenanceIT#correctiveRequestBecomesAWorkOrderWithContractorServicesAndFeedsMttrAndMtbf` | PASS |
+| EXT-0307 | SHOULD | Maintenance | maintenance | Arrêt — Création et paramétrage | `MaintenanceIT#correctiveRequestBecomesAWorkOrderWithContractorServicesAndFeedsMttrAndMtbf` | PASS |
+| EXT-0308 | MUST | Maintenance | maintenance | Arrêt — Contrôle et validation | `MaintenanceIT#correctiveRequestBecomesAWorkOrderWithContractorServicesAndFeedsMttrAndMtbf` | PASS |
+| EXT-0309 | MUST | Maintenance | maintenance | Arrêt — Historique et traçabilité | `MaintenanceIT#correctiveRequestBecomesAWorkOrderWithContractorServicesAndFeedsMttrAndMtbf` | PASS |
+| EXT-0310 | MUST | Maintenance | maintenance | Historique — Création et paramétrage | `MaintenanceIT#correctiveRequestBecomesAWorkOrderWithContractorServicesAndFeedsMttrAndMtbf` | PASS |
+| EXT-0311 | SHOULD | Maintenance | maintenance | Historique — Contrôle et validation | `MaintenanceIT#correctiveRequestBecomesAWorkOrderWithContractorServicesAndFeedsMttrAndMtbf` | PASS |
+| EXT-0312 | MUST | Maintenance | maintenance | Historique — Historique et traçabilité | `MaintenanceIT#correctiveRequestBecomesAWorkOrderWithContractorServicesAndFeedsMttrAndMtbf` | PASS |
 | EXT-0313 | MUST | RH | hr, payroll, expenses | Salarié — Création et paramétrage | — | NOT_COVERED |
 | EXT-0314 | MUST | RH | hr, payroll, expenses | Salarié — Contrôle et validation | — | NOT_COVERED |
 | EXT-0315 | MUST | RH | hr, payroll, expenses | Salarié — Historique et traçabilité | — | NOT_COVERED |
@@ -628,9 +628,9 @@ Statuts : **PASS** (exigence couverte par au moins un test complet, tous les tes
 | SCE-027 | MUST | Qualité | quality, coldchain | Appliquer plan de contrôle et décider libération/blocage. | `QualityIT#receiptInspectionFollowsThePlanWithCalibratedInstrumentsAndGatesTheRelease`<br>`[D05] [SCE-028] [~SCE-027] lot blocked, controlled, NC with rework and CAPA, recontrolled and released by double validation` (partiel) | PASS |
 | SCE-028 | MUST | Qualité | quality, coldchain | Créer NC, analyser cause, affecter action et clôturer. | `QualityIT#nonConformityIsolatesTheLotItsFateIsDecidedByAnotherUserAndTheCapaIsCheckedForEffectiveness`<br>`[D05] [SCE-028] [~SCE-027] lot blocked, controlled, NC with rework and CAPA, recontrolled and released by double validation` | PASS |
 | SCE-029 | MUST | Qualité | quality, coldchain | Planifier audit, constats, actions et preuves. | `QualityIT#auditFindingsGetCorrectiveActionsAndTheAuditClosesWithEvidenceOnly`<br>`[~SCE-029] audit with a major finding, its corrective action and evidence, closed by quality` (partiel) | PASS |
-| SCE-030 | MUST | Maintenance | maintenance | Générer OT selon calendrier ou compteur. | — | NOT_COVERED |
-| SCE-031 | MUST | Maintenance | maintenance | Créer demande, diagnostiquer, intervenir, clôturer et analyser. | — | NOT_COVERED |
-| SCE-032 | MUST | Maintenance | maintenance | Réserver une pièce, consommer, valoriser et réapprovisionner. | — | NOT_COVERED |
+| SCE-030 | MUST | Maintenance | maintenance | Générer OT selon calendrier ou compteur. | `MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing`<br>`[D06] [SCE-030] [SCE-032] counter-based preventive work order, part reserved and issued by the store, permit, acceptance, closing and costs` | PASS |
+| SCE-031 | MUST | Maintenance | maintenance | Créer demande, diagnostiquer, intervenir, clôturer et analyser. | `MaintenanceIT#correctiveRequestBecomesAWorkOrderWithContractorServicesAndFeedsMttrAndMtbf`<br>`[SCE-031] corrective request with the equipment down, converted by maintenance, diagnosed, repaired and accepted` | PASS |
+| SCE-032 | MUST | Maintenance | maintenance | Réserver une pièce, consommer, valoriser et réapprovisionner. | `MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing`<br>`[D06] [SCE-030] [SCE-032] counter-based preventive work order, part reserved and issued by the store, permit, acceptance, closing and costs` | PASS |
 | SCE-033 | MUST | RH | hr, payroll, expenses | Demander, approuver, décompter et reporter. | — | NOT_COVERED |
 | SCE-034 | MUST | RH | hr, payroll, expenses | Identifier besoin, planifier session, enregistrer présence et évaluation. | — | NOT_COVERED |
 | SCE-035 | MUST | RH | hr, payroll, expenses | Associer compétences au poste et identifier écarts. | — | NOT_COVERED |

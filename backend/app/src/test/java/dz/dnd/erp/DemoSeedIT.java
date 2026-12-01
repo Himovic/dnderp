@@ -29,7 +29,7 @@ class DemoSeedIT {
     assertThat(count("SELECT count(*) FROM masterdata.storage_zone WHERE cold_room_number IS NOT NULL")).isEqualTo(14);
     assertThat(count("SELECT count(*) FROM masterdata.storage_zone WHERE kind = 'QUARANTINE'")).isEqualTo(1);
     assertThat(count("SELECT count(*) FROM masterdata.location")).isGreaterThan(800);
-    assertThat(count("SELECT count(*) FROM masterdata.item WHERE status = 'ACTIVE'")).isEqualTo(18);
+    assertThat(count("SELECT count(*) FROM masterdata.item WHERE status = 'ACTIVE'")).isEqualTo(19);
     assertThat(count("SELECT count(*) FROM masterdata.partner WHERE status = 'ACTIVE'")).isEqualTo(7);
     assertThat(count("SELECT count(*) FROM platform.workflow_step")).isGreaterThanOrEqualTo(3);
   }
@@ -62,6 +62,13 @@ class DemoSeedIT {
     assertThat(count("SELECT count(*) FROM quality.haccp_ccp WHERE status = 'ACTIVE'")).isEqualTo(1);
     assertThat(count("SELECT count(*) FROM coldchain.sensor_location")).isEqualTo(60);
     assertThat(count("SELECT count(*) FROM production.scale")).isEqualTo(1);
+  }
+
+  @Test
+  void maintenanceDemoHasAnEquipmentTreePlansAndASparePart() {
+    assertThat(count("SELECT count(*) FROM maintenance.equipment")).isEqualTo(5);
+    assertThat(count("SELECT count(*) FROM maintenance.preventive_plan")).isEqualTo(2);
+    assertThat(count("SELECT count(*) FROM maintenance.spare_part")).isEqualTo(1);
   }
 
   @Test

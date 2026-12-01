@@ -35,9 +35,9 @@ test.describe('Phase 0 — SSO login and multilingual shell', () => {
 
   test('every business domain has a lazily loaded area', async ({ page }) => {
     await login(page, 'admin');
-    await page.getByTestId('nav-maintenance').click();
-    await expect(page).toHaveURL(/\/maintenance$/);
-    await expect(page.getByTestId('module-title')).toHaveText('Maintenance');
+    await page.getByTestId('nav-hr').click();
+    await expect(page).toHaveURL(/\/hr$/);
+    await expect(page.getByTestId('module-title')).toHaveText('Ressources humaines');
   });
 
   test('wrong password is refused by Keycloak', async ({ page }) => {

@@ -35,6 +35,7 @@
     <dependency><groupId>dz.dnd.erp</groupId><artifactId>livestock</artifactId></dependency>
     <dependency><groupId>dz.dnd.erp</groupId><artifactId>quality</artifactId></dependency>
     <dependency><groupId>dz.dnd.erp</groupId><artifactId>coldchain</artifactId></dependency>
+    <dependency><groupId>dz.dnd.erp</groupId><artifactId>maintenance</artifactId></dependency>
 
     <dependency><groupId>dz.dnd.erp</groupId><artifactId>platform</artifactId><type>test-jar</type><scope>test</scope></dependency>
     <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-test</artifactId><scope>test</scope></dependency>

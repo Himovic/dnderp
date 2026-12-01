@@ -41,6 +41,7 @@
     <module>livestock</module>
     <module>quality</module>
     <module>coldchain</module>
+    <module>maintenance</module>
     <module>app</module>
   </modules>
 

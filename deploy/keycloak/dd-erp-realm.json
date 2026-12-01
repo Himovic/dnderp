@@ -538,6 +538,24 @@
         }
       },
       {
+        "name": "MAINTENANCE_MANAGER",
+        "description": "Responsable maintenance",
+        "attributes": {
+          "label_fr": [
+            "Responsable maintenance"
+          ],
+          "label_ar": [
+            "مسؤول الصيانة"
+          ],
+          "label_en": [
+            "Maintenance manager"
+          ],
+          "annex": [
+            "G"
+          ]
+        }
+      },
+      {
         "name": "AUDITOR",
         "description": "Auditeur (lecture seule globale)",
         "attributes": {
@@ -1293,6 +1311,33 @@
       ],
       "realmRoles": [
         "QUALITY_TECHNICIAN",
+        "default-roles-dd-erp"
+      ]
+    },
+    {
+      "username": "resp-maintenance",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Mourad",
+      "lastName": "Maintenance",
+      "email": "resp-maintenance@demo.dd-erp.local",
+      "attributes": {
+        "locale": [
+          "fr"
+        ],
+        "demo": [
+          "true"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "DemoErp2026!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "MAINTENANCE_MANAGER",
         "default-roles-dd-erp"
       ]
     },
