@@ -8,10 +8,10 @@ Statuts : **PASS** (exigence couverte par au moins un test complet, tous les tes
 
 | Périmètre | PASS | PARTIAL | FAIL | NOT_RUN | NOT_COVERED | Total |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Exigences (toutes) | 279 | 24 | 0 | 0 | 270 | 573 |
-| dont MUST | 197 | 18 | 0 | 0 | 186 | 401 |
-| Scénarios SCE | 26 | 0 | 0 | 1 | 15 | 42 |
-| Démonstrations D01-D09 | 3 | 1 | 0 | 2 | 3 | 9 |
+| Exigences (toutes) | 330 | 24 | 0 | 0 | 219 | 573 |
+| dont MUST | 232 | 18 | 0 | 0 | 151 | 401 |
+| Scénarios SCE | 29 | 0 | 0 | 1 | 12 | 42 |
+| Démonstrations D01-D09 | 4 | 1 | 0 | 2 | 2 | 9 |
 
 ## Détail
 
@@ -62,7 +62,7 @@ Statuts : **PASS** (exigence couverte par au moins un test complet, tous les tes
 | STK-052 | SHOULD | Stock | inventory, warehouse | Gestion des lots. | `StockLedgerIT#purchaseReceiptCreatesQuarantinedDualUnitLotReleasedByQualityAndValuedLikeTheLedger`<br>`LivestockIT#animalsArePurchasedInspectedSlaughteredIntoATraceableCarcassLotOrSoldAlive` (partiel) | PASS |
 | STK-053 | MUST | Stock | inventory, warehouse | Gestion DLC/DDM. | `StockLedgerIT#purchaseReceiptCreatesQuarantinedDualUnitLotReleasedByQualityAndValuedLikeTheLedger` | PASS |
 | STK-054 | SHOULD | Stock | inventory, warehouse | Traçabilité des mouvements. | `LotQualityIT#lotTraceShowsOriginMovementsAndDownstreamDocumentsAndScrapAboveThresholdIsReservedToDirection`<br>`StockLedgerIT#purchaseReceiptCreatesQuarantinedDualUnitLotReleasedByQualityAndValuedLikeTheLedger` | PASS |
-| STK-055 | MUST | Stock | inventory, warehouse | Réservations. | `StockLedgerIT#allocationFollowsFefoAndIssuingALaterLotWithoutReservationIsRefused`<br>`PosIT#shopSaleIssuesFefoFromTheShopAndTheZIsValidatedByAnotherUserWithItsVariance` (partiel)<br>`[~VEN-037] [~STK-055] shop sale on a weighed item, closing count and Z validated by the shop manager` (partiel) | PASS |
+| STK-055 | MUST | Stock | inventory, warehouse | Réservations. | `ColdChainIT#confirmedExcursionBlocksTheStoredLotsOpensANonConformityAndIsAcknowledgedByQuality` (partiel)<br>`StockLedgerIT#allocationFollowsFefoAndIssuingALaterLotWithoutReservationIsRefused`<br>`PosIT#shopSaleIssuesFefoFromTheShopAndTheZIsValidatedByAnotherUserWithItsVariance` (partiel)<br>`[~VEN-037] [~STK-055] shop sale on a weighed item, closing count and Z validated by the shop manager` (partiel) | PASS |
 | STK-056 | SHOULD | Stock | inventory, warehouse | Transferts. | `TransferCountIT#interSiteTransferIsShippedFefoReceivedAndATransitLossIsPostedWithItsReason` | PASS |
 | STK-057 | COULD | Stock | inventory, warehouse | Inventaires tournants. | `TransferCountIT#blindCycleCountIsValidatedByAnotherUserAndTheDifferenceIsPosted` | PASS |
 | STK-058 | MUST | Stock | inventory, warehouse | Inventaire annuel. | `TransferCountIT#annualCountSynchronisedFromMobileIsIdempotentAndLargeDifferencesNeedTheDirection` | PASS |
@@ -71,32 +71,32 @@ Statuts : **PASS** (exigence couverte par au moins un test complet, tous les tes
 | STK-061 | MUST | Stock | inventory, warehouse | Stocks bloqués / qualité en double unité de mesure. | `StockLedgerIT#purchaseReceiptCreatesQuarantinedDualUnitLotReleasedByQualityAndValuedLikeTheLedger`<br>`StockLedgerIT#qualityRejectionReturnsTheGoodsAndKeepsStockEqualToTheLedger`<br>`DualQuantityIT#catchWeightItemsRequireARealWeightWithinTolerance` (partiel) | PASS |
 | STK-062 | MUST | Stock | inventory, warehouse | Alertes de péremption. | `LotQualityIT#lotsCloseToExpiryAreListedAndExpiredLotsAreNotAllocatable` | PASS |
 | STK-063 | MUST | Stock | inventory, warehouse | Analyse des écarts. | `TransferCountIT#blindCycleCountIsValidatedByAnotherUserAndTheDifferenceIsPosted` | PASS |
-| PRO-084 | SHOULD | Production | production, planning, livestock | Nomenclatures. | `DemoSeedIT#productionDemoHasAValidatedCuttingBomWithItsRoutingAndAPen` (partiel)<br>`ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
+| PRO-084 | SHOULD | Production | production, planning, livestock | Nomenclatures. | `DemoSeedIT#productionDemoHasAValidatedCuttingBomWithItsRoutingAndAPen` (partiel)<br>`PlanningIT#multiLevelExplosionNetsEachLevelWithItsOwnIndependentDemandAndRefusesCycles`<br>`ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
 | PRO-085 | MUST | Production | production, planning, livestock | Gammes. | `DemoSeedIT#productionDemoHasAValidatedCuttingBomWithItsRoutingAndAPen` (partiel)<br>`ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
 | PRO-086 | MUST | Production | production, planning, livestock | Ordres de fabrication. | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
-| PRO-087 | MUST | Production | production, planning, livestock | Planification des besoins. | `PlanningIT#mrpProposesMakeOrdersCapacityOverloadNeedsAMotivatedOverrideAndSchedulingIsFinite`<br>`[~PRO-087] forecast by sales, MRP run and validation by the planner` (partiel) | PASS |
+| PRO-087 | MUST | Production | production, planning, livestock | Planification des besoins. | `PlanningIT#mrpProposesMakeOrdersCapacityOverloadNeedsAMotivatedOverrideAndSchedulingIsFinite`<br>`PlanningIT#multiLevelExplosionNetsEachLevelWithItsOwnIndependentDemandAndRefusesCycles`<br>`[~PRO-087] forecast by sales, MRP run and validation by the planner` (partiel) | PASS |
 | PRO-088 | SHOULD | Production | production, planning, livestock | Réservation matières. | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
-| PRO-089 | MUST | Production | production, planning, livestock | Consommations réelles. | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
-| PRO-090 | SHOULD | Production | production, planning, livestock | Déclarations de production. | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
+| PRO-089 | MUST | Production | production, planning, livestock | Consommations réelles. | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance`<br>`ProductionOrderIT#weightsComeFromACalibratedScaleReadingUsedOnceAndTypedWeightsCanBeRefused` (partiel) | PASS |
+| PRO-090 | SHOULD | Production | production, planning, livestock | Déclarations de production. | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance`<br>`ProductionOrderIT#weightsComeFromACalibratedScaleReadingUsedOnceAndTypedWeightsCanBeRefused` (partiel) | PASS |
 | PRO-091 | MUST | Production | production, planning, livestock | Rendements. | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
 | PRO-092 | SHOULD | Production | production, planning, livestock | Pertes et rebuts. | `LotQualityIT#lotTraceShowsOriginMovementsAndDownstreamDocumentsAndScrapAboveThresholdIsReservedToDirection`<br>`ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
 | PRO-093 | COULD | Production | production, planning, livestock | Traçabilité lot amont/aval. | `LivestockIT#animalsArePurchasedInspectedSlaughteredIntoATraceableCarcassLotOrSoldAlive` (partiel)<br>`ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance`<br>`[~PRO-093] [~SCE-025] tagged animals bought, inspected fit and slaughtered into a traceable carcass lot` (partiel) | PASS |
 | PRO-094 | MUST | Production | production, planning, livestock | Contrôle qualité en production. | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
 | PRO-095 | SHOULD | Production | production, planning, livestock | Coûts de production. | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
 | PRO-096 | SHOULD | Production | production, planning, livestock | Stocks en cours en double unité de mesure. | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
-| PRO-097 | MUST | Production | production, planning, livestock | Ordres de sous- traitance si applicable. | — | NOT_COVERED |
+| PRO-097 | MUST | Production | production, planning, livestock | Ordres de sous- traitance si applicable. | `ProductionOrderIT#subcontractingOrderIssuesComponentsToAValidatedSupplierAndCapitalisesTheServiceInTheOutputs` | PASS |
 | QUA-098 | MUST | Qualité | quality, coldchain | Plans de contrôle réception. | — | NOT_COVERED |
 | QUA-099 | MUST | Qualité | quality, coldchain | Plans de contrôle production. | — | NOT_COVERED |
 | QUA-100 | SHOULD | Qualité | quality, coldchain | Contrôle expédition. | — | NOT_COVERED |
-| QUA-101 | MUST | Qualité | quality, coldchain | Critères par produit / lot. | `LotQualityIT#nonConformingLotIsIsolatedInTheNcZone` | PASS |
-| QUA-102 | SHOULD | Qualité | quality, coldchain | Blocage et libération des stocks. | — | NOT_COVERED |
-| QUA-103 | MUST | Qualité | quality, coldchain | Gestion des non- conformités. | — | NOT_COVERED |
-| QUA-104 | SHOULD | Qualité | quality, coldchain | Actions correctives. | — | NOT_COVERED |
-| QUA-105 | COULD | Qualité | quality, coldchain | Actions préventives. | — | NOT_COVERED |
-| QUA-106 | MUST | Qualité | quality, coldchain | Audits. | — | NOT_COVERED |
-| QUA-107 | SHOULD | Qualité | quality, coldchain | Traçabilité des décisions qualité. | — | NOT_COVERED |
-| QUA-108 | SHOULD | Qualité | quality, coldchain | HACCP / points de contrôle selon périmètre. | — | NOT_COVERED |
-| QUA-109 | MUST | Qualité | quality, coldchain | Historique et preuves documentaires. | — | NOT_COVERED |
+| QUA-101 | MUST | Qualité | quality, coldchain | Critères par produit / lot. | `LotQualityIT#nonConformingLotIsIsolatedInTheNcZone`<br>`ProductionOrderIT#weightsComeFromACalibratedScaleReadingUsedOnceAndTypedWeightsCanBeRefused` (partiel)<br>`QualityIT#receiptInspectionFollowsThePlanWithCalibratedInstrumentsAndGatesTheRelease` | PASS |
+| QUA-102 | SHOULD | Qualité | quality, coldchain | Blocage et libération des stocks. | `QualityIT#receiptInspectionFollowsThePlanWithCalibratedInstrumentsAndGatesTheRelease` | PASS |
+| QUA-103 | MUST | Qualité | quality, coldchain | Gestion des non- conformités. | `QualityIT#nonConformityIsolatesTheLotItsFateIsDecidedByAnotherUserAndTheCapaIsCheckedForEffectiveness`<br>`QualityIT#scrapIsValidatedByManagementControlThenByTheDirectionAboveTheThresholdAndPosted` | PASS |
+| QUA-104 | SHOULD | Qualité | quality, coldchain | Actions correctives. | `QualityIT#nonConformityIsolatesTheLotItsFateIsDecidedByAnotherUserAndTheCapaIsCheckedForEffectiveness` | PASS |
+| QUA-105 | COULD | Qualité | quality, coldchain | Actions préventives. | `QualityIT#nonConformityIsolatesTheLotItsFateIsDecidedByAnotherUserAndTheCapaIsCheckedForEffectiveness` | PASS |
+| QUA-106 | MUST | Qualité | quality, coldchain | Audits. | `QualityIT#auditFindingsGetCorrectiveActionsAndTheAuditClosesWithEvidenceOnly` | PASS |
+| QUA-107 | SHOULD | Qualité | quality, coldchain | Traçabilité des décisions qualité. | `QualityIT#receiptInspectionFollowsThePlanWithCalibratedInstrumentsAndGatesTheRelease` | PASS |
+| QUA-108 | SHOULD | Qualité | quality, coldchain | HACCP / points de contrôle selon périmètre. | `ColdChainIT#confirmedExcursionBlocksTheStoredLotsOpensANonConformityAndIsAcknowledgedByQuality` (partiel)<br>`ColdChainIT#shortExcursionClosesByItselfAndAutoBlockCanBeTurnedOffPerCompany` (partiel)<br>`QualityIT#haccpDeviationOpensANonConformityAndRecordsAreVerifiedByQuality`<br>`[~QUA-108] HACCP deviation recorded with its corrective action opens an NC; cold room reading shown live` (partiel) | PASS |
+| QUA-109 | MUST | Qualité | quality, coldchain | Historique et preuves documentaires. | `QualityIT#nonConformityIsolatesTheLotItsFateIsDecidedByAnotherUserAndTheCapaIsCheckedForEffectiveness` | PASS |
 | MAI-110 | MUST | Maintenance | maintenance | Référentiel des équipements. | — | NOT_COVERED |
 | MAI-111 | MUST | Maintenance | maintenance | Arborescence technique. | — | NOT_COVERED |
 | MAI-112 | SHOULD | Maintenance | maintenance | Compteurs et relevés. | — | NOT_COVERED |
@@ -150,7 +150,7 @@ Statuts : **PASS** (exigence couverte par au moins un test complet, tous les tes
 | D02 | MUST | Démonstration | e2e | Order-to-Cash — Créer une commande, allouer, préparer, livrer, facturer et suivre l’encaissement. | `OrderToCashIT#orderAllocatedFefoPreparedDeliveredWithProofInvoicedAndCollected`<br>`[D02] [SCE-005] [SCE-006] [SCE-009] [SCE-011] order with discount approval, FEFO preparation, trip with proof of delivery, invoice, credit note and lettered receipt` | PASS |
 | D03 | MUST | Démonstration | e2e | Traçabilité — Partir d’un lot et retrouver origine, mouvements, clients et documents associés. | `LotQualityIT#lotTraceShowsOriginMovementsAndDownstreamDocumentsAndScrapAboveThresholdIsReservedToDirection`<br>`LivestockIT#animalsArePurchasedInspectedSlaughteredIntoATraceableCarcassLotOrSoldAlive` (partiel)<br>`[D03] [SCE-015] [SCE-016] [SCE-018] [SCE-019] [SCE-020] [~SCE-017] opening stock, blocked lot, expiry, FEFO picking by scan, blind control, shipment and lot trace` | PASS |
 | D04 | MUST | Démonstration | e2e | Production — Créer OF, consommer matières, déclarer production, rendement, rebut et lot fini. | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance`<br>`[D04] [SCE-023] [SCE-024] [SCE-026] cutting order launched, consumed by lot, declared with scrap, in quarantine and closed with its yield` | PASS |
-| D05 | MUST | Démonstration | e2e | Qualité — Bloquer un lot, réaliser contrôle, créer NC, CAPA et libérer le stock. | — | NOT_COVERED |
+| D05 | MUST | Démonstration | e2e | Qualité — Bloquer un lot, réaliser contrôle, créer NC, CAPA et libérer le stock. | `QualityIT#nonConformityIsolatesTheLotItsFateIsDecidedByAnotherUserAndTheCapaIsCheckedForEffectiveness`<br>`[D05] [SCE-028] [~SCE-027] lot blocked, controlled, NC with rework and CAPA, recontrolled and released by double validation` | PASS |
 | D06 | MUST | Démonstration | e2e | Maintenance — Créer OT préventif, réserver pièce, intervenir, clôturer et analyser coût. | — | NOT_COVERED |
 | D07 | MUST | Démonstration | e2e | Finance — Facture, règlement, rapprochement, analytique et reporting. | `TreasuryIT#supplierPaymentIsDoubleSignedExecutedLetteredAndReconciled` (partiel)<br>`[D07] [SCE-008] [~TRS-018] invoice, double-signed payment, statement import, reconciliation and reporting` | PARTIAL |
 | D08 | MUST | Démonstration | e2e | Dashboard — Présenter KPI DG et KPI métier avec drill- down. | — | NOT_COVERED |
@@ -380,48 +380,48 @@ Statuts : **PASS** (exigence couverte par au moins un test complet, tous les tes
 | EXT-0223 | SHOULD | Production | production, planning, livestock | Clôture OF — Création et paramétrage | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
 | EXT-0224 | MUST | Production | production, planning, livestock | Clôture OF — Contrôle et validation | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
 | EXT-0225 | MUST | Production | production, planning, livestock | Clôture OF — Historique et traçabilité | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance` | PASS |
-| EXT-0226 | MUST | Qualité | quality, coldchain | Plan contrôle — Création et paramétrage | — | NOT_COVERED |
-| EXT-0227 | SHOULD | Qualité | quality, coldchain | Plan contrôle — Contrôle et validation | — | NOT_COVERED |
-| EXT-0228 | MUST | Qualité | quality, coldchain | Plan contrôle — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0229 | MUST | Qualité | quality, coldchain | Échantillonnage — Création et paramétrage | — | NOT_COVERED |
-| EXT-0230 | MUST | Qualité | quality, coldchain | Échantillonnage — Contrôle et validation | — | NOT_COVERED |
-| EXT-0231 | SHOULD | Qualité | quality, coldchain | Échantillonnage — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0232 | MUST | Qualité | quality, coldchain | Résultat — Création et paramétrage | — | NOT_COVERED |
-| EXT-0233 | MUST | Qualité | quality, coldchain | Résultat — Contrôle et validation | — | NOT_COVERED |
-| EXT-0234 | MUST | Qualité | quality, coldchain | Résultat — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0235 | SHOULD | Qualité | quality, coldchain | Libération — Création et paramétrage | — | NOT_COVERED |
-| EXT-0236 | MUST | Qualité | quality, coldchain | Libération — Contrôle et validation | — | NOT_COVERED |
-| EXT-0237 | MUST | Qualité | quality, coldchain | Libération — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0238 | MUST | Qualité | quality, coldchain | Blocage — Création et paramétrage | — | NOT_COVERED |
-| EXT-0239 | SHOULD | Qualité | quality, coldchain | Blocage — Contrôle et validation | — | NOT_COVERED |
-| EXT-0240 | MUST | Qualité | quality, coldchain | Blocage — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0241 | MUST | Qualité | quality, coldchain | NC — Création et paramétrage | — | NOT_COVERED |
-| EXT-0242 | MUST | Qualité | quality, coldchain | NC — Contrôle et validation | — | NOT_COVERED |
-| EXT-0243 | SHOULD | Qualité | quality, coldchain | NC — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0244 | MUST | Qualité | quality, coldchain | CAPA — Création et paramétrage | — | NOT_COVERED |
-| EXT-0245 | MUST | Qualité | quality, coldchain | CAPA — Contrôle et validation | — | NOT_COVERED |
-| EXT-0246 | MUST | Qualité | quality, coldchain | CAPA — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0247 | SHOULD | Qualité | quality, coldchain | Audit — Création et paramétrage | — | NOT_COVERED |
-| EXT-0248 | MUST | Qualité | quality, coldchain | Audit — Contrôle et validation | — | NOT_COVERED |
-| EXT-0249 | MUST | Qualité | quality, coldchain | Audit — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0250 | MUST | Qualité | quality, coldchain | Traçabilité — Création et paramétrage | — | NOT_COVERED |
-| EXT-0251 | SHOULD | Qualité | quality, coldchain | Traçabilité — Contrôle et validation | — | NOT_COVERED |
-| EXT-0252 | MUST | Qualité | quality, coldchain | Traçabilité — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0253 | MUST | Qualité | quality, coldchain | HACCP — Création et paramétrage | — | NOT_COVERED |
-| EXT-0254 | MUST | Qualité | quality, coldchain | HACCP — Contrôle et validation | — | NOT_COVERED |
-| EXT-0255 | SHOULD | Qualité | quality, coldchain | HACCP — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0256 | MUST | Qualité | quality, coldchain | Documents — Création et paramétrage | — | NOT_COVERED |
-| EXT-0257 | MUST | Qualité | quality, coldchain | Documents — Contrôle et validation | — | NOT_COVERED |
-| EXT-0258 | MUST | Qualité | quality, coldchain | Documents — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0259 | SHOULD | Qualité | quality, coldchain | Alertes — Création et paramétrage | — | NOT_COVERED |
-| EXT-0260 | MUST | Qualité | quality, coldchain | Alertes — Contrôle et validation | — | NOT_COVERED |
-| EXT-0261 | MUST | Qualité | quality, coldchain | Alertes — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0262 | MUST | Qualité | quality, coldchain | Historique — Création et paramétrage | — | NOT_COVERED |
-| EXT-0263 | SHOULD | Qualité | quality, coldchain | Historique — Contrôle et validation | — | NOT_COVERED |
-| EXT-0264 | MUST | Qualité | quality, coldchain | Historique — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0265 | MUST | Qualité | quality, coldchain | KPI — Création et paramétrage | — | NOT_COVERED |
-| EXT-0266 | MUST | Qualité | quality, coldchain | KPI — Contrôle et validation | — | NOT_COVERED |
-| EXT-0267 | SHOULD | Qualité | quality, coldchain | KPI — Historique et traçabilité | — | NOT_COVERED |
+| EXT-0226 | MUST | Qualité | quality, coldchain | Plan contrôle — Création et paramétrage | `QualityIT#receiptInspectionFollowsThePlanWithCalibratedInstrumentsAndGatesTheRelease` | PASS |
+| EXT-0227 | SHOULD | Qualité | quality, coldchain | Plan contrôle — Contrôle et validation | `QualityIT#receiptInspectionFollowsThePlanWithCalibratedInstrumentsAndGatesTheRelease` | PASS |
+| EXT-0228 | MUST | Qualité | quality, coldchain | Plan contrôle — Historique et traçabilité | `QualityIT#receiptInspectionFollowsThePlanWithCalibratedInstrumentsAndGatesTheRelease` | PASS |
+| EXT-0229 | MUST | Qualité | quality, coldchain | Échantillonnage — Création et paramétrage | `QualityIT#receiptInspectionFollowsThePlanWithCalibratedInstrumentsAndGatesTheRelease` | PASS |
+| EXT-0230 | MUST | Qualité | quality, coldchain | Échantillonnage — Contrôle et validation | `QualityIT#receiptInspectionFollowsThePlanWithCalibratedInstrumentsAndGatesTheRelease` | PASS |
+| EXT-0231 | SHOULD | Qualité | quality, coldchain | Échantillonnage — Historique et traçabilité | `QualityIT#receiptInspectionFollowsThePlanWithCalibratedInstrumentsAndGatesTheRelease` | PASS |
+| EXT-0232 | MUST | Qualité | quality, coldchain | Résultat — Création et paramétrage | `QualityIT#receiptInspectionFollowsThePlanWithCalibratedInstrumentsAndGatesTheRelease` | PASS |
+| EXT-0233 | MUST | Qualité | quality, coldchain | Résultat — Contrôle et validation | `QualityIT#receiptInspectionFollowsThePlanWithCalibratedInstrumentsAndGatesTheRelease` | PASS |
+| EXT-0234 | MUST | Qualité | quality, coldchain | Résultat — Historique et traçabilité | `QualityIT#receiptInspectionFollowsThePlanWithCalibratedInstrumentsAndGatesTheRelease` | PASS |
+| EXT-0235 | SHOULD | Qualité | quality, coldchain | Libération — Création et paramétrage | `QualityIT#receiptInspectionFollowsThePlanWithCalibratedInstrumentsAndGatesTheRelease` | PASS |
+| EXT-0236 | MUST | Qualité | quality, coldchain | Libération — Contrôle et validation | `QualityIT#receiptInspectionFollowsThePlanWithCalibratedInstrumentsAndGatesTheRelease` | PASS |
+| EXT-0237 | MUST | Qualité | quality, coldchain | Libération — Historique et traçabilité | `QualityIT#receiptInspectionFollowsThePlanWithCalibratedInstrumentsAndGatesTheRelease` | PASS |
+| EXT-0238 | MUST | Qualité | quality, coldchain | Blocage — Création et paramétrage | `QualityIT#nonConformityIsolatesTheLotItsFateIsDecidedByAnotherUserAndTheCapaIsCheckedForEffectiveness` | PASS |
+| EXT-0239 | SHOULD | Qualité | quality, coldchain | Blocage — Contrôle et validation | `QualityIT#nonConformityIsolatesTheLotItsFateIsDecidedByAnotherUserAndTheCapaIsCheckedForEffectiveness` | PASS |
+| EXT-0240 | MUST | Qualité | quality, coldchain | Blocage — Historique et traçabilité | `QualityIT#nonConformityIsolatesTheLotItsFateIsDecidedByAnotherUserAndTheCapaIsCheckedForEffectiveness` | PASS |
+| EXT-0241 | MUST | Qualité | quality, coldchain | NC — Création et paramétrage | `QualityIT#nonConformityIsolatesTheLotItsFateIsDecidedByAnotherUserAndTheCapaIsCheckedForEffectiveness`<br>`QualityIT#scrapIsValidatedByManagementControlThenByTheDirectionAboveTheThresholdAndPosted` | PASS |
+| EXT-0242 | MUST | Qualité | quality, coldchain | NC — Contrôle et validation | `QualityIT#nonConformityIsolatesTheLotItsFateIsDecidedByAnotherUserAndTheCapaIsCheckedForEffectiveness`<br>`QualityIT#scrapIsValidatedByManagementControlThenByTheDirectionAboveTheThresholdAndPosted` | PASS |
+| EXT-0243 | SHOULD | Qualité | quality, coldchain | NC — Historique et traçabilité | `QualityIT#nonConformityIsolatesTheLotItsFateIsDecidedByAnotherUserAndTheCapaIsCheckedForEffectiveness` | PASS |
+| EXT-0244 | MUST | Qualité | quality, coldchain | CAPA — Création et paramétrage | `QualityIT#nonConformityIsolatesTheLotItsFateIsDecidedByAnotherUserAndTheCapaIsCheckedForEffectiveness` | PASS |
+| EXT-0245 | MUST | Qualité | quality, coldchain | CAPA — Contrôle et validation | `QualityIT#nonConformityIsolatesTheLotItsFateIsDecidedByAnotherUserAndTheCapaIsCheckedForEffectiveness` | PASS |
+| EXT-0246 | MUST | Qualité | quality, coldchain | CAPA — Historique et traçabilité | `QualityIT#nonConformityIsolatesTheLotItsFateIsDecidedByAnotherUserAndTheCapaIsCheckedForEffectiveness` | PASS |
+| EXT-0247 | SHOULD | Qualité | quality, coldchain | Audit — Création et paramétrage | `QualityIT#auditFindingsGetCorrectiveActionsAndTheAuditClosesWithEvidenceOnly` | PASS |
+| EXT-0248 | MUST | Qualité | quality, coldchain | Audit — Contrôle et validation | `QualityIT#auditFindingsGetCorrectiveActionsAndTheAuditClosesWithEvidenceOnly` | PASS |
+| EXT-0249 | MUST | Qualité | quality, coldchain | Audit — Historique et traçabilité | `QualityIT#auditFindingsGetCorrectiveActionsAndTheAuditClosesWithEvidenceOnly` | PASS |
+| EXT-0250 | MUST | Qualité | quality, coldchain | Traçabilité — Création et paramétrage | `QualityIT#nonConformityIsolatesTheLotItsFateIsDecidedByAnotherUserAndTheCapaIsCheckedForEffectiveness` | PASS |
+| EXT-0251 | SHOULD | Qualité | quality, coldchain | Traçabilité — Contrôle et validation | `QualityIT#nonConformityIsolatesTheLotItsFateIsDecidedByAnotherUserAndTheCapaIsCheckedForEffectiveness` | PASS |
+| EXT-0252 | MUST | Qualité | quality, coldchain | Traçabilité — Historique et traçabilité | `QualityIT#nonConformityIsolatesTheLotItsFateIsDecidedByAnotherUserAndTheCapaIsCheckedForEffectiveness` | PASS |
+| EXT-0253 | MUST | Qualité | quality, coldchain | HACCP — Création et paramétrage | `QualityIT#haccpDeviationOpensANonConformityAndRecordsAreVerifiedByQuality` | PASS |
+| EXT-0254 | MUST | Qualité | quality, coldchain | HACCP — Contrôle et validation | `QualityIT#haccpDeviationOpensANonConformityAndRecordsAreVerifiedByQuality` | PASS |
+| EXT-0255 | SHOULD | Qualité | quality, coldchain | HACCP — Historique et traçabilité | `QualityIT#haccpDeviationOpensANonConformityAndRecordsAreVerifiedByQuality` | PASS |
+| EXT-0256 | MUST | Qualité | quality, coldchain | Documents — Création et paramétrage | `QualityIT#auditFindingsGetCorrectiveActionsAndTheAuditClosesWithEvidenceOnly` | PASS |
+| EXT-0257 | MUST | Qualité | quality, coldchain | Documents — Contrôle et validation | `QualityIT#auditFindingsGetCorrectiveActionsAndTheAuditClosesWithEvidenceOnly` | PASS |
+| EXT-0258 | MUST | Qualité | quality, coldchain | Documents — Historique et traçabilité | `QualityIT#auditFindingsGetCorrectiveActionsAndTheAuditClosesWithEvidenceOnly` | PASS |
+| EXT-0259 | SHOULD | Qualité | quality, coldchain | Alertes — Création et paramétrage | `ColdChainIT#confirmedExcursionBlocksTheStoredLotsOpensANonConformityAndIsAcknowledgedByQuality` (partiel)<br>`QualityIT#haccpDeviationOpensANonConformityAndRecordsAreVerifiedByQuality` | PASS |
+| EXT-0260 | MUST | Qualité | quality, coldchain | Alertes — Contrôle et validation | `ColdChainIT#confirmedExcursionBlocksTheStoredLotsOpensANonConformityAndIsAcknowledgedByQuality` (partiel)<br>`QualityIT#haccpDeviationOpensANonConformityAndRecordsAreVerifiedByQuality` | PASS |
+| EXT-0261 | MUST | Qualité | quality, coldchain | Alertes — Historique et traçabilité | `ColdChainIT#confirmedExcursionBlocksTheStoredLotsOpensANonConformityAndIsAcknowledgedByQuality` (partiel)<br>`QualityIT#haccpDeviationOpensANonConformityAndRecordsAreVerifiedByQuality` | PASS |
+| EXT-0262 | MUST | Qualité | quality, coldchain | Historique — Création et paramétrage | `QualityIT#haccpDeviationOpensANonConformityAndRecordsAreVerifiedByQuality` | PASS |
+| EXT-0263 | SHOULD | Qualité | quality, coldchain | Historique — Contrôle et validation | `QualityIT#haccpDeviationOpensANonConformityAndRecordsAreVerifiedByQuality` | PASS |
+| EXT-0264 | MUST | Qualité | quality, coldchain | Historique — Historique et traçabilité | `QualityIT#haccpDeviationOpensANonConformityAndRecordsAreVerifiedByQuality` | PASS |
+| EXT-0265 | MUST | Qualité | quality, coldchain | KPI — Création et paramétrage | `QualityIT#haccpDeviationOpensANonConformityAndRecordsAreVerifiedByQuality` | PASS |
+| EXT-0266 | MUST | Qualité | quality, coldchain | KPI — Contrôle et validation | `QualityIT#haccpDeviationOpensANonConformityAndRecordsAreVerifiedByQuality` | PASS |
+| EXT-0267 | SHOULD | Qualité | quality, coldchain | KPI — Historique et traçabilité | `QualityIT#haccpDeviationOpensANonConformityAndRecordsAreVerifiedByQuality` | PASS |
 | EXT-0268 | MUST | Maintenance | maintenance | Équipement — Création et paramétrage | — | NOT_COVERED |
 | EXT-0269 | MUST | Maintenance | maintenance | Équipement — Contrôle et validation | — | NOT_COVERED |
 | EXT-0270 | MUST | Maintenance | maintenance | Équipement — Historique et traçabilité | — | NOT_COVERED |
@@ -625,9 +625,9 @@ Statuts : **PASS** (exigence couverte par au moins un test complet, tous les tes
 | SCE-024 | MUST | Production | production, planning, livestock | Déclarer quantités, lots, pertes et temps. | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance`<br>`[D04] [SCE-023] [SCE-024] [SCE-026] cutting order launched, consumed by lot, declared with scrap, in quarantine and closed with its yield` | PASS |
 | SCE-025 | MUST | Production | production, planning, livestock | Retrouver matières utilisées à partir d'un lot fini et inversement. | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance`<br>`[~PRO-093] [~SCE-025] tagged animals bought, inspected fit and slaughtered into a traceable carcass lot` (partiel) | PASS |
 | SCE-026 | MUST | Production | production, planning, livestock | Comparer standard et réel et expliquer les écarts. | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance`<br>`[D04] [SCE-023] [SCE-024] [SCE-026] cutting order launched, consumed by lot, declared with scrap, in quarantine and closed with its yield` | PASS |
-| SCE-027 | MUST | Qualité | quality, coldchain | Appliquer plan de contrôle et décider libération/blocage. | — | NOT_COVERED |
-| SCE-028 | MUST | Qualité | quality, coldchain | Créer NC, analyser cause, affecter action et clôturer. | — | NOT_COVERED |
-| SCE-029 | MUST | Qualité | quality, coldchain | Planifier audit, constats, actions et preuves. | — | NOT_COVERED |
+| SCE-027 | MUST | Qualité | quality, coldchain | Appliquer plan de contrôle et décider libération/blocage. | `QualityIT#receiptInspectionFollowsThePlanWithCalibratedInstrumentsAndGatesTheRelease`<br>`[D05] [SCE-028] [~SCE-027] lot blocked, controlled, NC with rework and CAPA, recontrolled and released by double validation` (partiel) | PASS |
+| SCE-028 | MUST | Qualité | quality, coldchain | Créer NC, analyser cause, affecter action et clôturer. | `QualityIT#nonConformityIsolatesTheLotItsFateIsDecidedByAnotherUserAndTheCapaIsCheckedForEffectiveness`<br>`[D05] [SCE-028] [~SCE-027] lot blocked, controlled, NC with rework and CAPA, recontrolled and released by double validation` | PASS |
+| SCE-029 | MUST | Qualité | quality, coldchain | Planifier audit, constats, actions et preuves. | `QualityIT#auditFindingsGetCorrectiveActionsAndTheAuditClosesWithEvidenceOnly`<br>`[~SCE-029] audit with a major finding, its corrective action and evidence, closed by quality` (partiel) | PASS |
 | SCE-030 | MUST | Maintenance | maintenance | Générer OT selon calendrier ou compteur. | — | NOT_COVERED |
 | SCE-031 | MUST | Maintenance | maintenance | Créer demande, diagnostiquer, intervenir, clôturer et analyser. | — | NOT_COVERED |
 | SCE-032 | MUST | Maintenance | maintenance | Réserver une pièce, consommer, valoriser et réapprovisionner. | — | NOT_COVERED |

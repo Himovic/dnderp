@@ -520,6 +520,24 @@
         }
       },
       {
+        "name": "QUALITY_TECHNICIAN",
+        "description": "Technicien contrôle qualité",
+        "attributes": {
+          "label_fr": [
+            "Technicien contrôle qualité"
+          ],
+          "label_ar": [
+            "تقني مراقبة الجودة"
+          ],
+          "label_en": [
+            "Quality control technician"
+          ],
+          "annex": [
+            "G"
+          ]
+        }
+      },
+      {
         "name": "AUDITOR",
         "description": "Auditeur (lecture seule globale)",
         "attributes": {
@@ -1248,6 +1266,33 @@
       ],
       "realmRoles": [
         "PRODUCTION_LEAD",
+        "default-roles-dd-erp"
+      ]
+    },
+    {
+      "username": "technicien-cq",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Lina",
+      "lastName": "Labo",
+      "email": "technicien-cq@demo.dd-erp.local",
+      "attributes": {
+        "locale": [
+          "fr"
+        ],
+        "demo": [
+          "true"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "DemoErp2026!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "QUALITY_TECHNICIAN",
         "default-roles-dd-erp"
       ]
     },

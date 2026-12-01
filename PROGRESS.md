@@ -12,8 +12,8 @@ Suivi par phase (plan §11). Le détail exigence par exigence est généré dans
 | 4 | Stocks + entrepôt + mobile + étiquettes | ✅ Terminée — critères verts localement |
 | 5 | Ventes + CRM + portail client + logistique + POS | ✅ Terminée — critères verts localement |
 | 6 | Production + APS + bétail vif | ✅ Terminée — critères verts localement |
-| 7 | Qualité + HACCP + chaîne du froid | ⏳ Suivante |
-| 8 | Maintenance | — |
+| 7 | Qualité + HACCP + chaîne du froid | ✅ Terminée — critères verts localement |
+| 8 | Maintenance | ⏳ Suivante |
 | 9 | RH + paie + notes de frais | — |
 | 10 | BI + KPI + alertes + Power BI | — |
 | 11 | Interfaces + console de rejeu + IA | — |
@@ -287,3 +287,31 @@ E2E `phase6-production` (D04, SCE-023, SCE-024, SCE-026, planification, bétail 
 **Compléments (01/12/2026)** : CBN multi-niveaux par code de bas niveau (refus des nomenclatures cycliques), OF de
 sous-traitance (PRO-097, prestation constatée en encours et incorporée au coût), balances connectées (pesées à usage
 unique, étalonnage échu bloquant, poids manuel interdit par paramètre) — ADR 0014 §8-10, écran Production › Balances.
+
+## Phase 7 — détail
+
+**Critères d'acceptation** — voir `docs/plans/phase-7.md` : cycle Q2R avec PCI 0 à 6 bloquants (test nominal + test de
+violation), HACCP, chaîne du froid ; D05, SCE-027 à SCE-029 verts.
+
+**Livré**
+- `quality` : instruments et étalonnage ; plans de contrôle versionnés validés par un autre utilisateur ; lots
+  d'inspection automatiques à la création d'un lot (réception, production) ou manuels ; prélèvement réservé à la
+  qualité, résultats avec instrument étalonné et réactif tracé, conformité calculée ; décision d'usage, dérogation
+  par un autre utilisateur ; garde de libération des lots (SPI inventaire `LotReleaseGuard`) ; non-conformités avec
+  isolement immédiat, décision par un autre utilisateur, rebut validé par le contrôle de gestion puis la Direction
+  au-delà de 5 M DA et comptabilisé ; CAPA (méthode, cause racine, plan validé, actions et preuves, efficacité à
+  N+3 mois par l'AQ) ; audits (constats, CAPA, preuves, clôture) ; HACCP (CCP, surveillance, écart → NC,
+  vérification, retards) ; documents qualité versionnés et approuvés ; indicateurs.
+- `coldchain` : capteurs couvrant des emplacements, relevés, excursions confirmées après tolérance (NC, alerte,
+  blocage automatique des lots paramétrable), excursions brèves, acquittement motivé, capteurs muets, registre
+  journalier.
+- Inventaire : événement `LotCreated`, API `LotQuality`, SPI `LotReleaseGuard` ; plateforme V13 (rôle
+  `QUALITY_TECHNICIAN`, droits, règles SoD d'exécution) ; démo : instruments, plan PC-LIB-01, CCP-DEC-01, capteur
+  TS-CF02, balance BAL-SOL-1, utilisateur `technicien-cq` (ADR 0015, `docs/demo/D05-quality.md`).
+- Frontend : Qualité (tableau de bord, inspections, NC, CAPA, audits, HACCP, plans et instruments, documents) et
+  Chaîne du froid (capteurs en temps réel, registre, excursions).
+
+**Tests (verts en local, 01/12/2026)** : `mvn -B install` complet (25 modules, Checkstyle, SpotBugs) ; `QualityIT` (5 scénarios : inspection et garde de libération, NC et CAPA, rebut et seuils, audit et
+documents, HACCP), `ColdChainIT` (2) ; E2E `phase7-quality` (D05, SCE-028, audit, HACCP et capteur).
+
+**Points ouverts** : passerelle IoT et balances physiques (API prête) ; plans d'échantillonnage statistiques (NQA).

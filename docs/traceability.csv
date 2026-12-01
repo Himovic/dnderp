@@ -44,7 +44,7 @@ STK-051,REQUIREMENT,MUST,Stock,"inventory, warehouse",Gestion des emplacements.,
 STK-052,REQUIREMENT,SHOULD,Stock,"inventory, warehouse",Gestion des lots.,dz.dnd.erp.inventory.StockLedgerIT#purchaseReceiptCreatesQuarantinedDualUnitLotReleasedByQualityAndValuedLikeTheLedger ; dz.dnd.erp.livestock.LivestockIT#animalsArePurchasedInspectedSlaughteredIntoATraceableCarcassLotOrSoldAlive,PASS,STD
 STK-053,REQUIREMENT,MUST,Stock,"inventory, warehouse",Gestion DLC/DDM.,dz.dnd.erp.inventory.StockLedgerIT#purchaseReceiptCreatesQuarantinedDualUnitLotReleasedByQualityAndValuedLikeTheLedger,PASS,STD
 STK-054,REQUIREMENT,SHOULD,Stock,"inventory, warehouse",Traçabilité des mouvements.,dz.dnd.erp.inventory.LotQualityIT#lotTraceShowsOriginMovementsAndDownstreamDocumentsAndScrapAboveThresholdIsReservedToDirection ; dz.dnd.erp.inventory.StockLedgerIT#purchaseReceiptCreatesQuarantinedDualUnitLotReleasedByQualityAndValuedLikeTheLedger,PASS,STD
-STK-055,REQUIREMENT,MUST,Stock,"inventory, warehouse",Réservations.,"dz.dnd.erp.inventory.StockLedgerIT#allocationFollowsFefoAndIssuingALaterLotWithoutReservationIsRefused ; dz.dnd.erp.pos.PosIT#shopSaleIssuesFefoFromTheShopAndTheZIsValidatedByAnotherUserWithItsVariance ; [~VEN-037] [~STK-055] shop sale on a weighed item, closing count and Z validated by the shop manager",PASS,STD
+STK-055,REQUIREMENT,MUST,Stock,"inventory, warehouse",Réservations.,"dz.dnd.erp.coldchain.ColdChainIT#confirmedExcursionBlocksTheStoredLotsOpensANonConformityAndIsAcknowledgedByQuality ; dz.dnd.erp.inventory.StockLedgerIT#allocationFollowsFefoAndIssuingALaterLotWithoutReservationIsRefused ; dz.dnd.erp.pos.PosIT#shopSaleIssuesFefoFromTheShopAndTheZIsValidatedByAnotherUserWithItsVariance ; [~VEN-037] [~STK-055] shop sale on a weighed item, closing count and Z validated by the shop manager",PASS,STD
 STK-056,REQUIREMENT,SHOULD,Stock,"inventory, warehouse",Transferts.,dz.dnd.erp.inventory.TransferCountIT#interSiteTransferIsShippedFefoReceivedAndATransitLossIsPostedWithItsReason,PASS,STD
 STK-057,REQUIREMENT,COULD,Stock,"inventory, warehouse",Inventaires tournants.,dz.dnd.erp.inventory.TransferCountIT#blindCycleCountIsValidatedByAnotherUserAndTheDifferenceIsPosted,PASS,STD
 STK-058,REQUIREMENT,MUST,Stock,"inventory, warehouse",Inventaire annuel.,dz.dnd.erp.inventory.TransferCountIT#annualCountSynchronisedFromMobileIsIdempotentAndLargeDifferencesNeedTheDirection,PASS,STD
@@ -53,32 +53,32 @@ STK-060,REQUIREMENT,SHOULD,Stock,"inventory, warehouse",Valorisation des stocks.
 STK-061,REQUIREMENT,MUST,Stock,"inventory, warehouse",Stocks bloqués / qualité en double unité de mesure.,dz.dnd.erp.inventory.StockLedgerIT#purchaseReceiptCreatesQuarantinedDualUnitLotReleasedByQualityAndValuedLikeTheLedger ; dz.dnd.erp.inventory.StockLedgerIT#qualityRejectionReturnsTheGoodsAndKeepsStockEqualToTheLedger ; dz.dnd.erp.masterdata.DualQuantityIT#catchWeightItemsRequireARealWeightWithinTolerance,PASS,STD
 STK-062,REQUIREMENT,MUST,Stock,"inventory, warehouse",Alertes de péremption.,dz.dnd.erp.inventory.LotQualityIT#lotsCloseToExpiryAreListedAndExpiredLotsAreNotAllocatable,PASS,STD
 STK-063,REQUIREMENT,MUST,Stock,"inventory, warehouse",Analyse des écarts.,dz.dnd.erp.inventory.TransferCountIT#blindCycleCountIsValidatedByAnotherUserAndTheDifferenceIsPosted,PASS,STD
-PRO-084,REQUIREMENT,SHOULD,Production,"production, planning, livestock",Nomenclatures.,dz.dnd.erp.DemoSeedIT#productionDemoHasAValidatedCuttingBomWithItsRoutingAndAPen ; dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
+PRO-084,REQUIREMENT,SHOULD,Production,"production, planning, livestock",Nomenclatures.,dz.dnd.erp.DemoSeedIT#productionDemoHasAValidatedCuttingBomWithItsRoutingAndAPen ; dz.dnd.erp.planning.PlanningIT#multiLevelExplosionNetsEachLevelWithItsOwnIndependentDemandAndRefusesCycles ; dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
 PRO-085,REQUIREMENT,MUST,Production,"production, planning, livestock",Gammes.,dz.dnd.erp.DemoSeedIT#productionDemoHasAValidatedCuttingBomWithItsRoutingAndAPen ; dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
 PRO-086,REQUIREMENT,MUST,Production,"production, planning, livestock",Ordres de fabrication.,dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
-PRO-087,REQUIREMENT,MUST,Production,"production, planning, livestock",Planification des besoins.,"dz.dnd.erp.planning.PlanningIT#mrpProposesMakeOrdersCapacityOverloadNeedsAMotivatedOverrideAndSchedulingIsFinite ; [~PRO-087] forecast by sales, MRP run and validation by the planner",PASS,STD
+PRO-087,REQUIREMENT,MUST,Production,"production, planning, livestock",Planification des besoins.,"dz.dnd.erp.planning.PlanningIT#mrpProposesMakeOrdersCapacityOverloadNeedsAMotivatedOverrideAndSchedulingIsFinite ; dz.dnd.erp.planning.PlanningIT#multiLevelExplosionNetsEachLevelWithItsOwnIndependentDemandAndRefusesCycles ; [~PRO-087] forecast by sales, MRP run and validation by the planner",PASS,STD
 PRO-088,REQUIREMENT,SHOULD,Production,"production, planning, livestock",Réservation matières.,dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
-PRO-089,REQUIREMENT,MUST,Production,"production, planning, livestock",Consommations réelles.,dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
-PRO-090,REQUIREMENT,SHOULD,Production,"production, planning, livestock",Déclarations de production.,dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
+PRO-089,REQUIREMENT,MUST,Production,"production, planning, livestock",Consommations réelles.,dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance ; dz.dnd.erp.production.ProductionOrderIT#weightsComeFromACalibratedScaleReadingUsedOnceAndTypedWeightsCanBeRefused,PASS,STD
+PRO-090,REQUIREMENT,SHOULD,Production,"production, planning, livestock",Déclarations de production.,dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance ; dz.dnd.erp.production.ProductionOrderIT#weightsComeFromACalibratedScaleReadingUsedOnceAndTypedWeightsCanBeRefused,PASS,STD
 PRO-091,REQUIREMENT,MUST,Production,"production, planning, livestock",Rendements.,dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
 PRO-092,REQUIREMENT,SHOULD,Production,"production, planning, livestock",Pertes et rebuts.,dz.dnd.erp.inventory.LotQualityIT#lotTraceShowsOriginMovementsAndDownstreamDocumentsAndScrapAboveThresholdIsReservedToDirection ; dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
 PRO-093,REQUIREMENT,COULD,Production,"production, planning, livestock",Traçabilité lot amont/aval.,"dz.dnd.erp.livestock.LivestockIT#animalsArePurchasedInspectedSlaughteredIntoATraceableCarcassLotOrSoldAlive ; dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance ; [~PRO-093] [~SCE-025] tagged animals bought, inspected fit and slaughtered into a traceable carcass lot",PASS,STD
 PRO-094,REQUIREMENT,MUST,Production,"production, planning, livestock",Contrôle qualité en production.,dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
 PRO-095,REQUIREMENT,SHOULD,Production,"production, planning, livestock",Coûts de production.,dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
 PRO-096,REQUIREMENT,SHOULD,Production,"production, planning, livestock",Stocks en cours en double unité de mesure.,dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
-PRO-097,REQUIREMENT,MUST,Production,"production, planning, livestock",Ordres de sous- traitance si applicable.,,NOT_COVERED,
+PRO-097,REQUIREMENT,MUST,Production,"production, planning, livestock",Ordres de sous- traitance si applicable.,dz.dnd.erp.production.ProductionOrderIT#subcontractingOrderIssuesComponentsToAValidatedSupplierAndCapitalisesTheServiceInTheOutputs,PASS,STD
 QUA-098,REQUIREMENT,MUST,Qualité,"quality, coldchain",Plans de contrôle réception.,,NOT_COVERED,
 QUA-099,REQUIREMENT,MUST,Qualité,"quality, coldchain",Plans de contrôle production.,,NOT_COVERED,
 QUA-100,REQUIREMENT,SHOULD,Qualité,"quality, coldchain",Contrôle expédition.,,NOT_COVERED,
-QUA-101,REQUIREMENT,MUST,Qualité,"quality, coldchain",Critères par produit / lot.,dz.dnd.erp.inventory.LotQualityIT#nonConformingLotIsIsolatedInTheNcZone,PASS,STD
-QUA-102,REQUIREMENT,SHOULD,Qualité,"quality, coldchain",Blocage et libération des stocks.,,NOT_COVERED,
-QUA-103,REQUIREMENT,MUST,Qualité,"quality, coldchain",Gestion des non- conformités.,,NOT_COVERED,
-QUA-104,REQUIREMENT,SHOULD,Qualité,"quality, coldchain",Actions correctives.,,NOT_COVERED,
-QUA-105,REQUIREMENT,COULD,Qualité,"quality, coldchain",Actions préventives.,,NOT_COVERED,
-QUA-106,REQUIREMENT,MUST,Qualité,"quality, coldchain",Audits.,,NOT_COVERED,
-QUA-107,REQUIREMENT,SHOULD,Qualité,"quality, coldchain",Traçabilité des décisions qualité.,,NOT_COVERED,
-QUA-108,REQUIREMENT,SHOULD,Qualité,"quality, coldchain",HACCP / points de contrôle selon périmètre.,,NOT_COVERED,
-QUA-109,REQUIREMENT,MUST,Qualité,"quality, coldchain",Historique et preuves documentaires.,,NOT_COVERED,
+QUA-101,REQUIREMENT,MUST,Qualité,"quality, coldchain",Critères par produit / lot.,dz.dnd.erp.inventory.LotQualityIT#nonConformingLotIsIsolatedInTheNcZone ; dz.dnd.erp.production.ProductionOrderIT#weightsComeFromACalibratedScaleReadingUsedOnceAndTypedWeightsCanBeRefused ; dz.dnd.erp.quality.QualityIT#receiptInspectionFollowsThePlanWithCalibratedInstrumentsAndGatesTheRelease,PASS,STD
+QUA-102,REQUIREMENT,SHOULD,Qualité,"quality, coldchain",Blocage et libération des stocks.,dz.dnd.erp.quality.QualityIT#receiptInspectionFollowsThePlanWithCalibratedInstrumentsAndGatesTheRelease,PASS,STD
+QUA-103,REQUIREMENT,MUST,Qualité,"quality, coldchain",Gestion des non- conformités.,dz.dnd.erp.quality.QualityIT#nonConformityIsolatesTheLotItsFateIsDecidedByAnotherUserAndTheCapaIsCheckedForEffectiveness ; dz.dnd.erp.quality.QualityIT#scrapIsValidatedByManagementControlThenByTheDirectionAboveTheThresholdAndPosted,PASS,STD
+QUA-104,REQUIREMENT,SHOULD,Qualité,"quality, coldchain",Actions correctives.,dz.dnd.erp.quality.QualityIT#nonConformityIsolatesTheLotItsFateIsDecidedByAnotherUserAndTheCapaIsCheckedForEffectiveness,PASS,STD
+QUA-105,REQUIREMENT,COULD,Qualité,"quality, coldchain",Actions préventives.,dz.dnd.erp.quality.QualityIT#nonConformityIsolatesTheLotItsFateIsDecidedByAnotherUserAndTheCapaIsCheckedForEffectiveness,PASS,STD
+QUA-106,REQUIREMENT,MUST,Qualité,"quality, coldchain",Audits.,dz.dnd.erp.quality.QualityIT#auditFindingsGetCorrectiveActionsAndTheAuditClosesWithEvidenceOnly,PASS,STD
+QUA-107,REQUIREMENT,SHOULD,Qualité,"quality, coldchain",Traçabilité des décisions qualité.,dz.dnd.erp.quality.QualityIT#receiptInspectionFollowsThePlanWithCalibratedInstrumentsAndGatesTheRelease,PASS,STD
+QUA-108,REQUIREMENT,SHOULD,Qualité,"quality, coldchain",HACCP / points de contrôle selon périmètre.,dz.dnd.erp.coldchain.ColdChainIT#confirmedExcursionBlocksTheStoredLotsOpensANonConformityAndIsAcknowledgedByQuality ; dz.dnd.erp.coldchain.ColdChainIT#shortExcursionClosesByItselfAndAutoBlockCanBeTurnedOffPerCompany ; dz.dnd.erp.quality.QualityIT#haccpDeviationOpensANonConformityAndRecordsAreVerifiedByQuality ; [~QUA-108] HACCP deviation recorded with its corrective action opens an NC; cold room reading shown live,PASS,STD
+QUA-109,REQUIREMENT,MUST,Qualité,"quality, coldchain",Historique et preuves documentaires.,dz.dnd.erp.quality.QualityIT#nonConformityIsolatesTheLotItsFateIsDecidedByAnotherUserAndTheCapaIsCheckedForEffectiveness,PASS,STD
 MAI-110,REQUIREMENT,MUST,Maintenance,maintenance,Référentiel des équipements.,,NOT_COVERED,
 MAI-111,REQUIREMENT,MUST,Maintenance,maintenance,Arborescence technique.,,NOT_COVERED,
 MAI-112,REQUIREMENT,SHOULD,Maintenance,maintenance,Compteurs et relevés.,,NOT_COVERED,
@@ -132,7 +132,7 @@ D01,DEMO,MUST,Démonstration,e2e,"Procure-to-Pay — Créer une DA, approuver, c
 D02,DEMO,MUST,Démonstration,e2e,"Order-to-Cash — Créer une commande, allouer, préparer, livrer, facturer et suivre l’encaissement.","dz.dnd.erp.sales.OrderToCashIT#orderAllocatedFefoPreparedDeliveredWithProofInvoicedAndCollected ; [D02] [SCE-005] [SCE-006] [SCE-009] [SCE-011] order with discount approval, FEFO preparation, trip with proof of delivery, invoice, credit note and lettered receipt",PASS,STD
 D03,DEMO,MUST,Démonstration,e2e,"Traçabilité — Partir d’un lot et retrouver origine, mouvements, clients et documents associés.","dz.dnd.erp.inventory.LotQualityIT#lotTraceShowsOriginMovementsAndDownstreamDocumentsAndScrapAboveThresholdIsReservedToDirection ; dz.dnd.erp.livestock.LivestockIT#animalsArePurchasedInspectedSlaughteredIntoATraceableCarcassLotOrSoldAlive ; [D03] [SCE-015] [SCE-016] [SCE-018] [SCE-019] [SCE-020] [~SCE-017] opening stock, blocked lot, expiry, FEFO picking by scan, blind control, shipment and lot trace",PASS,STD
 D04,DEMO,MUST,Démonstration,e2e,"Production — Créer OF, consommer matières, déclarer production, rendement, rebut et lot fini.","dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance ; [D04] [SCE-023] [SCE-024] [SCE-026] cutting order launched, consumed by lot, declared with scrap, in quarantine and closed with its yield",PASS,STD
-D05,DEMO,MUST,Démonstration,e2e,"Qualité — Bloquer un lot, réaliser contrôle, créer NC, CAPA et libérer le stock.",,NOT_COVERED,
+D05,DEMO,MUST,Démonstration,e2e,"Qualité — Bloquer un lot, réaliser contrôle, créer NC, CAPA et libérer le stock.","dz.dnd.erp.quality.QualityIT#nonConformityIsolatesTheLotItsFateIsDecidedByAnotherUserAndTheCapaIsCheckedForEffectiveness ; [D05] [SCE-028] [~SCE-027] lot blocked, controlled, NC with rework and CAPA, recontrolled and released by double validation",PASS,STD
 D06,DEMO,MUST,Démonstration,e2e,"Maintenance — Créer OT préventif, réserver pièce, intervenir, clôturer et analyser coût.",,NOT_COVERED,
 D07,DEMO,MUST,Démonstration,e2e,"Finance — Facture, règlement, rapprochement, analytique et reporting.","dz.dnd.erp.treasury.TreasuryIT#supplierPaymentIsDoubleSignedExecutedLetteredAndReconciled ; [D07] [SCE-008] [~TRS-018] invoice, double-signed payment, statement import, reconciliation and reporting",PARTIAL,
 D08,DEMO,MUST,Démonstration,e2e,Dashboard — Présenter KPI DG et KPI métier avec drill- down.,,NOT_COVERED,
@@ -362,48 +362,48 @@ EXT-0222,REQUIREMENT,MUST,Production,"production, planning, livestock",Qualité 
 EXT-0223,REQUIREMENT,SHOULD,Production,"production, planning, livestock",Clôture OF — Création et paramétrage,dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
 EXT-0224,REQUIREMENT,MUST,Production,"production, planning, livestock",Clôture OF — Contrôle et validation,dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
 EXT-0225,REQUIREMENT,MUST,Production,"production, planning, livestock",Clôture OF — Historique et traçabilité,dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance,PASS,STD
-EXT-0226,REQUIREMENT,MUST,Qualité,"quality, coldchain",Plan contrôle — Création et paramétrage,,NOT_COVERED,
-EXT-0227,REQUIREMENT,SHOULD,Qualité,"quality, coldchain",Plan contrôle — Contrôle et validation,,NOT_COVERED,
-EXT-0228,REQUIREMENT,MUST,Qualité,"quality, coldchain",Plan contrôle — Historique et traçabilité,,NOT_COVERED,
-EXT-0229,REQUIREMENT,MUST,Qualité,"quality, coldchain",Échantillonnage — Création et paramétrage,,NOT_COVERED,
-EXT-0230,REQUIREMENT,MUST,Qualité,"quality, coldchain",Échantillonnage — Contrôle et validation,,NOT_COVERED,
-EXT-0231,REQUIREMENT,SHOULD,Qualité,"quality, coldchain",Échantillonnage — Historique et traçabilité,,NOT_COVERED,
-EXT-0232,REQUIREMENT,MUST,Qualité,"quality, coldchain",Résultat — Création et paramétrage,,NOT_COVERED,
-EXT-0233,REQUIREMENT,MUST,Qualité,"quality, coldchain",Résultat — Contrôle et validation,,NOT_COVERED,
-EXT-0234,REQUIREMENT,MUST,Qualité,"quality, coldchain",Résultat — Historique et traçabilité,,NOT_COVERED,
-EXT-0235,REQUIREMENT,SHOULD,Qualité,"quality, coldchain",Libération — Création et paramétrage,,NOT_COVERED,
-EXT-0236,REQUIREMENT,MUST,Qualité,"quality, coldchain",Libération — Contrôle et validation,,NOT_COVERED,
-EXT-0237,REQUIREMENT,MUST,Qualité,"quality, coldchain",Libération — Historique et traçabilité,,NOT_COVERED,
-EXT-0238,REQUIREMENT,MUST,Qualité,"quality, coldchain",Blocage — Création et paramétrage,,NOT_COVERED,
-EXT-0239,REQUIREMENT,SHOULD,Qualité,"quality, coldchain",Blocage — Contrôle et validation,,NOT_COVERED,
-EXT-0240,REQUIREMENT,MUST,Qualité,"quality, coldchain",Blocage — Historique et traçabilité,,NOT_COVERED,
-EXT-0241,REQUIREMENT,MUST,Qualité,"quality, coldchain",NC — Création et paramétrage,,NOT_COVERED,
-EXT-0242,REQUIREMENT,MUST,Qualité,"quality, coldchain",NC — Contrôle et validation,,NOT_COVERED,
-EXT-0243,REQUIREMENT,SHOULD,Qualité,"quality, coldchain",NC — Historique et traçabilité,,NOT_COVERED,
-EXT-0244,REQUIREMENT,MUST,Qualité,"quality, coldchain",CAPA — Création et paramétrage,,NOT_COVERED,
-EXT-0245,REQUIREMENT,MUST,Qualité,"quality, coldchain",CAPA — Contrôle et validation,,NOT_COVERED,
-EXT-0246,REQUIREMENT,MUST,Qualité,"quality, coldchain",CAPA — Historique et traçabilité,,NOT_COVERED,
-EXT-0247,REQUIREMENT,SHOULD,Qualité,"quality, coldchain",Audit — Création et paramétrage,,NOT_COVERED,
-EXT-0248,REQUIREMENT,MUST,Qualité,"quality, coldchain",Audit — Contrôle et validation,,NOT_COVERED,
-EXT-0249,REQUIREMENT,MUST,Qualité,"quality, coldchain",Audit — Historique et traçabilité,,NOT_COVERED,
-EXT-0250,REQUIREMENT,MUST,Qualité,"quality, coldchain",Traçabilité — Création et paramétrage,,NOT_COVERED,
-EXT-0251,REQUIREMENT,SHOULD,Qualité,"quality, coldchain",Traçabilité — Contrôle et validation,,NOT_COVERED,
-EXT-0252,REQUIREMENT,MUST,Qualité,"quality, coldchain",Traçabilité — Historique et traçabilité,,NOT_COVERED,
-EXT-0253,REQUIREMENT,MUST,Qualité,"quality, coldchain",HACCP — Création et paramétrage,,NOT_COVERED,
-EXT-0254,REQUIREMENT,MUST,Qualité,"quality, coldchain",HACCP — Contrôle et validation,,NOT_COVERED,
-EXT-0255,REQUIREMENT,SHOULD,Qualité,"quality, coldchain",HACCP — Historique et traçabilité,,NOT_COVERED,
-EXT-0256,REQUIREMENT,MUST,Qualité,"quality, coldchain",Documents — Création et paramétrage,,NOT_COVERED,
-EXT-0257,REQUIREMENT,MUST,Qualité,"quality, coldchain",Documents — Contrôle et validation,,NOT_COVERED,
-EXT-0258,REQUIREMENT,MUST,Qualité,"quality, coldchain",Documents — Historique et traçabilité,,NOT_COVERED,
-EXT-0259,REQUIREMENT,SHOULD,Qualité,"quality, coldchain",Alertes — Création et paramétrage,,NOT_COVERED,
-EXT-0260,REQUIREMENT,MUST,Qualité,"quality, coldchain",Alertes — Contrôle et validation,,NOT_COVERED,
-EXT-0261,REQUIREMENT,MUST,Qualité,"quality, coldchain",Alertes — Historique et traçabilité,,NOT_COVERED,
-EXT-0262,REQUIREMENT,MUST,Qualité,"quality, coldchain",Historique — Création et paramétrage,,NOT_COVERED,
-EXT-0263,REQUIREMENT,SHOULD,Qualité,"quality, coldchain",Historique — Contrôle et validation,,NOT_COVERED,
-EXT-0264,REQUIREMENT,MUST,Qualité,"quality, coldchain",Historique — Historique et traçabilité,,NOT_COVERED,
-EXT-0265,REQUIREMENT,MUST,Qualité,"quality, coldchain",KPI — Création et paramétrage,,NOT_COVERED,
-EXT-0266,REQUIREMENT,MUST,Qualité,"quality, coldchain",KPI — Contrôle et validation,,NOT_COVERED,
-EXT-0267,REQUIREMENT,SHOULD,Qualité,"quality, coldchain",KPI — Historique et traçabilité,,NOT_COVERED,
+EXT-0226,REQUIREMENT,MUST,Qualité,"quality, coldchain",Plan contrôle — Création et paramétrage,dz.dnd.erp.quality.QualityIT#receiptInspectionFollowsThePlanWithCalibratedInstrumentsAndGatesTheRelease,PASS,STD
+EXT-0227,REQUIREMENT,SHOULD,Qualité,"quality, coldchain",Plan contrôle — Contrôle et validation,dz.dnd.erp.quality.QualityIT#receiptInspectionFollowsThePlanWithCalibratedInstrumentsAndGatesTheRelease,PASS,STD
+EXT-0228,REQUIREMENT,MUST,Qualité,"quality, coldchain",Plan contrôle — Historique et traçabilité,dz.dnd.erp.quality.QualityIT#receiptInspectionFollowsThePlanWithCalibratedInstrumentsAndGatesTheRelease,PASS,STD
+EXT-0229,REQUIREMENT,MUST,Qualité,"quality, coldchain",Échantillonnage — Création et paramétrage,dz.dnd.erp.quality.QualityIT#receiptInspectionFollowsThePlanWithCalibratedInstrumentsAndGatesTheRelease,PASS,STD
+EXT-0230,REQUIREMENT,MUST,Qualité,"quality, coldchain",Échantillonnage — Contrôle et validation,dz.dnd.erp.quality.QualityIT#receiptInspectionFollowsThePlanWithCalibratedInstrumentsAndGatesTheRelease,PASS,STD
+EXT-0231,REQUIREMENT,SHOULD,Qualité,"quality, coldchain",Échantillonnage — Historique et traçabilité,dz.dnd.erp.quality.QualityIT#receiptInspectionFollowsThePlanWithCalibratedInstrumentsAndGatesTheRelease,PASS,STD
+EXT-0232,REQUIREMENT,MUST,Qualité,"quality, coldchain",Résultat — Création et paramétrage,dz.dnd.erp.quality.QualityIT#receiptInspectionFollowsThePlanWithCalibratedInstrumentsAndGatesTheRelease,PASS,STD
+EXT-0233,REQUIREMENT,MUST,Qualité,"quality, coldchain",Résultat — Contrôle et validation,dz.dnd.erp.quality.QualityIT#receiptInspectionFollowsThePlanWithCalibratedInstrumentsAndGatesTheRelease,PASS,STD
+EXT-0234,REQUIREMENT,MUST,Qualité,"quality, coldchain",Résultat — Historique et traçabilité,dz.dnd.erp.quality.QualityIT#receiptInspectionFollowsThePlanWithCalibratedInstrumentsAndGatesTheRelease,PASS,STD
+EXT-0235,REQUIREMENT,SHOULD,Qualité,"quality, coldchain",Libération — Création et paramétrage,dz.dnd.erp.quality.QualityIT#receiptInspectionFollowsThePlanWithCalibratedInstrumentsAndGatesTheRelease,PASS,STD
+EXT-0236,REQUIREMENT,MUST,Qualité,"quality, coldchain",Libération — Contrôle et validation,dz.dnd.erp.quality.QualityIT#receiptInspectionFollowsThePlanWithCalibratedInstrumentsAndGatesTheRelease,PASS,STD
+EXT-0237,REQUIREMENT,MUST,Qualité,"quality, coldchain",Libération — Historique et traçabilité,dz.dnd.erp.quality.QualityIT#receiptInspectionFollowsThePlanWithCalibratedInstrumentsAndGatesTheRelease,PASS,STD
+EXT-0238,REQUIREMENT,MUST,Qualité,"quality, coldchain",Blocage — Création et paramétrage,dz.dnd.erp.quality.QualityIT#nonConformityIsolatesTheLotItsFateIsDecidedByAnotherUserAndTheCapaIsCheckedForEffectiveness,PASS,STD
+EXT-0239,REQUIREMENT,SHOULD,Qualité,"quality, coldchain",Blocage — Contrôle et validation,dz.dnd.erp.quality.QualityIT#nonConformityIsolatesTheLotItsFateIsDecidedByAnotherUserAndTheCapaIsCheckedForEffectiveness,PASS,STD
+EXT-0240,REQUIREMENT,MUST,Qualité,"quality, coldchain",Blocage — Historique et traçabilité,dz.dnd.erp.quality.QualityIT#nonConformityIsolatesTheLotItsFateIsDecidedByAnotherUserAndTheCapaIsCheckedForEffectiveness,PASS,STD
+EXT-0241,REQUIREMENT,MUST,Qualité,"quality, coldchain",NC — Création et paramétrage,dz.dnd.erp.quality.QualityIT#nonConformityIsolatesTheLotItsFateIsDecidedByAnotherUserAndTheCapaIsCheckedForEffectiveness ; dz.dnd.erp.quality.QualityIT#scrapIsValidatedByManagementControlThenByTheDirectionAboveTheThresholdAndPosted,PASS,STD
+EXT-0242,REQUIREMENT,MUST,Qualité,"quality, coldchain",NC — Contrôle et validation,dz.dnd.erp.quality.QualityIT#nonConformityIsolatesTheLotItsFateIsDecidedByAnotherUserAndTheCapaIsCheckedForEffectiveness ; dz.dnd.erp.quality.QualityIT#scrapIsValidatedByManagementControlThenByTheDirectionAboveTheThresholdAndPosted,PASS,STD
+EXT-0243,REQUIREMENT,SHOULD,Qualité,"quality, coldchain",NC — Historique et traçabilité,dz.dnd.erp.quality.QualityIT#nonConformityIsolatesTheLotItsFateIsDecidedByAnotherUserAndTheCapaIsCheckedForEffectiveness,PASS,STD
+EXT-0244,REQUIREMENT,MUST,Qualité,"quality, coldchain",CAPA — Création et paramétrage,dz.dnd.erp.quality.QualityIT#nonConformityIsolatesTheLotItsFateIsDecidedByAnotherUserAndTheCapaIsCheckedForEffectiveness,PASS,STD
+EXT-0245,REQUIREMENT,MUST,Qualité,"quality, coldchain",CAPA — Contrôle et validation,dz.dnd.erp.quality.QualityIT#nonConformityIsolatesTheLotItsFateIsDecidedByAnotherUserAndTheCapaIsCheckedForEffectiveness,PASS,STD
+EXT-0246,REQUIREMENT,MUST,Qualité,"quality, coldchain",CAPA — Historique et traçabilité,dz.dnd.erp.quality.QualityIT#nonConformityIsolatesTheLotItsFateIsDecidedByAnotherUserAndTheCapaIsCheckedForEffectiveness,PASS,STD
+EXT-0247,REQUIREMENT,SHOULD,Qualité,"quality, coldchain",Audit — Création et paramétrage,dz.dnd.erp.quality.QualityIT#auditFindingsGetCorrectiveActionsAndTheAuditClosesWithEvidenceOnly,PASS,STD
+EXT-0248,REQUIREMENT,MUST,Qualité,"quality, coldchain",Audit — Contrôle et validation,dz.dnd.erp.quality.QualityIT#auditFindingsGetCorrectiveActionsAndTheAuditClosesWithEvidenceOnly,PASS,STD
+EXT-0249,REQUIREMENT,MUST,Qualité,"quality, coldchain",Audit — Historique et traçabilité,dz.dnd.erp.quality.QualityIT#auditFindingsGetCorrectiveActionsAndTheAuditClosesWithEvidenceOnly,PASS,STD
+EXT-0250,REQUIREMENT,MUST,Qualité,"quality, coldchain",Traçabilité — Création et paramétrage,dz.dnd.erp.quality.QualityIT#nonConformityIsolatesTheLotItsFateIsDecidedByAnotherUserAndTheCapaIsCheckedForEffectiveness,PASS,STD
+EXT-0251,REQUIREMENT,SHOULD,Qualité,"quality, coldchain",Traçabilité — Contrôle et validation,dz.dnd.erp.quality.QualityIT#nonConformityIsolatesTheLotItsFateIsDecidedByAnotherUserAndTheCapaIsCheckedForEffectiveness,PASS,STD
+EXT-0252,REQUIREMENT,MUST,Qualité,"quality, coldchain",Traçabilité — Historique et traçabilité,dz.dnd.erp.quality.QualityIT#nonConformityIsolatesTheLotItsFateIsDecidedByAnotherUserAndTheCapaIsCheckedForEffectiveness,PASS,STD
+EXT-0253,REQUIREMENT,MUST,Qualité,"quality, coldchain",HACCP — Création et paramétrage,dz.dnd.erp.quality.QualityIT#haccpDeviationOpensANonConformityAndRecordsAreVerifiedByQuality,PASS,STD
+EXT-0254,REQUIREMENT,MUST,Qualité,"quality, coldchain",HACCP — Contrôle et validation,dz.dnd.erp.quality.QualityIT#haccpDeviationOpensANonConformityAndRecordsAreVerifiedByQuality,PASS,STD
+EXT-0255,REQUIREMENT,SHOULD,Qualité,"quality, coldchain",HACCP — Historique et traçabilité,dz.dnd.erp.quality.QualityIT#haccpDeviationOpensANonConformityAndRecordsAreVerifiedByQuality,PASS,STD
+EXT-0256,REQUIREMENT,MUST,Qualité,"quality, coldchain",Documents — Création et paramétrage,dz.dnd.erp.quality.QualityIT#auditFindingsGetCorrectiveActionsAndTheAuditClosesWithEvidenceOnly,PASS,STD
+EXT-0257,REQUIREMENT,MUST,Qualité,"quality, coldchain",Documents — Contrôle et validation,dz.dnd.erp.quality.QualityIT#auditFindingsGetCorrectiveActionsAndTheAuditClosesWithEvidenceOnly,PASS,STD
+EXT-0258,REQUIREMENT,MUST,Qualité,"quality, coldchain",Documents — Historique et traçabilité,dz.dnd.erp.quality.QualityIT#auditFindingsGetCorrectiveActionsAndTheAuditClosesWithEvidenceOnly,PASS,STD
+EXT-0259,REQUIREMENT,SHOULD,Qualité,"quality, coldchain",Alertes — Création et paramétrage,dz.dnd.erp.coldchain.ColdChainIT#confirmedExcursionBlocksTheStoredLotsOpensANonConformityAndIsAcknowledgedByQuality ; dz.dnd.erp.quality.QualityIT#haccpDeviationOpensANonConformityAndRecordsAreVerifiedByQuality,PASS,STD
+EXT-0260,REQUIREMENT,MUST,Qualité,"quality, coldchain",Alertes — Contrôle et validation,dz.dnd.erp.coldchain.ColdChainIT#confirmedExcursionBlocksTheStoredLotsOpensANonConformityAndIsAcknowledgedByQuality ; dz.dnd.erp.quality.QualityIT#haccpDeviationOpensANonConformityAndRecordsAreVerifiedByQuality,PASS,STD
+EXT-0261,REQUIREMENT,MUST,Qualité,"quality, coldchain",Alertes — Historique et traçabilité,dz.dnd.erp.coldchain.ColdChainIT#confirmedExcursionBlocksTheStoredLotsOpensANonConformityAndIsAcknowledgedByQuality ; dz.dnd.erp.quality.QualityIT#haccpDeviationOpensANonConformityAndRecordsAreVerifiedByQuality,PASS,STD
+EXT-0262,REQUIREMENT,MUST,Qualité,"quality, coldchain",Historique — Création et paramétrage,dz.dnd.erp.quality.QualityIT#haccpDeviationOpensANonConformityAndRecordsAreVerifiedByQuality,PASS,STD
+EXT-0263,REQUIREMENT,SHOULD,Qualité,"quality, coldchain",Historique — Contrôle et validation,dz.dnd.erp.quality.QualityIT#haccpDeviationOpensANonConformityAndRecordsAreVerifiedByQuality,PASS,STD
+EXT-0264,REQUIREMENT,MUST,Qualité,"quality, coldchain",Historique — Historique et traçabilité,dz.dnd.erp.quality.QualityIT#haccpDeviationOpensANonConformityAndRecordsAreVerifiedByQuality,PASS,STD
+EXT-0265,REQUIREMENT,MUST,Qualité,"quality, coldchain",KPI — Création et paramétrage,dz.dnd.erp.quality.QualityIT#haccpDeviationOpensANonConformityAndRecordsAreVerifiedByQuality,PASS,STD
+EXT-0266,REQUIREMENT,MUST,Qualité,"quality, coldchain",KPI — Contrôle et validation,dz.dnd.erp.quality.QualityIT#haccpDeviationOpensANonConformityAndRecordsAreVerifiedByQuality,PASS,STD
+EXT-0267,REQUIREMENT,SHOULD,Qualité,"quality, coldchain",KPI — Historique et traçabilité,dz.dnd.erp.quality.QualityIT#haccpDeviationOpensANonConformityAndRecordsAreVerifiedByQuality,PASS,STD
 EXT-0268,REQUIREMENT,MUST,Maintenance,maintenance,Équipement — Création et paramétrage,,NOT_COVERED,
 EXT-0269,REQUIREMENT,MUST,Maintenance,maintenance,Équipement — Contrôle et validation,,NOT_COVERED,
 EXT-0270,REQUIREMENT,MUST,Maintenance,maintenance,Équipement — Historique et traçabilité,,NOT_COVERED,
@@ -607,9 +607,9 @@ SCE-023,SCENARIO,MUST,Production,"production, planning, livestock","Créer OF, r
 SCE-024,SCENARIO,MUST,Production,"production, planning, livestock","Déclarer quantités, lots, pertes et temps.","dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance ; [D04] [SCE-023] [SCE-024] [SCE-026] cutting order launched, consumed by lot, declared with scrap, in quarantine and closed with its yield",PASS,STD
 SCE-025,SCENARIO,MUST,Production,"production, planning, livestock",Retrouver matières utilisées à partir d'un lot fini et inversement.,"dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance ; [~PRO-093] [~SCE-025] tagged animals bought, inspected fit and slaughtered into a traceable carcass lot",PASS,STD
 SCE-026,SCENARIO,MUST,Production,"production, planning, livestock",Comparer standard et réel et expliquer les écarts.,"dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance ; [D04] [SCE-023] [SCE-024] [SCE-026] cutting order launched, consumed by lot, declared with scrap, in quarantine and closed with its yield",PASS,STD
-SCE-027,SCENARIO,MUST,Qualité,"quality, coldchain",Appliquer plan de contrôle et décider libération/blocage.,,NOT_COVERED,
-SCE-028,SCENARIO,MUST,Qualité,"quality, coldchain","Créer NC, analyser cause, affecter action et clôturer.",,NOT_COVERED,
-SCE-029,SCENARIO,MUST,Qualité,"quality, coldchain","Planifier audit, constats, actions et preuves.",,NOT_COVERED,
+SCE-027,SCENARIO,MUST,Qualité,"quality, coldchain",Appliquer plan de contrôle et décider libération/blocage.,"dz.dnd.erp.quality.QualityIT#receiptInspectionFollowsThePlanWithCalibratedInstrumentsAndGatesTheRelease ; [D05] [SCE-028] [~SCE-027] lot blocked, controlled, NC with rework and CAPA, recontrolled and released by double validation",PASS,STD
+SCE-028,SCENARIO,MUST,Qualité,"quality, coldchain","Créer NC, analyser cause, affecter action et clôturer.","dz.dnd.erp.quality.QualityIT#nonConformityIsolatesTheLotItsFateIsDecidedByAnotherUserAndTheCapaIsCheckedForEffectiveness ; [D05] [SCE-028] [~SCE-027] lot blocked, controlled, NC with rework and CAPA, recontrolled and released by double validation",PASS,STD
+SCE-029,SCENARIO,MUST,Qualité,"quality, coldchain","Planifier audit, constats, actions et preuves.","dz.dnd.erp.quality.QualityIT#auditFindingsGetCorrectiveActionsAndTheAuditClosesWithEvidenceOnly ; [~SCE-029] audit with a major finding, its corrective action and evidence, closed by quality",PASS,STD
 SCE-030,SCENARIO,MUST,Maintenance,maintenance,Générer OT selon calendrier ou compteur.,,NOT_COVERED,
 SCE-031,SCENARIO,MUST,Maintenance,maintenance,"Créer demande, diagnostiquer, intervenir, clôturer et analyser.",,NOT_COVERED,
 SCE-032,SCENARIO,MUST,Maintenance,maintenance,"Réserver une pièce, consommer, valoriser et réapprovisionner.",,NOT_COVERED,

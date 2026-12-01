@@ -17,4 +17,9 @@ public final class InventoryEvents {
       java.math.BigDecimal qtyPrimary,
       java.math.BigDecimal qtySecondary, String sourceType, String sourceId) {
   }
+
+  /** A new lot was created (receipt, production output, slaughter...): quality may open an inspection. */
+  public record LotCreated(UUID companyId, UUID lotId, UUID itemId, String lotNumber, String status,
+      String originType, String originRef) {
+  }
 }

@@ -39,6 +39,8 @@ ROLES = [
     ("SUPPLIER_PORTAL", "Fournisseur (portail)", "مورد (البوابة)", "Supplier (portal)", None, None, None),
     ("CUSTOMER_PORTAL", "Client (portail)", "زبون (البوابة)", "Customer (portal)", None, None, None),
     ("PRODUCTION_LEAD", "Chef d'atelier", "رئيس الورشة", "Workshop lead", "chef-atelier", "Rachid", "Atelier"),
+    ("QUALITY_TECHNICIAN", "Technicien contrôle qualité", "تقني مراقبة الجودة", "Quality control technician",
+     "technicien-cq", "Lina", "Labo"),
     ("AUDITOR", "Auditeur (lecture seule globale)", "مدقق (قراءة فقط)", "Auditor (global read-only)", "auditeur", "Djamel", "Audit"),
 ]
 

@@ -3,6 +3,7 @@ package dz.dnd.erp.inventory.internal;
 import dz.dnd.erp.finance.ClosingCheck;
 import dz.dnd.erp.finance.Ledger;
 import dz.dnd.erp.inventory.InventoryEvents;
+import dz.dnd.erp.inventory.LotReleaseGuard;
 import dz.dnd.erp.masterdata.LogisticsDirectory;
 import dz.dnd.erp.platform.api.AccessControl;
 import dz.dnd.erp.platform.api.AuditTrail;
@@ -48,10 +49,12 @@ public class LotService implements ClosingCheck {
   private final DocumentStore documents;
   private final Notifications notifications;
   private final ApplicationEventPublisher events;
+  private final List<LotReleaseGuard> guards;
 
   LotService(JdbcTemplate jdbc, StockLedger ledgerStock, Ledger ledger, LogisticsDirectory logistics,
       AccessControl access, SegregationOfDuties sod, ControlRules rules, Parameters parameters, AuditTrail audit,
-      DocumentStore documents, Notifications notifications, ApplicationEventPublisher events) {
+      DocumentStore documents, Notifications notifications, ApplicationEventPublisher events,
+      List<LotReleaseGuard> guards) {
     this.jdbc = jdbc;
     this.ledgerStock = ledgerStock;
     this.ledger = ledger;
@@ -64,6 +67,7 @@ public class LotService implements ClosingCheck {
     this.documents = documents;
     this.notifications = notifications;
     this.events = events;
+    this.guards = List.copyOf(guards);
   }
 
   private void setStatus(Map<String, Object> lot, String status, String reason, boolean resetRelease) {
@@ -82,6 +86,11 @@ public class LotService implements ClosingCheck {
   /** Blocks a lot (SCE-015): it leaves every allocation and can no longer be reserved or issued. */
   public void block(UUID lotId, String reason) {
     access.require("inventory:lot:update");
+    doBlock(lotId, reason);
+  }
+
+  /** Block without permission check, for the quality workflows that enforce their own duties. */
+  void doBlock(UUID lotId, String reason) {
     requireReason(reason);
     Map<String, Object> lot = ledgerStock.lotRow(lotId);
     if ("BLOCKED".equals(lot.get("status")) || "NC".equals(lot.get("status"))) {
@@ -126,6 +135,9 @@ public class LotService implements ClosingCheck {
       return status + "_RELEASE_PENDING";
     }
     sod.assertDistinct("Q2R_RELEASE_DOUBLE_VALIDATION", (String) lot.get("release_first_by"), me);
+    for (LotReleaseGuard guard : guards) {
+      guard.beforeRelease((UUID) lot.get("company_id"), lotId, (String) lot.get("lot_number"));
+    }
     setStatus(lot, "AVAILABLE", comment, true);
     return "AVAILABLE";
   }
@@ -133,11 +145,20 @@ public class LotService implements ClosingCheck {
   /** Non-conformity: the lot is isolated (stock moved to the NC zone of its warehouse). */
   public void declareNonConforming(UUID lotId, String reason) {
     access.require("inventory:lot:validate");
+    Map<String, Object> blocked = ledgerStock.lotRow(lotId);
+    if (blocked.get("status_by") != null && "BLOCKED".equals(blocked.get("status"))) {
+      sod.assertDistinct("Q2R_ISOLATION_DECISION", (String) blocked.get("status_by"), ledgerStock.me());
+    }
+    doDeclareNonConforming(lotId, reason);
+  }
+
+  /**
+   * Isolation without permission check, for the quality non-conformity workflow: the NC is declared (and isolated)
+   * by quality, its fate is decided later by another user in that workflow.
+   */
+  void doDeclareNonConforming(UUID lotId, String reason) {
     requireReason(reason);
     Map<String, Object> lot = ledgerStock.lotRow(lotId);
-    if (lot.get("status_by") != null && "BLOCKED".equals(lot.get("status"))) {
-      sod.assertDistinct("Q2R_ISOLATION_DECISION", (String) lot.get("status_by"), ledgerStock.me());
-    }
     for (Map<String, Object> b : jdbc.queryForList("SELECT * FROM inventory.stock_balance WHERE lot_id = ? AND "
         + "qty_primary > 0", lotId)) {
       UUID from = (UUID) b.get("location_id");
@@ -164,6 +185,19 @@ public class LotService implements ClosingCheck {
     if (!access.has("inventory:scrap:admin")) {
       rules.enforceMax("INV_SCRAP_THRESHOLD", company, estimate, lot.get("lot_number"), estimate.toPlainString());
     }
+    return doScrap(lotId, locationId, qtyPrimary, qtySecondary, costCenter, reason);
+  }
+
+  /**
+   * Destruction already approved by the quality non-conformity workflow (management control, then the Direction
+   * above its threshold — Q2R PCI 4): no permission nor threshold check here.
+   */
+  BigDecimal doScrap(UUID lotId, UUID locationId, BigDecimal qtyPrimary, BigDecimal qtySecondary,
+      String costCenter, String reason) {
+    requireReason(reason);
+    Map<String, Object> lot = ledgerStock.lotRow(lotId);
+    UUID company = (UUID) lot.get("company_id");
+    UUID item = (UUID) lot.get("item_id");
     ledgerStock.remove(item, lotId, locationId, qtyPrimary, qtySecondary, BigDecimal.ZERO);
     BigDecimal value = ledgerStock.valueOut(company, item, qtyPrimary, qtySecondary);
     ledgerStock.movement(company, "SCRAP", item, lotId, locationId, null, qtyPrimary, qtySecondary, value, "Lot",
@@ -177,6 +211,17 @@ public class LotService implements ClosingCheck {
     audit.record("inventory", "Lot", (String) lot.get("lot_number"), "SCRAP", null,
         Map.of("qty", qtyPrimary.toPlainString(), "value", value.toPlainString()), reason, company);
     return value;
+  }
+
+  /** After a quality disposition (use as is, rework, downgrade): NC lot back to quarantine, released normally. */
+  void toQuarantine(UUID lotId, String reason) {
+    requireReason(reason);
+    Map<String, Object> lot = ledgerStock.lotRow(lotId);
+    if (!"NC".equals(lot.get("status")) && !"BLOCKED".equals(lot.get("status"))) {
+      throw new BusinessException(HttpStatus.CONFLICT, "INV_LOT_STATUS_INVALID", lot.get("lot_number"),
+          lot.get("status"));
+    }
+    setStatus(lot, "QUARANTINE", reason, true);
   }
 
   private static void requireReason(String reason) {

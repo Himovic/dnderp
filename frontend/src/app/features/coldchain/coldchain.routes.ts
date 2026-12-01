@@ -1,11 +1,13 @@
 import { Routes } from '@angular/router';
 
-/** coldchain feature area (delivered in phase 7). */
+/** Cold chain: sensors (live state, readings, daily register), excursions and their acknowledgement. */
 export const routes: Routes = [
-  {
-    path: '',
-    loadComponent: () =>
-      import('../module-placeholder/module-placeholder').then((m) => m.ModulePlaceholder),
-    data: { domain: 'coldchain', phase: 7 },
-  },
+  { path: '', pathMatch: 'full', redirectTo: 'sensors' },
+  { path: 'sensors', loadComponent: () => import('./sensors').then((m) => m.Sensors) },
+  { path: 'excursions', loadComponent: () => import('./excursions').then((m) => m.Excursions) },
+  { path: 'excursions/:id', loadComponent: () => import('./excursion-detail').then((m) => m.ExcursionDetail) },
 ];
+
+export const COLD_TABS = ['sensors', 'excursions'];
+
+export type Row = Record<string, unknown>;

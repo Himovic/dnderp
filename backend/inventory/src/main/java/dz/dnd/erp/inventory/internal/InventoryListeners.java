@@ -2,6 +2,7 @@ package dz.dnd.erp.inventory.internal;
 
 import dz.dnd.erp.importtransit.ImportEvents;
 import dz.dnd.erp.inventory.InventoryEvents;
+import dz.dnd.erp.inventory.LotReleaseGuard;
 import dz.dnd.erp.inventory.StockService;
 import dz.dnd.erp.purchasing.PurchasingEvents;
 import java.math.BigDecimal;
@@ -20,13 +21,17 @@ import org.springframework.stereotype.Component;
 @Component
 class InventoryListeners {
 
+  private final List<LotReleaseGuard> guards;
+
   static final String RECEIPT_LINE = "ReceiptLine";
 
   private final StockLedger stock;
   private final JdbcTemplate jdbc;
   private final ApplicationEventPublisher events;
 
-  InventoryListeners(StockLedger stock, JdbcTemplate jdbc, ApplicationEventPublisher events) {
+  InventoryListeners(StockLedger stock, JdbcTemplate jdbc, ApplicationEventPublisher events,
+      List<LotReleaseGuard> guards) {
+    this.guards = List.copyOf(guards);
     this.stock = stock;
     this.jdbc = jdbc;
     this.events = events;
@@ -54,6 +59,9 @@ class InventoryListeners {
       BigDecimal s = (BigDecimal) m.get("qty_secondary");
       if (e.accepted()) {
         Map<String, Object> l = stock.lotRow(lot);
+        for (LotReleaseGuard guard : guards) {
+          guard.beforeRelease(e.companyId(), lot, (String) l.get("lot_number"));
+        }
         if ("QUARANTINE".equals(l.get("status"))) {
           jdbc.update("UPDATE inventory.lot SET status = 'AVAILABLE', status_reason = ?, version = version + 1 WHERE "
               + "id = ?", "Décision qualité réception", lot);

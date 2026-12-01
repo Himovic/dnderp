@@ -55,6 +55,16 @@ class DemoSeedIT {
   }
 
   @Test
+  void qualityDemoHasCalibratedInstrumentsAnActivePlanACcpASensorAndAScale() {
+    assertThat(count("SELECT count(*) FROM quality.instrument")).isEqualTo(2);
+    assertThat(count("SELECT count(*) FROM quality.plan_characteristic WHERE plan_id IN (SELECT id FROM "
+        + "quality.control_plan WHERE status = 'ACTIVE')")).isEqualTo(3);
+    assertThat(count("SELECT count(*) FROM quality.haccp_ccp WHERE status = 'ACTIVE'")).isEqualTo(1);
+    assertThat(count("SELECT count(*) FROM coldchain.sensor_location")).isEqualTo(60);
+    assertThat(count("SELECT count(*) FROM production.scale")).isEqualTo(1);
+  }
+
+  @Test
   void financeDemoHasAVerifiedSupplierRibABankAccountAndTwoSignatories() {
     assertThat(count("SELECT count(*) FROM masterdata.partner_bank_account WHERE status = 'ACTIVE' "
         + "AND callback_at IS NOT NULL")).isEqualTo(1);

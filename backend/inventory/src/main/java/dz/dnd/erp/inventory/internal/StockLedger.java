@@ -109,6 +109,8 @@ public class StockLedger implements StockService {
         + "origin_type, origin_ref, supplier_id, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", id, companyId,
         itemId, number, exp, production, status == null ? "AVAILABLE" : status, originType, originRef, supplierId,
         Timestamp.from(Instant.now()));
+    events.publishEvent(new InventoryEvents.LotCreated(companyId, id, itemId, number, status == null ? "AVAILABLE"
+        : status, originType, originRef));
     return id;
   }
 

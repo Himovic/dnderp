@@ -39,6 +39,8 @@
     <module>production</module>
     <module>planning</module>
     <module>livestock</module>
+    <module>quality</module>
+    <module>coldchain</module>
     <module>app</module>
   </modules>
 
@@ -183,6 +185,21 @@
       <dependency>
         <groupId>dz.dnd.erp</groupId>
         <artifactId>livestock</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>dz.dnd.erp</groupId>
+        <artifactId>quality</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>dz.dnd.erp</groupId>
+        <artifactId>coldchain</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>dz.dnd.erp</groupId>
+        <artifactId>maintenance</artifactId>
         <version>${project.version}</version>
       </dependency>
       <dependency>
