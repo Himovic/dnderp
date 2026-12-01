@@ -310,8 +310,11 @@ public class TreasuryService implements ClosingCheck {
   public UUID proposePayments(UUID companyId, UUID bankAccountId, LocalDate dueUntil, LocalDate executionDate) {
     access.require("treasury:payment:create");
     Map<String, Map<String, Object>> byPartner = new TreeMap<>();
+    // Only invoices are payable: accruals such as 408 (goods received not invoiced) are excluded.
+    List<String> payable = java.util.Arrays.stream(parameters.string("treasury.payable-accounts", companyId,
+        "401,404").split(",")).map(String::trim).toList();
     for (Ledger.OpenItem item : ledger.openItemsDue(companyId, "SUPPLIER", dueUntil)) {
-      if (item.balance().signum() >= 0) {
+      if (item.balance().signum() >= 0 || payable.stream().noneMatch(item.account()::startsWith)) {
         continue;
       }
       byPartner.computeIfAbsent(item.partnerId().toString(), k -> new LinkedHashMap<>(Map.of("amount",

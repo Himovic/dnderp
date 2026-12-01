@@ -142,7 +142,7 @@ public class ReceiptService {
           "ACCEPTED".equals(quality) ? secondary : BigDecimal.ZERO, l.poLineId());
       valueByAccount.merge((String) pl.get("receipt_account"), value, BigDecimal::add);
       received.add(new PurchasingEvents.ReceivedLine(lineId, itemId, q.primary(), q.secondary(), l.lotNumber(),
-          l.expiryDate(), l.locationId(), quality, value));
+          l.expiryDate(), l.locationId(), quality, value, (String) pl.get("receipt_account")));
     }
     refreshStatus(poId);
     String costCenter = jdbc.queryForObject("SELECT r.cost_center FROM purchasing.requisition r WHERE r.id = ?",

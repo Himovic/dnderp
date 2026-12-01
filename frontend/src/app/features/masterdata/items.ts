@@ -60,7 +60,8 @@ export class Items {
     { key: 'type', label: 'field.type', value: (i) => i.attributes.itemType },
     { key: 'uom', label: 'field.stockUom', value: (i) => i.attributes.stockUom + (i.attributes.catchWeight ? ' + kg' : '') },
     { key: 'storage', label: 'field.storage', value: (i) => i.attributes.storageCondition },
-    { key: 'status', label: 'field.status', value: (i) => this.translate.instant('status.' + i.status) },
+    { key: 'status', label: 'field.status', value: (i) => this.translate.instant('status.' + i.status),
+      status: (i) => String(i.status) },
   ];
   protected readonly fetch = (r: PageRequest) =>
     this.api.get<Page<ItemRow>>('masterdata/items', {

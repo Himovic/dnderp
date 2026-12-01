@@ -4,7 +4,9 @@
   },
   "shell": {
     "toggleMenu": "Toggle menu",
-    "logout": "Sign out"
+    "logout": "Sign out",
+    "search": "Search items, partners, documents…",
+    "theme": "Light / dark mode"
   },
   "language": {
     "fr": "Français",
@@ -19,7 +21,15 @@
     "welcome": "Welcome to D&D ERP",
     "session": "Your session",
     "roles": "Roles",
-    "apiUnavailable": "The ERP service is temporarily unavailable."
+    "apiUnavailable": "The ERP service is temporarily unavailable.",
+    "greeting": "Hello {{name}}",
+    "quickAccess": "Quick access",
+    "kpi": {
+      "tasks": "Tasks to approve",
+      "notifications": "Unread notifications",
+      "orders": "Open purchase orders",
+      "alerts": "Purchasing alerts"
+    }
   },
   "placeholder": {
     "plannedPhase": "Screens delivered in phase {{phase}} of the build plan."

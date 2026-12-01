@@ -14,6 +14,7 @@ import { MatTableModule } from '@angular/material/table';
 import { TranslatePipe } from '@ngx-translate/core';
 import { Observable, Subscription } from 'rxjs';
 import { Page } from '../core/api/api-client';
+import { StatusChip } from './status-chip';
 
 /** Column of a {@link DataTable}: a label key and a value accessor. */
 export interface Column<T> {
@@ -21,6 +22,8 @@ export interface Column<T> {
   label: string;
   value: (row: T) => string | number | null | undefined;
   sortable?: boolean;
+  /** Technical status of the row: the value is then rendered as a coloured status chip. */
+  status?: (row: T) => string;
 }
 
 /** Request emitted by the table: server-side page, size and sort. */
@@ -36,7 +39,7 @@ export interface PageRequest {
 @Component({
   selector: 'erp-data-table',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [MatTableModule, MatPaginatorModule, MatSortModule, MatProgressBarModule, TranslatePipe],
+  imports: [MatTableModule, MatPaginatorModule, MatSortModule, MatProgressBarModule, TranslatePipe, StatusChip],
   template: `
     @if (loading()) {
       <mat-progress-bar mode="indeterminate" />
@@ -48,7 +51,10 @@ export interface PageRequest {
           <th mat-header-cell *matHeaderCellDef mat-sort-header [disabled]="!col.sortable">
             {{ col.label | translate }}
           </th>
-          <td mat-cell *matCellDef="let row">{{ col.value(row) }}</td>
+          <td mat-cell *matCellDef="let row">
+            @if (col.status) { <erp-status [status]="col.status(row)" [label]="'' + (col.value(row) ?? '')" /> }
+            @else { {{ col.value(row) }} }
+          </td>
         </ng-container>
       }
       <tr mat-header-row *matHeaderRowDef="columnKeys()"></tr>

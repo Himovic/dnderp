@@ -67,7 +67,8 @@ export class Payments {
     { key: 'number', label: 'fin.number', value: (o) => o.number },
     { key: 'date', label: 'trs.executionDate', value: (o) => o.execution_date },
     { key: 'total', label: 'fin.amount', value: (o) => amount(o.total) },
-    { key: 'status', label: 'field.status', value: (o) => this.translate.instant('trs.status.' + o.status) },
+    { key: 'status', label: 'field.status', value: (o) => this.translate.instant('trs.status.' + o.status),
+      status: (o) => String(o.status) },
     { key: 'signers', label: 'trs.signers', value: (o) => [o.signer1, o.signer2].filter((s) => s).join(', ') },
   ];
   protected readonly fetch = (r: PageRequest) =>

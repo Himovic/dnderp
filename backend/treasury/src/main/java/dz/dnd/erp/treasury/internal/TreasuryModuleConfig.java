@@ -44,6 +44,8 @@ class TreasuryModuleConfig {
                 "Tolérance en jours du rapprochement automatique (date opération ± N jours)"),
             new ParameterDefinition("treasury.rib.recent-change-days", "INTEGER", "30",
                 "Un RIB modifié depuis moins de N jours déclenche le contrôle TRS_RIB_RECENT_CHANGE"),
+            new ParameterDefinition("treasury.payable-accounts", "STRING", "401,404",
+                "Comptes fournisseurs payables proposés au règlement (préfixes)"),
             new ParameterDefinition("treasury.closing.reconciliation-blocking", "BOOLEAN", "true",
                 "Les opérations bancaires non rapprochées bloquent la clôture de la période"));
       }

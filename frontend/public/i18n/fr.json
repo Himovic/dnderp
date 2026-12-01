@@ -4,7 +4,9 @@
   },
   "shell": {
     "toggleMenu": "Afficher/masquer le menu",
-    "logout": "Se déconnecter"
+    "logout": "Se déconnecter",
+    "search": "Rechercher un article, un tiers, un document…",
+    "theme": "Mode clair / sombre"
   },
   "language": {
     "fr": "Français",
@@ -19,7 +21,15 @@
     "welcome": "Bienvenue dans D&D ERP",
     "session": "Votre session",
     "roles": "Rôles",
-    "apiUnavailable": "Le service ERP est momentanément indisponible."
+    "apiUnavailable": "Le service ERP est momentanément indisponible.",
+    "greeting": "Bonjour {{name}}",
+    "quickAccess": "Accès rapide",
+    "kpi": {
+      "tasks": "Tâches à valider",
+      "notifications": "Notifications non lues",
+      "orders": "Commandes d’achat en cours",
+      "alerts": "Alertes achats"
+    }
   },
   "placeholder": {
     "plannedPhase": "Écrans livrés en phase {{phase}} du plan de construction."

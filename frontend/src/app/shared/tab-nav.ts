@@ -9,7 +9,7 @@ import { TranslatePipe } from '@ngx-translate/core';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [MatTabsModule, RouterLink, RouterLinkActive, TranslatePipe],
   template: `
-    <nav mat-tab-nav-bar [tabPanel]="panel">
+    <nav mat-tab-nav-bar [tabPanel]="panel" mat-stretch-tabs="false" mat-align-tabs="start">
       @for (t of tabs(); track t) {
         <a mat-tab-link [routerLink]="'/' + base() + '/' + t" routerLinkActive #rla="routerLinkActive"
            [active]="rla.isActive" [attr.data-testid]="base() + '-tab-' + t">{{ prefix() + '.' + t | translate }}</a>

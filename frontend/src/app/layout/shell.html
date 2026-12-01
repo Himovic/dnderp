@@ -1,68 +1,97 @@
 <div class="root" [dir]="language.direction()">
-<mat-toolbar color="primary" class="toolbar">
-  <button mat-icon-button (click)="navOpen.set(!navOpen())" [attr.aria-label]="'shell.toggleMenu' | translate">
-    <mat-icon>menu</mat-icon>
-  </button>
-  <a routerLink="/" class="brand">{{ 'app.title' | translate }}</a>
-  @if (environment !== 'PROD') {
-    <span class="env-badge" data-testid="env-badge">{{ environment }}</span>
-  }
-  <span class="spacer"></span>
-  @if (company.companies().length > 0) {
-    <mat-select class="company" [value]="company.current()?.id" (selectionChange)="company.select($event.value)"
-                data-testid="company-select">
-      @for (c of company.companies(); track c.id) { <mat-option [value]="c.id">{{ c.code }} — {{ c.name }}</mat-option> }
-    </mat-select>
-  }
-  <a mat-icon-button routerLink="/inbox" [matTooltip]="'nav.inbox' | translate" data-testid="nav-inbox">
-    <mat-icon [matBadge]="unread() || null" matBadgeSize="small">task_alt</mat-icon>
-  </a>
-  <button mat-button [matMenuTriggerFor]="langMenu" data-testid="language-menu">
-    <mat-icon>translate</mat-icon>
-    {{ 'language.' + language.current() | translate }}
-  </button>
-  <mat-menu #langMenu="matMenu">
-    @for (lang of languages; track lang) {
-      <button mat-menu-item (click)="switchLanguage(lang)" [attr.data-testid]="'lang-' + lang">
-        {{ 'language.' + lang | translate }}
-      </button>
-    }
-  </mat-menu>
-  <button mat-button [matMenuTriggerFor]="userMenu" data-testid="user-menu">
-    <mat-icon>account_circle</mat-icon>
-    <span data-testid="user-name">{{ auth.displayName() }}</span>
-  </button>
-  <mat-menu #userMenu="matMenu">
-    <button mat-menu-item (click)="auth.logout()" data-testid="logout">
-      <mat-icon>logout</mat-icon>{{ 'shell.logout' | translate }}
-    </button>
-  </mat-menu>
-</mat-toolbar>
-
-<mat-sidenav-container class="container">
-  <mat-sidenav mode="side" [opened]="navOpen()" class="sidenav">
-    <mat-nav-list>
-      <a mat-list-item routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
-        <mat-icon matListItemIcon>dashboard</mat-icon>
-        <span matListItemTitle>{{ 'nav.home' | translate }}</span>
-      </a>
-      <a mat-list-item routerLink="/inbox" routerLinkActive="active">
-        <mat-icon matListItemIcon>task_alt</mat-icon>
-        <span matListItemTitle>{{ 'nav.inbox' | translate }}</span>
-      </a>
-      @for (group of groups; track group.key) {
-        <h3 matSubheader>{{ 'navGroup.' + group.key | translate }}</h3>
-        @for (domain of group.domains; track domain.key) {
-          <a mat-list-item [routerLink]="'/' + domain.key" routerLinkActive="active" [attr.data-testid]="'nav-' + domain.key">
-            <mat-icon matListItemIcon>{{ domain.icon }}</mat-icon>
-            <span matListItemTitle>{{ 'domain.' + domain.key | translate }}</span>
-          </a>
+  <mat-sidenav-container class="container">
+    <mat-sidenav mode="side" opened class="sidenav" [class.rail]="!navOpen()">
+      <div class="brand-row">
+        <a routerLink="/" class="brand">
+          <span class="logo" aria-hidden="true">D&amp;D</span>
+          @if (navOpen()) { <span class="brand-name">{{ 'app.title' | translate }}</span> }
+        </a>
+        @if (environment !== 'PROD' && navOpen()) {
+          <span class="env-badge" data-testid="env-badge">{{ environment }}</span>
         }
-      }
-    </mat-nav-list>
-  </mat-sidenav>
-  <mat-sidenav-content class="content">
-    <router-outlet />
-  </mat-sidenav-content>
-</mat-sidenav-container>
+      </div>
+      <nav class="nav">
+        <a class="nav-item" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+           [matTooltip]="navOpen() ? '' : ('nav.home' | translate)" matTooltipPosition="after">
+          <mat-icon>space_dashboard</mat-icon>@if (navOpen()) { <span>{{ 'nav.home' | translate }}</span> }
+        </a>
+        <a class="nav-item" routerLink="/inbox" routerLinkActive="active"
+           [matTooltip]="navOpen() ? '' : ('nav.inbox' | translate)" matTooltipPosition="after">
+          <mat-icon>task_alt</mat-icon>@if (navOpen()) { <span>{{ 'nav.inbox' | translate }}</span> }
+          @if (unread() && navOpen()) { <span class="count">{{ unread() }}</span> }
+        </a>
+        @for (group of groups; track group.key) {
+          @if (navOpen()) { <div class="group">{{ 'navGroup.' + group.key | translate }}</div> } @else { <div class="sep"></div> }
+          @for (domain of group.domains; track domain.key) {
+            <a class="nav-item" [routerLink]="'/' + domain.key" routerLinkActive="active"
+               [attr.data-testid]="'nav-' + domain.key"
+               [matTooltip]="navOpen() ? '' : ('domain.' + domain.key | translate)" matTooltipPosition="after">
+              <mat-icon>{{ domain.icon }}</mat-icon>
+              @if (navOpen()) { <span>{{ 'domain.' + domain.key | translate }}</span> }
+              @else { <span class="sr-only">{{ 'domain.' + domain.key | translate }}</span> }
+            </a>
+          }
+        }
+      </nav>
+    </mat-sidenav>
+
+    <mat-sidenav-content class="content">
+      <header class="topbar">
+        <button mat-icon-button (click)="toggleNav()" [attr.aria-label]="'shell.toggleMenu' | translate"
+                data-testid="nav-toggle">
+          <mat-icon>{{ navOpen() ? 'left_panel_close' : 'left_panel_open' }}</mat-icon>
+        </button>
+        <div class="search">
+          <mat-icon>search</mat-icon>
+          <input [placeholder]="'shell.search' | translate" [matAutocomplete]="searchAuto" [value]="query()"
+                 (input)="search($any($event.target).value)" data-testid="global-search" />
+          <mat-autocomplete #searchAuto="matAutocomplete" (optionSelected)="open($event.option.value)">
+            @for (hit of hits(); track hit.entityType + hit.id) {
+              <mat-option [value]="hit">
+                <span class="hit-label">{{ hit.label }}</span>
+                <span class="hit-detail">{{ hit.entityType }} · {{ hit.detail }}</span>
+              </mat-option>
+            }
+          </mat-autocomplete>
+        </div>
+        <span class="spacer"></span>
+        @if (company.companies().length > 0) {
+          <mat-select class="company" [value]="company.current()?.id" (selectionChange)="company.select($event.value)"
+                      data-testid="company-select" panelWidth="320px">
+            @for (c of company.companies(); track c.id) { <mat-option [value]="c.id">{{ c.code }} — {{ c.name }}</mat-option> }
+          </mat-select>
+        }
+        <a mat-icon-button routerLink="/inbox" [matTooltip]="'nav.inbox' | translate" data-testid="nav-inbox">
+          <mat-icon [matBadge]="unread() || null" matBadgeSize="small">notifications</mat-icon>
+        </a>
+        <button mat-icon-button (click)="theme.toggle()" [matTooltip]="'shell.theme' | translate" data-testid="theme-toggle">
+          <mat-icon>{{ theme.dark() ? 'light_mode' : 'dark_mode' }}</mat-icon>
+        </button>
+        <button mat-button [matMenuTriggerFor]="langMenu" data-testid="language-menu" class="lang">
+          <mat-icon>translate</mat-icon>
+          {{ 'language.' + language.current() | translate }}
+        </button>
+        <mat-menu #langMenu="matMenu">
+          @for (lang of languages; track lang) {
+            <button mat-menu-item (click)="switchLanguage(lang)" [attr.data-testid]="'lang-' + lang">
+              {{ 'language.' + lang | translate }}
+            </button>
+          }
+        </mat-menu>
+        <button class="user" [matMenuTriggerFor]="userMenu" data-testid="user-menu">
+          <span class="avatar" aria-hidden="true">{{ initials() }}</span>
+          <span class="user-name" data-testid="user-name">{{ auth.displayName() }}</span>
+          <mat-icon>expand_more</mat-icon>
+        </button>
+        <mat-menu #userMenu="matMenu">
+          <button mat-menu-item (click)="auth.logout()" data-testid="logout">
+            <mat-icon>logout</mat-icon>{{ 'shell.logout' | translate }}
+          </button>
+        </mat-menu>
+      </header>
+      <main class="page">
+        <router-outlet />
+      </main>
+    </mat-sidenav-content>
+  </mat-sidenav-container>
 </div>

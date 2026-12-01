@@ -33,7 +33,8 @@ export class Orders {
     { key: 'expected', label: 'pur.expectedDate', value: (o) => (o['expected_date'] as string) ?? '' },
     { key: 'total', label: 'fin.amount', value: (o) => amount(o['total_net']) },
     { key: 'buyer', label: 'pur.buyer', value: (o) => o['buyer'] as string },
-    { key: 'status', label: 'field.status', value: (o) => this.translate.instant('pur.status.' + o['status']) },
+    { key: 'status', label: 'field.status', value: (o) => this.translate.instant('pur.status.' + o['status']),
+      status: (o) => String(o['status']) },
   ];
   protected readonly fetch = (r: PageRequest) =>
     this.api.get<Page<Row>>(`purchasing/companies/${this.company.current()?.id}/orders`, { page: r.page, size: r.size });

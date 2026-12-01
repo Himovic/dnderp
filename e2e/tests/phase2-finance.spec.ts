@@ -95,7 +95,11 @@ test.describe('Phase 2 — finance and treasury (D07)', () => {
       await trs.getByTestId('proposal-run').click();
       await expect(trs.getByTestId('order-status')).toHaveText('À signer');
       await expect(trs.getByTestId('order-lines')).toContainText('Emballages Sahel');
-      await expect(trs.getByTestId('order-lines')).toContainText(formatted(gross));
+      await expect(trs.getByTestId('order-lines')).toContainText(ref);
+      // The order pays every due invoice of the supplier (earlier runs may have left some on a reused database).
+      const orderTotal = Number(((await trs.getByTestId('order-total').textContent()) ?? '0')
+        .replace(/[\s\u202f\u00a0]/g, '').replace(',', '.'));
+      expect(orderTotal).toBeGreaterThanOrEqual(gross);
       const orderUrl = trs.url();
       const orderNumber = (await trs.getByTestId('order-number').textContent())?.trim() ?? '';
       // The preparer cannot sign (no signing permission).
@@ -127,7 +131,7 @@ test.describe('Phase 2 — finance and treasury (D07)', () => {
       await trs.goto('/treasury/reconciliation');
       await expect(trs.getByTestId('rec-bank')).toContainText('BNA-CORSO');
       const csv = 'Date;Libellé;Référence;Montant\n'
-        + `${frDate()};VIR EMIS ${orderNumber};${ref};-${gross},00\n`
+        + `${frDate()};VIR EMIS ${orderNumber};${ref};-${orderTotal.toFixed(2).replace('.', ',')}\n`
         + `${frDate()};COMMISSION TENUE DE COMPTE;FR-${n};-1500,00\n`;
       await trs.getByTestId('statement-file').setInputFiles({
         name: `releve-${n}.csv`, mimeType: 'text/csv', buffer: Buffer.from(csv, 'utf-8'),

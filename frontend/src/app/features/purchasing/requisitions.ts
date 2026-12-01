@@ -42,7 +42,8 @@ export class Requisitions {
     { key: 'requester', label: 'pur.requester', value: (r) => r['requester'] as string },
     { key: 'cc', label: 'fin.costCenter', value: (r) => r['cost_center'] as string },
     { key: 'total', label: 'fin.amount', value: (r) => amount(r['estimated_total']) },
-    { key: 'status', label: 'field.status', value: (r) => this.translate.instant('pur.status.' + r['status']) },
+    { key: 'status', label: 'field.status', value: (r) => this.translate.instant('pur.status.' + r['status']),
+      status: (r) => String(r['status']) },
   ];
   protected readonly fetch = (r: PageRequest) =>
     this.api.get<Page<Row>>(`purchasing/companies/${this.company.current()?.id}/requisitions`,

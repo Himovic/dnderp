@@ -103,6 +103,8 @@ class ProcureToPayIT extends PurchasingIntegrationTest {
     assertThat(ledger.balance(company, "408", yearStart(), yearEnd())).isEqualByComparingTo("0");
     assertThat(ledger.balance(company, "608", yearStart(), yearEnd())).isEqualByComparingTo("400");
     assertThat(ledger.partnerBalance(company, supplier, "SUPPLIER", yearEnd())).isEqualByComparingTo("-59976.00");
+    assertThat(ledger.openItems(company, supplier, "SUPPLIER")).as("408 accruals lettered, only the payable is open")
+        .extracting(Ledger.OpenItem::account).containsOnly("401");
     assertThat(budget.availability(company, "326", "PROD", LocalDate.now()).committed())
         .as("commitment consumed by the invoice").isEqualByComparingTo("0");
     assertThat(jdbc.queryForObject("SELECT count(*) FROM purchasing.price_history WHERE item_id = ?", Long.class, film))

@@ -4,7 +4,9 @@
   },
   "shell": {
     "toggleMenu": "إظهار/إخفاء القائمة",
-    "logout": "تسجيل الخروج"
+    "logout": "تسجيل الخروج",
+    "search": "ابحث عن مادة، متعامل، وثيقة…",
+    "theme": "الوضع الفاتح / الداكن"
   },
   "language": {
     "fr": "Français",
@@ -19,7 +21,15 @@
     "welcome": "مرحبا بكم في D&D ERP",
     "session": "جلستك",
     "roles": "الأدوار",
-    "apiUnavailable": "خدمة ERP غير متاحة حاليا."
+    "apiUnavailable": "خدمة ERP غير متاحة حاليا.",
+    "greeting": "مرحبا {{name}}",
+    "quickAccess": "الوصول السريع",
+    "kpi": {
+      "tasks": "مهام للمصادقة",
+      "notifications": "إشعارات غير مقروءة",
+      "orders": "أوامر شراء جارية",
+      "alerts": "تنبيهات المشتريات"
+    }
   },
   "placeholder": {
     "plannedPhase": "تسلم الشاشات في المرحلة {{phase}} من خطة البناء."
