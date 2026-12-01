@@ -350,6 +350,15 @@ public class OrderService implements SalesOrders {
 
   @Override
   @Transactional(readOnly = true)
+  public BigDecimal openDemand(UUID companyId, UUID itemId, LocalDate until) {
+    return jdbc.queryForObject("SELECT coalesce(sum(l.qty_primary - l.delivered_primary), 0) FROM sales.order_line l "
+        + "JOIN sales.sales_order o ON o.id = l.order_id WHERE o.company_id = ? AND l.item_id = ? AND o.status IN "
+        + "('CONFIRMED', 'PARTIALLY_DELIVERED') AND coalesce(o.requested_date, o.order_date) <= ?", BigDecimal.class,
+        companyId, itemId, until);
+  }
+
+  @Override
+  @Transactional(readOnly = true)
   public Optional<UnitPrice> unitPrice(UUID companyId, UUID customerId, UUID itemId, LocalDate date) {
     return pricing.resolve(companyId, customerId, itemId, date).map(p -> new UnitPrice(p.unitPrice(),
         p.priceBasis()));

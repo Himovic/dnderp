@@ -46,6 +46,15 @@ class DemoSeedIT {
   }
 
   @Test
+  @Requirement(value = {"PRO-084", "PRO-085"}, partial = true)
+  void productionDemoHasAValidatedCuttingBomWithItsRoutingAndAPen() {
+    assertThat(count("SELECT count(*) FROM production.bom_line WHERE bom_id IN (SELECT id FROM production.bom WHERE "
+        + "status = 'ACTIVE')")).isEqualTo(4);
+    assertThat(count("SELECT count(*) FROM production.bom_operation")).isEqualTo(1);
+    assertThat(count("SELECT count(*) FROM livestock.pen")).isEqualTo(1);
+  }
+
+  @Test
   void financeDemoHasAVerifiedSupplierRibABankAccountAndTwoSignatories() {
     assertThat(count("SELECT count(*) FROM masterdata.partner_bank_account WHERE status = 'ACTIVE' "
         + "AND callback_at IS NOT NULL")).isEqualTo(1);

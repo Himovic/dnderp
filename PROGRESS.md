@@ -11,8 +11,8 @@ Suivi par phase (plan §11). Le détail exigence par exigence est généré dans
 | 3 | Achats + import/transit + portail fournisseur | ✅ Terminée — critères verts localement |
 | 4 | Stocks + entrepôt + mobile + étiquettes | ✅ Terminée — critères verts localement |
 | 5 | Ventes + CRM + portail client + logistique + POS | ✅ Terminée — critères verts localement |
-| 6 | Production + APS + bétail vif | ⏳ Suivante |
-| 7 | Qualité + HACCP + chaîne du froid | — |
+| 6 | Production + APS + bétail vif | ✅ Terminée — critères verts localement |
+| 7 | Qualité + HACCP + chaîne du froid | ⏳ Suivante |
 | 8 | Maintenance | — |
 | 9 | RH + paie + notes de frais | — |
 | 10 | BI + KPI + alertes + Power BI | — |
@@ -255,3 +255,33 @@ contrôle), app 17 ; E2E 18 scénarios Playwright dont `phase5-sales` (D02, SCE-
 
 **Points ouverts** : retours marchandises avec réintégration en stock (avoir sans retour physique aujourd'hui) ;
 impression des documents commerciaux (PDF) ; relances par e-mail/SMS (notifications internes aujourd'hui).
+
+## Phase 6 — détail
+
+**Critères d'acceptation** — voir `docs/plans/phase-6.md` : OF de découpe de bout en bout avec PCI P2Pr 0 à 6
+bloquants (test nominal + test de violation), CBN et capacité, bétail vif jusqu'à l'abattage ; D04, SCE-023 à
+SCE-026 verts.
+
+**Livré**
+- `production` : postes de charge, nomenclatures inversées de découpe (entrées, sorties, sous-produits, déchets avec
+  ratio de poids et part de coût) validées par un autre utilisateur, gammes ; OF figeant la nomenclature, lancement
+  par un autre utilisateur que le créateur avec réservation FEFO et refus des manquants, consommations par lot et
+  poids (encours), déclarations de sorties en quarantaine avec coûts joints, rebuts et arrêts motivés, fin d'OF
+  refusée au-delà de la perte non déclarée tolérée, clôture financière par le contrôle de gestion (rendement, écart
+  comptabilisé), généalogie des lots, rapport de rendements.
+- `planning` : prévisions mensuelles, CBN à un niveau (prévisions + demande ferme − stock − OF ouverts), ordres
+  planifiés FAB/ACHAT, charge vs capacité des postes, validation par le planificateur avec dérogation motivée,
+  affermissement en OF, ordonnancement à capacité finie.
+- `livestock` : parcs, achats d'animaux bouclés avec certificat sanitaire, pesées, inspections ante-mortem et
+  traitements (délai d'attente), mortalité, ventes de vif, abattage en lot de carcasses avec rendement carcasse.
+- Finance V7 (schémas production et bétail), plateforme V11 (rôle `PRODUCTION_LEAD` « Chef d'atelier », droits,
+  SoD `P2PR_ORDER_LAUNCH` et `P2PR_BOM_APPROVAL`), démo : postes DECOUPE-1 et HACHOIR, nomenclature DEC-CARC-BOV,
+  parc PARC-1, utilisateur `chef-atelier` (ADR 0014, `docs/demo/D04-production.md`).
+- Frontend : OF (liste, détail avec lancement, consommation, déclarations, fin, clôture), nomenclatures, rendements,
+  planification (prévisions, CBN, charge, ordonnancement), cheptel (achat, inspection, abattage).
+
+**Tests** : `ProductionOrderIT`, `PlanningIT`, `LivestockIT` (nominal + violation par contrôle), `DemoSeedIT` ;
+E2E `phase6-production` (D04, SCE-023, SCE-024, SCE-026, planification, bétail vif).
+
+**Points ouverts** : CBN multi-niveaux (un niveau aujourd'hui) ; ordres de sous-traitance (PRO-097) ; pilotage des
+balances connectées (poids saisi aujourd'hui).

@@ -502,6 +502,24 @@
         }
       },
       {
+        "name": "PRODUCTION_LEAD",
+        "description": "Chef d'atelier",
+        "attributes": {
+          "label_fr": [
+            "Chef d'atelier"
+          ],
+          "label_ar": [
+            "رئيس الورشة"
+          ],
+          "label_en": [
+            "Workshop lead"
+          ],
+          "annex": [
+            "G"
+          ]
+        }
+      },
+      {
         "name": "AUDITOR",
         "description": "Auditeur (lecture seule globale)",
         "attributes": {
@@ -1203,6 +1221,33 @@
       ],
       "realmRoles": [
         "EXECUTIVE",
+        "default-roles-dd-erp"
+      ]
+    },
+    {
+      "username": "chef-atelier",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Rachid",
+      "lastName": "Atelier",
+      "email": "chef-atelier@demo.dd-erp.local",
+      "attributes": {
+        "locale": [
+          "fr"
+        ],
+        "demo": [
+          "true"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "DemoErp2026!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "PRODUCTION_LEAD",
         "default-roles-dd-erp"
       ]
     },

@@ -30,6 +30,9 @@ public interface SalesOrders {
 
   java.util.Optional<UnitPrice> unitPrice(UUID companyId, UUID customerId, UUID itemId, java.time.LocalDate date);
 
+  /** Quantity (primary unit) of confirmed orders still to deliver for an item, requested up to a date. */
+  BigDecimal openDemand(UUID companyId, UUID itemId, java.time.LocalDate until);
+
   /** Unit price applicable to a customer for an item on a date (price list resolution). */
   java.util.Optional<BigDecimal> priceOf(UUID companyId, UUID customerId, UUID itemId, java.time.LocalDate date);
 }

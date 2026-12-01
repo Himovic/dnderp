@@ -36,6 +36,9 @@
     <module>logistics</module>
     <module>pos</module>
     <module>customerportal</module>
+    <module>production</module>
+    <module>planning</module>
+    <module>livestock</module>
     <module>app</module>
   </modules>
 
@@ -165,6 +168,21 @@
       <dependency>
         <groupId>dz.dnd.erp</groupId>
         <artifactId>customerportal</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>dz.dnd.erp</groupId>
+        <artifactId>production</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>dz.dnd.erp</groupId>
+        <artifactId>planning</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>dz.dnd.erp</groupId>
+        <artifactId>livestock</artifactId>
         <version>${project.version}</version>
       </dependency>
       <dependency>

@@ -52,6 +52,14 @@
       "description": "Import files, shipments, documents, customs, landed costs"
     },
     {
+      "name": "Livestock",
+      "description": "Live animals: purchases, inspections, mortality, sales, slaughter"
+    },
+    {
+      "name": "Planning",
+      "description": "Forecasts, MRP with capacity check, finite-capacity scheduling"
+    },
+    {
       "name": "Warehouse (WMS)",
       "description": "Putaway, tasks, picking, final control, shipping, cross-docking, labels"
     },
@@ -66,6 +74,10 @@
     {
       "name": "Customer portal",
       "description": "Customer self-service: catalogue prices, orders, invoices, statement"
+    },
+    {
+      "name": "Production",
+      "description": "Work centres, BOMs, production orders, consumptions, declarations, closing"
     }
   ],
   "paths": {
@@ -654,6 +666,87 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/FormatDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/planning/companies/{companyId}/forecasts": {
+      "get": {
+        "tags": [
+          "Planning"
+        ],
+        "operationId": "forecasts",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Planning"
+        ],
+        "operationId": "saveForecasts",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ForecastLine"
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": {}
+                  }
                 }
               }
             }
@@ -4217,6 +4310,473 @@
         }
       }
     },
+    "/api/v1/production/orders/{id}/release": {
+      "post": {
+        "tags": [
+          "Production"
+        ],
+        "summary": "Launch: component availability (PCI 2), FEFO reservation, another user than the creator",
+        "operationId": "release",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/production/orders/{id}/declarations": {
+      "post": {
+        "tags": [
+          "Production"
+        ],
+        "operationId": "declare",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Declaration"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/production/orders/{id}/consumptions": {
+      "post": {
+        "tags": [
+          "Production"
+        ],
+        "operationId": "consume",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Consume"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/production/orders/{id}/complete": {
+      "post": {
+        "tags": [
+          "Production"
+        ],
+        "operationId": "complete",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/production/orders/{id}/close": {
+      "post": {
+        "tags": [
+          "Production"
+        ],
+        "summary": "Financial closing by management control: yield and variance (PCI 6)",
+        "operationId": "close",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/production/companies/{companyId}/workcenters": {
+      "get": {
+        "tags": [
+          "Production"
+        ],
+        "operationId": "workcenters",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Production"
+        ],
+        "operationId": "addWorkcenter",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Workcenter"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/production/companies/{companyId}/orders": {
+      "get": {
+        "tags": [
+          "Production"
+        ],
+        "operationId": "orders_3",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Production"
+        ],
+        "operationId": "create",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrderCommand"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/production/companies/{companyId}/boms": {
+      "get": {
+        "tags": [
+          "Production"
+        ],
+        "operationId": "boms",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Production"
+        ],
+        "operationId": "createBom",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BomCommand"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/production/boms/{id}/validate": {
+      "post": {
+        "tags": [
+          "Production"
+        ],
+        "summary": "Validate a BOM (another user than its author)",
+        "operationId": "validateBom",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/pos/sessions/{id}/validate": {
       "post": {
         "tags": [
@@ -4307,7 +4867,7 @@
         "tags": [
           "Points of sale"
         ],
-        "operationId": "close",
+        "operationId": "close_1",
         "parameters": [
           {
             "name": "id",
@@ -5023,7 +5583,7 @@
         "tags": [
           "Platform - Segregation of duties"
         ],
-        "operationId": "close_1",
+        "operationId": "close_2",
         "parameters": [
           {
             "name": "id",
@@ -6025,6 +6585,207 @@
         }
       }
     },
+    "/api/v1/planning/runs/{id}/validate": {
+      "post": {
+        "tags": [
+          "Planning"
+        ],
+        "summary": "Validation by the planner; overload needs a motivated override (PCI 1)",
+        "operationId": "validate_1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Reason"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/planning/companies/{companyId}/schedule": {
+      "get": {
+        "tags": [
+          "Planning"
+        ],
+        "operationId": "schedule",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Planning"
+        ],
+        "operationId": "applySchedule",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/planning/companies/{companyId}/runs": {
+      "get": {
+        "tags": [
+          "Planning"
+        ],
+        "operationId": "runs",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Planning"
+        ],
+        "summary": "MRP run: net requirements, planned MAKE / BUY orders and load",
+        "operationId": "run_2",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Run"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/masterdata/zones/{zoneId}/locations": {
       "post": {
         "tags": [
@@ -6325,7 +7086,7 @@
           "Master data - Partners"
         ],
         "summary": "Create a partner (RC/NIF/NIS checks, duplicate detection)",
-        "operationId": "create",
+        "operationId": "create_1",
         "requestBody": {
           "content": {
             "application/json": {
@@ -6355,7 +7116,7 @@
         "tags": [
           "Master data - Partners"
         ],
-        "operationId": "validate_1",
+        "operationId": "validate_2",
         "parameters": [
           {
             "name": "id",
@@ -6633,7 +7394,7 @@
           "Master data - Items and units"
         ],
         "summary": "Create an item (DRAFT, unusable until validated by its data owner)",
-        "operationId": "create_1",
+        "operationId": "create_2",
         "requestBody": {
           "content": {
             "application/json": {
@@ -6664,7 +7425,7 @@
           "Master data - Items and units"
         ],
         "summary": "Data owner validation (creator cannot validate)",
-        "operationId": "validate_2",
+        "operationId": "validate_3",
         "parameters": [
           {
             "name": "id",
@@ -6986,7 +7747,7 @@
         "tags": [
           "Logistics"
         ],
-        "operationId": "close_2",
+        "operationId": "close_3",
         "parameters": [
           {
             "name": "id",
@@ -7345,6 +8106,371 @@
         }
       }
     },
+    "/api/v1/livestock/companies/{companyId}/slaughters": {
+      "get": {
+        "tags": [
+          "Livestock"
+        ],
+        "operationId": "slaughters",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Livestock"
+        ],
+        "summary": "Slaughter batch: ante-mortem control, carcass lot in stock, carcass yield",
+        "operationId": "slaughter",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Slaughter"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/livestock/companies/{companyId}/sales": {
+      "post": {
+        "tags": [
+          "Livestock"
+        ],
+        "operationId": "sell_1",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaleCommand"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/livestock/companies/{companyId}/purchases": {
+      "post": {
+        "tags": [
+          "Livestock"
+        ],
+        "summary": "Purchase of live animals (health certificate, tags, live weight price)",
+        "operationId": "purchase",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PurchaseCommand"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/livestock/companies/{companyId}/pens": {
+      "get": {
+        "tags": [
+          "Livestock"
+        ],
+        "operationId": "pens",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Livestock"
+        ],
+        "operationId": "addPen",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Pen"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/livestock/animals/{id}/weighings": {
+      "post": {
+        "tags": [
+          "Livestock"
+        ],
+        "operationId": "weigh",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Weight"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/livestock/animals/{id}/inspections": {
+      "post": {
+        "tags": [
+          "Livestock"
+        ],
+        "operationId": "inspect",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Inspection"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/livestock/animals/{id}/death": {
+      "post": {
+        "tags": [
+          "Livestock"
+        ],
+        "operationId": "death",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Death"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/inventory/transfers/{id}/ship": {
       "post": {
         "tags": [
@@ -7466,7 +8592,7 @@
           "Inventory"
         ],
         "summary": "Release validation (two distinct quality validators)",
-        "operationId": "release",
+        "operationId": "release_1",
         "parameters": [
           {
             "name": "id",
@@ -8137,7 +9263,7 @@
           "Import & transit"
         ],
         "summary": "Close the file: allocate and capitalise landed costs",
-        "operationId": "close_3",
+        "operationId": "close_4",
         "parameters": [
           {
             "name": "id",
@@ -8261,7 +9387,7 @@
         "tags": [
           "Import & transit"
         ],
-        "operationId": "create_2",
+        "operationId": "create_3",
         "parameters": [
           {
             "name": "companyId",
@@ -8375,7 +9501,7 @@
           "Finance"
         ],
         "summary": "Run the closing check-list and close the period when no blocking control fails",
-        "operationId": "close_4",
+        "operationId": "close_5",
         "parameters": [
           {
             "name": "id",
@@ -8661,7 +9787,7 @@
           "Finance"
         ],
         "summary": "Manual entry (draft; validated by another accountant)",
-        "operationId": "create_3",
+        "operationId": "create_4",
         "requestBody": {
           "content": {
             "application/json": {
@@ -8691,7 +9817,7 @@
         "tags": [
           "Finance"
         ],
-        "operationId": "validate_3",
+        "operationId": "validate_4",
         "parameters": [
           {
             "name": "id",
@@ -8963,7 +10089,7 @@
         "tags": [
           "Customer portal"
         ],
-        "operationId": "orders_3",
+        "operationId": "orders_4",
         "parameters": [
           {
             "name": "page",
@@ -9338,7 +10464,7 @@
         "tags": [
           "CRM"
         ],
-        "operationId": "create_4",
+        "operationId": "create_5",
         "parameters": [
           {
             "name": "companyId",
@@ -9443,7 +10569,7 @@
         "tags": [
           "Consolidation"
         ],
-        "operationId": "create_5",
+        "operationId": "create_6",
         "requestBody": {
           "content": {
             "application/json": {
@@ -9477,7 +10603,7 @@
         "tags": [
           "Consolidation"
         ],
-        "operationId": "runs",
+        "operationId": "runs_1",
         "parameters": [
           {
             "name": "id",
@@ -9511,7 +10637,7 @@
           "Consolidation"
         ],
         "summary": "Run a consolidation for a period (stored, never overwritten)",
-        "operationId": "run_2",
+        "operationId": "run_3",
         "parameters": [
           {
             "name": "id",
@@ -9754,7 +10880,7 @@
         "tags": [
           "Budget"
         ],
-        "operationId": "create_6",
+        "operationId": "create_7",
         "parameters": [
           {
             "name": "companyId",
@@ -9886,7 +11012,7 @@
         "tags": [
           "Fixed assets"
         ],
-        "operationId": "close_5",
+        "operationId": "close_6",
         "parameters": [
           {
             "name": "id",
@@ -9964,7 +11090,7 @@
           "Fixed assets"
         ],
         "summary": "Post pending depreciation up to a date (idempotent)",
-        "operationId": "run_3",
+        "operationId": "run_4",
         "parameters": [
           {
             "name": "companyId",
@@ -10008,7 +11134,7 @@
         "tags": [
           "Fixed assets"
         ],
-        "operationId": "create_7",
+        "operationId": "create_8",
         "parameters": [
           {
             "name": "companyId",
@@ -10731,7 +11857,7 @@
         "tags": [
           "Supplier portal"
         ],
-        "operationId": "orders_4",
+        "operationId": "orders_5",
         "parameters": [
           {
             "name": "page",
@@ -11893,6 +13019,155 @@
         }
       }
     },
+    "/api/v1/production/orders/{id}": {
+      "get": {
+        "tags": [
+          "Production"
+        ],
+        "operationId": "order_4",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/production/lots/{lotId}/genealogy": {
+      "get": {
+        "tags": [
+          "Production"
+        ],
+        "operationId": "genealogy",
+        "parameters": [
+          {
+            "name": "lotId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/production/companies/{companyId}/yields": {
+      "get": {
+        "tags": [
+          "Production"
+        ],
+        "operationId": "yields",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/production/boms/{id}": {
+      "get": {
+        "tags": [
+          "Production"
+        ],
+        "operationId": "bom",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/pos/sessions/{id}": {
       "get": {
         "tags": [
@@ -12783,7 +14058,7 @@
         "tags": [
           "Platform - Technical console"
         ],
-        "operationId": "runs_1",
+        "operationId": "runs_2",
         "parameters": [
           {
             "name": "name",
@@ -13028,6 +14303,38 @@
         }
       }
     },
+    "/api/v1/planning/runs/{id}": {
+      "get": {
+        "tags": [
+          "Planning"
+        ],
+        "operationId": "get_2",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/masterdata/warehouses/{id}/locations": {
       "get": {
         "tags": [
@@ -13223,7 +14530,7 @@
         "tags": [
           "Logistics"
         ],
-        "operationId": "get_2",
+        "operationId": "get_3",
         "parameters": [
           {
             "name": "id",
@@ -13293,6 +14600,105 @@
         "parameters": [
           {
             "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/livestock/companies/{companyId}/animals": {
+      "get": {
+        "tags": [
+          "Livestock"
+        ],
+        "operationId": "animals",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tag",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/livestock/animals/{id}": {
+      "get": {
+        "tags": [
+          "Livestock"
+        ],
+        "operationId": "animal",
+        "parameters": [
+          {
+            "name": "id",
             "in": "path",
             "required": true,
             "schema": {
@@ -14459,7 +15865,7 @@
         "tags": [
           "Finance"
         ],
-        "operationId": "runs_2",
+        "operationId": "runs_3",
         "parameters": [
           {
             "name": "companyId",
@@ -14568,7 +15974,7 @@
         "tags": [
           "Customer portal"
         ],
-        "operationId": "order_4",
+        "operationId": "order_5",
         "parameters": [
           {
             "name": "id",
@@ -14645,7 +16051,7 @@
         "tags": [
           "CRM"
         ],
-        "operationId": "get_3",
+        "operationId": "get_4",
         "parameters": [
           {
             "name": "id",
@@ -15656,6 +17062,22 @@
           },
           "gapless": {
             "type": "boolean"
+          }
+        }
+      },
+      "ForecastLine": {
+        "type": "object",
+        "properties": {
+          "itemId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "period": {
+            "type": "string",
+            "format": "date"
+          },
+          "qty": {
+            "type": "number"
           }
         }
       },
@@ -16948,6 +18370,146 @@
           }
         }
       },
+      "Declaration": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "itemId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "qtyPrimary": {
+            "type": "number"
+          },
+          "qtySecondary": {
+            "type": "number"
+          },
+          "minutes": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      },
+      "Consume": {
+        "type": "object",
+        "properties": {
+          "itemId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "lotNumber": {
+            "type": "string"
+          },
+          "locationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "qtyPrimary": {
+            "type": "number"
+          },
+          "qtySecondary": {
+            "type": "number"
+          }
+        }
+      },
+      "Workcenter": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "hoursPerDay": {
+            "type": "number"
+          },
+          "costPerHour": {
+            "type": "number"
+          }
+        }
+      },
+      "BomCommand": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "itemId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "baseQty": {
+            "type": "number"
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BomLine"
+            }
+          },
+          "operations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BomOperation"
+            }
+          }
+        }
+      },
+      "BomLine": {
+        "type": "object",
+        "properties": {
+          "itemId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "role": {
+            "type": "string"
+          },
+          "qtyPerBase": {
+            "type": "number"
+          },
+          "weightRatio": {
+            "type": "number"
+          },
+          "costShare": {
+            "type": "number"
+          },
+          "critical": {
+            "type": "boolean"
+          }
+        }
+      },
+      "BomOperation": {
+        "type": "object",
+        "properties": {
+          "seq": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "name": {
+            "type": "string"
+          },
+          "workcenterId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "minutesPerBase": {
+            "type": "number"
+          }
+        }
+      },
       "TicketCommand": {
         "type": "object",
         "properties": {
@@ -17732,6 +19294,15 @@
           }
         }
       },
+      "Run": {
+        "type": "object",
+        "properties": {
+          "horizon": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      },
       "LocationDto": {
         "type": "object",
         "properties": {
@@ -18083,6 +19654,156 @@
             "type": "string"
           },
           "username": {
+            "type": "string"
+          }
+        }
+      },
+      "Slaughter": {
+        "type": "object",
+        "properties": {
+          "carcassItemId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SlaughterLine"
+            }
+          }
+        }
+      },
+      "SlaughterLine": {
+        "type": "object",
+        "properties": {
+          "animalId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "carcassWeight": {
+            "type": "number"
+          }
+        }
+      },
+      "SaleCommand": {
+        "type": "object",
+        "properties": {
+          "customerId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "pricePerKg": {
+            "type": "number"
+          },
+          "costCenter": {
+            "type": "string"
+          },
+          "animalIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        }
+      },
+      "AnimalEntry": {
+        "type": "object",
+        "properties": {
+          "tag": {
+            "type": "string"
+          },
+          "species": {
+            "type": "string"
+          },
+          "sex": {
+            "type": "string"
+          },
+          "breed": {
+            "type": "string"
+          },
+          "weight": {
+            "type": "number"
+          }
+        }
+      },
+      "PurchaseCommand": {
+        "type": "object",
+        "properties": {
+          "supplierId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "pricePerKg": {
+            "type": "number"
+          },
+          "healthCertificate": {
+            "type": "string"
+          },
+          "origin": {
+            "type": "string"
+          },
+          "penId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "animals": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AnimalEntry"
+            }
+          }
+        }
+      },
+      "Pen": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "capacity": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "Weight": {
+        "type": "object",
+        "properties": {
+          "weight": {
+            "type": "number"
+          }
+        }
+      },
+      "Inspection": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "withdrawalDays": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "Death": {
+        "type": "object",
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "costCenter": {
             "type": "string"
           }
         }

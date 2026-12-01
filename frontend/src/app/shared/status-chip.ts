@@ -8,6 +8,7 @@ const TONES: Record<string, string> = {
   IN_PROGRESS: 'warn', IN_TRANSIT: 'warn', PICKING: 'warn', RELEASED: 'info',
   DISCOUNT_PENDING: 'warn', PARTIALLY_DELIVERED: 'warn', PARTIALLY_PAID: 'warn', SHIPPED: 'info', POSTED: 'info',
   WON: 'ok', LOST: 'ko', LEAD: 'info', QUALIFIED: 'info', PROPOSAL: 'info', NEGOTIATION: 'warn', CREDITED: 'info',
+  CREATED: 'info', PROPOSED: 'info', IN_PEN: 'info', SLAUGHTERED: 'ok', SOLD: 'ok', DEAD: 'ko', ARCHIVED: '',
   CREDIT_BLOCKED: 'ko', FAILED: 'ko', REJECTED: 'ko', CANCELLED: 'ko', BLOCKED: 'ko', NC: 'ko', EXPIRED: 'ko', DISPOSED: 'ko',
 };
 

@@ -1,11 +1,14 @@
 import { Routes } from '@angular/router';
 
-/** production feature area (delivered in phase 6). */
+/** Production: orders (launch, consumption, declarations, closing), BOMs, yields. */
 export const routes: Routes = [
-  {
-    path: '',
-    loadComponent: () =>
-      import('../module-placeholder/module-placeholder').then((m) => m.ModulePlaceholder),
-    data: { domain: 'production', phase: 6 },
-  },
+  { path: '', pathMatch: 'full', redirectTo: 'orders' },
+  { path: 'orders', loadComponent: () => import('./orders').then((m) => m.ProductionOrders) },
+  { path: 'orders/:id', loadComponent: () => import('./order-detail').then((m) => m.ProductionOrderDetail) },
+  { path: 'boms', loadComponent: () => import('./boms').then((m) => m.Boms) },
+  { path: 'yields', loadComponent: () => import('./yields').then((m) => m.Yields) },
 ];
+
+export const PRD_TABS = ['orders', 'boms', 'yields'];
+
+export type Row = Record<string, unknown>;
