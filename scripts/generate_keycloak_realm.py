@@ -43,6 +43,9 @@ ROLES = [
      "technicien-cq", "Lina", "Labo"),
     ("MAINTENANCE_MANAGER", "Responsable maintenance", "مسؤول الصيانة", "Maintenance manager", "resp-maintenance",
      "Mourad", "Maintenance"),
+    ("PAYROLL_OFFICER", "Gestionnaire paie", "مسير الأجور", "Payroll officer", "gest-paie", "Sabrina", "Paie"),
+    ("EMPLOYEE", "Collaborateur (libre-service)", "موظف (خدمة ذاتية)", "Employee (self-service)", "salarie", "Yacine",
+     "Salarié"),
     ("AUDITOR", "Auditeur (lecture seule globale)", "مدقق (قراءة فقط)", "Auditor (global read-only)", "auditeur", "Djamel", "Audit"),
 ]
 

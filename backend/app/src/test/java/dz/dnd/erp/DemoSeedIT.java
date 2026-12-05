@@ -72,6 +72,14 @@ class DemoSeedIT {
   }
 
   @Test
+  void hrDemoHasAnOrganisationActiveEmployeesLinkedToDemoAccountsAndSkills() {
+    assertThat(count("SELECT count(*) FROM hr.org_unit")).isEqualTo(3);
+    assertThat(count("SELECT count(*) FROM hr.employee WHERE status = 'ACTIVE' AND username IS NOT NULL"))
+        .isEqualTo(3);
+    assertThat(count("SELECT count(*) FROM hr.position_skill")).isEqualTo(2);
+  }
+
+  @Test
   void financeDemoHasAVerifiedSupplierRibABankAccountAndTwoSignatories() {
     assertThat(count("SELECT count(*) FROM masterdata.partner_bank_account WHERE status = 'ACTIVE' "
         + "AND callback_at IS NOT NULL")).isEqualTo(1);

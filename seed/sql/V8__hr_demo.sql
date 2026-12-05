@@ -1,0 +1,58 @@
+-- Phase 9 demo data (fictitious): organisation, grades, positions, employees linked to demo accounts, skills.
+INSERT INTO hr.org_unit (id, company_id, code, name, parent_id, manager_username, cost_center, created_at) VALUES
+ ('90000000-0000-0000-0000-000000000001', '10000000-0000-0000-0000-000000000001', 'DG', 'Direction générale', NULL,
+  'direction', 'ADM', now()),
+ ('90000000-0000-0000-0000-000000000002', '10000000-0000-0000-0000-000000000001', 'PROD', 'Production',
+  '90000000-0000-0000-0000-000000000001', 'chef-atelier', 'ADM', now()),
+ ('90000000-0000-0000-0000-000000000003', '10000000-0000-0000-0000-000000000001', 'QUAL', 'Qualité',
+  '90000000-0000-0000-0000-000000000001', 'resp-qualite', 'ADM', now());
+
+INSERT INTO hr.grade (id, company_id, code, name, min_salary, max_salary) VALUES
+ ('91000000-0000-0000-0000-000000000001', '10000000-0000-0000-0000-000000000001', 'EXE', 'Exécution', 30000, 60000),
+ ('91000000-0000-0000-0000-000000000002', '10000000-0000-0000-0000-000000000001', 'MAI', 'Maîtrise', 50000, 90000),
+ ('91000000-0000-0000-0000-000000000003', '10000000-0000-0000-0000-000000000001', 'CAD', 'Cadre', 80000, 200000);
+
+INSERT INTO hr.position (id, company_id, code, title, org_unit_id, grade_id, headcount_budget) VALUES
+ ('92000000-0000-0000-0000-000000000001', '10000000-0000-0000-0000-000000000001', 'OPE-DEC', 'Opérateur de découpe',
+  '90000000-0000-0000-0000-000000000002', '91000000-0000-0000-0000-000000000001', 12),
+ ('92000000-0000-0000-0000-000000000002', '10000000-0000-0000-0000-000000000001', 'CHEF-ATL', 'Chef d''atelier',
+  '90000000-0000-0000-0000-000000000002', '91000000-0000-0000-0000-000000000002', 1),
+ ('92000000-0000-0000-0000-000000000003', '10000000-0000-0000-0000-000000000001', 'TECH-CQ',
+  'Technicien contrôle qualité', '90000000-0000-0000-0000-000000000003', '91000000-0000-0000-0000-000000000001', 2);
+
+INSERT INTO hr.employee (id, company_id, matricule, first_name, last_name, birth_date, cnas_number, org_unit_id,
+                         position_id, grade_id, base_salary, contract_type, hire_date, username, bank_rib, status,
+                         created_by, created_at, validated_by, validated_at) VALUES
+ ('93000000-0000-0000-0000-000000000001', '10000000-0000-0000-0000-000000000001', 'M0001', 'Yacine', 'Salarié',
+  DATE '1992-04-12', '16000000001', '90000000-0000-0000-0000-000000000002', '92000000-0000-0000-0000-000000000001',
+  '91000000-0000-0000-0000-000000000001', 52000, 'CDI', DATE '2021-03-01', 'salarie', '00799999000100000101',
+  'ACTIVE', 'ku-rh', now(), 'manager-rh', now()),
+ ('93000000-0000-0000-0000-000000000002', '10000000-0000-0000-0000-000000000001', 'M0002', 'Rachid', 'Atelier',
+  DATE '1985-09-30', '16000000002', '90000000-0000-0000-0000-000000000002', '92000000-0000-0000-0000-000000000002',
+  '91000000-0000-0000-0000-000000000002', 78000, 'CDI', DATE '2018-01-15', 'chef-atelier', '00799999000100000202',
+  'ACTIVE', 'ku-rh', now(), 'manager-rh', now()),
+ ('93000000-0000-0000-0000-000000000003', '10000000-0000-0000-0000-000000000001', 'M0003', 'Lina', 'Labo',
+  DATE '1996-11-02', '16000000003', '90000000-0000-0000-0000-000000000003', '92000000-0000-0000-0000-000000000003',
+  '91000000-0000-0000-0000-000000000001', 46000, 'CDI', DATE '2023-06-01', 'technicien-cq', '00799999000100000303',
+  'ACTIVE', 'ku-rh', now(), 'manager-rh', now()),
+ ('93000000-0000-0000-0000-000000000004', '10000000-0000-0000-0000-000000000001', 'M0004', 'Amine', 'Boucher',
+  DATE '1990-01-20', '16000000004', '90000000-0000-0000-0000-000000000002', '92000000-0000-0000-0000-000000000001',
+  '91000000-0000-0000-0000-000000000001', 41000, 'CDI', DATE '2020-09-01', NULL, '00799999000100000404', 'ACTIVE',
+  'ku-rh', now(), 'manager-rh', now());
+
+INSERT INTO hr.employee_event (id, employee_id, kind, effective_date, after_value, comment, recorded_by, recorded_at)
+SELECT gen_random_uuid(), e.id, 'HIRE', e.hire_date, e.base_salary::text, 'Reprise des données', 'ku-rh', now()
+FROM hr.employee e WHERE e.company_id = '10000000-0000-0000-0000-000000000001';
+
+INSERT INTO hr.skill (id, company_id, code, name, kind, validity_months) VALUES
+ ('94000000-0000-0000-0000-000000000001', '10000000-0000-0000-0000-000000000001', 'HACCP', 'Habilitation HACCP',
+  'AUTHORIZATION', 24),
+ ('94000000-0000-0000-0000-000000000002', '10000000-0000-0000-0000-000000000001', 'DECOUPE', 'Découpe bovine', 'SKILL',
+  NULL);
+
+INSERT INTO hr.position_skill (position_id, skill_id, required_level) VALUES
+ ('92000000-0000-0000-0000-000000000001', '94000000-0000-0000-0000-000000000001', 2),
+ ('92000000-0000-0000-0000-000000000001', '94000000-0000-0000-0000-000000000002', 3);
+
+INSERT INTO hr.employee_skill (employee_id, skill_id, level, obtained_on, expires_on) VALUES
+ ('93000000-0000-0000-0000-000000000001', '94000000-0000-0000-0000-000000000002', 2, DATE '2022-01-10', NULL);

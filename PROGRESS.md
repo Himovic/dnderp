@@ -14,8 +14,8 @@ Suivi par phase (plan §11). Le détail exigence par exigence est généré dans
 | 6 | Production + APS + bétail vif | ✅ Terminée — critères verts localement |
 | 7 | Qualité + HACCP + chaîne du froid | ✅ Terminée — critères verts localement |
 | 8 | Maintenance | ✅ Terminée — critères verts localement |
-| 9 | RH + paie + notes de frais | ⏳ Suivante |
-| 10 | BI + KPI + alertes + Power BI | — |
+| 9 | RH + paie + notes de frais | ✅ Terminée — critères verts localement |
+| 10 | BI + KPI + alertes + Power BI | ⏳ Suivante |
 | 11 | Interfaces + console de rejeu + IA | — |
 | 12 | Durcissement sécurité / performance / PRA, Helm, documentation | — |
 
@@ -342,3 +342,36 @@ test de violation) ; D06, SCE-030 à SCE-032 verts.
 prestations et DA, MTBF/MTTR) ; E2E `phase8-maintenance` (D06, SCE-030 à SCE-032).
 
 **Points ouverts** : application mobile du technicien (l'API est prête) ; import des historiques GMAO existants.
+
+## Phase 9 — détail
+
+**Critères d'acceptation** — voir `docs/plans/phase-9.md` : contrôles H2R (PCI 0 à 5, congés, notes de frais)
+bloquants avec test nominal et test de violation ; SCE-033 à SCE-035 verts.
+
+**Livré**
+- `hr` : organisation (unités sans limite de profondeur, responsable hiérarchique, centre de coût), grades et grille,
+  postes budgétés ; demandes d'embauche validées par un tiers ; dossiers et pièces (GED), intégration en paie validée
+  par un tiers ; affectations et historique de carrière ; congés (acquisition, jours ouvrés paramétrés, réservation
+  des jours en attente, approbation par le manager, clôture annuelle avec report plafonné), absences ; compétences et
+  habilitations par poste, écarts, alertes d'expiration ; formation (besoins, sessions, présences, évaluation à froid,
+  paiement contrôlé) ; campagnes d'évaluation, calibration, enveloppe d'augmentations ; sortie (STC, restitutions,
+  quitus, révocation des accès par la sécurité) ; indicateurs (effectif, absentéisme, turnover, formation).
+- `payroll` : rubriques et barème IRG datés, éléments variables plafonnés, calcul (CNAS, IRG, absences, heures
+  supplémentaires), recalcul jusqu'à validation, variation M/M-1 justifiée, validation et virement séparés,
+  écritures par salarié, fichier de virement, déclaration CNAS, bulletins en libre-service.
+- `expenses` : notes de frais (catégories, indemnités kilométriques, plafonds, justificatifs), approbation par le
+  manager, contrôle et comptabilisation, remboursement par la trésorerie.
+- Finance V10 (`PAYROLL_PAYMENT`, `EXPENSE_REPORT`, `EXPENSE_PAYMENT`, tiers sur 421) ; plateforme V15 (rôles
+  `PAYROLL_OFFICER`, `EMPLOYEE`, droits, SoD d'exécution H2R) ; démo V8 (organisation DG/PROD/QUAL, 4 salariés dont
+  3 liés aux comptes `salarie`, `chef-atelier`, `technicien-cq`, compétences HACCP/DECOUPE) ; utilisateurs `gest-paie`
+  et `salarie` (ADR 0017).
+- Frontend : RH (vue d'ensemble, salariés et dossier, recrutement, congés, formation, évaluations), paie (paies du
+  mois, détail et exports, mes bulletins), notes de frais (mes notes, notes à traiter, détail avec justificatifs).
+
+**Tests (verts en local, 05/12/2026)** : `HrIT` (recrutement, intégration, sortie ; congés SCE-033 ; compétences,
+formation, évaluations SCE-034/035), `PayrollIT` (calcul IRG/CNAS, contrôles, comptabilisation, virement, absences),
+`ExpensesIT` ; `DemoSeedIT` ; E2E `phase9-hr` 4/4 (SCE-033, SCE-034/035, paie, note de frais).
+
+**Points ouverts** : modèles de bulletin imprimables et déclaration annuelle (DAS) ; interface pointeuse (les
+absences s'importent par l'import générique).
+

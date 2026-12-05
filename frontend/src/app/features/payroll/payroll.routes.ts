@@ -1,11 +1,13 @@
 import { Routes } from '@angular/router';
 
-/** payroll feature area (delivered in phase 9). */
+/** Payroll: runs (compute, validate, pay, exports), variable elements, my payslips. */
 export const routes: Routes = [
-  {
-    path: '',
-    loadComponent: () =>
-      import('../module-placeholder/module-placeholder').then((m) => m.ModulePlaceholder),
-    data: { domain: 'payroll', phase: 9 },
-  },
+  { path: '', pathMatch: 'full', redirectTo: 'runs' },
+  { path: 'runs', loadComponent: () => import('./runs').then((m) => m.PayrollRuns) },
+  { path: 'runs/:id', loadComponent: () => import('./run-detail').then((m) => m.PayrollRunDetail) },
+  { path: 'payslips', loadComponent: () => import('./my-payslips').then((m) => m.MyPayslips) },
 ];
+
+export const PAY_TABS = ['runs', 'payslips'];
+
+export type Row = Record<string, unknown>;

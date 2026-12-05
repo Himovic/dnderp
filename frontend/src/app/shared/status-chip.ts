@@ -11,6 +11,7 @@ const TONES: Record<string, string> = {
   CREATED: 'info', PROPOSED: 'info', IN_PEN: 'info', SLAUGHTERED: 'ok', SOLD: 'ok', DEAD: 'ko', ARCHIVED: '',
   SAMPLED: 'info', MEASURED: 'warn', DEROGATION: 'warn', FINANCE_PENDING: 'warn', EXECUTIVE_PENDING: 'warn', DECIDED: 'info',
   PLAN_VALIDATED: 'info', IMPLEMENTED: 'info', REPORTED: 'info', SHORT: '', ACKNOWLEDGED: 'ok', OK: 'ok', OBSOLETE: '', RETIRED: '',
+  COMPUTED: 'info', CHECKED: 'info', HIRED: 'ok', EXITING: 'warn', EXITED: '', DONE: 'ok', CALIBRATED: 'info',
   INEFFECTIVE: 'ko', ALARM: 'ko', OFFLINE: 'warn', CONVERTED: 'ok', DOWN: 'ko',
   CREDIT_BLOCKED: 'ko', FAILED: 'ko', REJECTED: 'ko', CANCELLED: 'ko', BLOCKED: 'ko', NC: 'ko', EXPIRED: 'ko', DISPOSED: 'ko',
 };

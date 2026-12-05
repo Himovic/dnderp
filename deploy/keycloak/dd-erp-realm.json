@@ -556,6 +556,42 @@
         }
       },
       {
+        "name": "PAYROLL_OFFICER",
+        "description": "Gestionnaire paie",
+        "attributes": {
+          "label_fr": [
+            "Gestionnaire paie"
+          ],
+          "label_ar": [
+            "مسير الأجور"
+          ],
+          "label_en": [
+            "Payroll officer"
+          ],
+          "annex": [
+            "G"
+          ]
+        }
+      },
+      {
+        "name": "EMPLOYEE",
+        "description": "Collaborateur (libre-service)",
+        "attributes": {
+          "label_fr": [
+            "Collaborateur (libre-service)"
+          ],
+          "label_ar": [
+            "موظف (خدمة ذاتية)"
+          ],
+          "label_en": [
+            "Employee (self-service)"
+          ],
+          "annex": [
+            "G"
+          ]
+        }
+      },
+      {
         "name": "AUDITOR",
         "description": "Auditeur (lecture seule globale)",
         "attributes": {
@@ -1338,6 +1374,60 @@
       ],
       "realmRoles": [
         "MAINTENANCE_MANAGER",
+        "default-roles-dd-erp"
+      ]
+    },
+    {
+      "username": "gest-paie",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Sabrina",
+      "lastName": "Paie",
+      "email": "gest-paie@demo.dd-erp.local",
+      "attributes": {
+        "locale": [
+          "fr"
+        ],
+        "demo": [
+          "true"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "DemoErp2026!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "PAYROLL_OFFICER",
+        "default-roles-dd-erp"
+      ]
+    },
+    {
+      "username": "salarie",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Yacine",
+      "lastName": "Salarié",
+      "email": "salarie@demo.dd-erp.local",
+      "attributes": {
+        "locale": [
+          "fr"
+        ],
+        "demo": [
+          "true"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "DemoErp2026!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "EMPLOYEE",
         "default-roles-dd-erp"
       ]
     },

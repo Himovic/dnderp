@@ -6,8 +6,8 @@ FIN-004,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",L
 FIN-005,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Le système doit gérer les clôtures périodiques avec contrôles et droits adaptés.,dz.dnd.erp.finance.LedgerIT#statementsBalanceAndMonthlyClosingBlocksOnDraftsThenLocksThePeriod,PARTIAL,
 FIN-006,REQUIREMENT,SHOULD,Finance,"finance, budget, assets, tax, consolidation",Le système doit produire les états et balances nécessaires au pilotage.,dz.dnd.erp.consolidation.ConsolidationIT#intercompanyIsEliminatedAndBalancesAreConvertedToEuro ; dz.dnd.erp.consolidation.ConsolidationIT#reciprocalMismatchIsReported ; dz.dnd.erp.finance.LedgerIT#statementsBalanceAndMonthlyClosingBlocksOnDraftsThenLocksThePeriod,PASS,STD
 FIN-007,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Le système doit conserver l’historique des écritures et modifications.,dz.dnd.erp.finance.LedgerIT#postingSchemeLetteringAgedBalanceAndReversal ; dz.dnd.erp.platform.internal.audit.AuditChainIT#everyEntryIsChainedAndTheChainVerifies,PARTIAL,
-FIN-008,REQUIREMENT,SHOULD,Finance,"finance, budget, assets, tax, consolidation",Le système doit gérer les pièces justificatives associées aux opérations.,dz.dnd.erp.finance.LedgerIT#journalRequiringSupportingDocumentsAboveAThreshold ; dz.dnd.erp.platform.internal.dms.DocumentIT#attachVersionSearchAndIntegrity ; dz.dnd.erp.platform.internal.dms.DocumentIT#documentsAreVersionedSearchableAndRetained,PASS,STD
-FIN-009,REQUIREMENT,COULD,Finance,"finance, budget, assets, tax, consolidation",Le système doit permettre des workflows de validation financière.,dz.dnd.erp.finance.LedgerIT#manualEntryIsBalancedNumberedAndValidatedByAnotherAccountant ; dz.dnd.erp.platform.internal.workflow.WorkflowIT#smallAmountOnlyNeedsTheManager ; dz.dnd.erp.platform.internal.workflow.WorkflowIT#thresholdsAddTheDfcThenTheDg,PARTIAL,
+FIN-008,REQUIREMENT,SHOULD,Finance,"finance, budget, assets, tax, consolidation",Le système doit gérer les pièces justificatives associées aux opérations.,dz.dnd.erp.expenses.ExpensesIT#expenseReportNeedsReceiptsAndJustificationsIsApprovedByTheManagerCheckedPostedAndReimbursed ; dz.dnd.erp.finance.LedgerIT#journalRequiringSupportingDocumentsAboveAThreshold ; dz.dnd.erp.platform.internal.dms.DocumentIT#attachVersionSearchAndIntegrity ; dz.dnd.erp.platform.internal.dms.DocumentIT#documentsAreVersionedSearchableAndRetained,PASS,STD
+FIN-009,REQUIREMENT,COULD,Finance,"finance, budget, assets, tax, consolidation",Le système doit permettre des workflows de validation financière.,dz.dnd.erp.finance.LedgerIT#manualEntryIsBalancedNumberedAndValidatedByAnotherAccountant ; dz.dnd.erp.payroll.PayrollIT#payrollIsComputedFromTheFilesCheckedValidatedByAnotherUserPostedAndPaidByTreasury ; dz.dnd.erp.platform.internal.workflow.WorkflowIT#smallAmountOnlyNeedsTheManager ; dz.dnd.erp.platform.internal.workflow.WorkflowIT#thresholdsAddTheDfcThenTheDg,PASS,STD
 FIN-010,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Le système doit gérer les imputations et contrôles budgétaires.,dz.dnd.erp.budget.BudgetIT#commitmentsAreControlledAgainstTheReferenceBudget ; dz.dnd.erp.purchasing.ProcureToPayIT#pci1ApprovalAboveDfcThresholdAndBudgetCommitmentIsBlocking,PASS,STD
 FIN-011,REQUIREMENT,SHOULD,Finance,"finance, budget, assets, tax, consolidation",Le système doit gérer les immobilisations et amortissements.,dz.dnd.erp.assets.AssetIT#assetIsCommissionedDepreciatedTransferredAndDisposed ; dz.dnd.erp.assets.internal.DepreciationScheduleTest#decliningUsesTheCoefficientThenSwitchesToLinear ; dz.dnd.erp.assets.internal.DepreciationScheduleTest#linearIsProrataTemporisAndFullyDepreciates,PASS,STD
 FIN-012,REQUIREMENT,SHOULD,Finance,"finance, budget, assets, tax, consolidation",Le système doit permettre l’analyse des écarts et des coûts.,,NOT_COVERED,
@@ -93,31 +93,31 @@ MAI-120,REQUIREMENT,SHOULD,Maintenance,maintenance,Coûts par équipement.,dz.dn
 MAI-121,REQUIREMENT,MUST,Maintenance,maintenance,Indicateurs MTBF / MTTR.,dz.dnd.erp.maintenance.MaintenanceIT#correctiveRequestBecomesAWorkOrderWithContractorServicesAndFeedsMttrAndMtbf,PASS,STD
 MAI-122,REQUIREMENT,MUST,Maintenance,maintenance,Gestion des contrats prestataires.,,NOT_COVERED,
 MAI-123,REQUIREMENT,MUST,Maintenance,maintenance,Gestion des arrêts.,,NOT_COVERED,
-RH-124,REQUIREMENT,SHOULD,RH,"hr, payroll, expenses",Dossier salarié.,,NOT_COVERED,
-RH-125,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Structure organisationnelle.,dz.dnd.erp.platform.internal.organization.OrganizationIT#algerianCalendarSkipsFridaySaturdayAndHolidays,PARTIAL,
-RH-126,REQUIREMENT,SHOULD,RH,"hr, payroll, expenses",Postes et compétences.,,NOT_COVERED,
-RH-127,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Congés.,,NOT_COVERED,
-RH-128,REQUIREMENT,SHOULD,RH,"hr, payroll, expenses",Absences.,,NOT_COVERED,
-RH-129,REQUIREMENT,COULD,RH,"hr, payroll, expenses",Formations.,,NOT_COVERED,
-RH-130,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Suivi des habilitations.,,NOT_COVERED,
-RH-131,REQUIREMENT,SHOULD,RH,"hr, payroll, expenses",Évaluations.,,NOT_COVERED,
-RH-132,REQUIREMENT,SHOULD,RH,"hr, payroll, expenses",Carrière.,,NOT_COVERED,
-RH-133,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Documents RH.,,NOT_COVERED,
-RH-134,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Workflows RH.,,NOT_COVERED,
-RH-135,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Reporting RH.,,NOT_COVERED,
-RH-136,REQUIREMENT,SHOULD,RH,"hr, payroll, expenses",Interfaces paie si applicable.,,NOT_COVERED,
-BI-137,REQUIREMENT,MUST,BI,bi,Tableaux de bord direction générale.,,NOT_COVERED,
+RH-124,REQUIREMENT,SHOULD,RH,"hr, payroll, expenses",Dossier salarié.,dz.dnd.erp.hr.HrIT#hiringWithinThePlanAndGridIntegrationWithACompleteFileAndAnExitWithAccessesRevokedBySecurity,PASS,STD
+RH-125,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Structure organisationnelle.,dz.dnd.erp.hr.HrIT#hiringWithinThePlanAndGridIntegrationWithACompleteFileAndAnExitWithAccessesRevokedBySecurity ; dz.dnd.erp.platform.internal.organization.OrganizationIT#algerianCalendarSkipsFridaySaturdayAndHolidays,PASS,STD
+RH-126,REQUIREMENT,SHOULD,RH,"hr, payroll, expenses",Postes et compétences.,dz.dnd.erp.hr.HrIT#skillGapsTrainingPaidWithAttendanceWithinBudgetAndCalibratedAppraisals,PASS,STD
+RH-127,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Congés.,dz.dnd.erp.hr.HrIT#leaveIsRequestedApprovedByTheManagerCountedAndCarriedOver,PASS,STD
+RH-128,REQUIREMENT,SHOULD,RH,"hr, payroll, expenses",Absences.,dz.dnd.erp.hr.HrIT#leaveIsRequestedApprovedByTheManagerCountedAndCarriedOver,PASS,STD
+RH-129,REQUIREMENT,COULD,RH,"hr, payroll, expenses",Formations.,dz.dnd.erp.hr.HrIT#skillGapsTrainingPaidWithAttendanceWithinBudgetAndCalibratedAppraisals,PASS,STD
+RH-130,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Suivi des habilitations.,dz.dnd.erp.hr.HrIT#skillGapsTrainingPaidWithAttendanceWithinBudgetAndCalibratedAppraisals,PASS,STD
+RH-131,REQUIREMENT,SHOULD,RH,"hr, payroll, expenses",Évaluations.,dz.dnd.erp.hr.HrIT#skillGapsTrainingPaidWithAttendanceWithinBudgetAndCalibratedAppraisals,PASS,STD
+RH-132,REQUIREMENT,SHOULD,RH,"hr, payroll, expenses",Carrière.,dz.dnd.erp.hr.HrIT#hiringWithinThePlanAndGridIntegrationWithACompleteFileAndAnExitWithAccessesRevokedBySecurity,PASS,STD
+RH-133,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Documents RH.,dz.dnd.erp.hr.HrIT#hiringWithinThePlanAndGridIntegrationWithACompleteFileAndAnExitWithAccessesRevokedBySecurity,PASS,STD
+RH-134,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Workflows RH.,dz.dnd.erp.expenses.ExpensesIT#expenseReportNeedsReceiptsAndJustificationsIsApprovedByTheManagerCheckedPostedAndReimbursed ; dz.dnd.erp.hr.HrIT#hiringWithinThePlanAndGridIntegrationWithACompleteFileAndAnExitWithAccessesRevokedBySecurity,PASS,STD
+RH-135,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Reporting RH.,dz.dnd.erp.hr.HrIT#skillGapsTrainingPaidWithAttendanceWithinBudgetAndCalibratedAppraisals,PASS,STD
+RH-136,REQUIREMENT,SHOULD,RH,"hr, payroll, expenses",Interfaces paie si applicable.,"dz.dnd.erp.payroll.PayrollIT#payrollIsComputedFromTheFilesCheckedValidatedByAnotherUserPostedAndPaidByTreasury ; [~RH-136] payroll computed by the payroll officer, validated by the HR manager, transferred by the treasury",PASS,STD
+BI-137,REQUIREMENT,MUST,BI,bi,Tableaux de bord direction générale.,dz.dnd.erp.bi.BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments,NOT_RUN,
 BI-138,REQUIREMENT,SHOULD,BI,bi,Dashboard finance.,,NOT_COVERED,
-BI-139,REQUIREMENT,MUST,BI,bi,Dashboard commercial.,,NOT_COVERED,
+BI-139,REQUIREMENT,MUST,BI,bi,Dashboard commercial.,dz.dnd.erp.bi.BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments,NOT_RUN,
 BI-140,REQUIREMENT,SHOULD,BI,bi,Dashboard production.,,NOT_COVERED,
 BI-141,REQUIREMENT,COULD,BI,bi,Dashboard entrepôt.,,NOT_COVERED,
-BI-142,REQUIREMENT,MUST,BI,bi,Dashboard maintenance.,,NOT_COVERED,
+BI-142,REQUIREMENT,MUST,BI,bi,Dashboard maintenance.,dz.dnd.erp.bi.BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments,NOT_RUN,
 BI-143,REQUIREMENT,SHOULD,BI,bi,Dashboard RH.,,NOT_COVERED,
-BI-144,REQUIREMENT,SHOULD,BI,bi,Filtres et drill- down.,,NOT_COVERED,
-BI-145,REQUIREMENT,MUST,BI,bi,Exports contrôlés.,,NOT_COVERED,
-BI-146,REQUIREMENT,MUST,BI,bi,Alertes KPI.,,NOT_COVERED,
-BI-147,REQUIREMENT,MUST,BI,bi,Historisation.,,NOT_COVERED,
-BI-148,REQUIREMENT,SHOULD,BI,bi,Connecteur BI / API.,,NOT_COVERED,
+BI-144,REQUIREMENT,SHOULD,BI,bi,Filtres et drill- down.,dz.dnd.erp.bi.BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments,NOT_RUN,
+BI-145,REQUIREMENT,MUST,BI,bi,Exports contrôlés.,dz.dnd.erp.bi.BiIT#exportsAreControlledWatermarkedAndLoggedAndConfidentialKpisReserved,NOT_RUN,
+BI-146,REQUIREMENT,MUST,BI,bi,Alertes KPI.,dz.dnd.erp.bi.BiIT#thresholdCrossingRaisesAnAlertAcknowledgedWithAnAnalysisAndClosedBackToNormal,NOT_RUN,
+BI-147,REQUIREMENT,MUST,BI,bi,Historisation.,dz.dnd.erp.bi.BiIT#monthlyHistoryIsFingerprintedAndAFrozenMonthCannotBeRecomputed,NOT_RUN,
+BI-148,REQUIREMENT,SHOULD,BI,bi,Connecteur BI / API.,dz.dnd.erp.bi.BiIT#biConnectorServesTheStarModelPaginatedAndDashboardsStayFastOnALargeHistory,NOT_RUN,
 DSI-159,REQUIREMENT,MUST,DSI,"platform, integration",Administration des utilisateurs.,dz.dnd.erp.KeycloakSsoIT#demoUserLogsInThroughKeycloakAndApiMapsAnnexGRole ; dz.dnd.erp.platform.internal.iam.IamIT#expiredUsersAndAssignmentsGrantNothing ; dz.dnd.erp.platform.internal.web.PlatformWebIT#meReturnsTokenIdentityAndRoles,PASS,STD
 DSI-160,REQUIREMENT,SHOULD,DSI,"platform, integration",Gestion des rôles.,dz.dnd.erp.KeycloakSsoIT#demoUserLogsInThroughKeycloakAndApiMapsAnnexGRole ; dz.dnd.erp.platform.internal.iam.IamIT#assignmentsAreLimitedToTheirPerimeter ; dz.dnd.erp.platform.internal.iam.IamIT#blockingConflictNeedsOverrideApprovedByAnotherSecurityAdmin ; dz.dnd.erp.platform.internal.iam.IamIT#rbacGrantsOnlyTheRolePermissions ; dz.dnd.erp.platform.internal.iam.IamIT#sodBlocksIncompatibleRoleAtAssignment ; dz.dnd.erp.platform.internal.iam.IamIT#ssoRolesInConflictAreNotImportedAtFirstLogin ; dz.dnd.erp.platform.internal.security.KeycloakRoleConverterTest#mapsRealmAndClientRolesToAuthorities,PASS,STD
 DSI-161,REQUIREMENT,MUST,DSI,"platform, integration",Journalisation.,dz.dnd.erp.platform.internal.audit.AuditChainIT#auditLogIsAppendOnly ; dz.dnd.erp.platform.internal.audit.AuditChainIT#everyEntryIsChainedAndTheChainVerifies ; dz.dnd.erp.platform.internal.audit.AuditChainIT#tamperingByADatabaseAdministratorIsDetected,PASS,STD
@@ -135,7 +135,7 @@ D04,DEMO,MUST,Démonstration,e2e,"Production — Créer OF, consommer matières,
 D05,DEMO,MUST,Démonstration,e2e,"Qualité — Bloquer un lot, réaliser contrôle, créer NC, CAPA et libérer le stock.","dz.dnd.erp.quality.QualityIT#nonConformityIsolatesTheLotItsFateIsDecidedByAnotherUserAndTheCapaIsCheckedForEffectiveness ; [D05] [SCE-028] [~SCE-027] lot blocked, controlled, NC with rework and CAPA, recontrolled and released by double validation",PASS,STD
 D06,DEMO,MUST,Démonstration,e2e,"Maintenance — Créer OT préventif, réserver pièce, intervenir, clôturer et analyser coût.","dz.dnd.erp.maintenance.MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing ; [D06] [SCE-030] [SCE-032] counter-based preventive work order, part reserved and issued by the store, permit, acceptance, closing and costs",PASS,STD
 D07,DEMO,MUST,Démonstration,e2e,"Finance — Facture, règlement, rapprochement, analytique et reporting.","dz.dnd.erp.treasury.TreasuryIT#supplierPaymentIsDoubleSignedExecutedLetteredAndReconciled ; [D07] [SCE-008] [~TRS-018] invoice, double-signed payment, statement import, reconciliation and reporting",PARTIAL,
-D08,DEMO,MUST,Démonstration,e2e,Dashboard — Présenter KPI DG et KPI métier avec drill- down.,,NOT_COVERED,
+D08,DEMO,MUST,Démonstration,e2e,Dashboard — Présenter KPI DG et KPI métier avec drill- down.,dz.dnd.erp.bi.BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments,NOT_RUN,
 D09,DEMO,MUST,Démonstration,e2e,"Administration — Créer rôle, appliquer droits, auditer une modification et produire le journal.",[~D09] [~EXT-0404] a blocking SoD conflict is shown and assignment is disabled,NOT_RUN,
 EXT-0001,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Gestion périodes — Création et paramétrage,dz.dnd.erp.finance.LedgerIT#statementsBalanceAndMonthlyClosingBlocksOnDraftsThenLocksThePeriod,PASS,STD
 EXT-0002,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Gestion périodes — Contrôle et validation,dz.dnd.erp.finance.LedgerIT#statementsBalanceAndMonthlyClosingBlocksOnDraftsThenLocksThePeriod,PASS,STD
@@ -449,93 +449,93 @@ EXT-0309,REQUIREMENT,MUST,Maintenance,maintenance,Arrêt — Historique et traç
 EXT-0310,REQUIREMENT,MUST,Maintenance,maintenance,Historique — Création et paramétrage,dz.dnd.erp.maintenance.MaintenanceIT#correctiveRequestBecomesAWorkOrderWithContractorServicesAndFeedsMttrAndMtbf,PASS,STD
 EXT-0311,REQUIREMENT,SHOULD,Maintenance,maintenance,Historique — Contrôle et validation,dz.dnd.erp.maintenance.MaintenanceIT#correctiveRequestBecomesAWorkOrderWithContractorServicesAndFeedsMttrAndMtbf,PASS,STD
 EXT-0312,REQUIREMENT,MUST,Maintenance,maintenance,Historique — Historique et traçabilité,dz.dnd.erp.maintenance.MaintenanceIT#correctiveRequestBecomesAWorkOrderWithContractorServicesAndFeedsMttrAndMtbf,PASS,STD
-EXT-0313,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Salarié — Création et paramétrage,,NOT_COVERED,
-EXT-0314,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Salarié — Contrôle et validation,,NOT_COVERED,
-EXT-0315,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Salarié — Historique et traçabilité,,NOT_COVERED,
-EXT-0316,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Poste — Création et paramétrage,,NOT_COVERED,
-EXT-0317,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Poste — Contrôle et validation,,NOT_COVERED,
-EXT-0318,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Poste — Historique et traçabilité,,NOT_COVERED,
-EXT-0319,REQUIREMENT,SHOULD,RH,"hr, payroll, expenses",Organisation — Création et paramétrage,,NOT_COVERED,
-EXT-0320,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Organisation — Contrôle et validation,,NOT_COVERED,
-EXT-0321,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Organisation — Historique et traçabilité,,NOT_COVERED,
-EXT-0322,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Contrat — Création et paramétrage,,NOT_COVERED,
-EXT-0323,REQUIREMENT,SHOULD,RH,"hr, payroll, expenses",Contrat — Contrôle et validation,,NOT_COVERED,
-EXT-0324,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Contrat — Historique et traçabilité,,NOT_COVERED,
-EXT-0325,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Congé — Création et paramétrage,,NOT_COVERED,
-EXT-0326,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Congé — Contrôle et validation,,NOT_COVERED,
-EXT-0327,REQUIREMENT,SHOULD,RH,"hr, payroll, expenses",Congé — Historique et traçabilité,,NOT_COVERED,
-EXT-0328,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Absence — Création et paramétrage,,NOT_COVERED,
-EXT-0329,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Absence — Contrôle et validation,,NOT_COVERED,
-EXT-0330,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Absence — Historique et traçabilité,,NOT_COVERED,
-EXT-0331,REQUIREMENT,SHOULD,RH,"hr, payroll, expenses",Formation — Création et paramétrage,,NOT_COVERED,
-EXT-0332,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Formation — Contrôle et validation,,NOT_COVERED,
-EXT-0333,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Formation — Historique et traçabilité,,NOT_COVERED,
-EXT-0334,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Compétence — Création et paramétrage,,NOT_COVERED,
-EXT-0335,REQUIREMENT,SHOULD,RH,"hr, payroll, expenses",Compétence — Contrôle et validation,,NOT_COVERED,
-EXT-0336,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Compétence — Historique et traçabilité,,NOT_COVERED,
-EXT-0337,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Habilitation — Création et paramétrage,,NOT_COVERED,
-EXT-0338,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Habilitation — Contrôle et validation,,NOT_COVERED,
-EXT-0339,REQUIREMENT,SHOULD,RH,"hr, payroll, expenses",Habilitation — Historique et traçabilité,,NOT_COVERED,
-EXT-0340,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Évaluation — Création et paramétrage,,NOT_COVERED,
-EXT-0341,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Évaluation — Contrôle et validation,,NOT_COVERED,
-EXT-0342,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Évaluation — Historique et traçabilité,,NOT_COVERED,
-EXT-0343,REQUIREMENT,SHOULD,RH,"hr, payroll, expenses",Carrière — Création et paramétrage,,NOT_COVERED,
-EXT-0344,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Carrière — Contrôle et validation,,NOT_COVERED,
-EXT-0345,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Carrière — Historique et traçabilité,,NOT_COVERED,
-EXT-0346,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Document — Création et paramétrage,,NOT_COVERED,
-EXT-0347,REQUIREMENT,SHOULD,RH,"hr, payroll, expenses",Document — Contrôle et validation,,NOT_COVERED,
-EXT-0348,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Document — Historique et traçabilité,,NOT_COVERED,
-EXT-0349,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Workflow — Création et paramétrage,,NOT_COVERED,
-EXT-0350,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Workflow — Contrôle et validation,,NOT_COVERED,
-EXT-0351,REQUIREMENT,SHOULD,RH,"hr, payroll, expenses",Workflow — Historique et traçabilité,,NOT_COVERED,
-EXT-0352,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Reporting — Création et paramétrage,,NOT_COVERED,
-EXT-0353,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Reporting — Contrôle et validation,,NOT_COVERED,
-EXT-0354,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Reporting — Historique et traçabilité,,NOT_COVERED,
-EXT-0355,REQUIREMENT,SHOULD,BI,bi,DG — Création et paramétrage,,NOT_COVERED,
-EXT-0356,REQUIREMENT,MUST,BI,bi,DG — Contrôle et validation,,NOT_COVERED,
-EXT-0357,REQUIREMENT,MUST,BI,bi,DG — Historique et traçabilité,,NOT_COVERED,
-EXT-0358,REQUIREMENT,MUST,BI,bi,Finance — Création et paramétrage,,NOT_COVERED,
-EXT-0359,REQUIREMENT,SHOULD,BI,bi,Finance — Contrôle et validation,,NOT_COVERED,
-EXT-0360,REQUIREMENT,MUST,BI,bi,Finance — Historique et traçabilité,,NOT_COVERED,
-EXT-0361,REQUIREMENT,MUST,BI,bi,Commercial — Création et paramétrage,,NOT_COVERED,
-EXT-0362,REQUIREMENT,MUST,BI,bi,Commercial — Contrôle et validation,,NOT_COVERED,
+EXT-0313,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Salarié — Création et paramétrage,dz.dnd.erp.hr.HrIT#hiringWithinThePlanAndGridIntegrationWithACompleteFileAndAnExitWithAccessesRevokedBySecurity,PASS,STD
+EXT-0314,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Salarié — Contrôle et validation,dz.dnd.erp.hr.HrIT#hiringWithinThePlanAndGridIntegrationWithACompleteFileAndAnExitWithAccessesRevokedBySecurity,PASS,STD
+EXT-0315,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Salarié — Historique et traçabilité,dz.dnd.erp.hr.HrIT#hiringWithinThePlanAndGridIntegrationWithACompleteFileAndAnExitWithAccessesRevokedBySecurity,PASS,STD
+EXT-0316,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Poste — Création et paramétrage,dz.dnd.erp.hr.HrIT#hiringWithinThePlanAndGridIntegrationWithACompleteFileAndAnExitWithAccessesRevokedBySecurity,PASS,STD
+EXT-0317,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Poste — Contrôle et validation,dz.dnd.erp.hr.HrIT#hiringWithinThePlanAndGridIntegrationWithACompleteFileAndAnExitWithAccessesRevokedBySecurity,PASS,STD
+EXT-0318,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Poste — Historique et traçabilité,dz.dnd.erp.hr.HrIT#hiringWithinThePlanAndGridIntegrationWithACompleteFileAndAnExitWithAccessesRevokedBySecurity,PASS,STD
+EXT-0319,REQUIREMENT,SHOULD,RH,"hr, payroll, expenses",Organisation — Création et paramétrage,dz.dnd.erp.hr.HrIT#hiringWithinThePlanAndGridIntegrationWithACompleteFileAndAnExitWithAccessesRevokedBySecurity,PASS,STD
+EXT-0320,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Organisation — Contrôle et validation,dz.dnd.erp.hr.HrIT#hiringWithinThePlanAndGridIntegrationWithACompleteFileAndAnExitWithAccessesRevokedBySecurity,PASS,STD
+EXT-0321,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Organisation — Historique et traçabilité,dz.dnd.erp.hr.HrIT#hiringWithinThePlanAndGridIntegrationWithACompleteFileAndAnExitWithAccessesRevokedBySecurity,PASS,STD
+EXT-0322,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Contrat — Création et paramétrage,dz.dnd.erp.hr.HrIT#hiringWithinThePlanAndGridIntegrationWithACompleteFileAndAnExitWithAccessesRevokedBySecurity,PASS,STD
+EXT-0323,REQUIREMENT,SHOULD,RH,"hr, payroll, expenses",Contrat — Contrôle et validation,dz.dnd.erp.hr.HrIT#hiringWithinThePlanAndGridIntegrationWithACompleteFileAndAnExitWithAccessesRevokedBySecurity,PASS,STD
+EXT-0324,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Contrat — Historique et traçabilité,dz.dnd.erp.hr.HrIT#hiringWithinThePlanAndGridIntegrationWithACompleteFileAndAnExitWithAccessesRevokedBySecurity,PASS,STD
+EXT-0325,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Congé — Création et paramétrage,dz.dnd.erp.hr.HrIT#leaveIsRequestedApprovedByTheManagerCountedAndCarriedOver,PASS,STD
+EXT-0326,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Congé — Contrôle et validation,dz.dnd.erp.hr.HrIT#leaveIsRequestedApprovedByTheManagerCountedAndCarriedOver,PASS,STD
+EXT-0327,REQUIREMENT,SHOULD,RH,"hr, payroll, expenses",Congé — Historique et traçabilité,dz.dnd.erp.hr.HrIT#leaveIsRequestedApprovedByTheManagerCountedAndCarriedOver,PASS,STD
+EXT-0328,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Absence — Création et paramétrage,dz.dnd.erp.hr.HrIT#leaveIsRequestedApprovedByTheManagerCountedAndCarriedOver,PASS,STD
+EXT-0329,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Absence — Contrôle et validation,dz.dnd.erp.hr.HrIT#leaveIsRequestedApprovedByTheManagerCountedAndCarriedOver,PASS,STD
+EXT-0330,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Absence — Historique et traçabilité,dz.dnd.erp.hr.HrIT#leaveIsRequestedApprovedByTheManagerCountedAndCarriedOver,PASS,STD
+EXT-0331,REQUIREMENT,SHOULD,RH,"hr, payroll, expenses",Formation — Création et paramétrage,dz.dnd.erp.hr.HrIT#skillGapsTrainingPaidWithAttendanceWithinBudgetAndCalibratedAppraisals,PASS,STD
+EXT-0332,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Formation — Contrôle et validation,dz.dnd.erp.hr.HrIT#skillGapsTrainingPaidWithAttendanceWithinBudgetAndCalibratedAppraisals,PASS,STD
+EXT-0333,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Formation — Historique et traçabilité,dz.dnd.erp.hr.HrIT#skillGapsTrainingPaidWithAttendanceWithinBudgetAndCalibratedAppraisals,PASS,STD
+EXT-0334,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Compétence — Création et paramétrage,dz.dnd.erp.hr.HrIT#skillGapsTrainingPaidWithAttendanceWithinBudgetAndCalibratedAppraisals,PASS,STD
+EXT-0335,REQUIREMENT,SHOULD,RH,"hr, payroll, expenses",Compétence — Contrôle et validation,dz.dnd.erp.hr.HrIT#skillGapsTrainingPaidWithAttendanceWithinBudgetAndCalibratedAppraisals,PASS,STD
+EXT-0336,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Compétence — Historique et traçabilité,dz.dnd.erp.hr.HrIT#skillGapsTrainingPaidWithAttendanceWithinBudgetAndCalibratedAppraisals,PASS,STD
+EXT-0337,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Habilitation — Création et paramétrage,dz.dnd.erp.hr.HrIT#skillGapsTrainingPaidWithAttendanceWithinBudgetAndCalibratedAppraisals,PASS,STD
+EXT-0338,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Habilitation — Contrôle et validation,dz.dnd.erp.hr.HrIT#skillGapsTrainingPaidWithAttendanceWithinBudgetAndCalibratedAppraisals,PASS,STD
+EXT-0339,REQUIREMENT,SHOULD,RH,"hr, payroll, expenses",Habilitation — Historique et traçabilité,dz.dnd.erp.hr.HrIT#skillGapsTrainingPaidWithAttendanceWithinBudgetAndCalibratedAppraisals,PASS,STD
+EXT-0340,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Évaluation — Création et paramétrage,dz.dnd.erp.hr.HrIT#skillGapsTrainingPaidWithAttendanceWithinBudgetAndCalibratedAppraisals,PASS,STD
+EXT-0341,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Évaluation — Contrôle et validation,dz.dnd.erp.hr.HrIT#skillGapsTrainingPaidWithAttendanceWithinBudgetAndCalibratedAppraisals,PASS,STD
+EXT-0342,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Évaluation — Historique et traçabilité,dz.dnd.erp.hr.HrIT#skillGapsTrainingPaidWithAttendanceWithinBudgetAndCalibratedAppraisals,PASS,STD
+EXT-0343,REQUIREMENT,SHOULD,RH,"hr, payroll, expenses",Carrière — Création et paramétrage,dz.dnd.erp.hr.HrIT#hiringWithinThePlanAndGridIntegrationWithACompleteFileAndAnExitWithAccessesRevokedBySecurity,PASS,STD
+EXT-0344,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Carrière — Contrôle et validation,dz.dnd.erp.hr.HrIT#hiringWithinThePlanAndGridIntegrationWithACompleteFileAndAnExitWithAccessesRevokedBySecurity,PASS,STD
+EXT-0345,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Carrière — Historique et traçabilité,dz.dnd.erp.hr.HrIT#hiringWithinThePlanAndGridIntegrationWithACompleteFileAndAnExitWithAccessesRevokedBySecurity,PASS,STD
+EXT-0346,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Document — Création et paramétrage,dz.dnd.erp.hr.HrIT#hiringWithinThePlanAndGridIntegrationWithACompleteFileAndAnExitWithAccessesRevokedBySecurity,PASS,STD
+EXT-0347,REQUIREMENT,SHOULD,RH,"hr, payroll, expenses",Document — Contrôle et validation,dz.dnd.erp.hr.HrIT#hiringWithinThePlanAndGridIntegrationWithACompleteFileAndAnExitWithAccessesRevokedBySecurity,PASS,STD
+EXT-0348,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Document — Historique et traçabilité,dz.dnd.erp.hr.HrIT#hiringWithinThePlanAndGridIntegrationWithACompleteFileAndAnExitWithAccessesRevokedBySecurity,PASS,STD
+EXT-0349,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Workflow — Création et paramétrage,dz.dnd.erp.hr.HrIT#hiringWithinThePlanAndGridIntegrationWithACompleteFileAndAnExitWithAccessesRevokedBySecurity,PASS,STD
+EXT-0350,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Workflow — Contrôle et validation,dz.dnd.erp.hr.HrIT#hiringWithinThePlanAndGridIntegrationWithACompleteFileAndAnExitWithAccessesRevokedBySecurity,PASS,STD
+EXT-0351,REQUIREMENT,SHOULD,RH,"hr, payroll, expenses",Workflow — Historique et traçabilité,dz.dnd.erp.hr.HrIT#hiringWithinThePlanAndGridIntegrationWithACompleteFileAndAnExitWithAccessesRevokedBySecurity,PASS,STD
+EXT-0352,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Reporting — Création et paramétrage,"dz.dnd.erp.hr.HrIT#skillGapsTrainingPaidWithAttendanceWithinBudgetAndCalibratedAppraisals ; dz.dnd.erp.payroll.PayrollIT#payrollIsComputedFromTheFilesCheckedValidatedByAnotherUserPostedAndPaidByTreasury ; [~EXT-0352] expense report with receipt: submitted, approved by the manager, checked and posted, reimbursed",PASS,STD
+EXT-0353,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Reporting — Contrôle et validation,dz.dnd.erp.hr.HrIT#skillGapsTrainingPaidWithAttendanceWithinBudgetAndCalibratedAppraisals,PASS,STD
+EXT-0354,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Reporting — Historique et traçabilité,dz.dnd.erp.hr.HrIT#skillGapsTrainingPaidWithAttendanceWithinBudgetAndCalibratedAppraisals,PASS,STD
+EXT-0355,REQUIREMENT,SHOULD,BI,bi,DG — Création et paramétrage,dz.dnd.erp.bi.BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments,NOT_RUN,
+EXT-0356,REQUIREMENT,MUST,BI,bi,DG — Contrôle et validation,dz.dnd.erp.bi.BiIT#kpiThresholdChangesApplyOnlyOnceValidatedByAnotherUser,NOT_RUN,
+EXT-0357,REQUIREMENT,MUST,BI,bi,DG — Historique et traçabilité,dz.dnd.erp.bi.BiIT#monthlyHistoryIsFingerprintedAndAFrozenMonthCannotBeRecomputed,NOT_RUN,
+EXT-0358,REQUIREMENT,MUST,BI,bi,Finance — Création et paramétrage,dz.dnd.erp.bi.BiIT#kpiThresholdChangesApplyOnlyOnceValidatedByAnotherUser,NOT_RUN,
+EXT-0359,REQUIREMENT,SHOULD,BI,bi,Finance — Contrôle et validation,dz.dnd.erp.bi.BiIT#kpiThresholdChangesApplyOnlyOnceValidatedByAnotherUser,NOT_RUN,
+EXT-0360,REQUIREMENT,MUST,BI,bi,Finance — Historique et traçabilité,dz.dnd.erp.bi.BiIT#monthlyHistoryIsFingerprintedAndAFrozenMonthCannotBeRecomputed,NOT_RUN,
+EXT-0361,REQUIREMENT,MUST,BI,bi,Commercial — Création et paramétrage,dz.dnd.erp.bi.BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments,NOT_RUN,
+EXT-0362,REQUIREMENT,MUST,BI,bi,Commercial — Contrôle et validation,dz.dnd.erp.bi.BiIT#exportsAreControlledWatermarkedAndLoggedAndConfidentialKpisReserved,NOT_RUN,
 EXT-0363,REQUIREMENT,SHOULD,BI,bi,Commercial — Historique et traçabilité,,NOT_COVERED,
-EXT-0364,REQUIREMENT,MUST,BI,bi,Production — Création et paramétrage,,NOT_COVERED,
-EXT-0365,REQUIREMENT,MUST,BI,bi,Production — Contrôle et validation,,NOT_COVERED,
-EXT-0366,REQUIREMENT,MUST,BI,bi,Production — Historique et traçabilité,,NOT_COVERED,
-EXT-0367,REQUIREMENT,SHOULD,BI,bi,WMS — Création et paramétrage,dz.dnd.erp.warehouse.WarehouseIT#pickListIsAllocatedFefoPickedByScanControlledByAnotherUserAndShippedWithItsCostPosted,PASS,STD
-EXT-0368,REQUIREMENT,MUST,BI,bi,WMS — Contrôle et validation,,NOT_COVERED,
-EXT-0369,REQUIREMENT,MUST,BI,bi,WMS — Historique et traçabilité,,NOT_COVERED,
-EXT-0370,REQUIREMENT,MUST,BI,bi,Qualité — Création et paramétrage,,NOT_COVERED,
-EXT-0371,REQUIREMENT,SHOULD,BI,bi,Qualité — Contrôle et validation,,NOT_COVERED,
-EXT-0372,REQUIREMENT,MUST,BI,bi,Qualité — Historique et traçabilité,,NOT_COVERED,
-EXT-0373,REQUIREMENT,MUST,BI,bi,Maintenance — Création et paramétrage,,NOT_COVERED,
-EXT-0374,REQUIREMENT,MUST,BI,bi,Maintenance — Contrôle et validation,,NOT_COVERED,
+EXT-0364,REQUIREMENT,MUST,BI,bi,Production — Création et paramétrage,dz.dnd.erp.bi.BiIT#kpiThresholdChangesApplyOnlyOnceValidatedByAnotherUser,NOT_RUN,
+EXT-0365,REQUIREMENT,MUST,BI,bi,Production — Contrôle et validation,dz.dnd.erp.bi.BiIT#thresholdCrossingRaisesAnAlertAcknowledgedWithAnAnalysisAndClosedBackToNormal,NOT_RUN,
+EXT-0366,REQUIREMENT,MUST,BI,bi,Production — Historique et traçabilité,dz.dnd.erp.bi.BiIT#monthlyHistoryIsFingerprintedAndAFrozenMonthCannotBeRecomputed,NOT_RUN,
+EXT-0367,REQUIREMENT,SHOULD,BI,bi,WMS — Création et paramétrage,dz.dnd.erp.bi.BiIT#kpiThresholdChangesApplyOnlyOnceValidatedByAnotherUser ; dz.dnd.erp.warehouse.WarehouseIT#pickListIsAllocatedFefoPickedByScanControlledByAnotherUserAndShippedWithItsCostPosted,PASS,STD
+EXT-0368,REQUIREMENT,MUST,BI,bi,WMS — Contrôle et validation,dz.dnd.erp.bi.BiIT#thresholdCrossingRaisesAnAlertAcknowledgedWithAnAnalysisAndClosedBackToNormal,NOT_RUN,
+EXT-0369,REQUIREMENT,MUST,BI,bi,WMS — Historique et traçabilité,dz.dnd.erp.bi.BiIT#monthlyHistoryIsFingerprintedAndAFrozenMonthCannotBeRecomputed,NOT_RUN,
+EXT-0370,REQUIREMENT,MUST,BI,bi,Qualité — Création et paramétrage,dz.dnd.erp.bi.BiIT#kpiThresholdChangesApplyOnlyOnceValidatedByAnotherUser,NOT_RUN,
+EXT-0371,REQUIREMENT,SHOULD,BI,bi,Qualité — Contrôle et validation,dz.dnd.erp.bi.BiIT#kpiThresholdChangesApplyOnlyOnceValidatedByAnotherUser,NOT_RUN,
+EXT-0372,REQUIREMENT,MUST,BI,bi,Qualité — Historique et traçabilité,dz.dnd.erp.bi.BiIT#monthlyHistoryIsFingerprintedAndAFrozenMonthCannotBeRecomputed,NOT_RUN,
+EXT-0373,REQUIREMENT,MUST,BI,bi,Maintenance — Création et paramétrage,dz.dnd.erp.bi.BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments,NOT_RUN,
+EXT-0374,REQUIREMENT,MUST,BI,bi,Maintenance — Contrôle et validation,dz.dnd.erp.bi.BiIT#thresholdCrossingRaisesAnAlertAcknowledgedWithAnAnalysisAndClosedBackToNormal,NOT_RUN,
 EXT-0375,REQUIREMENT,SHOULD,BI,bi,Maintenance — Historique et traçabilité,,NOT_COVERED,
-EXT-0376,REQUIREMENT,MUST,BI,bi,RH — Création et paramétrage,,NOT_COVERED,
-EXT-0377,REQUIREMENT,MUST,BI,bi,RH — Contrôle et validation,,NOT_COVERED,
-EXT-0378,REQUIREMENT,MUST,BI,bi,RH — Historique et traçabilité,,NOT_COVERED,
-EXT-0379,REQUIREMENT,SHOULD,BI,bi,Drill-down — Création et paramétrage,,NOT_COVERED,
-EXT-0380,REQUIREMENT,MUST,BI,bi,Drill-down — Contrôle et validation,,NOT_COVERED,
-EXT-0381,REQUIREMENT,MUST,BI,bi,Drill-down — Historique et traçabilité,,NOT_COVERED,
-EXT-0382,REQUIREMENT,MUST,BI,bi,Alertes — Création et paramétrage,,NOT_COVERED,
-EXT-0383,REQUIREMENT,SHOULD,BI,bi,Alertes — Contrôle et validation,,NOT_COVERED,
-EXT-0384,REQUIREMENT,MUST,BI,bi,Alertes — Historique et traçabilité,,NOT_COVERED,
-EXT-0385,REQUIREMENT,MUST,BI,bi,Exports — Création et paramétrage,,NOT_COVERED,
-EXT-0386,REQUIREMENT,MUST,BI,bi,Exports — Contrôle et validation,,NOT_COVERED,
-EXT-0387,REQUIREMENT,SHOULD,BI,bi,Exports — Historique et traçabilité,,NOT_COVERED,
-EXT-0388,REQUIREMENT,MUST,BI,bi,Historisation — Création et paramétrage,,NOT_COVERED,
-EXT-0389,REQUIREMENT,MUST,BI,bi,Historisation — Contrôle et validation,,NOT_COVERED,
-EXT-0390,REQUIREMENT,MUST,BI,bi,Historisation — Historique et traçabilité,,NOT_COVERED,
-EXT-0391,REQUIREMENT,SHOULD,BI,bi,Sécurité — Création et paramétrage,,NOT_COVERED,
-EXT-0392,REQUIREMENT,MUST,BI,bi,Sécurité — Contrôle et validation,,NOT_COVERED,
-EXT-0393,REQUIREMENT,MUST,BI,bi,Sécurité — Historique et traçabilité,,NOT_COVERED,
-EXT-0394,REQUIREMENT,MUST,BI,bi,Data model — Création et paramétrage,,NOT_COVERED,
-EXT-0395,REQUIREMENT,SHOULD,BI,bi,Data model — Contrôle et validation,,NOT_COVERED,
-EXT-0396,REQUIREMENT,MUST,BI,bi,Data model — Historique et traçabilité,,NOT_COVERED,
-EXT-0397,REQUIREMENT,MUST,BI,bi,Performance — Création et paramétrage,,NOT_COVERED,
-EXT-0398,REQUIREMENT,MUST,BI,bi,Performance — Contrôle et validation,,NOT_COVERED,
-EXT-0399,REQUIREMENT,SHOULD,BI,bi,Performance — Historique et traçabilité,,NOT_COVERED,
+EXT-0376,REQUIREMENT,MUST,BI,bi,RH — Création et paramétrage,dz.dnd.erp.bi.BiIT#kpiThresholdChangesApplyOnlyOnceValidatedByAnotherUser,NOT_RUN,
+EXT-0377,REQUIREMENT,MUST,BI,bi,RH — Contrôle et validation,dz.dnd.erp.bi.BiIT#thresholdCrossingRaisesAnAlertAcknowledgedWithAnAnalysisAndClosedBackToNormal,NOT_RUN,
+EXT-0378,REQUIREMENT,MUST,BI,bi,RH — Historique et traçabilité,dz.dnd.erp.bi.BiIT#monthlyHistoryIsFingerprintedAndAFrozenMonthCannotBeRecomputed,NOT_RUN,
+EXT-0379,REQUIREMENT,SHOULD,BI,bi,Drill-down — Création et paramétrage,dz.dnd.erp.bi.BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments,NOT_RUN,
+EXT-0380,REQUIREMENT,MUST,BI,bi,Drill-down — Contrôle et validation,dz.dnd.erp.bi.BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments,NOT_RUN,
+EXT-0381,REQUIREMENT,MUST,BI,bi,Drill-down — Historique et traçabilité,dz.dnd.erp.bi.BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments,NOT_RUN,
+EXT-0382,REQUIREMENT,MUST,BI,bi,Alertes — Création et paramétrage,dz.dnd.erp.bi.BiIT#thresholdCrossingRaisesAnAlertAcknowledgedWithAnAnalysisAndClosedBackToNormal,NOT_RUN,
+EXT-0383,REQUIREMENT,SHOULD,BI,bi,Alertes — Contrôle et validation,dz.dnd.erp.bi.BiIT#thresholdCrossingRaisesAnAlertAcknowledgedWithAnAnalysisAndClosedBackToNormal,NOT_RUN,
+EXT-0384,REQUIREMENT,MUST,BI,bi,Alertes — Historique et traçabilité,dz.dnd.erp.bi.BiIT#thresholdCrossingRaisesAnAlertAcknowledgedWithAnAnalysisAndClosedBackToNormal,NOT_RUN,
+EXT-0385,REQUIREMENT,MUST,BI,bi,Exports — Création et paramétrage,dz.dnd.erp.bi.BiIT#exportsAreControlledWatermarkedAndLoggedAndConfidentialKpisReserved,NOT_RUN,
+EXT-0386,REQUIREMENT,MUST,BI,bi,Exports — Contrôle et validation,dz.dnd.erp.bi.BiIT#exportsAreControlledWatermarkedAndLoggedAndConfidentialKpisReserved,NOT_RUN,
+EXT-0387,REQUIREMENT,SHOULD,BI,bi,Exports — Historique et traçabilité,dz.dnd.erp.bi.BiIT#exportsAreControlledWatermarkedAndLoggedAndConfidentialKpisReserved,NOT_RUN,
+EXT-0388,REQUIREMENT,MUST,BI,bi,Historisation — Création et paramétrage,dz.dnd.erp.bi.BiIT#monthlyHistoryIsFingerprintedAndAFrozenMonthCannotBeRecomputed,NOT_RUN,
+EXT-0389,REQUIREMENT,MUST,BI,bi,Historisation — Contrôle et validation,dz.dnd.erp.bi.BiIT#monthlyHistoryIsFingerprintedAndAFrozenMonthCannotBeRecomputed,NOT_RUN,
+EXT-0390,REQUIREMENT,MUST,BI,bi,Historisation — Historique et traçabilité,dz.dnd.erp.bi.BiIT#monthlyHistoryIsFingerprintedAndAFrozenMonthCannotBeRecomputed,NOT_RUN,
+EXT-0391,REQUIREMENT,SHOULD,BI,bi,Sécurité — Création et paramétrage,dz.dnd.erp.bi.BiIT#exportsAreControlledWatermarkedAndLoggedAndConfidentialKpisReserved,NOT_RUN,
+EXT-0392,REQUIREMENT,MUST,BI,bi,Sécurité — Contrôle et validation,dz.dnd.erp.bi.BiIT#exportsAreControlledWatermarkedAndLoggedAndConfidentialKpisReserved,NOT_RUN,
+EXT-0393,REQUIREMENT,MUST,BI,bi,Sécurité — Historique et traçabilité,dz.dnd.erp.bi.BiIT#exportsAreControlledWatermarkedAndLoggedAndConfidentialKpisReserved,NOT_RUN,
+EXT-0394,REQUIREMENT,MUST,BI,bi,Data model — Création et paramétrage,dz.dnd.erp.bi.BiIT#biConnectorServesTheStarModelPaginatedAndDashboardsStayFastOnALargeHistory,NOT_RUN,
+EXT-0395,REQUIREMENT,SHOULD,BI,bi,Data model — Contrôle et validation,dz.dnd.erp.bi.BiIT#biConnectorServesTheStarModelPaginatedAndDashboardsStayFastOnALargeHistory,NOT_RUN,
+EXT-0396,REQUIREMENT,MUST,BI,bi,Data model — Historique et traçabilité,dz.dnd.erp.bi.BiIT#biConnectorServesTheStarModelPaginatedAndDashboardsStayFastOnALargeHistory,NOT_RUN,
+EXT-0397,REQUIREMENT,MUST,BI,bi,Performance — Création et paramétrage,dz.dnd.erp.bi.BiIT#biConnectorServesTheStarModelPaginatedAndDashboardsStayFastOnALargeHistory,NOT_RUN,
+EXT-0398,REQUIREMENT,MUST,BI,bi,Performance — Contrôle et validation,dz.dnd.erp.bi.BiIT#biConnectorServesTheStarModelPaginatedAndDashboardsStayFastOnALargeHistory,NOT_RUN,
+EXT-0399,REQUIREMENT,SHOULD,BI,bi,Performance — Historique et traçabilité,dz.dnd.erp.bi.BiIT#biConnectorServesTheStarModelPaginatedAndDashboardsStayFastOnALargeHistory,NOT_RUN,
 EXT-0400,REQUIREMENT,MUST,DSI,"platform, integration",Utilisateur — Création et paramétrage,dz.dnd.erp.platform.internal.iam.IamIT#expiredUsersAndAssignmentsGrantNothing,PASS,STD
 EXT-0401,REQUIREMENT,MUST,DSI,"platform, integration",Utilisateur — Contrôle et validation,dz.dnd.erp.platform.internal.iam.IamIT#expiredUsersAndAssignmentsGrantNothing,PASS,STD
 EXT-0402,REQUIREMENT,MUST,DSI,"platform, integration",Utilisateur — Historique et traçabilité,dz.dnd.erp.platform.internal.iam.IamIT#accessReviewCampaignRevokesAndProducesMinutes,PASS,STD
@@ -613,10 +613,10 @@ SCE-029,SCENARIO,MUST,Qualité,"quality, coldchain","Planifier audit, constats, 
 SCE-030,SCENARIO,MUST,Maintenance,maintenance,Générer OT selon calendrier ou compteur.,"dz.dnd.erp.maintenance.MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing ; [D06] [SCE-030] [SCE-032] counter-based preventive work order, part reserved and issued by the store, permit, acceptance, closing and costs",PASS,STD
 SCE-031,SCENARIO,MUST,Maintenance,maintenance,"Créer demande, diagnostiquer, intervenir, clôturer et analyser.","dz.dnd.erp.maintenance.MaintenanceIT#correctiveRequestBecomesAWorkOrderWithContractorServicesAndFeedsMttrAndMtbf ; [SCE-031] corrective request with the equipment down, converted by maintenance, diagnosed, repaired and accepted",PASS,STD
 SCE-032,SCENARIO,MUST,Maintenance,maintenance,"Réserver une pièce, consommer, valoriser et réapprovisionner.","dz.dnd.erp.maintenance.MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing ; [D06] [SCE-030] [SCE-032] counter-based preventive work order, part reserved and issued by the store, permit, acceptance, closing and costs",PASS,STD
-SCE-033,SCENARIO,MUST,RH,"hr, payroll, expenses","Demander, approuver, décompter et reporter.",,NOT_COVERED,
-SCE-034,SCENARIO,MUST,RH,"hr, payroll, expenses","Identifier besoin, planifier session, enregistrer présence et évaluation.",,NOT_COVERED,
-SCE-035,SCENARIO,MUST,RH,"hr, payroll, expenses",Associer compétences au poste et identifier écarts.,,NOT_COVERED,
-SCE-036,SCENARIO,MUST,BI,bi,"Présenter KPI, filtres, drill-down et export.",,NOT_COVERED,
+SCE-033,SCENARIO,MUST,RH,"hr, payroll, expenses","Demander, approuver, décompter et reporter.","dz.dnd.erp.hr.HrIT#leaveIsRequestedApprovedByTheManagerCountedAndCarriedOver ; [SCE-033] leave requested by the employee, approved by the manager, counted and carried over at year closing",PASS,STD
+SCE-034,SCENARIO,MUST,RH,"hr, payroll, expenses","Identifier besoin, planifier session, enregistrer présence et évaluation.","dz.dnd.erp.hr.HrIT#skillGapsTrainingPaidWithAttendanceWithinBudgetAndCalibratedAppraisals ; [SCE-034] [SCE-035] skill gaps of the position, training need, session, attendance, sheet and payment",PASS,STD
+SCE-035,SCENARIO,MUST,RH,"hr, payroll, expenses",Associer compétences au poste et identifier écarts.,"dz.dnd.erp.hr.HrIT#skillGapsTrainingPaidWithAttendanceWithinBudgetAndCalibratedAppraisals ; [SCE-034] [SCE-035] skill gaps of the position, training need, session, attendance, sheet and payment",PASS,STD
+SCE-036,SCENARIO,MUST,BI,bi,"Présenter KPI, filtres, drill-down et export.",dz.dnd.erp.bi.BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments,NOT_RUN,
 SCE-037,SCENARIO,MUST,BI,bi,"Analyser valeur, rotation, péremption et écarts.",,NOT_COVERED,
 SCE-038,SCENARIO,MUST,BI,bi,"Analyser rendement, volumes, rebuts et arrêts.",,NOT_COVERED,
 SCE-039,SCENARIO,MUST,BI,bi,"Analyser préventif, MTBF, MTTR et coûts.",,NOT_COVERED,

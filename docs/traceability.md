@@ -8,10 +8,10 @@ Statuts : **PASS** (exigence couverte par au moins un test complet, tous les tes
 
 | Périmètre | PASS | PARTIAL | FAIL | NOT_RUN | NOT_COVERED | Total |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Exigences (toutes) | 387 | 24 | 0 | 0 | 162 | 573 |
-| dont MUST | 272 | 18 | 0 | 0 | 111 | 401 |
-| Scénarios SCE | 32 | 0 | 0 | 1 | 9 | 42 |
-| Démonstrations D01-D09 | 5 | 1 | 0 | 2 | 1 | 9 |
+| Exigences (toutes) | 443 | 22 | 0 | 50 | 58 | 573 |
+| dont MUST | 311 | 17 | 0 | 39 | 34 | 401 |
+| Scénarios SCE | 35 | 0 | 0 | 2 | 5 | 42 |
+| Démonstrations D01-D09 | 5 | 1 | 0 | 3 | 0 | 9 |
 
 ## Détail
 
@@ -24,8 +24,8 @@ Statuts : **PASS** (exigence couverte par au moins un test complet, tous les tes
 | FIN-005 | MUST | Finance | finance, budget, assets, tax, consolidation | Le système doit gérer les clôtures périodiques avec contrôles et droits adaptés. | `LedgerIT#statementsBalanceAndMonthlyClosingBlocksOnDraftsThenLocksThePeriod` (partiel) | PARTIAL |
 | FIN-006 | SHOULD | Finance | finance, budget, assets, tax, consolidation | Le système doit produire les états et balances nécessaires au pilotage. | `ConsolidationIT#intercompanyIsEliminatedAndBalancesAreConvertedToEuro` (partiel)<br>`ConsolidationIT#reciprocalMismatchIsReported` (partiel)<br>`LedgerIT#statementsBalanceAndMonthlyClosingBlocksOnDraftsThenLocksThePeriod` | PASS |
 | FIN-007 | MUST | Finance | finance, budget, assets, tax, consolidation | Le système doit conserver l’historique des écritures et modifications. | `LedgerIT#postingSchemeLetteringAgedBalanceAndReversal` (partiel)<br>`AuditChainIT#everyEntryIsChainedAndTheChainVerifies` (partiel) | PARTIAL |
-| FIN-008 | SHOULD | Finance | finance, budget, assets, tax, consolidation | Le système doit gérer les pièces justificatives associées aux opérations. | `LedgerIT#journalRequiringSupportingDocumentsAboveAThreshold`<br>`DocumentIT#attachVersionSearchAndIntegrity` (partiel)<br>`DocumentIT#documentsAreVersionedSearchableAndRetained` (partiel) | PASS |
-| FIN-009 | COULD | Finance | finance, budget, assets, tax, consolidation | Le système doit permettre des workflows de validation financière. | `LedgerIT#manualEntryIsBalancedNumberedAndValidatedByAnotherAccountant` (partiel)<br>`WorkflowIT#smallAmountOnlyNeedsTheManager` (partiel)<br>`WorkflowIT#thresholdsAddTheDfcThenTheDg` (partiel) | PARTIAL |
+| FIN-008 | SHOULD | Finance | finance, budget, assets, tax, consolidation | Le système doit gérer les pièces justificatives associées aux opérations. | `ExpensesIT#expenseReportNeedsReceiptsAndJustificationsIsApprovedByTheManagerCheckedPostedAndReimbursed`<br>`LedgerIT#journalRequiringSupportingDocumentsAboveAThreshold`<br>`DocumentIT#attachVersionSearchAndIntegrity` (partiel)<br>`DocumentIT#documentsAreVersionedSearchableAndRetained` (partiel) | PASS |
+| FIN-009 | COULD | Finance | finance, budget, assets, tax, consolidation | Le système doit permettre des workflows de validation financière. | `LedgerIT#manualEntryIsBalancedNumberedAndValidatedByAnotherAccountant` (partiel)<br>`PayrollIT#payrollIsComputedFromTheFilesCheckedValidatedByAnotherUserPostedAndPaidByTreasury`<br>`WorkflowIT#smallAmountOnlyNeedsTheManager` (partiel)<br>`WorkflowIT#thresholdsAddTheDfcThenTheDg` (partiel) | PASS |
 | FIN-010 | MUST | Finance | finance, budget, assets, tax, consolidation | Le système doit gérer les imputations et contrôles budgétaires. | `BudgetIT#commitmentsAreControlledAgainstTheReferenceBudget`<br>`ProcureToPayIT#pci1ApprovalAboveDfcThresholdAndBudgetCommitmentIsBlocking` | PASS |
 | FIN-011 | SHOULD | Finance | finance, budget, assets, tax, consolidation | Le système doit gérer les immobilisations et amortissements. | `AssetIT#assetIsCommissionedDepreciatedTransferredAndDisposed`<br>`DepreciationScheduleTest#decliningUsesTheCoefficientThenSwitchesToLinear` (partiel)<br>`DepreciationScheduleTest#linearIsProrataTemporisAndFullyDepreciates` (partiel) | PASS |
 | FIN-012 | SHOULD | Finance | finance, budget, assets, tax, consolidation | Le système doit permettre l’analyse des écarts et des coûts. | — | NOT_COVERED |
@@ -111,31 +111,31 @@ Statuts : **PASS** (exigence couverte par au moins un test complet, tous les tes
 | MAI-121 | MUST | Maintenance | maintenance | Indicateurs MTBF / MTTR. | `MaintenanceIT#correctiveRequestBecomesAWorkOrderWithContractorServicesAndFeedsMttrAndMtbf` | PASS |
 | MAI-122 | MUST | Maintenance | maintenance | Gestion des contrats prestataires. | — | NOT_COVERED |
 | MAI-123 | MUST | Maintenance | maintenance | Gestion des arrêts. | — | NOT_COVERED |
-| RH-124 | SHOULD | RH | hr, payroll, expenses | Dossier salarié. | — | NOT_COVERED |
-| RH-125 | MUST | RH | hr, payroll, expenses | Structure organisationnelle. | `OrganizationIT#algerianCalendarSkipsFridaySaturdayAndHolidays` (partiel) | PARTIAL |
-| RH-126 | SHOULD | RH | hr, payroll, expenses | Postes et compétences. | — | NOT_COVERED |
-| RH-127 | MUST | RH | hr, payroll, expenses | Congés. | — | NOT_COVERED |
-| RH-128 | SHOULD | RH | hr, payroll, expenses | Absences. | — | NOT_COVERED |
-| RH-129 | COULD | RH | hr, payroll, expenses | Formations. | — | NOT_COVERED |
-| RH-130 | MUST | RH | hr, payroll, expenses | Suivi des habilitations. | — | NOT_COVERED |
-| RH-131 | SHOULD | RH | hr, payroll, expenses | Évaluations. | — | NOT_COVERED |
-| RH-132 | SHOULD | RH | hr, payroll, expenses | Carrière. | — | NOT_COVERED |
-| RH-133 | MUST | RH | hr, payroll, expenses | Documents RH. | — | NOT_COVERED |
-| RH-134 | MUST | RH | hr, payroll, expenses | Workflows RH. | — | NOT_COVERED |
-| RH-135 | MUST | RH | hr, payroll, expenses | Reporting RH. | — | NOT_COVERED |
-| RH-136 | SHOULD | RH | hr, payroll, expenses | Interfaces paie si applicable. | — | NOT_COVERED |
-| BI-137 | MUST | BI | bi | Tableaux de bord direction générale. | — | NOT_COVERED |
+| RH-124 | SHOULD | RH | hr, payroll, expenses | Dossier salarié. | `HrIT#hiringWithinThePlanAndGridIntegrationWithACompleteFileAndAnExitWithAccessesRevokedBySecurity` | PASS |
+| RH-125 | MUST | RH | hr, payroll, expenses | Structure organisationnelle. | `HrIT#hiringWithinThePlanAndGridIntegrationWithACompleteFileAndAnExitWithAccessesRevokedBySecurity`<br>`OrganizationIT#algerianCalendarSkipsFridaySaturdayAndHolidays` (partiel) | PASS |
+| RH-126 | SHOULD | RH | hr, payroll, expenses | Postes et compétences. | `HrIT#skillGapsTrainingPaidWithAttendanceWithinBudgetAndCalibratedAppraisals` | PASS |
+| RH-127 | MUST | RH | hr, payroll, expenses | Congés. | `HrIT#leaveIsRequestedApprovedByTheManagerCountedAndCarriedOver` | PASS |
+| RH-128 | SHOULD | RH | hr, payroll, expenses | Absences. | `HrIT#leaveIsRequestedApprovedByTheManagerCountedAndCarriedOver` | PASS |
+| RH-129 | COULD | RH | hr, payroll, expenses | Formations. | `HrIT#skillGapsTrainingPaidWithAttendanceWithinBudgetAndCalibratedAppraisals` | PASS |
+| RH-130 | MUST | RH | hr, payroll, expenses | Suivi des habilitations. | `HrIT#skillGapsTrainingPaidWithAttendanceWithinBudgetAndCalibratedAppraisals` | PASS |
+| RH-131 | SHOULD | RH | hr, payroll, expenses | Évaluations. | `HrIT#skillGapsTrainingPaidWithAttendanceWithinBudgetAndCalibratedAppraisals` | PASS |
+| RH-132 | SHOULD | RH | hr, payroll, expenses | Carrière. | `HrIT#hiringWithinThePlanAndGridIntegrationWithACompleteFileAndAnExitWithAccessesRevokedBySecurity` | PASS |
+| RH-133 | MUST | RH | hr, payroll, expenses | Documents RH. | `HrIT#hiringWithinThePlanAndGridIntegrationWithACompleteFileAndAnExitWithAccessesRevokedBySecurity` | PASS |
+| RH-134 | MUST | RH | hr, payroll, expenses | Workflows RH. | `ExpensesIT#expenseReportNeedsReceiptsAndJustificationsIsApprovedByTheManagerCheckedPostedAndReimbursed` (partiel)<br>`HrIT#hiringWithinThePlanAndGridIntegrationWithACompleteFileAndAnExitWithAccessesRevokedBySecurity` | PASS |
+| RH-135 | MUST | RH | hr, payroll, expenses | Reporting RH. | `HrIT#skillGapsTrainingPaidWithAttendanceWithinBudgetAndCalibratedAppraisals` | PASS |
+| RH-136 | SHOULD | RH | hr, payroll, expenses | Interfaces paie si applicable. | `PayrollIT#payrollIsComputedFromTheFilesCheckedValidatedByAnotherUserPostedAndPaidByTreasury`<br>`[~RH-136] payroll computed by the payroll officer, validated by the HR manager, transferred by the treasury` (partiel) | PASS |
+| BI-137 | MUST | BI | bi | Tableaux de bord direction générale. | `BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments` | NOT_RUN |
 | BI-138 | SHOULD | BI | bi | Dashboard finance. | — | NOT_COVERED |
-| BI-139 | MUST | BI | bi | Dashboard commercial. | — | NOT_COVERED |
+| BI-139 | MUST | BI | bi | Dashboard commercial. | `BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments` | NOT_RUN |
 | BI-140 | SHOULD | BI | bi | Dashboard production. | — | NOT_COVERED |
 | BI-141 | COULD | BI | bi | Dashboard entrepôt. | — | NOT_COVERED |
-| BI-142 | MUST | BI | bi | Dashboard maintenance. | — | NOT_COVERED |
+| BI-142 | MUST | BI | bi | Dashboard maintenance. | `BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments` (partiel) | NOT_RUN |
 | BI-143 | SHOULD | BI | bi | Dashboard RH. | — | NOT_COVERED |
-| BI-144 | SHOULD | BI | bi | Filtres et drill- down. | — | NOT_COVERED |
-| BI-145 | MUST | BI | bi | Exports contrôlés. | — | NOT_COVERED |
-| BI-146 | MUST | BI | bi | Alertes KPI. | — | NOT_COVERED |
-| BI-147 | MUST | BI | bi | Historisation. | — | NOT_COVERED |
-| BI-148 | SHOULD | BI | bi | Connecteur BI / API. | — | NOT_COVERED |
+| BI-144 | SHOULD | BI | bi | Filtres et drill- down. | `BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments` | NOT_RUN |
+| BI-145 | MUST | BI | bi | Exports contrôlés. | `BiIT#exportsAreControlledWatermarkedAndLoggedAndConfidentialKpisReserved` | NOT_RUN |
+| BI-146 | MUST | BI | bi | Alertes KPI. | `BiIT#thresholdCrossingRaisesAnAlertAcknowledgedWithAnAnalysisAndClosedBackToNormal` | NOT_RUN |
+| BI-147 | MUST | BI | bi | Historisation. | `BiIT#monthlyHistoryIsFingerprintedAndAFrozenMonthCannotBeRecomputed` | NOT_RUN |
+| BI-148 | SHOULD | BI | bi | Connecteur BI / API. | `BiIT#biConnectorServesTheStarModelPaginatedAndDashboardsStayFastOnALargeHistory` | NOT_RUN |
 | DSI-159 | MUST | DSI | platform, integration | Administration des utilisateurs. | `KeycloakSsoIT#demoUserLogsInThroughKeycloakAndApiMapsAnnexGRole` (partiel)<br>`IamIT#expiredUsersAndAssignmentsGrantNothing`<br>`PlatformWebIT#meReturnsTokenIdentityAndRoles` (partiel) | PASS |
 | DSI-160 | SHOULD | DSI | platform, integration | Gestion des rôles. | `KeycloakSsoIT#demoUserLogsInThroughKeycloakAndApiMapsAnnexGRole` (partiel)<br>`IamIT#assignmentsAreLimitedToTheirPerimeter` (partiel)<br>`IamIT#blockingConflictNeedsOverrideApprovedByAnotherSecurityAdmin`<br>`IamIT#rbacGrantsOnlyTheRolePermissions`<br>`IamIT#sodBlocksIncompatibleRoleAtAssignment`<br>`IamIT#ssoRolesInConflictAreNotImportedAtFirstLogin`<br>`KeycloakRoleConverterTest#mapsRealmAndClientRolesToAuthorities` (partiel) | PASS |
 | DSI-161 | MUST | DSI | platform, integration | Journalisation. | `AuditChainIT#auditLogIsAppendOnly`<br>`AuditChainIT#everyEntryIsChainedAndTheChainVerifies`<br>`AuditChainIT#tamperingByADatabaseAdministratorIsDetected` | PASS |
@@ -153,7 +153,7 @@ Statuts : **PASS** (exigence couverte par au moins un test complet, tous les tes
 | D05 | MUST | Démonstration | e2e | Qualité — Bloquer un lot, réaliser contrôle, créer NC, CAPA et libérer le stock. | `QualityIT#nonConformityIsolatesTheLotItsFateIsDecidedByAnotherUserAndTheCapaIsCheckedForEffectiveness`<br>`[D05] [SCE-028] [~SCE-027] lot blocked, controlled, NC with rework and CAPA, recontrolled and released by double validation` | PASS |
 | D06 | MUST | Démonstration | e2e | Maintenance — Créer OT préventif, réserver pièce, intervenir, clôturer et analyser coût. | `MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing`<br>`[D06] [SCE-030] [SCE-032] counter-based preventive work order, part reserved and issued by the store, permit, acceptance, closing and costs` | PASS |
 | D07 | MUST | Démonstration | e2e | Finance — Facture, règlement, rapprochement, analytique et reporting. | `TreasuryIT#supplierPaymentIsDoubleSignedExecutedLetteredAndReconciled` (partiel)<br>`[D07] [SCE-008] [~TRS-018] invoice, double-signed payment, statement import, reconciliation and reporting` | PARTIAL |
-| D08 | MUST | Démonstration | e2e | Dashboard — Présenter KPI DG et KPI métier avec drill- down. | — | NOT_COVERED |
+| D08 | MUST | Démonstration | e2e | Dashboard — Présenter KPI DG et KPI métier avec drill- down. | `BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments` (partiel) | NOT_RUN |
 | D09 | MUST | Démonstration | e2e | Administration — Créer rôle, appliquer droits, auditer une modification et produire le journal. | `[~D09] [~EXT-0404] a blocking SoD conflict is shown and assignment is disabled` (partiel) | NOT_RUN |
 | EXT-0001 | MUST | Finance | finance, budget, assets, tax, consolidation | Gestion périodes — Création et paramétrage | `LedgerIT#statementsBalanceAndMonthlyClosingBlocksOnDraftsThenLocksThePeriod` | PASS |
 | EXT-0002 | MUST | Finance | finance, budget, assets, tax, consolidation | Gestion périodes — Contrôle et validation | `LedgerIT#statementsBalanceAndMonthlyClosingBlocksOnDraftsThenLocksThePeriod` | PASS |
@@ -467,93 +467,93 @@ Statuts : **PASS** (exigence couverte par au moins un test complet, tous les tes
 | EXT-0310 | MUST | Maintenance | maintenance | Historique — Création et paramétrage | `MaintenanceIT#correctiveRequestBecomesAWorkOrderWithContractorServicesAndFeedsMttrAndMtbf` | PASS |
 | EXT-0311 | SHOULD | Maintenance | maintenance | Historique — Contrôle et validation | `MaintenanceIT#correctiveRequestBecomesAWorkOrderWithContractorServicesAndFeedsMttrAndMtbf` | PASS |
 | EXT-0312 | MUST | Maintenance | maintenance | Historique — Historique et traçabilité | `MaintenanceIT#correctiveRequestBecomesAWorkOrderWithContractorServicesAndFeedsMttrAndMtbf` | PASS |
-| EXT-0313 | MUST | RH | hr, payroll, expenses | Salarié — Création et paramétrage | — | NOT_COVERED |
-| EXT-0314 | MUST | RH | hr, payroll, expenses | Salarié — Contrôle et validation | — | NOT_COVERED |
-| EXT-0315 | MUST | RH | hr, payroll, expenses | Salarié — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0316 | MUST | RH | hr, payroll, expenses | Poste — Création et paramétrage | — | NOT_COVERED |
-| EXT-0317 | MUST | RH | hr, payroll, expenses | Poste — Contrôle et validation | — | NOT_COVERED |
-| EXT-0318 | MUST | RH | hr, payroll, expenses | Poste — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0319 | SHOULD | RH | hr, payroll, expenses | Organisation — Création et paramétrage | — | NOT_COVERED |
-| EXT-0320 | MUST | RH | hr, payroll, expenses | Organisation — Contrôle et validation | — | NOT_COVERED |
-| EXT-0321 | MUST | RH | hr, payroll, expenses | Organisation — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0322 | MUST | RH | hr, payroll, expenses | Contrat — Création et paramétrage | — | NOT_COVERED |
-| EXT-0323 | SHOULD | RH | hr, payroll, expenses | Contrat — Contrôle et validation | — | NOT_COVERED |
-| EXT-0324 | MUST | RH | hr, payroll, expenses | Contrat — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0325 | MUST | RH | hr, payroll, expenses | Congé — Création et paramétrage | — | NOT_COVERED |
-| EXT-0326 | MUST | RH | hr, payroll, expenses | Congé — Contrôle et validation | — | NOT_COVERED |
-| EXT-0327 | SHOULD | RH | hr, payroll, expenses | Congé — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0328 | MUST | RH | hr, payroll, expenses | Absence — Création et paramétrage | — | NOT_COVERED |
-| EXT-0329 | MUST | RH | hr, payroll, expenses | Absence — Contrôle et validation | — | NOT_COVERED |
-| EXT-0330 | MUST | RH | hr, payroll, expenses | Absence — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0331 | SHOULD | RH | hr, payroll, expenses | Formation — Création et paramétrage | — | NOT_COVERED |
-| EXT-0332 | MUST | RH | hr, payroll, expenses | Formation — Contrôle et validation | — | NOT_COVERED |
-| EXT-0333 | MUST | RH | hr, payroll, expenses | Formation — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0334 | MUST | RH | hr, payroll, expenses | Compétence — Création et paramétrage | — | NOT_COVERED |
-| EXT-0335 | SHOULD | RH | hr, payroll, expenses | Compétence — Contrôle et validation | — | NOT_COVERED |
-| EXT-0336 | MUST | RH | hr, payroll, expenses | Compétence — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0337 | MUST | RH | hr, payroll, expenses | Habilitation — Création et paramétrage | — | NOT_COVERED |
-| EXT-0338 | MUST | RH | hr, payroll, expenses | Habilitation — Contrôle et validation | — | NOT_COVERED |
-| EXT-0339 | SHOULD | RH | hr, payroll, expenses | Habilitation — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0340 | MUST | RH | hr, payroll, expenses | Évaluation — Création et paramétrage | — | NOT_COVERED |
-| EXT-0341 | MUST | RH | hr, payroll, expenses | Évaluation — Contrôle et validation | — | NOT_COVERED |
-| EXT-0342 | MUST | RH | hr, payroll, expenses | Évaluation — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0343 | SHOULD | RH | hr, payroll, expenses | Carrière — Création et paramétrage | — | NOT_COVERED |
-| EXT-0344 | MUST | RH | hr, payroll, expenses | Carrière — Contrôle et validation | — | NOT_COVERED |
-| EXT-0345 | MUST | RH | hr, payroll, expenses | Carrière — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0346 | MUST | RH | hr, payroll, expenses | Document — Création et paramétrage | — | NOT_COVERED |
-| EXT-0347 | SHOULD | RH | hr, payroll, expenses | Document — Contrôle et validation | — | NOT_COVERED |
-| EXT-0348 | MUST | RH | hr, payroll, expenses | Document — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0349 | MUST | RH | hr, payroll, expenses | Workflow — Création et paramétrage | — | NOT_COVERED |
-| EXT-0350 | MUST | RH | hr, payroll, expenses | Workflow — Contrôle et validation | — | NOT_COVERED |
-| EXT-0351 | SHOULD | RH | hr, payroll, expenses | Workflow — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0352 | MUST | RH | hr, payroll, expenses | Reporting — Création et paramétrage | — | NOT_COVERED |
-| EXT-0353 | MUST | RH | hr, payroll, expenses | Reporting — Contrôle et validation | — | NOT_COVERED |
-| EXT-0354 | MUST | RH | hr, payroll, expenses | Reporting — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0355 | SHOULD | BI | bi | DG — Création et paramétrage | — | NOT_COVERED |
-| EXT-0356 | MUST | BI | bi | DG — Contrôle et validation | — | NOT_COVERED |
-| EXT-0357 | MUST | BI | bi | DG — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0358 | MUST | BI | bi | Finance — Création et paramétrage | — | NOT_COVERED |
-| EXT-0359 | SHOULD | BI | bi | Finance — Contrôle et validation | — | NOT_COVERED |
-| EXT-0360 | MUST | BI | bi | Finance — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0361 | MUST | BI | bi | Commercial — Création et paramétrage | — | NOT_COVERED |
-| EXT-0362 | MUST | BI | bi | Commercial — Contrôle et validation | — | NOT_COVERED |
+| EXT-0313 | MUST | RH | hr, payroll, expenses | Salarié — Création et paramétrage | `HrIT#hiringWithinThePlanAndGridIntegrationWithACompleteFileAndAnExitWithAccessesRevokedBySecurity` | PASS |
+| EXT-0314 | MUST | RH | hr, payroll, expenses | Salarié — Contrôle et validation | `HrIT#hiringWithinThePlanAndGridIntegrationWithACompleteFileAndAnExitWithAccessesRevokedBySecurity` | PASS |
+| EXT-0315 | MUST | RH | hr, payroll, expenses | Salarié — Historique et traçabilité | `HrIT#hiringWithinThePlanAndGridIntegrationWithACompleteFileAndAnExitWithAccessesRevokedBySecurity` | PASS |
+| EXT-0316 | MUST | RH | hr, payroll, expenses | Poste — Création et paramétrage | `HrIT#hiringWithinThePlanAndGridIntegrationWithACompleteFileAndAnExitWithAccessesRevokedBySecurity` | PASS |
+| EXT-0317 | MUST | RH | hr, payroll, expenses | Poste — Contrôle et validation | `HrIT#hiringWithinThePlanAndGridIntegrationWithACompleteFileAndAnExitWithAccessesRevokedBySecurity` | PASS |
+| EXT-0318 | MUST | RH | hr, payroll, expenses | Poste — Historique et traçabilité | `HrIT#hiringWithinThePlanAndGridIntegrationWithACompleteFileAndAnExitWithAccessesRevokedBySecurity` | PASS |
+| EXT-0319 | SHOULD | RH | hr, payroll, expenses | Organisation — Création et paramétrage | `HrIT#hiringWithinThePlanAndGridIntegrationWithACompleteFileAndAnExitWithAccessesRevokedBySecurity` | PASS |
+| EXT-0320 | MUST | RH | hr, payroll, expenses | Organisation — Contrôle et validation | `HrIT#hiringWithinThePlanAndGridIntegrationWithACompleteFileAndAnExitWithAccessesRevokedBySecurity` | PASS |
+| EXT-0321 | MUST | RH | hr, payroll, expenses | Organisation — Historique et traçabilité | `HrIT#hiringWithinThePlanAndGridIntegrationWithACompleteFileAndAnExitWithAccessesRevokedBySecurity` | PASS |
+| EXT-0322 | MUST | RH | hr, payroll, expenses | Contrat — Création et paramétrage | `HrIT#hiringWithinThePlanAndGridIntegrationWithACompleteFileAndAnExitWithAccessesRevokedBySecurity` | PASS |
+| EXT-0323 | SHOULD | RH | hr, payroll, expenses | Contrat — Contrôle et validation | `HrIT#hiringWithinThePlanAndGridIntegrationWithACompleteFileAndAnExitWithAccessesRevokedBySecurity` | PASS |
+| EXT-0324 | MUST | RH | hr, payroll, expenses | Contrat — Historique et traçabilité | `HrIT#hiringWithinThePlanAndGridIntegrationWithACompleteFileAndAnExitWithAccessesRevokedBySecurity` | PASS |
+| EXT-0325 | MUST | RH | hr, payroll, expenses | Congé — Création et paramétrage | `HrIT#leaveIsRequestedApprovedByTheManagerCountedAndCarriedOver` | PASS |
+| EXT-0326 | MUST | RH | hr, payroll, expenses | Congé — Contrôle et validation | `HrIT#leaveIsRequestedApprovedByTheManagerCountedAndCarriedOver` | PASS |
+| EXT-0327 | SHOULD | RH | hr, payroll, expenses | Congé — Historique et traçabilité | `HrIT#leaveIsRequestedApprovedByTheManagerCountedAndCarriedOver` | PASS |
+| EXT-0328 | MUST | RH | hr, payroll, expenses | Absence — Création et paramétrage | `HrIT#leaveIsRequestedApprovedByTheManagerCountedAndCarriedOver` | PASS |
+| EXT-0329 | MUST | RH | hr, payroll, expenses | Absence — Contrôle et validation | `HrIT#leaveIsRequestedApprovedByTheManagerCountedAndCarriedOver` | PASS |
+| EXT-0330 | MUST | RH | hr, payroll, expenses | Absence — Historique et traçabilité | `HrIT#leaveIsRequestedApprovedByTheManagerCountedAndCarriedOver` | PASS |
+| EXT-0331 | SHOULD | RH | hr, payroll, expenses | Formation — Création et paramétrage | `HrIT#skillGapsTrainingPaidWithAttendanceWithinBudgetAndCalibratedAppraisals` | PASS |
+| EXT-0332 | MUST | RH | hr, payroll, expenses | Formation — Contrôle et validation | `HrIT#skillGapsTrainingPaidWithAttendanceWithinBudgetAndCalibratedAppraisals` | PASS |
+| EXT-0333 | MUST | RH | hr, payroll, expenses | Formation — Historique et traçabilité | `HrIT#skillGapsTrainingPaidWithAttendanceWithinBudgetAndCalibratedAppraisals` | PASS |
+| EXT-0334 | MUST | RH | hr, payroll, expenses | Compétence — Création et paramétrage | `HrIT#skillGapsTrainingPaidWithAttendanceWithinBudgetAndCalibratedAppraisals` | PASS |
+| EXT-0335 | SHOULD | RH | hr, payroll, expenses | Compétence — Contrôle et validation | `HrIT#skillGapsTrainingPaidWithAttendanceWithinBudgetAndCalibratedAppraisals` | PASS |
+| EXT-0336 | MUST | RH | hr, payroll, expenses | Compétence — Historique et traçabilité | `HrIT#skillGapsTrainingPaidWithAttendanceWithinBudgetAndCalibratedAppraisals` | PASS |
+| EXT-0337 | MUST | RH | hr, payroll, expenses | Habilitation — Création et paramétrage | `HrIT#skillGapsTrainingPaidWithAttendanceWithinBudgetAndCalibratedAppraisals` | PASS |
+| EXT-0338 | MUST | RH | hr, payroll, expenses | Habilitation — Contrôle et validation | `HrIT#skillGapsTrainingPaidWithAttendanceWithinBudgetAndCalibratedAppraisals` | PASS |
+| EXT-0339 | SHOULD | RH | hr, payroll, expenses | Habilitation — Historique et traçabilité | `HrIT#skillGapsTrainingPaidWithAttendanceWithinBudgetAndCalibratedAppraisals` | PASS |
+| EXT-0340 | MUST | RH | hr, payroll, expenses | Évaluation — Création et paramétrage | `HrIT#skillGapsTrainingPaidWithAttendanceWithinBudgetAndCalibratedAppraisals` | PASS |
+| EXT-0341 | MUST | RH | hr, payroll, expenses | Évaluation — Contrôle et validation | `HrIT#skillGapsTrainingPaidWithAttendanceWithinBudgetAndCalibratedAppraisals` | PASS |
+| EXT-0342 | MUST | RH | hr, payroll, expenses | Évaluation — Historique et traçabilité | `HrIT#skillGapsTrainingPaidWithAttendanceWithinBudgetAndCalibratedAppraisals` | PASS |
+| EXT-0343 | SHOULD | RH | hr, payroll, expenses | Carrière — Création et paramétrage | `HrIT#hiringWithinThePlanAndGridIntegrationWithACompleteFileAndAnExitWithAccessesRevokedBySecurity` | PASS |
+| EXT-0344 | MUST | RH | hr, payroll, expenses | Carrière — Contrôle et validation | `HrIT#hiringWithinThePlanAndGridIntegrationWithACompleteFileAndAnExitWithAccessesRevokedBySecurity` | PASS |
+| EXT-0345 | MUST | RH | hr, payroll, expenses | Carrière — Historique et traçabilité | `HrIT#hiringWithinThePlanAndGridIntegrationWithACompleteFileAndAnExitWithAccessesRevokedBySecurity` | PASS |
+| EXT-0346 | MUST | RH | hr, payroll, expenses | Document — Création et paramétrage | `HrIT#hiringWithinThePlanAndGridIntegrationWithACompleteFileAndAnExitWithAccessesRevokedBySecurity` | PASS |
+| EXT-0347 | SHOULD | RH | hr, payroll, expenses | Document — Contrôle et validation | `HrIT#hiringWithinThePlanAndGridIntegrationWithACompleteFileAndAnExitWithAccessesRevokedBySecurity` | PASS |
+| EXT-0348 | MUST | RH | hr, payroll, expenses | Document — Historique et traçabilité | `HrIT#hiringWithinThePlanAndGridIntegrationWithACompleteFileAndAnExitWithAccessesRevokedBySecurity` | PASS |
+| EXT-0349 | MUST | RH | hr, payroll, expenses | Workflow — Création et paramétrage | `HrIT#hiringWithinThePlanAndGridIntegrationWithACompleteFileAndAnExitWithAccessesRevokedBySecurity` | PASS |
+| EXT-0350 | MUST | RH | hr, payroll, expenses | Workflow — Contrôle et validation | `HrIT#hiringWithinThePlanAndGridIntegrationWithACompleteFileAndAnExitWithAccessesRevokedBySecurity` | PASS |
+| EXT-0351 | SHOULD | RH | hr, payroll, expenses | Workflow — Historique et traçabilité | `HrIT#hiringWithinThePlanAndGridIntegrationWithACompleteFileAndAnExitWithAccessesRevokedBySecurity` | PASS |
+| EXT-0352 | MUST | RH | hr, payroll, expenses | Reporting — Création et paramétrage | `HrIT#skillGapsTrainingPaidWithAttendanceWithinBudgetAndCalibratedAppraisals`<br>`PayrollIT#payrollIsComputedFromTheFilesCheckedValidatedByAnotherUserPostedAndPaidByTreasury` (partiel)<br>`[~EXT-0352] expense report with receipt: submitted, approved by the manager, checked and posted, reimbursed` (partiel) | PASS |
+| EXT-0353 | MUST | RH | hr, payroll, expenses | Reporting — Contrôle et validation | `HrIT#skillGapsTrainingPaidWithAttendanceWithinBudgetAndCalibratedAppraisals` | PASS |
+| EXT-0354 | MUST | RH | hr, payroll, expenses | Reporting — Historique et traçabilité | `HrIT#skillGapsTrainingPaidWithAttendanceWithinBudgetAndCalibratedAppraisals` | PASS |
+| EXT-0355 | SHOULD | BI | bi | DG — Création et paramétrage | `BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments` | NOT_RUN |
+| EXT-0356 | MUST | BI | bi | DG — Contrôle et validation | `BiIT#kpiThresholdChangesApplyOnlyOnceValidatedByAnotherUser` | NOT_RUN |
+| EXT-0357 | MUST | BI | bi | DG — Historique et traçabilité | `BiIT#monthlyHistoryIsFingerprintedAndAFrozenMonthCannotBeRecomputed` | NOT_RUN |
+| EXT-0358 | MUST | BI | bi | Finance — Création et paramétrage | `BiIT#kpiThresholdChangesApplyOnlyOnceValidatedByAnotherUser` | NOT_RUN |
+| EXT-0359 | SHOULD | BI | bi | Finance — Contrôle et validation | `BiIT#kpiThresholdChangesApplyOnlyOnceValidatedByAnotherUser` | NOT_RUN |
+| EXT-0360 | MUST | BI | bi | Finance — Historique et traçabilité | `BiIT#monthlyHistoryIsFingerprintedAndAFrozenMonthCannotBeRecomputed` | NOT_RUN |
+| EXT-0361 | MUST | BI | bi | Commercial — Création et paramétrage | `BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments` | NOT_RUN |
+| EXT-0362 | MUST | BI | bi | Commercial — Contrôle et validation | `BiIT#exportsAreControlledWatermarkedAndLoggedAndConfidentialKpisReserved` | NOT_RUN |
 | EXT-0363 | SHOULD | BI | bi | Commercial — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0364 | MUST | BI | bi | Production — Création et paramétrage | — | NOT_COVERED |
-| EXT-0365 | MUST | BI | bi | Production — Contrôle et validation | — | NOT_COVERED |
-| EXT-0366 | MUST | BI | bi | Production — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0367 | SHOULD | BI | bi | WMS — Création et paramétrage | `WarehouseIT#pickListIsAllocatedFefoPickedByScanControlledByAnotherUserAndShippedWithItsCostPosted` | PASS |
-| EXT-0368 | MUST | BI | bi | WMS — Contrôle et validation | — | NOT_COVERED |
-| EXT-0369 | MUST | BI | bi | WMS — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0370 | MUST | BI | bi | Qualité — Création et paramétrage | — | NOT_COVERED |
-| EXT-0371 | SHOULD | BI | bi | Qualité — Contrôle et validation | — | NOT_COVERED |
-| EXT-0372 | MUST | BI | bi | Qualité — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0373 | MUST | BI | bi | Maintenance — Création et paramétrage | — | NOT_COVERED |
-| EXT-0374 | MUST | BI | bi | Maintenance — Contrôle et validation | — | NOT_COVERED |
+| EXT-0364 | MUST | BI | bi | Production — Création et paramétrage | `BiIT#kpiThresholdChangesApplyOnlyOnceValidatedByAnotherUser` | NOT_RUN |
+| EXT-0365 | MUST | BI | bi | Production — Contrôle et validation | `BiIT#thresholdCrossingRaisesAnAlertAcknowledgedWithAnAnalysisAndClosedBackToNormal` | NOT_RUN |
+| EXT-0366 | MUST | BI | bi | Production — Historique et traçabilité | `BiIT#monthlyHistoryIsFingerprintedAndAFrozenMonthCannotBeRecomputed` | NOT_RUN |
+| EXT-0367 | SHOULD | BI | bi | WMS — Création et paramétrage | `BiIT#kpiThresholdChangesApplyOnlyOnceValidatedByAnotherUser`<br>`WarehouseIT#pickListIsAllocatedFefoPickedByScanControlledByAnotherUserAndShippedWithItsCostPosted` | PASS |
+| EXT-0368 | MUST | BI | bi | WMS — Contrôle et validation | `BiIT#thresholdCrossingRaisesAnAlertAcknowledgedWithAnAnalysisAndClosedBackToNormal` | NOT_RUN |
+| EXT-0369 | MUST | BI | bi | WMS — Historique et traçabilité | `BiIT#monthlyHistoryIsFingerprintedAndAFrozenMonthCannotBeRecomputed` | NOT_RUN |
+| EXT-0370 | MUST | BI | bi | Qualité — Création et paramétrage | `BiIT#kpiThresholdChangesApplyOnlyOnceValidatedByAnotherUser` | NOT_RUN |
+| EXT-0371 | SHOULD | BI | bi | Qualité — Contrôle et validation | `BiIT#kpiThresholdChangesApplyOnlyOnceValidatedByAnotherUser` | NOT_RUN |
+| EXT-0372 | MUST | BI | bi | Qualité — Historique et traçabilité | `BiIT#monthlyHistoryIsFingerprintedAndAFrozenMonthCannotBeRecomputed` | NOT_RUN |
+| EXT-0373 | MUST | BI | bi | Maintenance — Création et paramétrage | `BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments` (partiel) | NOT_RUN |
+| EXT-0374 | MUST | BI | bi | Maintenance — Contrôle et validation | `BiIT#thresholdCrossingRaisesAnAlertAcknowledgedWithAnAnalysisAndClosedBackToNormal` | NOT_RUN |
 | EXT-0375 | SHOULD | BI | bi | Maintenance — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0376 | MUST | BI | bi | RH — Création et paramétrage | — | NOT_COVERED |
-| EXT-0377 | MUST | BI | bi | RH — Contrôle et validation | — | NOT_COVERED |
-| EXT-0378 | MUST | BI | bi | RH — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0379 | SHOULD | BI | bi | Drill-down — Création et paramétrage | — | NOT_COVERED |
-| EXT-0380 | MUST | BI | bi | Drill-down — Contrôle et validation | — | NOT_COVERED |
-| EXT-0381 | MUST | BI | bi | Drill-down — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0382 | MUST | BI | bi | Alertes — Création et paramétrage | — | NOT_COVERED |
-| EXT-0383 | SHOULD | BI | bi | Alertes — Contrôle et validation | — | NOT_COVERED |
-| EXT-0384 | MUST | BI | bi | Alertes — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0385 | MUST | BI | bi | Exports — Création et paramétrage | — | NOT_COVERED |
-| EXT-0386 | MUST | BI | bi | Exports — Contrôle et validation | — | NOT_COVERED |
-| EXT-0387 | SHOULD | BI | bi | Exports — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0388 | MUST | BI | bi | Historisation — Création et paramétrage | — | NOT_COVERED |
-| EXT-0389 | MUST | BI | bi | Historisation — Contrôle et validation | — | NOT_COVERED |
-| EXT-0390 | MUST | BI | bi | Historisation — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0391 | SHOULD | BI | bi | Sécurité — Création et paramétrage | — | NOT_COVERED |
-| EXT-0392 | MUST | BI | bi | Sécurité — Contrôle et validation | — | NOT_COVERED |
-| EXT-0393 | MUST | BI | bi | Sécurité — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0394 | MUST | BI | bi | Data model — Création et paramétrage | — | NOT_COVERED |
-| EXT-0395 | SHOULD | BI | bi | Data model — Contrôle et validation | — | NOT_COVERED |
-| EXT-0396 | MUST | BI | bi | Data model — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0397 | MUST | BI | bi | Performance — Création et paramétrage | — | NOT_COVERED |
-| EXT-0398 | MUST | BI | bi | Performance — Contrôle et validation | — | NOT_COVERED |
-| EXT-0399 | SHOULD | BI | bi | Performance — Historique et traçabilité | — | NOT_COVERED |
+| EXT-0376 | MUST | BI | bi | RH — Création et paramétrage | `BiIT#kpiThresholdChangesApplyOnlyOnceValidatedByAnotherUser` | NOT_RUN |
+| EXT-0377 | MUST | BI | bi | RH — Contrôle et validation | `BiIT#thresholdCrossingRaisesAnAlertAcknowledgedWithAnAnalysisAndClosedBackToNormal` | NOT_RUN |
+| EXT-0378 | MUST | BI | bi | RH — Historique et traçabilité | `BiIT#monthlyHistoryIsFingerprintedAndAFrozenMonthCannotBeRecomputed` | NOT_RUN |
+| EXT-0379 | SHOULD | BI | bi | Drill-down — Création et paramétrage | `BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments` | NOT_RUN |
+| EXT-0380 | MUST | BI | bi | Drill-down — Contrôle et validation | `BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments` | NOT_RUN |
+| EXT-0381 | MUST | BI | bi | Drill-down — Historique et traçabilité | `BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments` | NOT_RUN |
+| EXT-0382 | MUST | BI | bi | Alertes — Création et paramétrage | `BiIT#thresholdCrossingRaisesAnAlertAcknowledgedWithAnAnalysisAndClosedBackToNormal` | NOT_RUN |
+| EXT-0383 | SHOULD | BI | bi | Alertes — Contrôle et validation | `BiIT#thresholdCrossingRaisesAnAlertAcknowledgedWithAnAnalysisAndClosedBackToNormal` | NOT_RUN |
+| EXT-0384 | MUST | BI | bi | Alertes — Historique et traçabilité | `BiIT#thresholdCrossingRaisesAnAlertAcknowledgedWithAnAnalysisAndClosedBackToNormal` | NOT_RUN |
+| EXT-0385 | MUST | BI | bi | Exports — Création et paramétrage | `BiIT#exportsAreControlledWatermarkedAndLoggedAndConfidentialKpisReserved` | NOT_RUN |
+| EXT-0386 | MUST | BI | bi | Exports — Contrôle et validation | `BiIT#exportsAreControlledWatermarkedAndLoggedAndConfidentialKpisReserved` | NOT_RUN |
+| EXT-0387 | SHOULD | BI | bi | Exports — Historique et traçabilité | `BiIT#exportsAreControlledWatermarkedAndLoggedAndConfidentialKpisReserved` | NOT_RUN |
+| EXT-0388 | MUST | BI | bi | Historisation — Création et paramétrage | `BiIT#monthlyHistoryIsFingerprintedAndAFrozenMonthCannotBeRecomputed` | NOT_RUN |
+| EXT-0389 | MUST | BI | bi | Historisation — Contrôle et validation | `BiIT#monthlyHistoryIsFingerprintedAndAFrozenMonthCannotBeRecomputed` | NOT_RUN |
+| EXT-0390 | MUST | BI | bi | Historisation — Historique et traçabilité | `BiIT#monthlyHistoryIsFingerprintedAndAFrozenMonthCannotBeRecomputed` | NOT_RUN |
+| EXT-0391 | SHOULD | BI | bi | Sécurité — Création et paramétrage | `BiIT#exportsAreControlledWatermarkedAndLoggedAndConfidentialKpisReserved` | NOT_RUN |
+| EXT-0392 | MUST | BI | bi | Sécurité — Contrôle et validation | `BiIT#exportsAreControlledWatermarkedAndLoggedAndConfidentialKpisReserved` | NOT_RUN |
+| EXT-0393 | MUST | BI | bi | Sécurité — Historique et traçabilité | `BiIT#exportsAreControlledWatermarkedAndLoggedAndConfidentialKpisReserved` | NOT_RUN |
+| EXT-0394 | MUST | BI | bi | Data model — Création et paramétrage | `BiIT#biConnectorServesTheStarModelPaginatedAndDashboardsStayFastOnALargeHistory` | NOT_RUN |
+| EXT-0395 | SHOULD | BI | bi | Data model — Contrôle et validation | `BiIT#biConnectorServesTheStarModelPaginatedAndDashboardsStayFastOnALargeHistory` | NOT_RUN |
+| EXT-0396 | MUST | BI | bi | Data model — Historique et traçabilité | `BiIT#biConnectorServesTheStarModelPaginatedAndDashboardsStayFastOnALargeHistory` | NOT_RUN |
+| EXT-0397 | MUST | BI | bi | Performance — Création et paramétrage | `BiIT#biConnectorServesTheStarModelPaginatedAndDashboardsStayFastOnALargeHistory` | NOT_RUN |
+| EXT-0398 | MUST | BI | bi | Performance — Contrôle et validation | `BiIT#biConnectorServesTheStarModelPaginatedAndDashboardsStayFastOnALargeHistory` | NOT_RUN |
+| EXT-0399 | SHOULD | BI | bi | Performance — Historique et traçabilité | `BiIT#biConnectorServesTheStarModelPaginatedAndDashboardsStayFastOnALargeHistory` | NOT_RUN |
 | EXT-0400 | MUST | DSI | platform, integration | Utilisateur — Création et paramétrage | `IamIT#expiredUsersAndAssignmentsGrantNothing` | PASS |
 | EXT-0401 | MUST | DSI | platform, integration | Utilisateur — Contrôle et validation | `IamIT#expiredUsersAndAssignmentsGrantNothing` | PASS |
 | EXT-0402 | MUST | DSI | platform, integration | Utilisateur — Historique et traçabilité | `IamIT#accessReviewCampaignRevokesAndProducesMinutes` | PASS |
@@ -631,10 +631,10 @@ Statuts : **PASS** (exigence couverte par au moins un test complet, tous les tes
 | SCE-030 | MUST | Maintenance | maintenance | Générer OT selon calendrier ou compteur. | `MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing`<br>`[D06] [SCE-030] [SCE-032] counter-based preventive work order, part reserved and issued by the store, permit, acceptance, closing and costs` | PASS |
 | SCE-031 | MUST | Maintenance | maintenance | Créer demande, diagnostiquer, intervenir, clôturer et analyser. | `MaintenanceIT#correctiveRequestBecomesAWorkOrderWithContractorServicesAndFeedsMttrAndMtbf`<br>`[SCE-031] corrective request with the equipment down, converted by maintenance, diagnosed, repaired and accepted` | PASS |
 | SCE-032 | MUST | Maintenance | maintenance | Réserver une pièce, consommer, valoriser et réapprovisionner. | `MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing`<br>`[D06] [SCE-030] [SCE-032] counter-based preventive work order, part reserved and issued by the store, permit, acceptance, closing and costs` | PASS |
-| SCE-033 | MUST | RH | hr, payroll, expenses | Demander, approuver, décompter et reporter. | — | NOT_COVERED |
-| SCE-034 | MUST | RH | hr, payroll, expenses | Identifier besoin, planifier session, enregistrer présence et évaluation. | — | NOT_COVERED |
-| SCE-035 | MUST | RH | hr, payroll, expenses | Associer compétences au poste et identifier écarts. | — | NOT_COVERED |
-| SCE-036 | MUST | BI | bi | Présenter KPI, filtres, drill-down et export. | — | NOT_COVERED |
+| SCE-033 | MUST | RH | hr, payroll, expenses | Demander, approuver, décompter et reporter. | `HrIT#leaveIsRequestedApprovedByTheManagerCountedAndCarriedOver`<br>`[SCE-033] leave requested by the employee, approved by the manager, counted and carried over at year closing` | PASS |
+| SCE-034 | MUST | RH | hr, payroll, expenses | Identifier besoin, planifier session, enregistrer présence et évaluation. | `HrIT#skillGapsTrainingPaidWithAttendanceWithinBudgetAndCalibratedAppraisals`<br>`[SCE-034] [SCE-035] skill gaps of the position, training need, session, attendance, sheet and payment` | PASS |
+| SCE-035 | MUST | RH | hr, payroll, expenses | Associer compétences au poste et identifier écarts. | `HrIT#skillGapsTrainingPaidWithAttendanceWithinBudgetAndCalibratedAppraisals`<br>`[SCE-034] [SCE-035] skill gaps of the position, training need, session, attendance, sheet and payment` | PASS |
+| SCE-036 | MUST | BI | bi | Présenter KPI, filtres, drill-down et export. | `BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments` (partiel) | NOT_RUN |
 | SCE-037 | MUST | BI | bi | Analyser valeur, rotation, péremption et écarts. | — | NOT_COVERED |
 | SCE-038 | MUST | BI | bi | Analyser rendement, volumes, rebuts et arrêts. | — | NOT_COVERED |
 | SCE-039 | MUST | BI | bi | Analyser préventif, MTBF, MTTR et coûts. | — | NOT_COVERED |

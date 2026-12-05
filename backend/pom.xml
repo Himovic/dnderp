@@ -42,6 +42,9 @@
     <module>quality</module>
     <module>coldchain</module>
     <module>maintenance</module>
+    <module>hr</module>
+    <module>payroll</module>
+    <module>expenses</module>
     <module>app</module>
   </modules>
 
@@ -201,6 +204,21 @@
       <dependency>
         <groupId>dz.dnd.erp</groupId>
         <artifactId>maintenance</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>dz.dnd.erp</groupId>
+        <artifactId>hr</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>dz.dnd.erp</groupId>
+        <artifactId>payroll</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>dz.dnd.erp</groupId>
+        <artifactId>expenses</artifactId>
         <version>${project.version}</version>
       </dependency>
       <dependency>
