@@ -1,6 +1,8 @@
 package dz.dnd.erp.platform.internal.security;
 
+import dz.dnd.erp.platform.api.ApiKeyResolver;
 import java.util.List;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -19,6 +21,7 @@ import org.springframework.security.oauth2.jwt.JwtDecoder;
 import org.springframework.security.oauth2.jwt.JwtValidators;
 import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
+import org.springframework.security.oauth2.server.resource.web.authentication.BearerTokenAuthenticationFilter;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.header.writers.ReferrerPolicyHeaderWriter;
 import org.springframework.web.cors.CorsConfiguration;
@@ -42,7 +45,8 @@ class SecurityConfig {
   };
 
   @Bean
-  SecurityFilterChain apiSecurity(HttpSecurity http, ErpSecurityProperties props) throws Exception {
+  SecurityFilterChain apiSecurity(HttpSecurity http, ErpSecurityProperties props,
+      ObjectProvider<ApiKeyResolver> apiKeys) throws Exception {
     JwtAuthenticationConverter jwtConverter = new JwtAuthenticationConverter();
     jwtConverter.setJwtGrantedAuthoritiesConverter(new KeycloakRoleConverter(props.clientId()));
     jwtConverter.setPrincipalClaimName("preferred_username");
@@ -60,6 +64,8 @@ class SecurityConfig {
             .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
             .requestMatchers(PUBLIC_ENDPOINTS).permitAll()
             .anyRequest().authenticated())
+        .addFilterBefore(new ApiKeyAuthenticationFilter(apiKeys, props.clientId()),
+            BearerTokenAuthenticationFilter.class)
         .oauth2ResourceServer(o -> o.jwt(j -> j.jwtAuthenticationConverter(jwtConverter)));
     return http.build();
   }
@@ -90,7 +96,7 @@ class SecurityConfig {
     cors.setAllowedOrigins(props.corsAllowedOrigins());
     cors.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
     cors.setAllowedHeaders(List.of("Authorization", "Content-Type", "Accept-Language", "X-Company-Id",
-        "X-Site-Id", "X-Request-Id", "If-Match"));
+        "X-Site-Id", "X-Request-Id", "If-Match", "X-Api-Key", "Idempotency-Key"));
     cors.setExposedHeaders(List.of("ETag", "X-Total-Count", "Location"));
     cors.setMaxAge(3600L);
     UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();

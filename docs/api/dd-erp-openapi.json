@@ -16,6 +16,34 @@
       "description": "Group perimeter, conversion, eliminations, consolidated runs"
     },
     {
+      "name": "Sales (O2C)",
+      "description": "Price lists, orders, credit control, deliveries, invoices, credit notes, collections"
+    },
+    {
+      "name": "Treasury",
+      "description": "Banks, statements, reconciliation, payments, cheques, forecast"
+    },
+    {
+      "name": "AI assistant",
+      "description": "Forecasts, anomalies and invoice extraction proposed by the AI service, accepted or rejected by the user"
+    },
+    {
+      "name": "Cold chain",
+      "description": "Temperature sensors, readings, excursions and daily registers"
+    },
+    {
+      "name": "Payroll",
+      "description": "Variable elements, payroll runs, payslips, salary transfer, CNAS declaration"
+    },
+    {
+      "name": "Maintenance",
+      "description": "Equipment, counters, preventive plans, requests, work orders, spare parts, KPIs"
+    },
+    {
+      "name": "Integration",
+      "description": "Interfaces (Annexe B), inbound and outbound messages, replay console, API clients, supervision"
+    },
+    {
       "name": "Purchasing (P2P)",
       "description": "Requisitions, sourcing, contracts, orders, receipts, invoices"
     },
@@ -28,10 +56,6 @@
       "description": "Stock, lots, FEFO allocation, transfers, counts, valuation"
     },
     {
-      "name": "Sales (O2C)",
-      "description": "Price lists, orders, credit control, deliveries, invoices, credit notes, collections"
-    },
-    {
       "name": "Expenses",
       "description": "Expense reports: lines, receipts, approval, accounting control, reimbursement"
     },
@@ -40,20 +64,8 @@
       "description": "Control plans, inspections, non-conformities, CAPA, audits, HACCP, documents"
     },
     {
-      "name": "Treasury",
-      "description": "Banks, statements, reconciliation, payments, cheques, forecast"
-    },
-    {
       "name": "CRM",
       "description": "Opportunities, pipeline, activities, conversion into customers"
-    },
-    {
-      "name": "Cold chain",
-      "description": "Temperature sensors, readings, excursions and daily registers"
-    },
-    {
-      "name": "Payroll",
-      "description": "Variable elements, payroll runs, payslips, salary transfer, CNAS declaration"
     },
     {
       "name": "Fixed assets",
@@ -74,10 +86,6 @@
     {
       "name": "Livestock",
       "description": "Live animals: purchases, inspections, mortality, sales, slaughter"
-    },
-    {
-      "name": "Maintenance",
-      "description": "Equipment, counters, preventive plans, requests, work orders, spare parts, KPIs"
     },
     {
       "name": "Planning",
@@ -984,6 +992,123 @@
         }
       }
     },
+    "/api/v1/integration/messages/{id}/payload": {
+      "put": {
+        "tags": [
+          "Integration"
+        ],
+        "summary": "Correct the content of a FAILED or DEAD message (motivated, replayed by another user)",
+        "operationId": "fix",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Fix"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/integration/interfaces/{id}": {
+      "get": {
+        "tags": [
+          "Integration"
+        ],
+        "summary": "Sheet of an interface",
+        "operationId": "sheet",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Integration"
+        ],
+        "summary": "Change an interface (back to PENDING until validated by another user)",
+        "operationId": "update_2",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Sheet"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/finance/posting-schemes/{eventType}": {
       "put": {
         "tags": [
@@ -1136,7 +1261,7 @@
         "tags": [
           "Finance"
         ],
-        "operationId": "update_2",
+        "operationId": "update_3",
         "parameters": [
           {
             "name": "id",
@@ -12191,6 +12316,545 @@
         }
       }
     },
+    "/api/v1/integration/monitoring/run": {
+      "post": {
+        "tags": [
+          "Integration"
+        ],
+        "summary": "Run the detection and the due deliveries now",
+        "operationId": "run_3",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/integration/messages/{id}/replay": {
+      "post": {
+        "tags": [
+          "Integration"
+        ],
+        "summary": "Replay a FAILED or DEAD message",
+        "operationId": "replay",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/integration/messages/{id}/discard": {
+      "post": {
+        "tags": [
+          "Integration"
+        ],
+        "summary": "Discard a message (motivated)",
+        "operationId": "discard",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Reason"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/integration/messages/replay": {
+      "post": {
+        "tags": [
+          "Integration"
+        ],
+        "summary": "Replay several messages (each result reported)",
+        "operationId": "replayAll",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Ids"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/integration/interfaces": {
+      "get": {
+        "tags": [
+          "Integration"
+        ],
+        "summary": "Interface sheets (Annexe B)",
+        "operationId": "interfaces",
+        "parameters": [
+          {
+            "name": "direction",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Integration"
+        ],
+        "summary": "Create an interface (PENDING until validated by another user)",
+        "operationId": "create_3",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Sheet"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/integration/interfaces/{id}/validate": {
+      "post": {
+        "tags": [
+          "Integration"
+        ],
+        "summary": "Validate an interface sheet (SoD INT_INTERFACE_CHANGE)",
+        "operationId": "validate_5",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/integration/interfaces/{id}/deactivate": {
+      "post": {
+        "tags": [
+          "Integration"
+        ],
+        "summary": "Deactivate an interface (traffic refused / no longer produced)",
+        "operationId": "deactivate_1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Reason"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/integration/inbound/{code}": {
+      "post": {
+        "tags": [
+          "Integration"
+        ],
+        "summary": "Inbound message of an interface (idempotent with the Idempotency-Key header); 422 when the business processing fails (the message is kept in the replay console)",
+        "operationId": "inbound",
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "companyId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "string"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/integration/api-clients": {
+      "get": {
+        "tags": [
+          "Integration"
+        ],
+        "summary": "API clients",
+        "operationId": "clients",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Integration"
+        ],
+        "summary": "Create an API client (PENDING; the key is shown once)",
+        "operationId": "createClient",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ClientCommand"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/integration/api-clients/{id}/rotate": {
+      "post": {
+        "tags": [
+          "Integration"
+        ],
+        "summary": "New key for an API client (the previous key stops working; shown once)",
+        "operationId": "rotate",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/integration/api-clients/{id}/revoke": {
+      "post": {
+        "tags": [
+          "Integration"
+        ],
+        "summary": "Revoke an API client",
+        "operationId": "revoke_1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Reason"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/integration/api-clients/{id}/approve": {
+      "post": {
+        "tags": [
+          "Integration"
+        ],
+        "summary": "Activate an API client (SoD INT_API_CLIENT)",
+        "operationId": "approve_2",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/importtransit/shipments/{id}/arrival": {
       "post": {
         "tags": [
@@ -12523,7 +13187,7 @@
         "tags": [
           "Import & transit"
         ],
-        "operationId": "create_3",
+        "operationId": "create_4",
         "parameters": [
           {
             "name": "companyId",
@@ -13357,7 +14021,7 @@
           "HR"
         ],
         "summary": "Revocation of the accesses by the security administration only (PCI 5)",
-        "operationId": "revoke_1",
+        "operationId": "revoke_2",
         "parameters": [
           {
             "name": "id",
@@ -14444,7 +15108,7 @@
           "Finance"
         ],
         "summary": "Manual entry (draft; validated by another accountant)",
-        "operationId": "create_4",
+        "operationId": "create_5",
         "requestBody": {
           "content": {
             "application/json": {
@@ -14474,7 +15138,7 @@
         "tags": [
           "Finance"
         ],
-        "operationId": "validate_5",
+        "operationId": "validate_6",
         "parameters": [
           {
             "name": "id",
@@ -14947,7 +15611,7 @@
           "Expenses"
         ],
         "summary": "Approval by the manager, never by the requester",
-        "operationId": "approve_2",
+        "operationId": "approve_3",
         "parameters": [
           {
             "name": "id",
@@ -15055,7 +15719,7 @@
         "tags": [
           "Expenses"
         ],
-        "operationId": "create_5",
+        "operationId": "create_6",
         "parameters": [
           {
             "name": "companyId",
@@ -15246,7 +15910,7 @@
         "tags": [
           "Customer portal"
         ],
-        "operationId": "revoke_2",
+        "operationId": "revoke_3",
         "parameters": [
           {
             "name": "username",
@@ -15472,7 +16136,7 @@
         "tags": [
           "CRM"
         ],
-        "operationId": "create_6",
+        "operationId": "create_7",
         "parameters": [
           {
             "name": "companyId",
@@ -15577,7 +16241,7 @@
         "tags": [
           "Consolidation"
         ],
-        "operationId": "create_7",
+        "operationId": "create_8",
         "requestBody": {
           "content": {
             "application/json": {
@@ -15645,7 +16309,7 @@
           "Consolidation"
         ],
         "summary": "Run a consolidation for a period (stored, never overwritten)",
-        "operationId": "run_3",
+        "operationId": "run_4",
         "parameters": [
           {
             "name": "id",
@@ -15949,7 +16613,7 @@
           "Budget"
         ],
         "summary": "Approve a submitted version (another user than the preparer); it becomes the reference",
-        "operationId": "approve_3",
+        "operationId": "approve_4",
         "parameters": [
           {
             "name": "id",
@@ -16049,7 +16713,7 @@
         "tags": [
           "Budget"
         ],
-        "operationId": "create_8",
+        "operationId": "create_9",
         "parameters": [
           {
             "name": "companyId",
@@ -16541,7 +17205,7 @@
           "Fixed assets"
         ],
         "summary": "Post pending depreciation up to a date (idempotent)",
-        "operationId": "run_4",
+        "operationId": "run_5",
         "parameters": [
           {
             "name": "companyId",
@@ -16585,7 +17249,7 @@
         "tags": [
           "Fixed assets"
         ],
-        "operationId": "create_9",
+        "operationId": "create_10",
         "parameters": [
           {
             "name": "companyId",
@@ -16748,6 +17412,235 @@
             }
           }
         ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/ai/suggestions/{id}/reject": {
+      "post": {
+        "tags": [
+          "AI assistant"
+        ],
+        "summary": "Reject a proposal",
+        "operationId": "reject_3",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Decision"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/ai/suggestions/{id}/accept": {
+      "post": {
+        "tags": [
+          "AI assistant"
+        ],
+        "summary": "Accept a proposal (forecast: KPI target change request validated by another user)",
+        "operationId": "accept_1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Decision"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/ai/companies/{companyId}/kpis/{code}/forecast": {
+      "post": {
+        "tags": [
+          "AI assistant"
+        ],
+        "summary": "Propose a forecast of a KPI from its monthly history",
+        "operationId": "forecast",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "horizon",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 3
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/ai/companies/{companyId}/kpis/{code}/anomalies": {
+      "post": {
+        "tags": [
+          "AI assistant"
+        ],
+        "summary": "Propose the unusual values of a KPI history",
+        "operationId": "anomalies",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/ai/companies/{companyId}/invoice-extraction": {
+      "post": {
+        "tags": [
+          "AI assistant"
+        ],
+        "summary": "Propose the fields of a supplier invoice read from its PDF",
+        "operationId": "extract",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                },
+                "required": [
+                  "file"
+                ]
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "OK",
@@ -17051,7 +17944,7 @@
         "tags": [
           "Treasury"
         ],
-        "operationId": "forecast",
+        "operationId": "forecast_1",
         "parameters": [
           {
             "name": "companyId",
@@ -19842,6 +20735,61 @@
         }
       }
     },
+    "/api/v1/platform/console/exports": {
+      "get": {
+        "tags": [
+          "Platform - Technical console"
+        ],
+        "operationId": "exports",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "uniqueItems": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/platform/console/exports/{kind}": {
+      "get": {
+        "tags": [
+          "Platform - Technical console"
+        ],
+        "operationId": "export_2",
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string",
+                  "format": "byte"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/platform/companies/{companyId}/numbering": {
       "get": {
         "tags": [
@@ -19982,7 +20930,7 @@
           "Platform - Audit trail"
         ],
         "summary": "Export the filtered audit log (controlled and itself audited)",
-        "operationId": "export_2",
+        "operationId": "export_3",
         "parameters": [
           {
             "name": "module",
@@ -20095,7 +21043,7 @@
         "tags": [
           "Payroll"
         ],
-        "operationId": "run_5",
+        "operationId": "run_6",
         "parameters": [
           {
             "name": "id",
@@ -21506,6 +22454,288 @@
         }
       }
     },
+    "/api/v1/integration/monitoring": {
+      "get": {
+        "tags": [
+          "Integration"
+        ],
+        "summary": "Health board of the interfaces and API clients",
+        "operationId": "board",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/integration/messages": {
+      "get": {
+        "tags": [
+          "Integration"
+        ],
+        "summary": "Message journal",
+        "operationId": "messages",
+        "parameters": [
+          {
+            "name": "interfaceCode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "direction",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/integration/messages/{id}": {
+      "get": {
+        "tags": [
+          "Integration"
+        ],
+        "summary": "Message with its content, history and incidents",
+        "operationId": "message",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/integration/incidents": {
+      "get": {
+        "tags": [
+          "Integration"
+        ],
+        "summary": "Interface incidents (failures, dead messages, blocked messages, silent interfaces)",
+        "operationId": "incidents",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/integration/handlers": {
+      "get": {
+        "tags": [
+          "Integration"
+        ],
+        "summary": "Business handlers available for inbound interfaces (imports, business APIs)",
+        "operationId": "handlers",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/integration/api-clients/{id}": {
+      "get": {
+        "tags": [
+          "Integration"
+        ],
+        "summary": "API client",
+        "operationId": "client",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/integration/api-clients/{id}/calls": {
+      "get": {
+        "tags": [
+          "Integration"
+        ],
+        "summary": "Call log of an API client",
+        "operationId": "calls",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/importtransit/incoterms": {
       "get": {
         "tags": [
@@ -22864,7 +24094,7 @@
         "tags": [
           "Consolidation"
         ],
-        "operationId": "export_3",
+        "operationId": "export_4",
         "parameters": [
           {
             "name": "runId",
@@ -23553,7 +24783,7 @@
         "tags": [
           "BI"
         ],
-        "operationId": "exports",
+        "operationId": "exports_1",
         "parameters": [
           {
             "name": "companyId",
@@ -23883,6 +25113,129 @@
         }
       }
     },
+    "/api/v1/ai/suggestions/{id}": {
+      "get": {
+        "tags": [
+          "AI assistant"
+        ],
+        "summary": "A proposal with its result",
+        "operationId": "get_7",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/ai/status": {
+      "get": {
+        "tags": [
+          "AI assistant"
+        ],
+        "summary": "Availability of the AI service",
+        "operationId": "status_1",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/ai/companies/{companyId}/suggestions": {
+      "get": {
+        "tags": [
+          "AI assistant"
+        ],
+        "summary": "Proposals of the assistant",
+        "operationId": "list_7",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/warehouse/putaway-rules/{id}": {
       "delete": {
         "tags": [
@@ -23992,7 +25345,7 @@
         "tags": [
           "Platform - Users, roles and assignments"
         ],
-        "operationId": "revoke_3",
+        "operationId": "revoke_4",
         "parameters": [
           {
             "name": "id",
@@ -24856,6 +26209,84 @@
           "version": {
             "type": "integer",
             "format": "int64"
+          }
+        }
+      },
+      "Fix": {
+        "type": "object",
+        "properties": {
+          "payload": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      },
+      "Sheet": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "sourceSystem": {
+            "type": "string"
+          },
+          "targetSystem": {
+            "type": "string"
+          },
+          "dataDescription": {
+            "type": "string"
+          },
+          "mode": {
+            "type": "string"
+          },
+          "direction": {
+            "type": "string"
+          },
+          "handlerKey": {
+            "type": "string"
+          },
+          "eventTypes": {
+            "type": "string"
+          },
+          "endpointUrl": {
+            "type": "string"
+          },
+          "secretEnv": {
+            "type": "string"
+          },
+          "companyId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "expectedEveryMinutes": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "volumePerDay": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "securityNotes": {
+            "type": "string"
+          },
+          "errorHandling": {
+            "type": "string"
+          },
+          "maxAttempts": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "retryDelaySeconds": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "ownerRole": {
+            "type": "string"
           }
         }
       },
@@ -28107,6 +29538,44 @@
           },
           "blind": {
             "type": "boolean"
+          }
+        }
+      },
+      "Ids": {
+        "type": "object",
+        "properties": {
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        }
+      },
+      "ClientCommand": {
+        "type": "object",
+        "properties": {
+          "clientId": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "companyId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "roleCode": {
+            "type": "string"
+          },
+          "validityDays": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "rateLimitPerMinute": {
+            "type": "integer",
+            "format": "int32"
           }
         }
       },

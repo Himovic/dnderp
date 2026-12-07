@@ -94,6 +94,23 @@ jobs:
           name: e2e-results
           path: e2e/test-results/
 
+  ai:
+    name: AI service (pytest)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: ai
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: ai/requirements-dev.txt
+      - run: pip install -r requirements-dev.txt
+      - run: python -m pytest -q
+
   traceability:
     name: Traceability matrix
     runs-on: ubuntu-latest

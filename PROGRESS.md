@@ -16,8 +16,8 @@ Suivi par phase (plan §11). Le détail exigence par exigence est généré dans
 | 8 | Maintenance | ✅ Terminée — critères verts localement |
 | 9 | RH + paie + notes de frais | ✅ Terminée — critères verts localement |
 | 10 | BI + KPI + alertes + Power BI | ✅ Terminée — critères verts localement |
-| 11 | Interfaces + console de rejeu + IA | ⏳ Suivante |
-| 12 | Durcissement sécurité / performance / PRA, Helm, documentation | — |
+| 11 | Interfaces + console de rejeu + IA | ✅ Terminée — critères verts localement |
+| 12 | Durcissement sécurité / performance / PRA, Helm, documentation | ⏳ Suivante |
 
 ## Phase 0 — détail
 
@@ -415,3 +415,47 @@ SCE-036 à SCE-039, paramétrage à quatre yeux).
 
 **Points ouverts** : tableaux de bord composables par l'utilisateur (la composition est aujourd'hui paramétrée en
 base) ; graphiques avancés (le flux Power BI couvre les analyses ad hoc).
+
+## Phase 11 — détail
+
+**Critères d'acceptation** — voir `docs/plans/phase-11.md` : contrôles bloquants (fiche interface validée par un tiers,
+correction de message rejouée par un autre utilisateur, abandon et correction motivés, client API à expiration bornée
+activé par un tiers, rôles d'administration interdits aux clients API, clé révoquée refusée, proposition IA décidée une
+seule fois et analyse obligatoire d'une anomalie) avec test nominal et test de violation ; SCE-042 vert.
+
+**Livré**
+- Module `integration` (schéma 67) : fiches interfaces de l'Annexe B (SoD `INT_INTERFACE_CHANGE`) ; entrant
+  `POST /api/v1/integration/inbound/{code}` idempotent (`Idempotency-Key`) traité par le SPI plateforme
+  `InboundHandler` — chaque import générique est une interface `import:<objet>` ; sortant par capture des événements
+  de domaine, livraison HTTP signée HMAC-SHA256 avec tentatives à délai croissant puis message mort ; journal des
+  messages et de chaque tentative / correction / rejeu ; console de rejeu (unitaire et groupé, correction motivée
+  rejouée par un autre utilisateur — SoD `INT_PAYLOAD_FIX` —, abandon motivé) ; incidents (échec, message mort,
+  bloqué, interface silencieuse) notifiés au rôle responsable et résolus automatiquement ; supervision (santé par
+  interface et par client API, contrôle planifié et à la demande) ; KPI DSI `INT_ERROR_RATE` / `INT_MESSAGES`.
+- Clients API : clé affichée une fois (empreinte SHA-256 seule stockée), un rôle technique, société, expiration
+  bornée, quota par minute (429), activation par un tiers (SoD `INT_API_CLIENT`), rotation, révocation motivée,
+  journal des appels ; authentification `X-Api-Key` par le SPI plateforme `ApiKeyResolver`.
+- Plateforme : exports d'administration CSV journalisés (utilisateurs, affectations, permissions, SoD, paramètres,
+  règles de contrôle, traitements) dans la console technique ; V17 droits intégration, V18 droits assistant IA.
+- Service IA `ai/` (Python 3.12 FastAPI, conteneur interne non root) : prévision de Holt (saisonnalité, intervalle
+  95 %), anomalies (score robuste médiane / MAD), lecture des champs d'une facture PDF ; module Java `ai` (schéma 68) :
+  propositions acceptées ou rejetées par un utilisateur habilité, prévision acceptée → demande de changement
+  d'objectif du KPI validée à quatre yeux par la BI (API `BiKpis`), service indisponible jamais bloquant (ADR 0019).
+- Frontend : `integration` (supervision, interfaces, messages et console de rejeu, incidents, clients API),
+  `ai` (assistant, propositions avec graphique historique / prévision / intervalle), exports dans la console.
+- CI : job `ai` (pytest) ; `docker compose` lance le conteneur `ai` (`ERP_AI_URL`).
+
+**Correction révélée par l'E2E** : l'objectif courant d'un KPI paramétré sans cible (`NULL`) provoquait une erreur
+500 de la prévision (`findFirst` sur une valeur nulle) — corrigé dans `BiKpisService.target`, cas ajouté à `AiIT`
+(rouge avant correction).
+
+**Tests (verts en local, 07/12/2026)** : `IntegrationIT` (fiches et SoD, SCE-042 entrant idempotent / correction /
+rejeu / abandon, sortant avec signature, tentatives, message mort et rejeu, supervision et KPI, clients API avec clé,
+quota et révocation), `AiIT` (prévision acceptée en demande BI, anomalie et droits, extraction et service
+indisponible), `AdminExportsIT`, tests Python du service IA (7) ; E2E `phase11-integration` (SCE-042 de bout en bout
+avec un client API réel, exports d'administration, assistant IA avec le vrai service) ; campagne E2E complète 38/38 verte. Matrice : 547 lignes PASS (exigences : 499 PASS, 26 PARTIAL,
+48 NOT_COVERED, 0 FAIL) — les MUST restantes sont l'objet de la phase 12.
+
+**Points ouverts** : interfaces fichier / SMTP réelles (dépôt SFTP, boîte mail) à brancher sur le même journal par
+un `InboundHandler` dédié ; OCR des factures scannées (le service lit la couche texte des PDF).
+

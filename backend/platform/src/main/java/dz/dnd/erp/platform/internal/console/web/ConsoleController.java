@@ -36,6 +36,17 @@ class ConsoleController {
     return console.jobRuns(name);
   }
 
+  @GetMapping("/exports")
+  java.util.Set<String> exports() {
+    return console.adminExports();
+  }
+
+  @GetMapping(value = "/exports/{kind}", produces = "text/csv")
+  org.springframework.http.ResponseEntity<byte[]> export(@PathVariable String kind) {
+    return org.springframework.http.ResponseEntity.ok().header("Content-Disposition",
+        "attachment; filename=\"admin-" + kind.replaceAll("[^a-z-]", "") + ".csv\"").body(console.adminExport(kind));
+  }
+
   @PostMapping("/events/republish")
   Map<String, Object> republish() {
     return console.republishEvents();

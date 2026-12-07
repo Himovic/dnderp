@@ -95,12 +95,21 @@ services:
       CORS_ALLOWED_ORIGINS: ${WEB_PUBLIC_URL:-http://localhost:8081},http://localhost:4200
       # Fictitious INALCA demonstration data (never in production)
       ERP_SEED_LOCATIONS: ${ERP_SEED_LOCATIONS:-classpath:seed}
+      # Internal AI service: proposals only; when it is down the assistant is disabled, nothing else is affected
+      ERP_AI_URL: http://ai:8000
     ports: ["8080:8080"]
     depends_on:
       postgres: { condition: service_healthy }
       keycloak: { condition: service_healthy }
       rabbitmq: { condition: service_healthy }
       redis: { condition: service_healthy }
+
+  ai:
+    build:
+      context: ../ai
+      secrets: [extra_ca]
+    image: dd-erp/ai:dev
+    # internal network only: no published port, called by the backend
 
   frontend:
     build:

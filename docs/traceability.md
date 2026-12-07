@@ -8,9 +8,9 @@ Statuts : **PASS** (exigence couverte par au moins un test complet, tous les tes
 
 | Périmètre | PASS | PARTIAL | FAIL | NOT_RUN | NOT_COVERED | Total |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Exigences (toutes) | 491 | 28 | 0 | 0 | 54 | 573 |
-| dont MUST | 348 | 19 | 0 | 0 | 34 | 401 |
-| Scénarios SCE | 39 | 1 | 0 | 0 | 2 | 42 |
+| Exigences (toutes) | 499 | 26 | 0 | 0 | 48 | 573 |
+| dont MUST | 352 | 18 | 0 | 0 | 31 | 401 |
+| Scénarios SCE | 40 | 1 | 0 | 0 | 1 | 42 |
 | Démonstrations D01-D09 | 8 | 1 | 0 | 0 | 0 | 9 |
 
 ## Détail
@@ -141,10 +141,10 @@ Statuts : **PASS** (exigence couverte par au moins un test complet, tous les tes
 | DSI-161 | MUST | DSI | platform, integration | Journalisation. | `AuditChainIT#auditLogIsAppendOnly`<br>`AuditChainIT#everyEntryIsChainedAndTheChainVerifies`<br>`AuditChainIT#tamperingByADatabaseAdministratorIsDetected` | PASS |
 | DSI-162 | SHOULD | DSI | platform, integration | Gestion des environnements DEV/TEST/PROD. | `TransportIT#signedPackageShowsADiffAndRefusesTampering` (partiel) | PARTIAL |
 | DSI-163 | MUST | DSI | platform, integration | Paramétrage. | `ConfigurationIT#controlRulesBlockWarnOrPassAccordingToTheirMode`<br>`ConfigurationIT#parametersAreDatedAndCompanySpecific`<br>`[~DSI-163] Arabic switches the whole interface to right-to-left` (partiel) | PASS |
-| DSI-164 | SHOULD | DSI | platform, integration | Gestion des interfaces. | — | NOT_COVERED |
-| DSI-165 | COULD | DSI | platform, integration | Monitoring. | — | NOT_COVERED |
-| DSI-166 | MUST | DSI | platform, integration | Exports d’administration. | — | NOT_COVERED |
-| DSI-167 | SHOULD | DSI | platform, integration | Gestion des incidents. | `HelpdeskIT#ticketsFollowSlaEscalationAndStatistics` | PASS |
+| DSI-164 | SHOULD | DSI | platform, integration | Gestion des interfaces. | `AiIT#invoiceFieldsAreProposedAndAnUnavailableServiceNeverBlocks` (partiel)<br>`IntegrationIT#domainEventsAreDeliveredSignedWithRetriesThenDeadAndReplayed` (partiel)<br>`IntegrationIT#failedInboundMessageIsJournaledAlertedCorrectedAndReplayedByAnotherUser` (partiel)<br>`IntegrationIT#interfaceSheetIsActiveOnlyOnceValidatedByAnotherUser`<br>`[SCE-042] [~DSI-164] [~DSI-165] [~DSI-167] [~EXT-0415] [~EXT-0420] inbound flow from an API client: rejected message detected, journalised, alerted, corrected and replayed by another user` (partiel) | PASS |
+| DSI-165 | COULD | DSI | platform, integration | Monitoring. | `AiIT#anomalyNeedsTheAnalysisOfTheUserAndUnauthorisedUsersCannotDecide` (partiel)<br>`AiIT#forecastIsProposedAndAcceptedAsATargetChangeValidatedByAnotherUser` (partiel)<br>`IntegrationIT#supervisionDetectsBlockedMessagesAndSilentInterfacesAndClosesThemWhenTrafficResumes`<br>`[SCE-042] [~DSI-164] [~DSI-165] [~DSI-167] [~EXT-0415] [~EXT-0420] inbound flow from an API client: rejected message detected, journalised, alerted, corrected and replayed by another user` (partiel)<br>`[~DSI-165] AI assistant: KPI forecast accepted as a target change, anomalies rejected, invoice fields read from a PDF` (partiel) | PASS |
+| DSI-166 | MUST | DSI | platform, integration | Exports d’administration. | `AdminExportsIT#administrationExportsAreReservedToTheConsoleAndLogged`<br>`[~DSI-166] administration exports are downloaded as CSV and logged` (partiel) | PASS |
+| DSI-167 | SHOULD | DSI | platform, integration | Gestion des incidents. | `HelpdeskIT#ticketsFollowSlaEscalationAndStatistics`<br>`[SCE-042] [~DSI-164] [~DSI-165] [~DSI-167] [~EXT-0415] [~EXT-0420] inbound flow from an API client: rejected message detected, journalised, alerted, corrected and replayed by another user` (partiel) | PASS |
 | DSI-168 | SHOULD | DSI | platform, integration | Documentation technique. | `ErpApplicationIT#exportsOpenApiDocument` (partiel) | PARTIAL |
 | D01 | MUST | Démonstration | e2e | Procure-to-Pay — Créer une DA, approuver, commander, réceptionner, contrôler facture et comptabiliser. | `[D01] [SCE-001] [SCE-003] [SCE-004] requisition, approval, order, partial receipts, invoice exception and BAP` | PASS |
 | D02 | MUST | Démonstration | e2e | Order-to-Cash — Créer une commande, allouer, préparer, livrer, facturer et suivre l’encaissement. | `OrderToCashIT#orderAllocatedFefoPreparedDeliveredWithProofInvoicedAndCollected`<br>`[D02] [SCE-005] [SCE-006] [SCE-009] [SCE-011] order with discount approval, FEFO preparation, trip with proof of delivery, invoice, credit note and lettered receipt` | PASS |
@@ -569,12 +569,12 @@ Statuts : **PASS** (exigence couverte par au moins un test complet, tous les tes
 | EXT-0412 | MUST | DSI | platform, integration | Audit — Création et paramétrage | `AuditChainIT#everyEntryIsChainedAndTheChainVerifies` | PASS |
 | EXT-0413 | MUST | DSI | platform, integration | Audit — Contrôle et validation | `AuditChainIT#auditLogIsAppendOnly`<br>`AuditChainIT#tamperingByADatabaseAdministratorIsDetected` | PASS |
 | EXT-0414 | MUST | DSI | platform, integration | Audit — Historique et traçabilité | `AuditChainIT#everyEntryIsChainedAndTheChainVerifies`<br>`[~SCE-040] [~EXT-0414] the audit log is searchable and its hash chain verifies` (partiel) | PASS |
-| EXT-0415 | SHOULD | DSI | platform, integration | API — Création et paramétrage | `ErpApplicationIT#exportsOpenApiDocument` (partiel) | PARTIAL |
-| EXT-0416 | MUST | DSI | platform, integration | API — Contrôle et validation | `KeycloakSsoIT#demoUserLogsInThroughKeycloakAndApiMapsAnnexGRole` (partiel)<br>`KeycloakSsoIT#tamperedTokenIsRejected` (partiel)<br>`KeycloakRoleConverterTest#mapsRealmAndClientRolesToAuthorities` (partiel)<br>`PlatformWebIT#apiRejectsAnonymousCalls` (partiel)<br>`PlatformWebIT#meReturnsTokenIdentityAndRoles` (partiel)<br>`[~EXT-0416] anonymous visitor is redirected to Keycloak and signs in` (partiel) | PARTIAL |
-| EXT-0417 | MUST | DSI | platform, integration | API — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0418 | MUST | DSI | platform, integration | Monitoring — Création et paramétrage | `ErpApplicationIT#exposesPrometheusMetrics` (partiel)<br>`PlatformWebIT#healthAndPrometheusAreExposed` (partiel) | PARTIAL |
-| EXT-0419 | SHOULD | DSI | platform, integration | Monitoring — Contrôle et validation | — | NOT_COVERED |
-| EXT-0420 | MUST | DSI | platform, integration | Monitoring — Historique et traçabilité | — | NOT_COVERED |
+| EXT-0415 | SHOULD | DSI | platform, integration | API — Création et paramétrage | `ErpApplicationIT#exportsOpenApiDocument` (partiel)<br>`IntegrationIT#apiClientKeyIsBoundedApprovedByAnotherUserRotatedRevokedAndEveryCallLogged`<br>`[SCE-042] [~DSI-164] [~DSI-165] [~DSI-167] [~EXT-0415] [~EXT-0420] inbound flow from an API client: rejected message detected, journalised, alerted, corrected and replayed by another user` (partiel) | PASS |
+| EXT-0416 | MUST | DSI | platform, integration | API — Contrôle et validation | `KeycloakSsoIT#demoUserLogsInThroughKeycloakAndApiMapsAnnexGRole` (partiel)<br>`KeycloakSsoIT#tamperedTokenIsRejected` (partiel)<br>`IntegrationIT#apiClientKeyIsBoundedApprovedByAnotherUserRotatedRevokedAndEveryCallLogged`<br>`IntegrationIT#interfaceSheetIsActiveOnlyOnceValidatedByAnotherUser` (partiel)<br>`KeycloakRoleConverterTest#mapsRealmAndClientRolesToAuthorities` (partiel)<br>`PlatformWebIT#apiRejectsAnonymousCalls` (partiel)<br>`PlatformWebIT#meReturnsTokenIdentityAndRoles` (partiel)<br>`[~EXT-0416] anonymous visitor is redirected to Keycloak and signs in` (partiel) | PASS |
+| EXT-0417 | MUST | DSI | platform, integration | API — Historique et traçabilité | `IntegrationIT#apiClientKeyIsBoundedApprovedByAnotherUserRotatedRevokedAndEveryCallLogged` | PASS |
+| EXT-0418 | MUST | DSI | platform, integration | Monitoring — Création et paramétrage | `ErpApplicationIT#exposesPrometheusMetrics` (partiel)<br>`IntegrationIT#supervisionDetectsBlockedMessagesAndSilentInterfacesAndClosesThemWhenTrafficResumes`<br>`PlatformWebIT#healthAndPrometheusAreExposed` (partiel) | PASS |
+| EXT-0419 | SHOULD | DSI | platform, integration | Monitoring — Contrôle et validation | `IntegrationIT#supervisionDetectsBlockedMessagesAndSilentInterfacesAndClosesThemWhenTrafficResumes` | PASS |
+| EXT-0420 | MUST | DSI | platform, integration | Monitoring — Historique et traçabilité | `IntegrationIT#domainEventsAreDeliveredSignedWithRetriesThenDeadAndReplayed` (partiel)<br>`IntegrationIT#failedInboundMessageIsJournaledAlertedCorrectedAndReplayedByAnotherUser` (partiel)<br>`IntegrationIT#supervisionDetectsBlockedMessagesAndSilentInterfacesAndClosesThemWhenTrafficResumes` (partiel)<br>`[SCE-042] [~DSI-164] [~DSI-165] [~DSI-167] [~EXT-0415] [~EXT-0420] inbound flow from an API client: rejected message detected, journalised, alerted, corrected and replayed by another user` (partiel) | PARTIAL |
 | EXT-0421 | MUST | DSI | platform, integration | Backup — Création et paramétrage | — | NOT_COVERED |
 | EXT-0422 | MUST | DSI | platform, integration | Backup — Contrôle et validation | — | NOT_COVERED |
 | EXT-0423 | SHOULD | DSI | platform, integration | Backup — Historique et traçabilité | — | NOT_COVERED |
@@ -640,4 +640,4 @@ Statuts : **PASS** (exigence couverte par au moins un test complet, tous les tes
 | SCE-039 | MUST | BI | bi | Analyser préventif, MTBF, MTTR et coûts. | `[SCE-039] maintenance KPIs: preventive on time, MTBF, MTTR and costs` | PASS |
 | SCE-040 | MUST | DSI | platform, integration | Créer compte, rôle, durée et tracer validation. | `[~SCE-040] [~EXT-0414] the audit log is searchable and its hash chain verifies` (partiel) | PARTIAL |
 | SCE-041 | MUST | DSI | platform, integration | Extraire droits, identifier conflits et valider corrections. | `IamIT#accessReviewCampaignRevokesAndProducesMinutes` | PASS |
-| SCE-042 | MUST | DSI | platform, integration | Détecter erreur, journaliser, alerter et rejouer si possible. | — | NOT_COVERED |
+| SCE-042 | MUST | DSI | platform, integration | Détecter erreur, journaliser, alerter et rejouer si possible. | `IntegrationIT#domainEventsAreDeliveredSignedWithRetriesThenDeadAndReplayed` (partiel)<br>`IntegrationIT#failedInboundMessageIsJournaledAlertedCorrectedAndReplayedByAnotherUser`<br>`[SCE-042] [~DSI-164] [~DSI-165] [~DSI-167] [~EXT-0415] [~EXT-0420] inbound flow from an API client: rejected message detected, journalised, alerted, corrected and replayed by another user` | PASS |
