@@ -59,7 +59,7 @@ curl -s -H "Authorization: Bearer $TOKEN" \
 |---|---|---|
 | 400 | requête mal formée, champ manquant | `VALIDATION_FAILED` |
 | 401 | jeton absent / expiré / clé API invalide | — |
-| 403 | permission manquante, second facteur absent, séparation des tâches (préparateur = valideur) | `ACCESS_DENIED`, `MFA_REQUIRED`, `SOD_<règle>` (ex. `SOD_P2P_REQUISITION_APPROVAL`) |
+| 403 | permission manquante, second facteur absent, séparation des tâches (préparateur = valideur) | `ACCESS_DENIED`, `MFA_REQUIRED`, `SOD_<règle>` (ex. `SOD_FIN_JOURNAL_VALIDATION`) |
 | 404 | objet inexistant **ou** hors du périmètre de l'appelant (portails) | `NOT_FOUND` |
 | 409 | conflit de version, interface non active | `CONCURRENT_MODIFICATION`, `INT_INTERFACE_INACTIVE` |
 | 422 | règle métier ou contrôle PCI refusé | `PCI_P2P_5_THREE_WAY_MATCH_EXCEEDED`, `O2C_PCI_4_POD_REQUIRED`, `INV_FEFO_OVERRIDE`… |

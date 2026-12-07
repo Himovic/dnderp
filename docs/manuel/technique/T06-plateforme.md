@@ -88,11 +88,22 @@ Voir [T05 §4](T05-autorisations-securite.md#4-journal-daudit-chaîné). API : `
   (`platform.document_version`), empreinte SHA-256, type MIME, taille (≤ 100 Mo), auteur.
 - Stockage binaire : système de fichiers ou S3 / MinIO ([T02 §3.3](T02-environnements.md#33-stockage-des-documents)) ;
   métadonnées en base.
-- Recherche (`GET /dms/search`), téléchargement contrôlé par les droits de l'objet de rattachement.
+- **Registre de la société** (écran **GED**, `GET /dms/register?companyId=&q=&entityType=&docType=&page=&size=`) :
+  liste paginée, la plus récente d'abord, recherche plein texte (titre, nom de fichier, texte extrait), filtres par
+  objet rattaché et type de document ; détail (version, empreinte, déposant, conservation) et téléchargement.
+- Recherche plein texte (`GET /dms/search`), liste des pièces d'un objet (`GET /dms/documents?entityType=&entityId=`),
+  nouvelle version (`POST /dms/documents/{id}/versions`), contenu (`GET /dms/documents/{id}/content`, empreinte
+  recontrôlée à chaque lecture : `DOCUMENT_INTEGRITY_VIOLATION` si le fichier a été altéré).
+- Droits : `platform:dms:read` (registre, lecture, téléchargement — permission sensible, à réserver aux rôles qui
+  en ont besoin : qualité, RH, audit), `platform:dms:create` (dépôt : magasin, chef d'équipe, portail fournisseur…),
+  `platform:dms:update` (versions), `platform:dms:admin` (suppression, refusée pendant la conservation légale ou sous
+  gel juridique : `DOCUMENT_UNDER_RETENTION`).
 - Utilisé pour : preuves de livraison émargées, relevés bancaires, justificatifs de notes de frais, factures
   fournisseurs déposées par le portail, documents qualité, archives de réversibilité.
 
-![GED](../img/ecrans/plt-01-ged.jpg)
+![Registre GED](../img/ecrans/plt-01-ged.jpg)
+
+![Détail d'un document](../img/ecrans/plt-03-ged-detail.jpg)
 
 ## 8. Notifications (`Notifications`)
 
