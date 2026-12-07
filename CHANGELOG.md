@@ -3,6 +3,19 @@
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versionnage sémantique. Une version par phase
 livrée (plans dans `docs/plans/phase-N.md`).
 
+## [0.13.1] — 2026-12-07 — Documentation détaillée
+### Ajouté
+- Manuel détaillé en français `docs/manuel/` : 12 chapitres techniques (architecture, environnements DEV / TEST /
+  PROD, déploiement, Keycloak et MFA, autorisations, plateforme, API, données, BI / IA, exploitation, tests,
+  développement), 13 chapitres fonctionnels écran par écran, 12 démonstrations illustrées par les captures des tests
+  de bout en bout, 10 annexes générées (`scripts/generate_manual_annexes.py`) ; captures produites par
+  `e2e/docs/capture.spec.ts` et par `shot()` des scénarios (`DOC_SHOTS_DIR`).
+- Registre de la GED : écran de recherche paginée des documents d'une société (objet, type, empreinte, conservation,
+  téléchargement) et `GET /api/v1/platform/dms/register`.
+### Modifié
+- Barre supérieure et menu adaptés aux petits écrans (menu en surimpression sous 720 px).
+- `DocumentationTest` contrôle aussi le manuel : en-têtes, historique, liens, ancres et images.
+
 ## [0.13.0] — 2026-12-07 — Phase 12
 ### Ajouté
 - MFA par rôle sensible, demandes d'accès datées validées par le RSSI, historique des connexions (SCE-040, D09).

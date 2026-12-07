@@ -11,7 +11,7 @@ reviewed: 2026-12-07
 > Annexe générée par `scripts/generate_manual_annexes.py` à partir de la description OpenAPI. Ne pas modifier à la main :
 > relancer le script après une évolution du paramétrage par défaut.
 
-608 chemins et 705 opérations décrits en OpenAPI 3.1.0 (`docs/api/dd-erp-openapi.json`, servi en direct par `/v3/api-docs` et l'interface Swagger `/swagger-ui.html`). Toutes les opérations (sauf `/api/v1/platform/public/info`) exigent un jeton OIDC (audience `dd-erp-api`) ou une clé d'API (`X-Api-Key`) ; les listes sont paginées (`page`, `size`, `sort`).
+609 chemins et 706 opérations décrits en OpenAPI 3.1.0 (`docs/api/dd-erp-openapi.json`, servi en direct par `/v3/api-docs` et l'interface Swagger `/swagger-ui.html`). Toutes les opérations (sauf `/api/v1/platform/public/info`) exigent un jeton OIDC (audience `dd-erp-api`) ou une clé d'API (`X-Api-Key`) ; les listes sont paginées (`page`, `size`, `sort`).
 
 | Module | Opérations |
 |---|---|
@@ -35,7 +35,7 @@ reviewed: 2026-12-07
 | `masterdata` | 33 |
 | `payroll` | 10 |
 | `planning` | 8 |
-| `platform` | 114 |
+| `platform` | 115 |
 | `pos` | 8 |
 | `production` | 22 |
 | `purchasing` | 35 |
@@ -73,7 +73,7 @@ reviewed: 2026-12-07
 | POST | `/api/v1/assets/companies/{companyId}/assets` | create_10 |
 | POST | `/api/v1/assets/companies/{companyId}/depreciation-runs` | Post pending depreciation up to a date (idempotent) |
 | POST | `/api/v1/assets/companies/{companyId}/inventory-campaigns` | openCampaign_1 |
-| GET | `/api/v1/assets/companies/{companyId}/register` | register |
+| GET | `/api/v1/assets/companies/{companyId}/register` | register_1 |
 | POST | `/api/v1/assets/inventory-campaigns/{id}/close` | close_7 |
 | POST | `/api/v1/assets/inventory-campaigns/{id}/scans` | scan |
 
@@ -567,6 +567,7 @@ reviewed: 2026-12-07
 | DELETE | `/api/v1/platform/dms/documents/{id}` | delete_1 |
 | GET | `/api/v1/platform/dms/documents/{id}/content` | content |
 | POST | `/api/v1/platform/dms/documents/{id}/versions` | addVersion |
+| GET | `/api/v1/platform/dms/register` | register |
 | GET | `/api/v1/platform/dms/search` | search_3 |
 | GET | `/api/v1/platform/favorites` | favorites |
 | POST | `/api/v1/platform/favorites` | addFavorite |

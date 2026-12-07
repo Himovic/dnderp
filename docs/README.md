@@ -1,6 +1,6 @@
 ---
 title: Documentation D&D ERP
-version: 1.1
+version: 1.2
 owner: Chef de projet D&D
 author: D&D Data&Development
 reviewer: DSI INALCA
@@ -10,6 +10,7 @@ reviewed: 2026-12-07
 
 | Sujet | Document |
 |---|---|
+| **Manuel détaillé** (technique, fonctionnel, démonstrations illustrées, annexes) | [manuel D&D ERP](manuel/README.md) |
 | Exigences (source de vérité) | [cahier des charges](requirements/), [index des exigences](requirements/INDEX.md) |
 | Architecture | [architecture](architecture.md), [décisions d'architecture](adr/), [modèle BI](bi-data-model.md) |
 | Performance | [tests de charge et index](performance.md) (`perf/erp-load.js`) |
@@ -33,3 +34,4 @@ reviewed: 2026-12-07
 |---|---|---|---|
 | 1.0 | 2026-12-07 | D&D Data&Development | Création (phase 12) |
 | 1.1 | 2026-12-07 | D&D Data&Development | Lien vers le rapport de performance |
+| 1.2 | 2026-12-07 | D&D Data&Development | Lien vers le manuel détaillé |

@@ -1,6 +1,6 @@
 ---
 title: Guides utilisateur
-version: 1.0
+version: 1.1
 owner: Chef de projet INALCA
 author: D&D Data&Development
 reviewer: Key users INALCA
@@ -11,6 +11,9 @@ reviewed: 2026-12-07
 L'application est disponible en français (par défaut), en arabe (interface de droite à gauche) et en anglais :
 sélecteur de langue dans la barre supérieure. Chaque domaine est accessible depuis le menu latéral selon les droits
 de l'utilisateur ; la société courante se choisit dans la barre supérieure.
+
+Le mode d'emploi détaillé de chaque écran, avec captures, et les démonstrations pas à pas illustrées sont dans le
+[manuel D&D ERP](../manuel/README.md) (chapitres F00 à F12 et D01 à D12).
 
 | Domaine | Rôles principaux (comptes de démonstration) | Écrans | Scénario de démonstration |
 |---|---|---|---|
@@ -32,3 +35,4 @@ Les documents validés sont immuables : une correction passe par une contre-pass
 | Version | Date | Auteur | Modification |
 |---|---|---|---|
 | 1.0 | 2026-12-07 | D&D Data&Development | Création (phase 12) |
+| 1.1 | 2026-12-07 | D&D Data&Development | Renvoi vers le manuel détaillé |

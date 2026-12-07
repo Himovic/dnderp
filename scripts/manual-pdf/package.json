@@ -1,0 +1,15 @@
+{
+  "name": "dd-erp-manual-pdf",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Builds the consolidated PDF of the detailed manual (docs/manuel) with rendered diagrams and screenshots",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "marked": "18.4.0",
+    "mermaid": "12.4.1"
+  }
+}

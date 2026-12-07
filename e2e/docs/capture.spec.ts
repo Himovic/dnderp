@@ -336,7 +336,6 @@ test('hr, payroll, expenses', async ({ browser }) => {
   await tour(browser, 'gest-paie', [
     ['pai-01-campagnes', '/payroll/runs'],
     ['pai-02-campagne-detail', '/payroll/runs', 'first'],
-    ['pai-03-bulletins', '/payroll/payslips'],
   ]);
   await tour(browser, 'salarie', [
     ['ndf-01-mes-notes', '/expenses/mine'],

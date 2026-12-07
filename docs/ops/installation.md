@@ -1,6 +1,6 @@
 ---
 title: Installation et configuration
-version: 1.0
+version: 1.1
 owner: DSI
 author: D&D Data&Development
 reviewer: DSI INALCA
@@ -30,7 +30,9 @@ Trois environnements : `DEV`, `RECETTE` (préproduction), `PROD`, fixés par la 
   Le chart déploie l'API (sondes `liveness` / `readiness`, HPA, PDB), l'application web, le service IA (réseau
   interne, `NetworkPolicy`), l'ingress TLS et la tâche planifiée de sauvegarde. Il ne contient aucun secret : créer
   avant l'installation les secrets `dd-erp-db` (`username`, `password`), `dd-erp-backup-db` (`username`, `password`),
-  `dd-erp-backup` (`passphrase`, `api-key` d'un client API du rôle `BACKUP_AGENT`) et le certificat `dd-erp-tls`.
+  `dd-erp-backup` (`passphrase`, `api-key` d'un client API du rôle `BACKUP_AGENT`), `dd-erp-storage` (`access-key`,
+  `secret-key` du stockage objet de la GED), `dd-erp-transport` (`signing-key` des paquets de transport de paramétrage)
+  et le certificat `dd-erp-tls`.
   Images : `backend/Dockerfile`, `frontend/Dockerfile`, `ai/Dockerfile`, `deploy/backup/Dockerfile` (utilisateurs
   non root numériques). `helm lint` / `helm template` sont exécutés par la CI (job `deploy-lint`).
 
@@ -45,10 +47,14 @@ Trois environnements : `DEV`, `RECETTE` (préproduction), `PROD`, fixés par la 
 | `ERP_SEED_LOCATIONS` | données de démonstration (DEV uniquement) |
 | secrets d'interfaces | nom de variable référencé par `secret_env` sur la fiche d'interface |
 
-Les paramètres métier (seuils, règles de contrôle, numérotation, comptes) se règlent dans l'écran
-**Administration → Paramètres** ; ils sont datés, historisés et propres à chaque société.
+Les paramètres métier (seuils, règles de contrôle, numérotation, comptes) sont administrés par l'API
+(`/api/v1/platform/parameters`, `/api/v1/platform/control-rules`, permission `platform:parameter:admin`) ou transportés
+d'un environnement à l'autre par un paquet de transport signé ; ils sont historisés, motivés et peuvent être surchargés
+par société. Description complète : [manuel, T02](../manuel/technique/T02-environnements.md) et
+[annexes A4 / A5](../manuel/annexes/A5-parametres.md).
 
 ## Historique
 | Version | Date | Auteur | Modification |
 |---|---|---|---|
 | 1.0 | 2026-12-07 | D&D Data&Development | Création (phase 12) |
+| 1.1 | 2026-12-07 | D&D Data&Development | Secrets de stockage et de transport ; administration des paramètres par l'API |

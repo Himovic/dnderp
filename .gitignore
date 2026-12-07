@@ -24,3 +24,7 @@ deploy/.env
 # Playwright
 e2e/test-results/
 e2e/playwright-report/
+
+# detailed manual: generated PDF and its build tooling
+docs/manuel/build/
+scripts/manual-pdf/node_modules/

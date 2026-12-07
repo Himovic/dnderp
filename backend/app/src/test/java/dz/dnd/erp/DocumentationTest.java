@@ -13,6 +13,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -27,7 +28,8 @@ import org.junit.jupiter.api.Test;
 class DocumentationTest {
 
   private static final List<String> HEADER = List.of("title", "version", "owner", "author", "reviewer", "reviewed");
-  private static final Pattern LINK = Pattern.compile("\\]\\(([^)\\s]+)\\)");
+  private static final Pattern LINK = Pattern.compile("\\]\\(([^)\\s]+)\\)|<img src=\"([^\"]+)\"");
+  private static final Pattern HEADING = Pattern.compile("(?m)^#+\\s+(.+)$");
 
   private static Path root() {
     Path p = Path.of("").toAbsolutePath();
@@ -54,12 +56,27 @@ class DocumentationTest {
     }
   }
 
-  /** Controlled documents: index, operations and user guides. */
+  /** Controlled documents: index, operations, user guides and the detailed manual. */
   private static List<Path> controlled() {
     Path docs = root().resolve("docs");
     List<Path> out = new ArrayList<>(List.of(docs.resolve("README.md")));
     out.addAll(markdown(docs.resolve("ops")));
     out.addAll(markdown(docs.resolve("user-guides")));
+    out.addAll(markdown(docs.resolve("manuel")));
+    return out;
+  }
+
+  /** GitHub-style anchor of a heading: lower case, punctuation removed, spaces replaced by hyphens. */
+  private static String anchor(String heading) {
+    return heading.trim().toLowerCase(Locale.ROOT).replaceAll("[^\\p{L}\\p{N}_\\- ]", "").replace(' ', '-');
+  }
+
+  private static List<String> anchors(Path doc) {
+    List<String> out = new ArrayList<>();
+    Matcher m = HEADING.matcher(read(doc).replaceAll("(?s)```.*?```", ""));
+    while (m.find()) {
+      out.add(anchor(m.group(1)));
+    }
     return out;
   }
 
@@ -82,8 +99,18 @@ class DocumentationTest {
         "docs/requirements/INDEX.md", "docs/user-guides/README.md", "docs/ops/installation.md",
         "docs/ops/backup-restore.md", "docs/ops/pra.md", "docs/ops/reversibility.md", "docs/ops/security.md",
         "docs/ops/monitoring.md", "docs/ops/upgrade.md", "CHANGELOG.md", "deploy/backup/backup.sh",
-        "deploy/backup/restore.sh")) {
+        "deploy/backup/restore.sh", "docs/manuel/README.md")) {
       assertThat(r.resolve(required)).as(required).isRegularFile();
+    }
+    // the detailed manual: technical chapters, functional chapters, illustrated demonstrations and annexes
+    Path manual = r.resolve("docs/manuel");
+    Map<String, Integer> chapters = Map.of("technique/T", 12, "fonctionnel/F", 13, "demonstrations/D", 12,
+        "annexes/A", 10);
+    chapters.forEach((prefix, count) -> assertThat(markdown(manual).stream()
+        .filter(f -> manual.relativize(f).toString().replace('\\', '/').startsWith(prefix)).count())
+        .as("manual chapters " + prefix).isGreaterThanOrEqualTo(count));
+    for (Path demo : markdown(manual.resolve("demonstrations"))) {
+      assertThat(read(demo)).as(demo + " screenshots").containsPattern("!\\[[^\\]]*\\]\\(\\.\\./img/demo/");
     }
     for (Path doc : controlled()) {
       assertThat(header(doc).keySet()).as(doc.toString()).containsAll(HEADER);
@@ -111,15 +138,19 @@ class DocumentationTest {
       if (!Files.exists(doc)) {
         continue;
       }
-      Matcher m = LINK.matcher(read(doc));
+      Matcher m = LINK.matcher(read(doc).replaceAll("(?s)```.*?```", ""));
       while (m.find()) {
-        String target = m.group(1);
+        String target = m.group(1) != null ? m.group(1) : m.group(2);
         if (target.contains("://") || target.startsWith("#") || target.startsWith("mailto:")) {
           continue;
         }
         String file = target.contains("#") ? target.substring(0, target.indexOf('#')) : target;
-        if (!Files.exists(doc.getParent().resolve(file).normalize())) {
+        Path resolved = doc.getParent().resolve(file).normalize();
+        if (!Files.exists(resolved)) {
           broken.add(r.relativize(doc) + " -> " + target);
+        } else if (target.contains("#") && file.endsWith(".md")
+            && !anchors(resolved).contains(target.substring(target.indexOf('#') + 1))) {
+          broken.add(r.relativize(doc) + " -> " + target + " (anchor)");
         }
       }
     }

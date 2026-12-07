@@ -83,6 +83,11 @@ curl -s -H "Authorization: Bearer $ERP_TOKEN" "$ERP_API_URL/api/v1/platform/me"
 
 ![Swagger UI de l'API](../img/ecrans/api-01-swagger.jpg)
 
+Les opérations sont regroupées par **tag** (module et ressource) ; chacune peut être déployée et essayée avec un
+jeton (bouton *Authorize*) :
+
+![Swagger UI, opérations par tag](../img/ecrans/api-02-swagger-platform.jpg)
+
 ## 3. Clients API
 
 Gestion dans **Intégration → Clients API** (ADR 0019, voir aussi [T04 §7](T04-authentification-keycloak.md#7-clés-dapi-systèmes-tiers)) :

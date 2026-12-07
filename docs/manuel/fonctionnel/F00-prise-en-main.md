@@ -130,6 +130,10 @@ choix est mémorisé. Le thème sombre se bascule par l'icône lune / soleil.
 |---|---|---|
 | ![Arabe](../img/ecrans/acc-11-arabe-accueil.jpg) | ![Anglais](../img/demo/DSI-163-02-auditeur-anglais.jpg) | ![Sombre](../img/ecrans/acc-06-theme-sombre.jpg) |
 
+| Menu de langue | Liste des commandes en arabe |
+|---|---|
+| ![Menu de langue](../img/ecrans/acc-10-menu-langue.jpg) | ![Ventes en arabe](../img/ecrans/acc-07-arabe-ventes.jpg) |
+
 Les montants, dates et nombres suivent la langue (`1 234,56` en français). La devise de référence est le dinar
 (DZD) ; l'euro et le dollar sont gérés avec des cours datés.
 
