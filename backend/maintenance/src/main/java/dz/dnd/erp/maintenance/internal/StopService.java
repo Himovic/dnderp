@@ -221,9 +221,10 @@ public class StopService {
     rows.addAll(jdbc.queryForList("SELECT 'UNPLANNED' AS kind, w.id, w.number, e.code AS equipment_code, e.name AS "
         + "equipment_name, 'BREAKDOWN' AS cause, w.status, w.downtime_start AS start_at, w.downtime_end AS end_at, "
         + "round(CAST(extract(epoch FROM (coalesce(w.downtime_end, now()) - w.downtime_start)) / 3600 AS NUMERIC), 2) "
-        + "AS hours, '/maintenance/workorders/' || w.id AS link FROM maintenance.workorder w JOIN maintenance.equipment "
-        + "e ON e.id = w.equipment_id WHERE w.company_id = ? AND w.downtime_start IS NOT NULL AND w.status <> "
-        + "'CANCELLED' AND w.downtime_start >= ? AND w.downtime_start < ?", companyId, fs, ts));
+        + "AS hours, '/maintenance/workorders/' || w.id AS link FROM maintenance.workorder w "
+        + "JOIN maintenance.equipment e ON e.id = w.equipment_id WHERE w.company_id = ? "
+        + "AND w.downtime_start IS NOT NULL AND w.status <> 'CANCELLED' AND w.downtime_start >= ? "
+        + "AND w.downtime_start < ?", companyId, fs, ts));
     rows.sort((a, b) -> ((Timestamp) b.get("start_at")).compareTo((Timestamp) a.get("start_at")));
     Map<String, BigDecimal> byCause = new LinkedHashMap<>();
     Map<String, BigDecimal> byEquipment = new LinkedHashMap<>();

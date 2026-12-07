@@ -97,14 +97,21 @@ public class StockLedger implements StockService {
     Optional<UUID> existing = jdbc.queryForList("SELECT id FROM inventory.lot WHERE company_id = ? AND item_id = ? "
         + "AND lot_number = ?", UUID.class, companyId, itemId, number).stream().findFirst();
     if (existing.isPresent()) {
+      LocalDate known = jdbc.queryForObject("SELECT expiry_date FROM inventory.lot WHERE id = ?", LocalDate.class,
+          existing.get());
+      // the same lot number cannot be received again with another expiry date (EXT-0143)
+      rules.enforce("INV_LOT_EXPIRY_MISMATCH", companyId, expiry != null && known != null && !expiry.equals(known),
+          number, String.valueOf(known), String.valueOf(expiry));
       return existing.get();
     }
     UUID id = UUID.randomUUID();
+    ItemCatalog.ItemView item = items.requireUsable(itemId);
     LocalDate exp = expiry;
     if (exp == null && production != null) {
-      Integer life = items.requireUsable(itemId).shelfLifeDays();
+      Integer life = item.shelfLifeDays();
       exp = life == null ? null : production.plusDays(life);
     }
+    checkNewLot(companyId, item, number, exp, production);
     jdbc.update("INSERT INTO inventory.lot (id, company_id, item_id, lot_number, expiry_date, production_date, status, "
         + "origin_type, origin_ref, supplier_id, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", id, companyId,
         itemId, number, exp, production, status == null ? "AVAILABLE" : status, originType, originRef, supplierId,
@@ -112,6 +119,34 @@ public class StockLedger implements StockService {
     events.publishEvent(new InventoryEvents.LotCreated(companyId, id, itemId, number, status == null ? "AVAILABLE"
         : status, originType, originRef));
     return id;
+  }
+
+  /**
+   * Controls of a new lot (EXT-0143): number format (parameter {@code inventory.lot.number-pattern}), consistent
+   * dates, expiry date required for a lot-managed item with a shelf life, no expired lot received, minimum remaining
+   * shelf life at receipt (threshold of rule {@code INV_LOT_SHELF_LIFE}, in % of the shelf life; 0 = off).
+   */
+  void checkNewLot(UUID companyId, ItemCatalog.ItemView item, String number, LocalDate expiry, LocalDate production) {
+    String pattern = parameters.string("inventory.lot.number-pattern", companyId, "");
+    if (!pattern.isBlank() && item.lotManaged() && !number.matches(pattern)) {
+      throw new BusinessException("INV_LOT_NUMBER_FORMAT", number, pattern);
+    }
+    if (expiry != null && production != null && expiry.isBefore(production)) {
+      throw new BusinessException("INV_LOT_DATES_INVALID", number, production, expiry);
+    }
+    LocalDate today = LocalDate.now();
+    rules.enforce("INV_LOT_EXPIRY_REQUIRED", companyId, item.lotManaged() && item.shelfLifeDays() != null
+        && expiry == null, number, item.code());
+    rules.enforce("INV_LOT_EXPIRED_RECEIPT", companyId, expiry != null && expiry.isBefore(today), number, expiry);
+    BigDecimal minPct = rules.rule("INV_LOT_SHELF_LIFE", companyId).map(ControlRules.Rule::threshold)
+        .orElse(null);
+    Integer life = item.shelfLifeDays();
+    if (minPct != null && minPct.signum() > 0 && expiry != null && life != null && life > 0) {
+      BigDecimal remaining = BigDecimal.valueOf(java.time.temporal.ChronoUnit.DAYS.between(today, expiry))
+          .multiply(BigDecimal.valueOf(100)).divide(BigDecimal.valueOf(life), 1, RoundingMode.HALF_UP);
+      rules.enforce("INV_LOT_SHELF_LIFE", companyId, remaining.compareTo(minPct) < 0, number,
+          remaining.toPlainString(), minPct.toPlainString());
+    }
   }
 
   Map<String, Object> lotRow(UUID lotId) {
@@ -176,6 +211,8 @@ public class StockLedger implements StockService {
         + "quantity = inventory.item_cost.quantity + EXCLUDED.quantity, value = inventory.item_cost.value + "
         + "EXCLUDED.value", companyId, itemId, bySecondary ? "SECONDARY" : "PRIMARY", qty, value == null
             ? BigDecimal.ZERO : value, account);
+    traceCost(companyId, itemId, qty == null || qty.signum() == 0 ? "REVALUATION" : "RECEIPT",
+        value == null ? BigDecimal.ZERO : value);
   }
 
   /** Value of an outgoing quantity at the current average cost; the cost base is reduced accordingly. */
@@ -193,6 +230,7 @@ public class StockLedger implements StockService {
         : value.multiply(qty).divide(base, 2, RoundingMode.HALF_UP);
     jdbc.update("UPDATE inventory.item_cost SET quantity = quantity - ?, value = value - ? WHERE company_id = ? AND "
         + "item_id = ?", qty.min(base.max(BigDecimal.ZERO)), out, companyId, itemId);
+    traceCost(companyId, itemId, "ISSUE", out.negate());
     return out;
   }
 
@@ -202,11 +240,24 @@ public class StockLedger implements StockService {
         + "CAST(? AS NUMERIC) IS NOT NULL THEN CAST(? AS NUMERIC) ELSE ? END, 0), value = value - ? "
         + "WHERE company_id = ? "
         + "AND item_id = ?", qtySecondary, qtySecondary, qtyPrimary, value, companyId, itemId);
+    traceCost(companyId, itemId, "RETURN", value == null ? BigDecimal.ZERO : value.negate());
   }
 
   /** Adds a value without quantity (landed costs, revaluation). */
   void revalue(UUID companyId, UUID itemId, BigDecimal value) {
     jdbc.update("UPDATE inventory.item_cost SET value = value + ? WHERE company_id = ? AND item_id = ?", value,
+        companyId, itemId);
+    traceCost(companyId, itemId, "REVALUATION", value);
+  }
+
+  /** Records the average cost of the item after a change (EXT-0171). */
+  void traceCost(UUID companyId, UUID itemId, String cause, BigDecimal delta) {
+    jdbc.update("""
+        INSERT INTO inventory.cost_history (id, company_id, item_id, cause, basis, quantity, value, unit_cost,
+          delta_value, created_by, created_at)
+        SELECT ?, company_id, item_id, ?, basis, quantity, value,
+               CASE WHEN quantity > 0 THEN round(value / quantity, 4) ELSE 0 END, ?, ?, now()
+          FROM inventory.item_cost WHERE company_id = ? AND item_id = ?""", UUID.randomUUID(), cause, delta, me(),
         companyId, itemId);
   }
 

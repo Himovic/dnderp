@@ -111,6 +111,25 @@ jobs:
       - run: pip install -r requirements-dev.txt
       - run: python -m pytest -q
 
+  deploy-lint:
+    name: Deployment artefacts (Helm lint, scripts)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/setup-helm@v4
+        with:
+          version: v3.16.3
+      - name: helm lint
+        run: helm lint --strict deploy/helm/dd-erp
+      - name: helm template (default and minimal values)
+        run: |
+          helm template erp deploy/helm/dd-erp > /dev/null
+          helm template erp deploy/helm/dd-erp --set ai.enabled=false --set backup.enabled=false \
+            --set ingress.enabled=false --set networkPolicy.enabled=false > /dev/null
+      - name: shell syntax of the backup scripts
+        run: bash -n deploy/backup/backup.sh && bash -n deploy/backup/restore.sh
+
   traceability:
     name: Traceability matrix
     runs-on: ubuntu-latest

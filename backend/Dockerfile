@@ -26,13 +26,13 @@ RUN --mount=type=cache,target=/root/.m2 \
 
 # ---- runtime ----
 FROM eclipse-temurin:21-jre-alpine
-RUN addgroup -S erp && adduser -S erp -G erp
+RUN addgroup -S -g 10001 erp && adduser -S -u 10001 erp -G erp
 WORKDIR /app
 COPY --from=build /extracted/dependencies/ ./
 COPY --from=build /extracted/spring-boot-loader/ ./
 COPY --from=build /extracted/snapshot-dependencies/ ./
 COPY --from=build /extracted/application/ ./
-USER erp
+USER 10001
 EXPOSE 8080
 ENV JAVA_OPTS="-XX:MaxRAMPercentage=75 -XX:+ExitOnOutOfMemoryError" \
     TZ=UTC

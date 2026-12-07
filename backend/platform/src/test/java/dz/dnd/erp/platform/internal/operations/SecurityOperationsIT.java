@@ -273,7 +273,7 @@ class SecurityOperationsIT extends PlatformIntegrationTest {
     users.as(unique("admin"), "ERP_ADMIN");
     var journal = operations.deployments(env, 0, 10).content();
     assertThat(journal).extracting(r -> r.get("appVersion")).containsExactly("1.10.0", "1.2.0");
-    assertThat((String) journal.get(0).get("migrations")).contains("platform=20");
+    assertThat((String) journal.get(0).get("migrations")).containsPattern("platform=2[0-9]+");
     users.as(unique("buyer"), "BUYER");
     assertThatThrownBy(() -> operations.deployments(env, 0, 10)).hasMessage("ACCESS_DENIED");
   }

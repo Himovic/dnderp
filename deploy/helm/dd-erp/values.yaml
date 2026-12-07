@@ -1,0 +1,108 @@
+# D&D ERP — Helm values. No secret here: passwords and keys come from Kubernetes Secrets created beforehand
+# (see docs/ops/installation.md) and referenced by name.
+
+global:
+  # DEV, RECETTE or PROD: shown in the UI banner and recorded with every deployment (EXT-0428).
+  environment: PROD
+  imagePullSecrets: []
+
+image:
+  registry: registry.example.dz/dd-erp
+  pullPolicy: IfNotPresent
+
+# Public URLs (TLS terminated by the ingress controller)
+urls:
+  web: https://erp.example.dz
+  api: https://api.erp.example.dz
+  # Public issuer of the dd-erp realm, and the JWK set reached from inside the cluster
+  oidcIssuer: https://sso.example.dz/realms/dd-erp
+  oidcJwkSetUri: http://keycloak.sso.svc.cluster.local:8080/realms/dd-erp/protocol/openid-connect/certs
+
+database:
+  # JDBC URL of the managed PostgreSQL 16 (schemas are created by the application migrations)
+  url: jdbc:postgresql://postgres.db.svc.cluster.local:5432/dd_erp?sslmode=require
+  poolSize: 20
+  # Secret with keys "username" and "password"
+  existingSecret: dd-erp-db
+
+backend:
+  image: backend
+  tag: ""            # defaults to the chart appVersion
+  replicas: 2
+  resources:
+    requests: { cpu: 500m, memory: 1Gi }
+    limits: { cpu: "2", memory: 2Gi }
+  javaOpts: "-XX:MaxRAMPercentage=75"
+  tracingSampling: "0.1"
+  # Extra environment variables (non secret), e.g. ERP_SEED_LOCATIONS for a demonstration environment only
+  extraEnv: []
+  autoscaling:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 6
+    targetCPUUtilizationPercentage: 70
+
+frontend:
+  image: frontend
+  tag: ""
+  replicas: 2
+  oidcClientId: dd-erp-web
+  hstsMaxAge: 31536000
+  resources:
+    requests: { cpu: 50m, memory: 64Mi }
+    limits: { cpu: 500m, memory: 256Mi }
+
+ai:
+  # Optional assistant (proposals only): when disabled or unavailable no business flow is blocked
+  enabled: true
+  image: ai
+  tag: ""
+  replicas: 1
+  resources:
+    requests: { cpu: 250m, memory: 512Mi }
+    limits: { cpu: "1", memory: 1Gi }
+
+ingress:
+  enabled: true
+  className: nginx
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-body-size: 50m
+  # Secret holding the TLS certificate of both hosts
+  tlsSecret: dd-erp-tls
+
+backup:
+  # Encrypted nightly dump of dd_erp and keycloak, reported to the ERP with the BACKUP_AGENT API key (EXT-0421..0423)
+  enabled: true
+  schedule: "15 1 * * *"
+  image: backup
+  tag: ""
+  databases: "dd_erp keycloak"
+  retentionDays: 35
+  pgHost: postgres.db.svc.cluster.local
+  pgPort: 5432
+  # Secret with keys "username", "password" (a role allowed to dump both databases)
+  dbSecret: dd-erp-backup-db
+  # Secret with key "passphrase" (AES-256 encryption) and key "api-key" (API client with role BACKUP_AGENT)
+  existingSecret: dd-erp-backup
+  storage:
+    # PersistentVolumeClaim on a remote / replicated storage class (off-site copy handled by the storage)
+    existingClaim: ""
+    size: 200Gi
+    storageClass: ""
+
+networkPolicy:
+  enabled: true
+
+podDisruptionBudget:
+  enabled: true
+  minAvailable: 1
+
+# Images run as numeric non-root users (backend, AI and backup 10001, nginx 101)
+podSecurityContext:
+  runAsNonRoot: true
+  seccompProfile: { type: RuntimeDefault }
+
+securityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities: { drop: [ALL] }

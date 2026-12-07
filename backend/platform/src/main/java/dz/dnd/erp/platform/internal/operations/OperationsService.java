@@ -53,7 +53,8 @@ public class OperationsService {
   private static final DateTimeFormatter STAMP = DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss", Locale.ROOT)
       .withZone(ZoneOffset.UTC);
   private static final String BACKUP_SELECT = """
-      SELECT id, number, kind, target, started_at AS "startedAt", ended_at AS "endedAt", status, size_bytes AS "sizeBytes",
+      SELECT id, number, kind, target, started_at AS "startedAt", ended_at AS "endedAt", status,
+             size_bytes AS "sizeBytes",
              sha256, encrypted, detail, reported_by AS "reportedBy", verified_at AS "verifiedAt",
              verified_by AS "verifiedBy", verification, created_at AS "createdAt"
         FROM platform.backup_run""";
@@ -117,7 +118,8 @@ public class OperationsService {
     jdbc.update("""
         INSERT INTO platform.backup_run (id, number, kind, target, started_at, ended_at, status, size_bytes, sha256,
           encrypted, detail, reported_by, created_at)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, now())""", id, number, report.kind().trim().toUpperCase(Locale.ROOT),
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, now())""", id, number,
+        report.kind().trim().toUpperCase(Locale.ROOT),
         report.target().trim(), Timestamp.from(report.startedAt().toInstant()),
         Timestamp.from(report.endedAt().toInstant()), status, report.sizeBytes() == null ? 0 : report.sizeBytes(),
         report.sha256() == null ? null : report.sha256().toLowerCase(Locale.ROOT), encrypted, detail, actors.current());
@@ -194,7 +196,8 @@ public class OperationsService {
     Map<String, Object> status = computeBackupStatus(Instant.now());
     if (!"OK".equals(status.get("status"))) {
       notifications.notifyRole("ERP_ADMIN", "OPERATIONS", "Objectif de sauvegarde (RPO) dépassé",
-          "Dernier point de restauration valide : " + status.getOrDefault("ageHours", "aucun") + " h", "/admin/operations");
+          "Dernier point de restauration valide : " + status.getOrDefault("ageHours", "aucun") + " h",
+          "/admin/operations");
     }
   }
 

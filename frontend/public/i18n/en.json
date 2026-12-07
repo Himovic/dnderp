@@ -640,7 +640,19 @@
       "OPEN": "Open",
       "VALIDATED": "Validated",
       "CANCELLED": "Cancelled"
-    }
+    },
+    "revaluations": "Revaluations",
+    "revaluationsHint": "Average cost under control: justified revaluation validated by another user, dated valuations reconciled with the stock accounts",
+    "newUnitCost": "New unit cost",
+    "costCenter": "Cost centre",
+    "requestRevaluation": "Request the revaluation",
+    "variance": "Variance",
+    "approve": "Approve",
+    "reject": "Reject",
+    "valuations": "Dated valuations",
+    "runValuation": "Value the stock",
+    "validateValuation": "Validate the valuation",
+    "reconciled": "Reconciled"
   },
   "wms": {
     "tasks": "Tasks",

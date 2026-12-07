@@ -1,0 +1,62 @@
+{{- $fullname := include "dd-erp.fullname" . -}}
+{{- if .Values.podDisruptionBudget.enabled }}
+{{- range $component := list "backend" "frontend" }}
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ printf "%s-%s" $fullname $component }}
+  labels:
+    {{- include "dd-erp.labels" $ | nindent 4 }}
+spec:
+  minAvailable: {{ $.Values.podDisruptionBudget.minAvailable }}
+  selector:
+    matchLabels:
+      {{- include "dd-erp.selector" (dict "root" $ "component" $component) | nindent 6 }}
+---
+{{- end }}
+{{- end }}
+{{- if .Values.networkPolicy.enabled }}
+# The AI service only accepts calls from the API (internal network, EXT-0402); the API and the web application only
+# from the ingress controller and, for the API, the backup job.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ $fullname }}-ai
+  labels:
+    {{- include "dd-erp.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      {{- include "dd-erp.selector" (dict "root" . "component" "ai") | nindent 6 }}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              {{- include "dd-erp.selector" (dict "root" . "component" "backend") | nindent 14 }}
+      ports:
+        - { port: 8000 }
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ $fullname }}-backend
+  labels:
+    {{- include "dd-erp.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      {{- include "dd-erp.selector" (dict "root" . "component" "backend") | nindent 6 }}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - namespaceSelector: {}
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: ingress-nginx
+        - podSelector:
+            matchLabels:
+              {{- include "dd-erp.selector" (dict "root" . "component" "backup") | nindent 14 }}
+      ports:
+        - { port: 8080 }
+{{- end }}

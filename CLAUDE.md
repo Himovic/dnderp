@@ -34,9 +34,10 @@ backend/            Maven multi-module (Java 21, Spring Boot 3.5, Spring Modulit
 ai/                 AI service (Python 3.12 FastAPI: forecasts, anomalies, invoice reading) — proposals only
 frontend/           Angular 22 standalone + signals, Angular Material, ngx-translate, PWA
 e2e/                Playwright scenarios (phase acceptance, D01-D09, SCE-xxx)
-deploy/             docker-compose.yml, keycloak realm, postgres init, .env.example
+perf/               k6 load test (erp-load.js), token helper, volume seed for a TEST database
+deploy/             docker-compose.yml, keycloak realm, postgres init, backup/ (scripts + image), helm/dd-erp
 scripts/            extract_requirements.py, traceability.py, generate_keycloak_realm.py
-docs/               requirements, adr/, plans/, architecture.md, traceability.md (generated)
+docs/               requirements, adr/, plans/, ops/, user-guides/, architecture.md, performance.md, traceability.md
 ```
 Business modules are added as Maven modules **in the phase that delivers them** (ADR 0001).
 
@@ -60,6 +61,10 @@ cd e2e && npm ci && npx playwright test --trace off
 python3 scripts/traceability.py             # -> docs/traceability.md + docs/traceability.csv
 python3 scripts/traceability.py --check-must  # phase 12 gate
 python3 scripts/generate_keycloak_realm.py  # regenerate deploy/keycloak/dd-erp-realm.json
+
+# Deployment and load test
+helm lint --strict deploy/helm/dd-erp && helm template erp deploy/helm/dd-erp
+eval "$(node perf/get-token.mjs)" && k6 run -e VUS=20 -e HOLD=2m perf/erp-load.js
 ```
 Demo users: one per Annexe G role (`admin`, `secadmin`, `ku-finance`, `comptable`, `acheteur`,
 `magasinier`, `resp-qualite`, `direction`, `auditeur`, …) plus `tresorier` (TREASURER, ADR 0009) and the
@@ -157,6 +162,27 @@ Start Docker with `dockerd &` if `docker info` fails.
 - AI (phase 11): the Python service `ai/` (FastAPI, internal network, `ERP_AI_URL`) only proposes; the `ai` module
   stores suggestions applied by a user decision (forecast → KPI target change request through the BI API `BiKpis`,
   validated by another user). The assistant is optional: an unavailable service never blocks a business flow.
+- Security and operations (phase 12, ADR 0020): roles flagged `mfa_required` need an OTP in Keycloak (conditional
+  OTP flow) and the API refuses their tokens without a second factor (`MFA_REQUIRED`, `amr`/`acr` checked; API keys
+  exempt); demo users of those roles share the demo-only TOTP secret `DemoErpOtpSecret2026` (`e2e/tests/helpers.ts`
+  `totp()`). Dated roles go through access requests validated by another user (`IAM_ACCESS_REQUEST`); logins and MFA
+  refusals are journaled. Backups run outside the app (`deploy/backup/`, image `deploy/backup/Dockerfile`) and are
+  reported with the key of an API client of technical role `BACKUP_AGENT` (`OPS_BACKUP_ENCRYPTED`, `OPS_BACKUP_RPO`);
+  DR exercises, deployments (one row per start, downgrade refused) and reversibility exports (the only code that reads
+  every module schema, two-person) live under `/api/v1/platform/operations|reversibility-exports`.
+- Stock valuation and expiry (phase 12): every CUMP change is kept in `inventory.cost_history`; manual revaluation
+  (`INV_REVALUATION`, `INV_REVALUATION_VARIANCE`) and dated valuations reconciled with stock accounts
+  (`INV_VALUATION_RECONCILED`); lot creation rules `INV_LOT_*` apply to every receipt flow (a lot-managed item with a
+  shelf life needs an expiry date); expiry corrections are two-person (`INV_EXPIRY_CHANGE`). Sales analyses are
+  reconciled with class 70 before being frozen (`SAL_ANALYSIS_RECONCILED`). Dashboard layouts are configurable
+  (`PUT /api/v1/bi/dashboards/{code}/cards`); integration monitoring keeps runs, incidents and hourly health.
+- Deployment: Helm chart `deploy/helm/dd-erp` (no secret in values; `helm lint --strict` in CI job `deploy-lint`);
+  images run as numeric non-root users; the web server CSP is rendered at start-up from `API_URL` / `OIDC_ISSUER`
+  (`frontend/deploy/40-render-config.sh`, no inline script: `inlineCritical` is off). Load tests: `perf/erp-load.js`
+  (k6, p95 thresholds as `-e` parameters, weekly workflow `perf.yml`), report `docs/performance.md`.
+- Documentation (`docs/README.md`): controlled docs (`docs/ops/`, `docs/user-guides/`) carry a front matter (version,
+  owner, author ≠ reviewer, review date) and a `## Historique` table whose last row is the version; every ADR has a
+  `- Statut :` line; `CHANGELOG.md` has one entry per phase — `DocumentationTest` (app) enforces all of it.
 - External users (supplier portal `SUPPLIER_PORTAL`, customer portal `CUSTOMER_PORTAL`) have no internal permission:
   the portal module resolves their partner from an explicit account link and filters every call (ADR 0011, 0013).
 - Master data API for other modules: `ItemCatalog` (`requireUsable`, `checkDualQuantity`, `convert`),

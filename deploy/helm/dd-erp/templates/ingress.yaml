@@ -1,0 +1,34 @@
+{{- if .Values.ingress.enabled }}
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ include "dd-erp.fullname" . }}
+  labels:
+    {{- include "dd-erp.labels" . | nindent 4 }}
+  {{- with .Values.ingress.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  ingressClassName: {{ .Values.ingress.className }}
+  tls:
+    - secretName: {{ .Values.ingress.tlsSecret }}
+      hosts:
+        - {{ .Values.urls.web | trimPrefix "https://" | quote }}
+        - {{ .Values.urls.api | trimPrefix "https://" | quote }}
+  rules:
+    - host: {{ .Values.urls.web | trimPrefix "https://" | quote }}
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service: { name: {{ include "dd-erp.fullname" . }}-frontend, port: { name: http } }
+    - host: {{ .Values.urls.api | trimPrefix "https://" | quote }}
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service: { name: {{ include "dd-erp.fullname" . }}-backend, port: { name: http } }
+{{- end }}

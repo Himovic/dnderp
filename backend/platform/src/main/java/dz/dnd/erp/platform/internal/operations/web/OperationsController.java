@@ -21,7 +21,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-/** Security operations (access requests, login history) and IT operations (backups, DRP, deployments, reversibility). */
+/**
+ * Security operations (access requests, login history) and IT operations (backups, DRP, deployments, reversibility).
+ */
 @RestController
 @RequestMapping("/api/v1/platform")
 @Tag(name = "Platform - Security and operations")

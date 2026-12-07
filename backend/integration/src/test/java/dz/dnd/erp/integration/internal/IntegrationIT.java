@@ -364,6 +364,53 @@ class IntegrationIT {
   }
 
   @Test
+  @Requirement("EXT-0420")
+  void monitoringKeepsThePassesTheIncidentHistoryAndTheHourlyHealthOfEveryInterface() {
+    String code = unique("MON");
+    InterfaceService.Sheet s = inbound(code);
+    Map<String, Object> itf = active(new InterfaceService.Sheet(s.code(), s.name(), s.sourceSystem(), s.targetSystem(),
+        s.dataDescription(), s.mode(), s.direction(), s.handlerKey(), s.eventTypes(), s.endpointUrl(), s.secretEnv(),
+        s.companyId(), 5, s.volumePerDay(), s.securityNotes(), s.errorHandling(), s.maxAttempts(),
+        s.retryDelaySeconds(), s.ownerRole()));
+    jdbc.update("UPDATE integration.interface_def SET validated_at = now() - interval '1 hour' WHERE id = ?",
+        itf.get("id"));
+    users.as("int-admin", "ERP_ADMIN");
+    long runsBefore = jdbc.queryForObject("SELECT count(*) FROM integration.monitor_run", Long.class);
+    monitor.check();
+    // the interface is silent: incident open, hourly health in alert
+    users.as("int-secadmin", "SECURITY_ADMIN");
+    assertThat(monitor.health(code, 0, 10).content()).singleElement()
+        .satisfies(h -> assertThat(h.get("health")).isEqualTo("ALERT"));
+    // traffic resumes: the incident is resolved, the health of the hour is updated, both passes are logged
+    users.as("int-admin", "ERP_ADMIN");
+    messages.receive(code, null, null, rows(unique("R")));
+    monitor.check();
+    users.as("int-secadmin", "SECURITY_ADMIN");
+    PageResponse<Map<String, Object>> incidents = monitor.incidents(code, null, null, LocalDate.now(),
+        LocalDate.now(), 0, 10);
+    assertThat(incidents.content()).singleElement().satisfies(i -> {
+      assertThat(i.get("kind")).isEqualTo("INTERFACE_SILENT");
+      assertThat(i.get("status")).isEqualTo("RESOLVED");
+      assertThat(i.get("resolved_by")).isEqualTo("system");
+      assertThat(i.get("resolved_at")).isNotNull();
+      assertThat(((Number) i.get("duration_minutes")).longValue()).isGreaterThanOrEqualTo(0);
+    });
+    assertThat(monitor.incidents(code, null, "OPEN", null, null, 0, 10).totalElements()).isZero();
+    assertThat(monitor.health(code, 0, 10).content()).singleElement().satisfies(h -> {
+      assertThat(h.get("health")).isEqualTo("OK");
+      assertThat(((Number) h.get("messages")).longValue()).isGreaterThanOrEqualTo(1);
+    });
+    PageResponse<Map<String, Object>> runs = monitor.runs(0, 2);
+    assertThat(runs.totalElements()).isGreaterThanOrEqualTo(runsBefore + 2);
+    assertThat(runs.content().get(0).get("triggered_by")).isEqualTo("int-admin");
+    assertThat(((Number) runs.content().get(0).get("resolved")).intValue()).isGreaterThanOrEqualTo(1);
+    // the history is reserved to the supervision right
+    users.as("int-mag", "STOREKEEPER");
+    assertThatThrownBy(() -> monitor.incidents(null, null, null, null, null, 0, 10)).hasMessage("ACCESS_DENIED");
+    assertThatThrownBy(() -> monitor.runs(0, 10)).hasMessage("ACCESS_DENIED");
+  }
+
+  @Test
   @Requirement({"EXT-0415", "EXT-0416", "EXT-0417"})
   void apiClientKeyIsBoundedApprovedByAnotherUserRotatedRevokedAndEveryCallLogged() throws Exception {
     String clientId = "pim-" + UUID.randomUUID().toString().substring(0, 6);

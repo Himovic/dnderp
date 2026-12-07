@@ -1,0 +1,79 @@
+{{- if .Values.backup.enabled }}
+{{- $name := printf "%s-backup" (include "dd-erp.fullname" .) -}}
+{{- if not .Values.backup.storage.existingClaim }}
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ $name }}
+  labels:
+    {{- include "dd-erp.labels" . | nindent 4 }}
+  annotations:
+    helm.sh/resource-policy: keep
+spec:
+  accessModes: [ReadWriteOnce]
+  {{- with .Values.backup.storage.storageClass }}
+  storageClassName: {{ . }}
+  {{- end }}
+  resources:
+    requests:
+      storage: {{ .Values.backup.storage.size }}
+---
+{{- end }}
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: {{ $name }}
+  labels:
+    {{- include "dd-erp.labels" . | nindent 4 }}
+    app.kubernetes.io/component: backup
+spec:
+  schedule: {{ .Values.backup.schedule | quote }}
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 5
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      template:
+        metadata:
+          labels:
+            {{- include "dd-erp.labels" . | nindent 12 }}
+            app.kubernetes.io/component: backup
+        spec:
+          restartPolicy: Never
+          {{- include "dd-erp.podSecurity" . | nindent 10 }}
+          containers:
+            - name: backup
+              image: {{ include "dd-erp.image" (dict "root" . "values" .Values.backup) }}
+              imagePullPolicy: {{ .Values.image.pullPolicy }}
+              command: ["/opt/dd-erp/backup.sh"]
+              env:
+                - { name: PGHOST, value: {{ .Values.backup.pgHost | quote }} }
+                - { name: PGPORT, value: {{ .Values.backup.pgPort | quote }} }
+                - name: PGUSER
+                  valueFrom: { secretKeyRef: { name: {{ .Values.backup.dbSecret }}, key: username } }
+                - name: PGPASSWORD
+                  valueFrom: { secretKeyRef: { name: {{ .Values.backup.dbSecret }}, key: password } }
+                - { name: BACKUP_DATABASES, value: {{ .Values.backup.databases | quote }} }
+                - { name: BACKUP_DIR, value: /backups }
+                - { name: BACKUP_RETENTION_DAYS, value: {{ .Values.backup.retentionDays | quote }} }
+                - { name: BACKUP_PASSPHRASE_FILE, value: /secrets/passphrase }
+                - { name: ERP_API_URL, value: {{ printf "http://%s-backend:8080" (include "dd-erp.fullname" .) | quote }} }
+                - name: ERP_API_KEY
+                  valueFrom: { secretKeyRef: { name: {{ .Values.backup.existingSecret }}, key: api-key } }
+              securityContext:
+                {{- toYaml .Values.securityContext | nindent 16 }}
+              volumeMounts:
+                - { name: backups, mountPath: /backups }
+                - { name: tmp, mountPath: /tmp }
+                - { name: passphrase, mountPath: /secrets, readOnly: true }
+          volumes:
+            - name: backups
+              persistentVolumeClaim:
+                claimName: {{ default $name .Values.backup.storage.existingClaim }}
+            - { name: tmp, emptyDir: {} }
+            - name: passphrase
+              secret:
+                secretName: {{ .Values.backup.existingSecret }}
+                items: [{ key: passphrase, path: passphrase }]
+{{- end }}

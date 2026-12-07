@@ -63,7 +63,8 @@ public class LoginHistory {
     int limit = Math.min(Math.max(1, size), 500);
     String where = """
          WHERE (CAST(? AS VARCHAR) IS NULL OR username = ?) AND (CAST(? AS VARCHAR) IS NULL OR event_type = ?)
-           AND (CAST(? AS TIMESTAMPTZ) IS NULL OR occurred_at >= ?) AND (CAST(? AS TIMESTAMPTZ) IS NULL OR occurred_at < ?)
+           AND (CAST(? AS TIMESTAMPTZ) IS NULL OR occurred_at >= ?)
+           AND (CAST(? AS TIMESTAMPTZ) IS NULL OR occurred_at < ?)
         """;
     Object[] args = {username, username, eventType, eventType, from, from, to, to};
     Long total = jdbc.queryForObject("SELECT count(*) FROM platform.login_event" + where, Long.class, args);

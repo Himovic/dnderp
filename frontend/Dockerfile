@@ -18,7 +18,7 @@ COPY --from=build /src/dist/frontend/browser /usr/share/nginx/html
 RUN chmod +x /docker-entrypoint.d/40-render-config.sh && \
     chown -R nginx:nginx /usr/share/nginx/html /var/cache/nginx /etc/nginx/conf.d && \
     touch /var/run/nginx.pid && chown nginx:nginx /var/run/nginx.pid
-USER nginx
+USER 101
 EXPOSE 8080
 ENV API_URL=http://localhost:8080 \
     OIDC_ISSUER=http://localhost:8180/realms/dd-erp \

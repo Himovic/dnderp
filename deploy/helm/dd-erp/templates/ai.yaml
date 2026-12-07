@@ -1,0 +1,52 @@
+{{- if .Values.ai.enabled }}
+{{- $name := printf "%s-ai" (include "dd-erp.fullname" .) -}}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $name }}
+  labels:
+    {{- include "dd-erp.labels" . | nindent 4 }}
+    app.kubernetes.io/component: ai
+spec:
+  replicas: {{ .Values.ai.replicas }}
+  selector:
+    matchLabels:
+      {{- include "dd-erp.selector" (dict "root" . "component" "ai") | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "dd-erp.labels" . | nindent 8 }}
+        app.kubernetes.io/component: ai
+    spec:
+      {{- include "dd-erp.podSecurity" . | nindent 6 }}
+      containers:
+        - name: ai
+          image: {{ include "dd-erp.image" (dict "root" . "values" .Values.ai) }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - { name: http, containerPort: 8000 }
+          readinessProbe:
+            httpGet: { path: /health, port: http }
+          livenessProbe:
+            httpGet: { path: /health, port: http }
+          resources:
+            {{- toYaml .Values.ai.resources | nindent 12 }}
+          securityContext:
+            {{- toYaml .Values.securityContext | nindent 12 }}
+          volumeMounts:
+            - { name: tmp, mountPath: /tmp }
+      volumes:
+        - { name: tmp, emptyDir: {} }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $name }}
+  labels:
+    {{- include "dd-erp.labels" . | nindent 4 }}
+spec:
+  selector:
+    {{- include "dd-erp.selector" (dict "root" . "component" "ai") | nindent 4 }}
+  ports:
+    - { name: http, port: 8000, targetPort: http }
+{{- end }}

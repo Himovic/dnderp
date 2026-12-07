@@ -640,7 +640,19 @@
       "OPEN": "En cours",
       "VALIDATED": "Validé",
       "CANCELLED": "Annulé"
-    }
+    },
+    "revaluations": "Réévaluations",
+    "revaluationsHint": "CUMP sous contrôle : réévaluation motivée validée par un autre utilisateur, valorisations datées rapprochées des comptes de stock",
+    "newUnitCost": "Nouveau coût unitaire",
+    "costCenter": "Centre de coût",
+    "requestRevaluation": "Demander la réévaluation",
+    "variance": "Écart",
+    "approve": "Approuver",
+    "reject": "Rejeter",
+    "valuations": "Valorisations datées",
+    "runValuation": "Valoriser le stock",
+    "validateValuation": "Valider la valorisation",
+    "reconciled": "Rapprochée"
   },
   "wms": {
     "tasks": "Tâches",

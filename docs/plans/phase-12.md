@@ -26,7 +26,7 @@ Exigences : EXT-0406 à EXT-0411 (SSO, MFA), EXT-0421 à EXT-0426 (sauvegarde, P
   chiffrement, rétention et RPO paramétrés ; vérification d'intégrité (empreintes) ; journal des sauvegardes
   consultable dans la console (EXT-0423).
 - Test de restauration automatisé (restauration dans une base vide, vérification de la chaîne d'audit et des
-  empreintes BI) ; procédure PRA (`docs/operations/pra.md`) avec RTO / RPO cibles, plan de continuité, procédure de
+  empreintes BI) ; procédure PRA (`docs/ops/pra.md`) avec RTO / RPO cibles, plan de continuité, procédure de
   reprise ; exercice tracé.
 
 ## 4. Environnements et versions

@@ -1,0 +1,53 @@
+{{- $name := printf "%s-frontend" (include "dd-erp.fullname" .) -}}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $name }}
+  labels:
+    {{- include "dd-erp.labels" . | nindent 4 }}
+    app.kubernetes.io/component: frontend
+spec:
+  replicas: {{ .Values.frontend.replicas }}
+  selector:
+    matchLabels:
+      {{- include "dd-erp.selector" (dict "root" . "component" "frontend") | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "dd-erp.labels" . | nindent 8 }}
+        app.kubernetes.io/component: frontend
+    spec:
+      {{- include "dd-erp.podSecurity" . | nindent 6 }}
+      containers:
+        - name: frontend
+          image: {{ include "dd-erp.image" (dict "root" . "values" .Values.frontend) }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - { name: http, containerPort: 8080 }
+          env:
+            - { name: API_URL, value: {{ .Values.urls.api | quote }} }
+            - { name: OIDC_ISSUER, value: {{ .Values.urls.oidcIssuer | quote }} }
+            - { name: OIDC_CLIENT_ID, value: {{ .Values.frontend.oidcClientId | quote }} }
+            - { name: OIDC_REQUIRE_HTTPS, value: "true" }
+            - { name: ERP_ENVIRONMENT, value: {{ .Values.global.environment | quote }} }
+            - { name: HSTS_MAX_AGE, value: {{ .Values.frontend.hstsMaxAge | quote }} }
+          livenessProbe:
+            httpGet: { path: /config.json, port: http }
+          readinessProbe:
+            httpGet: { path: /config.json, port: http }
+          resources:
+            {{- toYaml .Values.frontend.resources | nindent 12 }}
+          securityContext:
+            {{- toYaml (merge (dict "readOnlyRootFilesystem" false "runAsUser" 101) .Values.securityContext) | nindent 12 }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $name }}
+  labels:
+    {{- include "dd-erp.labels" . | nindent 4 }}
+spec:
+  selector:
+    {{- include "dd-erp.selector" (dict "root" . "component" "frontend") | nindent 4 }}
+  ports:
+    - { name: http, port: 8080, targetPort: http }

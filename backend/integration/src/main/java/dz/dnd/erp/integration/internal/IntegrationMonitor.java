@@ -1,6 +1,8 @@
 package dz.dnd.erp.integration.internal;
 
 import dz.dnd.erp.platform.api.AccessControl;
+import dz.dnd.erp.platform.api.CurrentUserProvider;
+import dz.dnd.erp.platform.api.PageResponse;
 import dz.dnd.erp.platform.api.Parameters;
 import java.sql.Timestamp;
 import java.time.Instant;
@@ -27,9 +29,11 @@ public class IntegrationMonitor {
   private final Parameters parameters;
   private final MessageService messages;
   private final boolean enabled;
+  private final CurrentUserProvider users;
 
   IntegrationMonitor(JdbcTemplate jdbc, AccessControl access, Parameters parameters, MessageService messages,
-      @Value("${erp.integration.delivery-enabled:true}") boolean enabled) {
+      CurrentUserProvider users, @Value("${erp.integration.delivery-enabled:true}") boolean enabled) {
+    this.users = users;
     this.jdbc = jdbc;
     this.access = access;
     this.parameters = parameters;
@@ -47,6 +51,7 @@ public class IntegrationMonitor {
   /** Detection pass; returns the number of incidents raised and resolved. */
   @Transactional
   public Map<String, Object> check() {
+    long started = System.currentTimeMillis();
     int stuckMinutes = parameters.integer("integration.stuck-minutes", null, 10);
     Timestamp stuckBefore = Timestamp.from(Instant.now().minusSeconds(60L * stuckMinutes));
     int raised = 0;
@@ -78,7 +83,77 @@ public class IntegrationMonitor {
     int resolved = jdbc.update("UPDATE integration.incident c SET status = 'RESOLVED', resolved_at = now(), "
         + "resolved_by = 'system' WHERE c.kind = 'INTERFACE_SILENT' AND c.status = 'OPEN' AND EXISTS (SELECT 1 FROM "
         + "integration.message m WHERE m.interface_code = c.interface_code AND m.created_at > c.raised_at)");
+    long open = count("SELECT count(*) FROM integration.incident WHERE status = 'OPEN'");
+    long backlog = count("SELECT count(*) FROM integration.message WHERE status IN ('RECEIVED', 'PROCESSING', "
+        + "'FAILED')");
+    // history: hourly health of every interface (last pass of the hour wins) and the log of the pass
+    jdbc.update("""
+        INSERT INTO integration.health_snapshot (interface_code, hour, messages, errors, backlog, open_incidents,
+          health, updated_at)
+        SELECT i.code, date_trunc('hour', now()), t.messages, t.errors, t.backlog, t.incidents,
+               CASE WHEN t.incidents > 0 THEN 'ALERT' WHEN t.errors > 0 THEN 'WARN' ELSE 'OK' END, now()
+          FROM integration.interface_def i
+          CROSS JOIN LATERAL (SELECT
+            (SELECT count(*) FROM integration.message m WHERE m.interface_id = i.id
+                AND m.created_at >= date_trunc('hour', now())) AS messages,
+            (SELECT count(*) FROM integration.message m WHERE m.interface_id = i.id
+                AND m.created_at >= date_trunc('hour', now()) AND m.status IN ('FAILED', 'DEAD')) AS errors,
+            (SELECT count(*) FROM integration.message m WHERE m.interface_id = i.id
+                AND m.status IN ('RECEIVED', 'PROCESSING', 'FAILED')) AS backlog,
+            (SELECT count(*) FROM integration.incident c WHERE c.interface_code = i.code AND c.status = 'OPEN')
+                AS incidents) t
+         WHERE i.status = 'ACTIVE'
+        ON CONFLICT (interface_code, hour) DO UPDATE SET messages = EXCLUDED.messages, errors = EXCLUDED.errors,
+          backlog = EXCLUDED.backlog, open_incidents = EXCLUDED.open_incidents, health = EXCLUDED.health,
+          updated_at = now()""");
+    jdbc.update("INSERT INTO integration.monitor_run (id, started_at, duration_ms, raised, resolved, open_incidents, "
+        + "backlog, triggered_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?)", UUID.randomUUID(),
+        Timestamp.from(Instant.ofEpochMilli(started)), System.currentTimeMillis() - started, raised, resolved, open,
+        backlog, users.current().map(u -> u.username()).orElse("system"));
     return Map.of("raised", raised, "resolved", resolved);
+  }
+
+  /** Incident history (open and resolved) with its duration, filtered and paginated. */
+  @Transactional(readOnly = true)
+  public PageResponse<Map<String, Object>> incidents(String interfaceCode, String kind, String status,
+      java.time.LocalDate from, java.time.LocalDate to, int page, int size) {
+    access.require("integration:monitoring:read");
+    String where = """
+         FROM integration.incident c WHERE (CAST(? AS VARCHAR) IS NULL OR c.interface_code = ?)
+          AND (CAST(? AS VARCHAR) IS NULL OR c.kind = ?) AND (CAST(? AS VARCHAR) IS NULL OR c.status = ?)
+          AND (CAST(? AS DATE) IS NULL OR CAST(c.raised_at AS DATE) >= ?)
+          AND (CAST(? AS DATE) IS NULL OR CAST(c.raised_at AS DATE) <= ?)""";
+    return page("SELECT c.*, round(extract(epoch FROM (coalesce(c.resolved_at, now()) - c.raised_at)) / 60) AS "
+        + "duration_minutes", " " + where, "ORDER BY c.raised_at DESC, c.id", new Object[] {interfaceCode,
+            interfaceCode, kind, kind, status, status, from, from, to, to}, page, size);
+  }
+
+  /** Log of the supervision passes. */
+  @Transactional(readOnly = true)
+  public PageResponse<Map<String, Object>> runs(int page, int size) {
+    access.require("integration:monitoring:read");
+    return page("SELECT *", " FROM integration.monitor_run", "ORDER BY started_at DESC, id", new Object[0], page,
+        size);
+  }
+
+  /** Hourly health history of an interface. */
+  @Transactional(readOnly = true)
+  public PageResponse<Map<String, Object>> health(String interfaceCode, int page, int size) {
+    access.require("integration:monitoring:read");
+    return page("SELECT *", " FROM integration.health_snapshot WHERE interface_code = ?", "ORDER BY hour DESC",
+        new Object[] {interfaceCode}, page, size);
+  }
+
+  private PageResponse<Map<String, Object>> page(String select, String from, String order, Object[] args, int page,
+      int size) {
+    int s = Math.min(Math.max(size, 1), 500);
+    int p = Math.max(page, 0);
+    long total = count("SELECT count(*)" + from, args);
+    Object[] paged = java.util.Arrays.copyOf(args, args.length + 2);
+    paged[args.length] = s;
+    paged[args.length + 1] = (long) p * s;
+    List<Map<String, Object>> rows = jdbc.queryForList(select + from + " " + order + " LIMIT ? OFFSET ?", paged);
+    return new PageResponse<>(rows, p, s, total, (int) ((total + s - 1) / s));
   }
 
   private long count(String sql, Object... args) {

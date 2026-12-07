@@ -12,9 +12,10 @@ export const routes: Routes = [
   { path: 'counts', loadComponent: () => import('./counts').then((m) => m.Counts) },
   { path: 'counts/:id', loadComponent: () => import('./count-detail').then((m) => m.CountDetail) },
   { path: 'valuation', loadComponent: () => import('./valuation').then((m) => m.Valuation) },
+  { path: 'revaluations', loadComponent: () => import('./revaluations').then((m) => m.Revaluations) },
 ];
 
-export const INV_TABS = ['stock', 'lots', 'expiry', 'transfers', 'counts', 'valuation'];
+export const INV_TABS = ['stock', 'lots', 'expiry', 'transfers', 'counts', 'valuation', 'revaluations'];
 
 export type Row = Record<string, unknown>;
 

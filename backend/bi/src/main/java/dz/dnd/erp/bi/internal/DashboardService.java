@@ -133,6 +133,57 @@ public class DashboardService {
     return out;
   }
 
+  /** Card of a dashboard: KPI and the dimension proposed for its drill-down. */
+  public record Card(String kpiCode, String defaultDimension) {
+  }
+
+  /** Cards of a dashboard (configuration screen). */
+  @Transactional(readOnly = true)
+  public List<Map<String, Object>> cards(String code) {
+    access.require("bi:dashboard:read");
+    Map<String, Object> d = jdbc.queryForList("SELECT * FROM bi.dashboard WHERE code = ?", code).stream().findFirst()
+        .orElseThrow(() -> new BusinessException(HttpStatus.NOT_FOUND, "NOT_FOUND"));
+    return jdbc.queryForList("SELECT kpi_code, seq, default_dimension FROM bi.dashboard_kpi WHERE dashboard_id = ? "
+        + "ORDER BY seq", d.get("id"));
+  }
+
+  /**
+   * Replaces the cards of a dashboard (order, KPIs, default dimension), justified and audited: every KPI must be
+   * published by a module and the dimension must be one of the KPI's dimensions.
+   */
+  public List<Map<String, Object>> configure(String code, List<Card> cards, String reason) {
+    access.require("bi:dashboard:update");
+    if (reason == null || reason.isBlank()) {
+      throw new BusinessException("BI_CHANGE_REASON_REQUIRED");
+    }
+    Map<String, Object> d = jdbc.queryForList("SELECT * FROM bi.dashboard WHERE code = ? FOR UPDATE", code).stream()
+        .findFirst().orElseThrow(() -> new BusinessException(HttpStatus.NOT_FOUND, "NOT_FOUND"));
+    if (cards == null || cards.isEmpty()) {
+      throw new BusinessException("BI_DASHBOARD_EMPTY", code);
+    }
+    java.util.Set<String> seen = new java.util.HashSet<>();
+    for (Card c : cards) {
+      KpiProvider.Definition def = registry.entry(c.kpiCode()).definition();
+      if (!seen.add(c.kpiCode())) {
+        throw new BusinessException("BI_DASHBOARD_DUPLICATE", c.kpiCode());
+      }
+      if (c.defaultDimension() != null && !def.dimensions().contains(c.defaultDimension())) {
+        throw new BusinessException("BI_DIMENSION_UNKNOWN", c.defaultDimension());
+      }
+    }
+    List<Map<String, Object>> before = jdbc.queryForList("SELECT kpi_code, seq, default_dimension FROM "
+        + "bi.dashboard_kpi WHERE dashboard_id = ? ORDER BY seq", d.get("id"));
+    jdbc.update("DELETE FROM bi.dashboard_kpi WHERE dashboard_id = ?", d.get("id"));
+    int seq = 1;
+    for (Card c : cards) {
+      jdbc.update("INSERT INTO bi.dashboard_kpi (dashboard_id, kpi_code, seq, default_dimension) VALUES (?, ?, ?, ?)",
+          d.get("id"), c.kpiCode(), seq++, c.defaultDimension());
+    }
+    audit.record("bi", "Dashboard", code, "CONFIGURE", Map.of("cards", before.toString()),
+        Map.of("cards", cards.toString()), reason, null);
+    return cards(code);
+  }
+
   private static KpiProvider.Query query(UUID companyId, LocalDate from, LocalDate to, String dim, String value) {
     LocalDate f = from == null ? LocalDate.now().withDayOfMonth(1) : from;
     LocalDate t = to == null ? LocalDate.now() : to;

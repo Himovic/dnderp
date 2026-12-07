@@ -1,5 +1,6 @@
 package dz.dnd.erp.platform.internal.web;
 
+import static org.hamcrest.Matchers.containsString;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -207,6 +208,16 @@ class PlatformWebIT {
     mvc.perform(get("/api/v1/platform/public/info"))
         .andExpect(header().string("X-Frame-Options", "DENY"))
         .andExpect(header().string("X-Content-Type-Options", "nosniff"))
-        .andExpect(header().exists("Content-Security-Policy"));
+        .andExpect(header().string("Content-Security-Policy", containsString("frame-ancestors 'none'")))
+        .andExpect(header().string("Content-Security-Policy", containsString("object-src 'none'")))
+        .andExpect(header().string("Referrer-Policy", "no-referrer"))
+        .andExpect(header().string("Permissions-Policy", containsString("geolocation=()")))
+        .andExpect(header().string("Cross-Origin-Opener-Policy", "same-origin"))
+        .andExpect(header().string("Cache-Control", containsString("no-store")))
+        .andExpect(header().doesNotExist("Server"))
+        .andExpect(header().doesNotExist("Strict-Transport-Security"));
+    // HSTS is sent over HTTPS (TLS terminated by the reverse proxy, forwarded with X-Forwarded-Proto)
+    mvc.perform(get("/api/v1/platform/public/info").secure(true))
+        .andExpect(header().string("Strict-Transport-Security", "max-age=31536000 ; includeSubDomains"));
   }
 }

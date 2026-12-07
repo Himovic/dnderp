@@ -215,8 +215,9 @@ public class ContractService {
     Integer sla = (Integer) c.get("response_hours");
     c.put("services", jdbc.queryForList("SELECT x.id, x.description, x.amount, x.created_at, x.reported_at, "
         + "x.validated_by, w.id AS workorder_id, w.number AS workorder_number, round(extract(epoch FROM (x.reported_at "
-        + "- x.created_at)) / 3600, 2) AS response_hours FROM maintenance.wo_external x JOIN maintenance.workorder w ON "
-        + "w.id = x.workorder_id WHERE x.contract_id = ? ORDER BY x.created_at", contractId).stream().map(r -> {
+        + "- x.created_at)) / 3600, 2) AS response_hours FROM maintenance.wo_external x "
+        + "JOIN maintenance.workorder w ON w.id = x.workorder_id WHERE x.contract_id = ? ORDER BY x.created_at",
+        contractId).stream().map(r -> {
           Map<String, Object> m = new LinkedHashMap<>(r);
           m.put("late", sla != null && r.get("response_hours") != null
               && ((BigDecimal) r.get("response_hours")).compareTo(BigDecimal.valueOf(sla)) > 0);

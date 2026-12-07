@@ -180,6 +180,29 @@ class IntegrationController {
     return out;
   }
 
+  @GetMapping("/monitoring/incidents")
+  @Operation(summary = "Incident history (open and resolved) with duration")
+  PageResponse<Map<String, Object>> incidents(@RequestParam(required = false) String interfaceCode,
+      @RequestParam(required = false) String kind, @RequestParam(required = false) String status,
+      @RequestParam(required = false) java.time.LocalDate from, @RequestParam(required = false) java.time.LocalDate to,
+      @RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "50") int size) {
+    return monitor.incidents(interfaceCode, kind, status, from, to, page, size);
+  }
+
+  @GetMapping("/monitoring/runs")
+  @Operation(summary = "Log of the supervision passes")
+  PageResponse<Map<String, Object>> monitorRuns(@RequestParam(defaultValue = "0") int page,
+      @RequestParam(defaultValue = "50") int size) {
+    return monitor.runs(page, size);
+  }
+
+  @GetMapping("/monitoring/health/{interfaceCode}")
+  @Operation(summary = "Hourly health history of an interface")
+  PageResponse<Map<String, Object>> healthHistory(@PathVariable String interfaceCode,
+      @RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "50") int size) {
+    return monitor.health(interfaceCode, page, size);
+  }
+
   // ---- API clients ----
 
   @GetMapping("/api-clients")

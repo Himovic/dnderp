@@ -640,7 +640,19 @@
       "OPEN": "جارٍ",
       "VALIDATED": "مصادق عليه",
       "CANCELLED": "ملغى"
-    }
+    },
+    "revaluations": "إعادة التقييم",
+    "revaluationsHint": "التكلفة الوسطية تحت الرقابة: إعادة تقييم مبررة يصادق عليها مستخدم آخر، وتقييمات مؤرخة مطابقة لحسابات المخزون",
+    "newUnitCost": "التكلفة الوحدوية الجديدة",
+    "costCenter": "مركز التكلفة",
+    "requestRevaluation": "طلب إعادة التقييم",
+    "variance": "الفارق",
+    "approve": "موافقة",
+    "reject": "رفض",
+    "valuations": "التقييمات المؤرخة",
+    "runValuation": "تقييم المخزون",
+    "validateValuation": "المصادقة على التقييم",
+    "reconciled": "مطابق"
   },
   "wms": {
     "tasks": "المهام",

@@ -15,6 +15,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -48,6 +49,21 @@ class BiController {
   @Operation(summary = "Dashboards the user may read")
   List<Map<String, Object>> dashboards() {
     return dashboards.dashboards();
+  }
+
+  /** New card layout of a dashboard. */
+  record DashboardLayout(List<DashboardService.Card> cards, String reason) {
+  }
+
+  @GetMapping("/dashboards/{code}/cards")
+  List<Map<String, Object>> dashboardCards(@PathVariable String code) {
+    return dashboards.cards(code);
+  }
+
+  @PutMapping("/dashboards/{code}/cards")
+  @Operation(summary = "Configure the cards of a dashboard (KPIs, order, default drill-down dimension)")
+  List<Map<String, Object>> configureDashboard(@PathVariable String code, @RequestBody DashboardLayout layout) {
+    return dashboards.configure(code, layout.cards(), layout.reason());
   }
 
   @GetMapping("/companies/{companyId}/dashboards/{code}")

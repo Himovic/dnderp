@@ -1,0 +1,102 @@
+{{- $name := printf "%s-backend" (include "dd-erp.fullname" .) -}}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $name }}
+  labels:
+    {{- include "dd-erp.labels" . | nindent 4 }}
+    app.kubernetes.io/component: backend
+spec:
+  {{- if not .Values.backend.autoscaling.enabled }}
+  replicas: {{ .Values.backend.replicas }}
+  {{- end }}
+  selector:
+    matchLabels:
+      {{- include "dd-erp.selector" (dict "root" . "component" "backend") | nindent 6 }}
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: { maxUnavailable: 0, maxSurge: 1 }
+  template:
+    metadata:
+      labels:
+        {{- include "dd-erp.labels" . | nindent 8 }}
+        app.kubernetes.io/component: backend
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/path: /actuator/prometheus
+        prometheus.io/port: "8080"
+    spec:
+      {{- include "dd-erp.podSecurity" . | nindent 6 }}
+      containers:
+        - name: backend
+          image: {{ include "dd-erp.image" (dict "root" . "values" .Values.backend) }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - { name: http, containerPort: 8080 }
+          env:
+            - { name: ERP_ENVIRONMENT, value: {{ .Values.global.environment | quote }} }
+            - { name: DB_URL, value: {{ .Values.database.url | quote }} }
+            - { name: DB_POOL_SIZE, value: {{ .Values.database.poolSize | quote }} }
+            - name: DB_USERNAME
+              valueFrom: { secretKeyRef: { name: {{ .Values.database.existingSecret }}, key: username } }
+            - name: DB_PASSWORD
+              valueFrom: { secretKeyRef: { name: {{ .Values.database.existingSecret }}, key: password } }
+            - { name: OIDC_ISSUER, value: {{ .Values.urls.oidcIssuer | quote }} }
+            - { name: OIDC_JWK_SET_URI, value: {{ .Values.urls.oidcJwkSetUri | quote }} }
+            - { name: CORS_ALLOWED_ORIGINS, value: {{ .Values.urls.web | quote }} }
+            - { name: TRACING_SAMPLING, value: {{ .Values.backend.tracingSampling | quote }} }
+            - { name: JAVA_TOOL_OPTIONS, value: {{ .Values.backend.javaOpts | quote }} }
+            {{- if .Values.ai.enabled }}
+            - { name: ERP_AI_URL, value: {{ printf "http://%s-ai:8000" (include "dd-erp.fullname" .) | quote }} }
+            {{- end }}
+            {{- with .Values.backend.extraEnv }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
+          startupProbe:
+            httpGet: { path: /actuator/health/liveness, port: http }
+            periodSeconds: 10
+            failureThreshold: 60
+          livenessProbe:
+            httpGet: { path: /actuator/health/liveness, port: http }
+            periodSeconds: 15
+          readinessProbe:
+            httpGet: { path: /actuator/health/readiness, port: http }
+            periodSeconds: 10
+          resources:
+            {{- toYaml .Values.backend.resources | nindent 12 }}
+          securityContext:
+            {{- toYaml .Values.securityContext | nindent 12 }}
+          volumeMounts:
+            - { name: tmp, mountPath: /tmp }
+      volumes:
+        - { name: tmp, emptyDir: {} }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $name }}
+  labels:
+    {{- include "dd-erp.labels" . | nindent 4 }}
+spec:
+  selector:
+    {{- include "dd-erp.selector" (dict "root" . "component" "backend") | nindent 4 }}
+  ports:
+    - { name: http, port: 8080, targetPort: http }
+{{- if .Values.backend.autoscaling.enabled }}
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: {{ $name }}
+  labels:
+    {{- include "dd-erp.labels" . | nindent 4 }}
+spec:
+  scaleTargetRef: { apiVersion: apps/v1, kind: Deployment, name: {{ $name }} }
+  minReplicas: {{ .Values.backend.autoscaling.minReplicas }}
+  maxReplicas: {{ .Values.backend.autoscaling.maxReplicas }}
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target: { type: Utilization, averageUtilization: {{ .Values.backend.autoscaling.targetCPUUtilizationPercentage }} }
+{{- end }}

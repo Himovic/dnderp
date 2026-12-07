@@ -56,7 +56,11 @@ class InventoryModuleConfig {
             new ParameterDefinition("inventory.closing.tolerance", "DECIMAL", "1",
                 "Écart toléré stock / comptabilité à la clôture (DA)"),
             new ParameterDefinition("inventory.closing.stock-ledger-blocking", "BOOLEAN", "true",
-                "L’écart stock / comptabilité bloque la clôture"));
+                "L’écart stock / comptabilité bloque la clôture"),
+            new ParameterDefinition("inventory.lot.number-pattern", "STRING", "",
+                "Format imposé des numéros de lot (expression régulière, vide = libre)"),
+            new ParameterDefinition("inventory.expiry.auto-block", "BOOLEAN", "true",
+                "Blocage automatique des lots périmés"));
       }
 
       @Override
@@ -67,7 +71,19 @@ class InventoryModuleConfig {
             new ControlRuleDefinition("INV_SCRAP_THRESHOLD", ControlRules.Mode.BLOCK, new BigDecimal("5000000"),
                 "Q2R PCI 4 : rebut au-delà du seuil réservé à la Direction (DA)"),
             new ControlRuleDefinition("INV_ADJUSTMENT_VALUE", ControlRules.Mode.BLOCK, new BigDecimal("1000000"),
-                "Écarts d’inventaire au-delà du seuil : validation par la Direction (DA)"));
+                "Écarts d’inventaire au-delà du seuil : validation par la Direction (DA)"),
+            new ControlRuleDefinition("INV_LOT_EXPIRY_REQUIRED", ControlRules.Mode.BLOCK, null,
+                "Lot d’un article géré en lot avec durée de vie sans date de péremption"),
+            new ControlRuleDefinition("INV_LOT_EXPIRED_RECEIPT", ControlRules.Mode.BLOCK, null,
+                "Réception d’un lot déjà périmé"),
+            new ControlRuleDefinition("INV_LOT_EXPIRY_MISMATCH", ControlRules.Mode.BLOCK, null,
+                "Lot déjà connu reçu avec une autre date de péremption"),
+            new ControlRuleDefinition("INV_LOT_SHELF_LIFE", ControlRules.Mode.BLOCK, BigDecimal.ZERO,
+                "Durée de vie résiduelle minimale à réception (% de la durée de vie, 0 = sans contrôle)"),
+            new ControlRuleDefinition("INV_REVALUATION_VARIANCE", ControlRules.Mode.BLOCK, new BigDecimal("20"),
+                "Réévaluation du CUMP au-delà de l’écart (%) : validation par la Direction"),
+            new ControlRuleDefinition("INV_VALUATION_RECONCILED", ControlRules.Mode.BLOCK, null,
+                "Valorisation du stock non rapprochée des comptes de stock : validation refusée"));
       }
     };
   }
