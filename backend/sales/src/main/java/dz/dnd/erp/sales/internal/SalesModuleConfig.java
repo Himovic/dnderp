@@ -25,7 +25,8 @@ class SalesModuleConfig {
       String[][] resources = {{"config", "Paramétrage commercial"}, {"pricelist", "Tarifs, remises et promotions"},
         {"quote", "Devis"}, {"order", "Commandes clients"}, {"discount", "Remises hors barème"},
         {"credit", "Encours et déblocage crédit"}, {"delivery", "Bons de livraison"}, {"invoice", "Factures clients"},
-        {"creditnote", "Avoirs clients"}, {"collection", "Recouvrement et relances"}};
+        {"creditnote", "Avoirs clients"}, {"collection", "Recouvrement et relances"},
+        {"analysis", "Analyses des ventes"}};
       for (String[] r : resources) {
         list.addAll(PermissionCatalog.crud("sales", r[0], r[1]));
       }
@@ -56,7 +57,11 @@ class SalesModuleConfig {
             new ParameterDefinition("sales.dunning.preventive-days", "INTEGER", "3",
                 "PCI 6 : relance préventive N jours avant l’échéance"),
             new ParameterDefinition("sales.dunning.levels", "STRING", "1,15,30",
-                "PCI 6 : niveaux de relance curative (jours de retard)"));
+                "PCI 6 : niveaux de relance curative (jours de retard)"),
+            new ParameterDefinition("sales.analysis.low-margin-pct", "DECIMAL", "8",
+                "Analyse des ventes : taux de marge sous lequel une ligne est signalée (%)"),
+            new ParameterDefinition("sales.analysis.reconciliation-tolerance", "DECIMAL", "1",
+                "Analyse des ventes : écart toléré avec le chiffre d’affaires comptabilisé (DZD)"));
       }
 
       @Override
@@ -73,7 +78,9 @@ class SalesModuleConfig {
             new ControlRuleDefinition("O2C_PCI_4_POD_REQUIRED", ControlRules.Mode.BLOCK, null,
                 "PCI 4 : facturation sans BL émargé"),
             new ControlRuleDefinition("O2C_PCI_5_CUSTOMER_ID", ControlRules.Mode.BLOCK, null,
-                "PCI 5 : RC et NIF du client obligatoires sur la facture"));
+                "PCI 5 : RC et NIF du client obligatoires sur la facture"),
+            new ControlRuleDefinition("SAL_ANALYSIS_RECONCILED", ControlRules.Mode.BLOCK, null,
+                "Une analyse des ventes non rapprochée de la comptabilité ne peut pas être figée"));
       }
     };
   }

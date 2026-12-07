@@ -178,7 +178,7 @@ class OrderToCashIT extends SalesIntegrationTest {
   }
 
   @Test
-  @Requirement(value = {"VEN-038", "EXT-0133", "EXT-0134", "EXT-0135"}, partial = true)
+  @Requirement(value = {"EXT-0134"}, partial = true)
   void agedBalanceAndDunningOfOverdueInvoices() {
     newSalesSite();
     UUID customer = customer("5000000");
