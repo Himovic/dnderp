@@ -1,6 +1,7 @@
 package dz.dnd.erp.platform.internal.dms.web;
 
 import dz.dnd.erp.platform.api.DocumentStore.DocumentInfo;
+import dz.dnd.erp.platform.api.PageResponse;
 import dz.dnd.erp.platform.internal.dms.DocumentService;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import java.io.IOException;
@@ -50,6 +51,15 @@ class DocumentController {
   @GetMapping("/documents")
   List<DocumentInfo> list(@RequestParam String entityType, @RequestParam String entityId) {
     return service.list(entityType, entityId);
+  }
+
+  /** Document register of a company (paginated, newest first). */
+  @GetMapping("/register")
+  PageResponse<DocumentService.DocumentRow> register(@RequestParam UUID companyId,
+      @RequestParam(required = false) String q, @RequestParam(required = false) String entityType,
+      @RequestParam(required = false) String docType, @RequestParam(defaultValue = "0") int page,
+      @RequestParam(defaultValue = "50") int size) {
+    return service.browse(companyId, q, entityType, docType, page, size);
   }
 
   @GetMapping("/documents/{id}/content")

@@ -25,6 +25,22 @@ database:
   # Secret with keys "username" and "password"
   existingSecret: dd-erp-db
 
+# Attachments and document management (GED): S3-compatible object storage (MinIO, Ceph, cloud). The pod file system
+# is ephemeral (read-only root, emptyDir /tmp): "filesystem" is only acceptable for a throw-away demonstration.
+storage:
+  type: s3
+  endpoint: https://s3.example.dz
+  bucket: dd-erp-documents
+  # server-side encryption of the stored objects
+  sse: true
+  # Secret with keys "access-key" and "secret-key"
+  existingSecret: dd-erp-storage
+
+# Configuration transport between environments (DEV -> TEST -> PROD): HMAC key signing the exported packages. The same
+# key must be set in every environment that exchanges packages. Secret with key "signing-key".
+transport:
+  existingSecret: dd-erp-transport
+
 backend:
   image: backend
   tag: ""            # defaults to the chart appVersion

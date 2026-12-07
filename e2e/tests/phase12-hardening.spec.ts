@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { login } from './helpers';
+import { login, shot } from './helpers';
 
 test.describe('Phase 12 — hardening', () => {
   test('security headers: the web application runs under its CSP without any violation', async ({ page }) => {
@@ -31,5 +31,6 @@ test.describe('Phase 12 — hardening', () => {
     expect((await run).status()).toBe(200);
     await expect(page.getByTestId('valuation-selected')).toContainText('/');
     await expect(page.getByTestId('valuations-table').getByTestId('table-row').first()).toBeVisible();
+    await shot(page, 'valorisation');
   });
 });

@@ -1,5 +1,5 @@
 import { Browser, Page, expect, test } from '@playwright/test';
-import { login } from './helpers';
+import { login, shot } from './helpers';
 
 async function as(browser: Browser, username: string): Promise<Page> {
   const context = await browser.newContext({ locale: 'fr-FR', acceptDownloads: true });
@@ -19,6 +19,7 @@ async function ensureFinance(browser: Browser): Promise<void> {
     await ku.getByTestId('fin-initialise').click();
     await expect(ku.getByTestId('fin-initialise')).toBeHidden();
   }
+  await shot(ku);
   await ku.context().close();
   const cdg = await as(browser, 'cdg');
   const values = cdg.waitForResponse((r) => r.url().includes('/finance/analytic/values'));
@@ -30,6 +31,7 @@ async function ensureFinance(browser: Browser): Promise<void> {
     await cdg.getByTestId('cc-add').click();
     await expect(cdg.getByTestId('cost-centers')).toContainText('ADM');
   }
+  await shot(cdg);
   await cdg.context().close();
 }
 
@@ -49,6 +51,7 @@ async function openingStock(browser: Browser, csv: string, name: string): Promis
   await ku.getByTestId('import-file').setInputFiles({ name, mimeType: 'text/csv', buffer: Buffer.from(csv, 'utf-8') });
   await expect(ku.getByTestId('import-result')).toBeVisible();
   await expect(ku.getByTestId('import-rejection')).toHaveCount(0);
+  await shot(ku);
   await ku.context().close();
 }
 
@@ -77,6 +80,7 @@ test.describe('Phase 7 — quality, HACCP, cold chain', () => {
       await ku.getByTestId('lot-reason').fill('Suspicion de rupture de froid au déchargement');
       await ku.getByTestId('lot-block').click();
       await expect(ku.getByTestId('lot-status')).toHaveText('Bloqué');
+      await shot(ku);
       await ku.context().close();
 
       // PCI 0/1: the technician samples and measures with calibrated instruments; out of tolerance
@@ -105,6 +109,7 @@ test.describe('Phase 7 — quality, HACCP, cold chain', () => {
       await expect(tech.getByTestId('nc-status')).toHaveText('Ouverte');
       await expect(tech.getByTestId('nc-lot-status')).toHaveText('NC');
       const ncUrl = tech.url();
+      await shot(tech);
       await tech.context().close();
 
       // PCI 3: the fate is decided by quality management (another user); rework puts the lot back in quarantine
@@ -120,6 +125,7 @@ test.describe('Phase 7 — quality, HACCP, cold chain', () => {
       await rq.getByTestId('nc-capa-create').click();
       await expect(rq.getByTestId('capa-status')).toHaveText('Brouillon');
       const capaUrl = rq.url();
+      await shot(rq);
       await rq.context().close();
 
       // PCI 5: structured analysis by the owner, who cannot validate his own plan
@@ -133,11 +139,13 @@ test.describe('Phase 7 — quality, HACCP, cold chain', () => {
       await owner.getByTestId('capa-validate').click();
       await expect(owner.locator('.mat-mdc-snack-bar-label').last()).toBeVisible();
       await expect(owner.getByTestId('capa-status')).toHaveText('Brouillon');
+      await shot(owner);
       await owner.context().close();
       const rq2 = await as(browser, 'resp-qualite');
       await rq2.goto(capaUrl);
       await rq2.getByTestId('capa-validate').click();
       await expect(rq2.getByTestId('capa-status')).toHaveText('Plan validé');
+      await shot(rq2);
       await rq2.context().close();
       const doer = await as(browser, 'technicien-cq');
       await doer.goto(capaUrl);
@@ -149,6 +157,7 @@ test.describe('Phase 7 — quality, HACCP, cold chain', () => {
       await doer.getByTestId('res-value-0').fill('3.1');
       await doer.getByTestId('insp-record').click();
       await expect(doer.getByTestId('insp-conform')).toHaveText('Oui');
+      await shot(doer);
       await doer.context().close();
 
       // PCI 2: usage decision, then release by two distinct quality validators
@@ -161,12 +170,14 @@ test.describe('Phase 7 — quality, HACCP, cold chain', () => {
       await rq3.getByTestId('lot-reason').fill('Dossier de lot complet, recontrôle conforme');
       await rq3.getByTestId('lot-release').click();
       await expect(rq3.getByTestId('release-pending')).toContainText('resp-qualite');
+      await shot(rq3);
       await rq3.context().close();
       const ku2 = await as(browser, 'ku-qualite');
       await openLot(ku2, lot);
       await ku2.getByTestId('lot-reason').fill('Contre-visa de libération');
       await ku2.getByTestId('lot-release').click();
       await expect(ku2.getByTestId('lot-status')).toHaveText('Disponible');
+      await shot(ku2);
       await ku2.context().close();
       const rq4 = await as(browser, 'resp-qualite');
       await rq4.goto(ncUrl);
@@ -174,6 +185,7 @@ test.describe('Phase 7 — quality, HACCP, cold chain', () => {
       await expect(rq4.getByTestId('nc-status')).toHaveText('Clôturée');
       await rq4.goto('/quality/dashboard');
       await expect(rq4.getByTestId('qua-kpis')).toBeVisible();
+      await shot(rq4);
       await rq4.context().close();
     });
 
@@ -200,6 +212,7 @@ test.describe('Phase 7 — quality, HACCP, cold chain', () => {
     await rq.getByTestId('audit-close').click();
     await expect(rq.locator('.mat-mdc-snack-bar-label').last()).toBeVisible();
     const capaUrl = await rq.getByTestId('audit-capa-link').getAttribute('href');
+    await shot(rq);
     await rq.context().close();
     const owner = await as(browser, 'technicien-cq');
     await owner.goto(capaUrl ?? '/');
@@ -208,6 +221,7 @@ test.describe('Phase 7 — quality, HACCP, cold chain', () => {
     await owner.getByTestId('capa-actions').fill('Saisie des relevés dans l’ERP avec signature');
     await owner.getByTestId('capa-analyse').click();
     await expect(owner.getByTestId('capa-root-view')).toContainText('formulaire');
+    await shot(owner);
     await owner.context().close();
     const rq2 = await as(browser, 'resp-qualite');
     await rq2.goto(capaUrl ?? '/');
@@ -216,6 +230,7 @@ test.describe('Phase 7 — quality, HACCP, cold chain', () => {
     await rq2.goto(auditUrl);
     await rq2.getByTestId('audit-close').click();
     await expect(rq2.getByTestId('audit-status')).toHaveText('Clôturée');
+    await shot(rq2);
     await rq2.context().close();
   });
 
@@ -229,6 +244,7 @@ test.describe('Phase 7 — quality, HACCP, cold chain', () => {
       await lead.getByTestId('ccp-comment-0').fill('Découpe arrêtée, pièces remises en chambre, climatisation relancée');
       await lead.getByTestId('ccp-record-0').click();
       await expect(lead.locator('.mat-mdc-snack-bar-label').last()).toContainText('non-conformité');
+      await shot(lead);
       await lead.context().close();
       const rq = await as(browser, 'resp-qualite');
       await rq.goto('/quality/nonconformities');
@@ -238,6 +254,7 @@ test.describe('Phase 7 — quality, HACCP, cold chain', () => {
       await rq.getByTestId('sensor-read-0').click();
       await expect(rq.getByTestId('sensor-value-0')).toContainText('2.8');
       await expect(rq.getByTestId('sensor-state-0')).toHaveText('Normal');
+      await shot(rq);
       await rq.context().close();
     });
 });

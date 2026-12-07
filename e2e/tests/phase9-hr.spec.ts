@@ -1,5 +1,5 @@
 import { Browser, Page, expect, test } from '@playwright/test';
-import { login } from './helpers';
+import { login, shot } from './helpers';
 
 async function as(browser: Browser, username: string): Promise<Page> {
   const context = await browser.newContext({ locale: 'fr-FR', acceptDownloads: true });
@@ -19,6 +19,7 @@ async function ensureFinance(browser: Browser): Promise<void> {
     await ku.getByTestId('fin-initialise').click();
     await expect(ku.getByTestId('fin-initialise')).toBeHidden();
   }
+  await shot(ku);
   await ku.context().close();
   const cdg = await as(browser, 'cdg');
   const values = cdg.waitForResponse((r) => r.url().includes('/finance/analytic/values'));
@@ -30,6 +31,7 @@ async function ensureFinance(browser: Browser): Promise<void> {
     await cdg.getByTestId('cc-add').click();
     await expect(cdg.getByTestId('cost-centers')).toContainText('ADM');
   }
+  await shot(cdg);
   await cdg.context().close();
 }
 
@@ -86,6 +88,9 @@ test.describe('Phase 9 — HR, payroll, expenses', () => {
       const closing = ku.waitForResponse((r) => r.url().includes('/leave/close-year'));
       await ku.getByTestId('close-year-run').click();
       expect((await closing).ok()).toBeTruthy();
+      await shot(emp);
+      await shot(manager);
+      await shot(ku);
       await Promise.all([emp.context().close(), manager.context().close(), ku.context().close()]);
     });
 
@@ -134,6 +139,8 @@ test.describe('Phase 9 — HR, payroll, expenses', () => {
       await ku.getByTestId('emp-search').fill('M0001');
       await ku.getByTestId('emp-table').getByTestId('table-row').filter({ hasText: 'M0001' }).first().click();
       await expect(ku.getByTestId('emp-gaps')).toContainText('HACCP');
+      await shot(ku);
+      await shot(mgr);
       await Promise.all([ku.context().close(), mgr.context().close()]);
     });
 
@@ -186,6 +193,10 @@ test.describe('Phase 9 — HR, payroll, expenses', () => {
       const emp = await as(browser, 'salarie');
       await emp.goto('/payroll/payslips');
       await expect(emp.getByTestId('my-payslips')).toContainText(period);
+      await shot(officer);
+      await shot(mgr);
+      await shot(treasurer);
+      await shot(emp);
       await Promise.all([officer.context().close(), mgr.context().close(), treasurer.context().close(),
         emp.context().close()]);
     });
@@ -236,6 +247,10 @@ test.describe('Phase 9 — HR, payroll, expenses', () => {
       await treasurer.goto(url);
       await treasurer.getByTestId('exp-pay').click();
       await expect(treasurer.getByTestId('exp-status')).toContainText('Remboursée');
+      await shot(emp);
+      await shot(manager);
+      await shot(accountant);
+      await shot(treasurer);
       await Promise.all([emp.context().close(), manager.context().close(), accountant.context().close(),
         treasurer.context().close()]);
     });

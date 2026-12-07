@@ -4,17 +4,25 @@ import dz.dnd.erp.platform.api.AccessControl;
 import dz.dnd.erp.platform.api.AuditTrail;
 import dz.dnd.erp.platform.api.BusinessException;
 import dz.dnd.erp.platform.api.DocumentStore;
+import dz.dnd.erp.platform.api.PageResponse;
 import dz.dnd.erp.platform.api.Parameters;
+import dz.dnd.erp.platform.api.Scope;
+import dz.dnd.erp.platform.api.ScopeType;
 import dz.dnd.erp.platform.internal.common.Actors;
 import dz.dnd.erp.platform.internal.common.Errors;
+import dz.dnd.erp.platform.internal.common.Pages;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
+import java.time.Instant;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.HexFormat;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -143,6 +151,55 @@ public class DocumentService implements DocumentStore {
     return ids.stream().map(id -> documents.findById(id).orElseThrow())
         .map(d -> info(d, versions.findByDocumentIdAndVersionNo(d.getId(), d.getCurrentVersion()).orElseThrow()))
         .toList();
+  }
+
+  /** Row of the document register (current version). */
+  public record DocumentRow(UUID id, String entityType, String entityId, String docType, String title,
+      int currentVersion, String filename, String contentType, long size, String sha256, Instant createdAt,
+      String createdBy, LocalDate retentionUntil, boolean legalHold) {
+  }
+
+  /**
+   * Document register of a company, newest first, server-side paginated; optional full-text query and filters on the
+   * owning object type and the document type.
+   */
+  @Transactional(readOnly = true)
+  public PageResponse<DocumentRow> browse(UUID companyId, String query, String entityType, String docType, int page,
+      int size) {
+    access.require("platform:dms:read", Scope.of(ScopeType.COMPANY, companyId));
+    Pageable pageable = Pages.of(page, size, Sort.unsorted());
+    StringBuilder where = new StringBuilder(" WHERE d.company_id = ?");
+    List<Object> args = new ArrayList<>(List.of(companyId));
+    if (query != null && !query.isBlank()) {
+      where.append(" AND (d.search_vector @@ plainto_tsquery('simple', ?) OR d.title ILIKE ? OR v.filename ILIKE ?)");
+      String like = "%" + query.trim() + "%";
+      args.addAll(List.of(query.trim(), like, like));
+    }
+    if (entityType != null && !entityType.isBlank()) {
+      where.append(" AND d.entity_type = ?");
+      args.add(entityType);
+    }
+    if (docType != null && !docType.isBlank()) {
+      where.append(" AND d.doc_type = ?");
+      args.add(docType);
+    }
+    String from = " FROM platform.document d JOIN platform.document_version v"
+        + " ON v.document_id = d.id AND v.version_no = d.current_version";
+    Long total = jdbc.queryForObject("SELECT count(*)" + from + where, Long.class, args.toArray());
+    List<Object> pageArgs = new ArrayList<>(args);
+    pageArgs.add(pageable.getPageSize());
+    pageArgs.add(pageable.getOffset());
+    List<DocumentRow> rows = jdbc.query("SELECT d.id, d.entity_type, d.entity_id, d.doc_type, d.title,"
+        + " d.current_version, v.filename, v.content_type, v.size_bytes, v.sha256, d.created_at, d.created_by,"
+        + " d.retention_until, d.legal_hold" + from + where + " ORDER BY d.created_at DESC, d.id LIMIT ? OFFSET ?",
+        (rs, i) -> new DocumentRow(rs.getObject(1, UUID.class), rs.getString(2), rs.getString(3), rs.getString(4),
+            rs.getString(5), rs.getInt(6), rs.getString(7), rs.getString(8), rs.getLong(9), rs.getString(10),
+            rs.getTimestamp(11).toInstant(), rs.getString(12), rs.getObject(13, LocalDate.class),
+            rs.getBoolean(14)),
+        pageArgs.toArray());
+    long count = total == null ? 0 : total;
+    return new PageResponse<>(rows, pageable.getPageNumber(), pageable.getPageSize(), count,
+        (int) ((count + pageable.getPageSize() - 1) / pageable.getPageSize()));
   }
 
   /** Deletion is refused during the legal retention period or under legal hold. */

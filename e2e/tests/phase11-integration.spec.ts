@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { Browser, Page, expect, request, test } from '@playwright/test';
-import { login } from './helpers';
+import { login, shot } from './helpers';
 import { textPdf } from './pdf';
 
 const API_URL = process.env.E2E_API_URL ?? 'http://localhost:8080';
@@ -56,6 +56,7 @@ test.describe('Phase 11 — interfaces, replay console, API clients, AI assistan
       await expect(a.getByTestId('int-sheet-status')).toContainText('À valider');
       await a.getByTestId('int-validate').click();
       await expect(lastSnack(a)).toContainText('Séparation des tâches');
+      await shot(a, 'fiche-interface-sod');
 
       // 2. the security administrator validates it
       const sec = (await as(browser, 'secadmin')).page;
@@ -65,6 +66,7 @@ test.describe('Phase 11 — interfaces, replay console, API clients, AI assistan
       await sec.getByTestId('int-validate').click();
       await expect(sec.getByTestId('int-sheet-status')).toContainText('Active');
       await expect(sec.getByTestId('int-sheet-status')).toContainText('secadmin');
+      await shot(sec, 'interface-validee');
 
       // 3. API client of the partner: technical role, key shown once, activated by another user
       await a.goto('/integration/api-clients');
@@ -77,12 +79,14 @@ test.describe('Phase 11 — interfaces, replay console, API clients, AI assistan
       await a.getByTestId('int-c-save').click();
       const apiKey = (await a.getByTestId('int-api-key').textContent())?.trim() ?? '';
       expect(apiKey).toMatch(/^dderp_/);
+      await shot(a, 'cle-api-affichee');
       await a.getByTestId('int-c-approve').click();
       await expect(lastSnack(a)).toContainText('Séparation des tâches');
       await sec.goto('/integration/api-clients');
       await row(sec, 'int-clients', clientId).click();
       await sec.getByTestId('int-c-approve').click();
       await expect(sec.getByTestId('int-client-panel')).toContainText('Actif');
+      await shot(sec, 'client-api-actif');
 
       // 4. the partner sends an item with an unknown family: refused (422), kept in the journal; the same message
       //    sent again is recognised by its idempotency key
@@ -105,12 +109,14 @@ test.describe('Phase 11 — interfaces, replay console, API clients, AI assistan
       await sec.goto('/integration/monitoring');
       await expect(sec.getByTestId(`int-health-${code}`)).toContainText('Incident');
       await expect(sec.getByTestId('int-open-incidents')).not.toHaveText('0');
+      await shot(sec, 'supervision-incident');
 
       // 6. the administrator corrects the content (motivated) but cannot replay his own correction
       await a.goto(`/integration/messages?interface=${code}`);
       await row(a, 'int-messages', code).click();
       await expect(a.getByTestId('int-msg-status-chip')).toContainText('En échec');
       await expect(a.getByTestId('int-msg-error')).toContainText('Famille inconnue');
+      await shot(a, 'message-en-echec');
       const fixed = { rows: [{ code: itemCode, name_fr: 'Article reçu par interface', type: 'CUT', stock_uom: 'PCE' }] };
       await a.getByTestId('int-payload').fill(JSON.stringify(fixed, null, 2));
       await a.getByTestId('int-reason').fill('Famille inexistante chez nous : article importé sans famille');
@@ -133,6 +139,7 @@ test.describe('Phase 11 — interfaces, replay console, API clients, AI assistan
         await expect(history).toContainText(step);
       }
       await expect(ku.getByTestId('int-msg-incidents')).toContainText('Résolu');
+      await shot(ku, 'message-rejoue');
 
       // 8. calls of the client are logged; once revoked its key is refused
       await a.goto('/integration/api-clients');
@@ -141,6 +148,7 @@ test.describe('Phase 11 — interfaces, replay console, API clients, AI assistan
       await a.getByTestId('int-c-reason').fill('Fin du contrat de prestation WMS');
       await a.getByTestId('int-c-revoke').click();
       await expect(a.getByTestId('int-client-panel')).toContainText('Révoqué');
+      await shot(a, 'client-revoque');
       expect((await send(apiKey, fixed)).status()).toBe(401);
       await api.dispose();
     });
@@ -156,6 +164,7 @@ test.describe('Phase 11 — interfaces, replay console, API clients, AI assistan
     const csv = readFileSync((await file.path()) as string, 'utf-8');
     expect(csv).toContain('username');
     expect(csv).toContain('secadmin');
+    await shot(a, 'console-admin');
   });
 
   test('[~DSI-165] AI assistant: KPI forecast accepted as a target change, anomalies rejected, invoice fields read from a PDF',
@@ -187,9 +196,11 @@ test.describe('Phase 11 — interfaces, replay console, API clients, AI assistan
       await cdg.getByTestId('ai-accept').click();
       await expect(cdg.getByTestId('ai-suggestion-status')).toContainText('Acceptée');
       await expect(cdg.getByTestId('ai-applied')).toContainText('BI-CHANGE:');
+      await shot(cdg, 'prevision-acceptee');
       // the accepted forecast is only a request: the KPI change waits for another user
       await cdg.goto('/bi/settings');
       await expect(cdg.getByText(/Prévision de l.assistant acceptée/).first()).toBeVisible();
+      await shot(cdg, 'demande-changement-kpi');
 
       // anomalies: a decision is always motivated
       await cdg.goto('/ai/assistant');
@@ -200,6 +211,7 @@ test.describe('Phase 11 — interfaces, replay console, API clients, AI assistan
       await cdg.getByTestId('ai-comment').fill('Historique trop court pour conclure');
       await cdg.getByTestId('ai-reject').click();
       await expect(cdg.getByTestId('ai-suggestion-status')).toContainText('Rejetée');
+      await shot(cdg, 'anomalies-rejetees');
 
       // invoice reading for the accountant: proposed fields, consistent amounts
       const acc = (await as(browser, 'comptable')).page;
@@ -217,6 +229,7 @@ test.describe('Phase 11 — interfaces, replay console, API clients, AI assistan
       await expect(fields).toContainText('000216001234567');
       await expect(fields).toContainText('119');
       await expect(acc.getByText('confiance 100 %')).toBeVisible();
+      await shot(acc, 'lecture-facture');
       await acc.getByTestId('ai-comment').fill('Champs repris dans la saisie de la facture');
       await acc.getByTestId('ai-accept').click();
       await expect(acc.getByTestId('ai-suggestion-status')).toContainText('Acceptée');

@@ -3,6 +3,7 @@ D&D ERP {{ .Chart.AppVersion }} — environment {{ .Values.global.environment }}
   Web application : {{ .Values.urls.web }}
   API             : {{ .Values.urls.api }}  (OpenAPI: {{ .Values.urls.api }}/swagger-ui.html)
 
-Before the first start, create the secrets {{ .Values.database.existingSecret }} (username, password){{ if .Values.backup.enabled }},
+Before the first start, create the secrets {{ .Values.database.existingSecret }} (username, password),
+{{ .Values.transport.existingSecret }} (signing-key){{ if eq .Values.storage.type "s3" }}, {{ .Values.storage.existingSecret }} (access-key, secret-key){{ end }}{{ if .Values.backup.enabled }},
 {{ .Values.backup.dbSecret }} (username, password) and {{ .Values.backup.existingSecret }} (passphrase, api-key){{ end }}.
 Every start is recorded in the deployment journal (Administration > Exploitation). See docs/ops/installation.md.

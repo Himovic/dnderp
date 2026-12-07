@@ -1,5 +1,5 @@
 import { Dir } from '@angular/cdk/bidi';
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
@@ -8,7 +8,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatSelectModule } from '@angular/material/select';
 import { MatBadgeModule } from '@angular/material/badge';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
-import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { Subject, debounceTime, distinctUntilChanged, filter, switchMap } from 'rxjs';
 import { ThemeService } from '../core/theme/theme.service';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -46,7 +46,10 @@ export class Shell {
   protected readonly languages = SUPPORTED_LANGUAGES;
   protected readonly theme = inject(ThemeService);
   private readonly router = inject(Router);
-  protected readonly navOpen = signal(localStorage.getItem('erp.nav') !== 'rail');
+  /** Phones and handheld terminals: the menu becomes an overlay drawer, closed by default. */
+  private readonly compactQuery = window.matchMedia('(max-width: 720px)');
+  protected readonly compact = signal(this.compactQuery.matches);
+  protected readonly navOpen = signal(!this.compactQuery.matches && localStorage.getItem('erp.nav') !== 'rail');
   protected readonly query = signal('');
   protected readonly hits = signal<SearchHit[]>([]);
   private readonly queries = new Subject<string>();
@@ -57,6 +60,14 @@ export class Shell {
   protected readonly build = signal<{ version: string; environment: string; commit: string | null } | null>(null);
 
   constructor() {
+    const onResize = (e: MediaQueryListEvent): void => {
+      this.compact.set(e.matches);
+      this.navOpen.set(!e.matches && localStorage.getItem('erp.nav') !== 'rail');
+    };
+    this.compactQuery.addEventListener('change', onResize);
+    inject(DestroyRef).onDestroy(() => this.compactQuery.removeEventListener('change', onResize));
+    this.router.events.pipe(filter((e) => e instanceof NavigationEnd && this.compact()))
+      .subscribe(() => this.navOpen.set(false));
     this.company.load();
     const api = inject(ApiClient);
     api.get<{ version: string; environment: string; commit: string | null }>('platform/public/info')
@@ -70,7 +81,9 @@ export class Shell {
 
   protected toggleNav(): void {
     this.navOpen.set(!this.navOpen());
-    localStorage.setItem('erp.nav', this.navOpen() ? 'full' : 'rail');
+    if (!this.compact()) {
+      localStorage.setItem('erp.nav', this.navOpen() ? 'full' : 'rail');
+    }
   }
 
   protected search(q: string): void {

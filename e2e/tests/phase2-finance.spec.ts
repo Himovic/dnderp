@@ -1,5 +1,5 @@
 import { Browser, Page, expect, test } from '@playwright/test';
-import { login } from './helpers';
+import { login, shot } from './helpers';
 
 async function as(browser: Browser, username: string): Promise<Page> {
   const context = await browser.newContext({ locale: 'fr-FR', acceptDownloads: true });
@@ -40,6 +40,7 @@ test.describe('Phase 2 — finance and treasury (D07)', () => {
         await ku.getByTestId('fin-initialise').click();
         await expect(ku.getByTestId('fin-initialise')).toBeHidden();
       }
+      await shot(ku);
       await ku.context().close();
 
       // Management controller (owner of the analytic axes): cost centre ADM (idempotent).
@@ -53,6 +54,7 @@ test.describe('Phase 2 — finance and treasury (D07)', () => {
         await cdg.getByTestId('cc-add').click();
         await expect(cdg.getByTestId('cost-centers')).toContainText('ADM');
       }
+      await shot(cdg);
       await cdg.context().close();
 
       // 2. Accountant enters the supplier invoice; another accountant validates it (SoD).
@@ -80,12 +82,14 @@ test.describe('Phase 2 — finance and treasury (D07)', () => {
       await acc.getByTestId('entry-validate').click();
       await expect(acc.locator('.mat-mdc-snack-bar-label').last()).toBeVisible();
       await expect(acc.getByTestId('entry-status')).toHaveText('Brouillon');
+      await shot(acc);
       await acc.context().close();
 
       const chief = await as(browser, 'chef-comptable');
       await chief.goto(entryUrl);
       await chief.getByTestId('entry-validate').click();
       await expect(chief.getByTestId('entry-status')).toHaveText('Validée');
+      await shot(chief);
       await chief.context().close();
 
       // 3. Treasurer proposes the payment (verified RIB only); signatories sign; treasurer executes.
@@ -113,12 +117,14 @@ test.describe('Phase 2 — finance and treasury (D07)', () => {
       await expect(dg.getByTestId('order-status')).toHaveText('1re signature');
       await dg.getByTestId('order-sign').click();
       await expect(dg.locator('.mat-mdc-snack-bar-label').last()).toContainText('Double signature refusée');
+      await shot(dg);
       await dg.context().close();
 
       const daf = await as(browser, 'daf');
       await daf.goto(orderUrl);
       await daf.getByTestId('order-sign').click();
       await expect(daf.getByTestId('order-status')).toHaveText('Approuvé');
+      await shot(daf);
       await daf.context().close();
 
       await trs.goto(orderUrl);
@@ -142,6 +148,7 @@ test.describe('Phase 2 — finance and treasury (D07)', () => {
       await feeLine.getByTestId('book-fees').click();
       await expect(trs.getByTestId('unmatched-bank-line').filter({ hasText: `FR-${n}` })).toHaveCount(0);
       await expect(trs.getByTestId('reconciled')).toHaveText('Rapproché');
+      await shot(trs);
       await trs.context().close();
 
       // 5. Reporting: trial balance with the expense (cost centre) and the bank fees.
@@ -153,6 +160,7 @@ test.describe('Phase 2 — finance and treasury (D07)', () => {
       await expect(table.getByTestId('simple-row').filter({ hasText: /^613/ })).toHaveCount(1);
       await expect(table.getByTestId('simple-row').filter({ hasText: /^627/ })).toHaveCount(1);
       await expect(table.getByTestId('simple-row').filter({ hasText: /^512/ })).toHaveCount(1);
+      await shot(rep);
       await rep.context().close();
     });
 });

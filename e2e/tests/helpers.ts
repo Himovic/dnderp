@@ -1,4 +1,6 @@
-import { Page, expect } from '@playwright/test';
+import { Page, expect, test } from '@playwright/test';
+import { mkdirSync } from 'node:fs';
+import { join } from 'node:path';
 import { createHmac } from 'node:crypto';
 
 export const DEMO_PASSWORD = process.env.E2E_DEMO_PASSWORD ?? 'DemoErp2026!';
@@ -17,6 +19,7 @@ export function totp(secret = DEMO_OTP_SECRET, at = Date.now()): string {
 
 /** Signs in through the Keycloak login page (SSO) and waits for the ERP shell. */
 export async function login(page: Page, username: string, password = DEMO_PASSWORD): Promise<void> {
+  users.set(page, username);
   await page.goto('/');
   await page.waitForURL(/\/realms\/dd-erp\/protocol\/openid-connect\/auth/);
   for (let attempt = 1; ; attempt++) {
@@ -26,7 +29,7 @@ export async function login(page: Page, username: string, password = DEMO_PASSWO
     await page.locator('#kc-login').click();
     // roles flagged MFA: Keycloak asks for the one-time code after the password
     const otp = page.locator('#otp');
-    const shell = page.getByTestId('user-name');
+    const shell = page.getByTestId('user-menu');
     const refused = page.locator('#username[aria-invalid="true"]');
     await expect(otp.or(shell).or(refused)).toBeVisible();
     if (await refused.isVisible()) {
@@ -61,4 +64,29 @@ export async function login(page: Page, username: string, password = DEMO_PASSWO
       }
     }
   }
+}
+
+const users = new WeakMap<Page, string>();
+const shots = new Map<string, number>();
+
+/**
+ * Documentation screenshot of the current step (`docs/manuel`), taken only when DOC_SHOTS_DIR is set:
+ * `<scenario tag>-<step>-<user>[-<label>].jpg`, the tag being the first `[XXX]` of the test title.
+ */
+export async function shot(page: Page, label = ''): Promise<void> {
+  const dir = process.env.DOC_SHOTS_DIR;
+  if (!dir || page.isClosed()) {
+    return;
+  }
+  const title = test.info().title;
+  const tag = /\[~?([A-Z]+-?\d+)\]/.exec(title)?.[1]
+    ?? title.split(/\s+/).slice(0, 4).join('-').toLowerCase().replace(/[^a-z0-9-]/g, '');
+  const step = (shots.get(tag) ?? 0) + 1;
+  shots.set(tag, step);
+  await page.waitForLoadState('networkidle').catch(() => undefined);
+  await page.waitForTimeout(400);
+  const user = users.get(page) ?? 'anonyme';
+  const name = [tag, String(step).padStart(2, '0'), user, label].filter((x) => x).join('-');
+  mkdirSync(dir, { recursive: true });
+  await page.screenshot({ path: join(dir, `${name}.jpg`), type: 'jpeg', quality: 82, fullPage: true });
 }

@@ -2068,5 +2068,20 @@
     "downloads": "Downloads",
     "produce": "Validate and produce",
     "download": "Download"
+  },
+  "dms": {
+    "hint": "Register of the company's attachments: versions, SHA-256 fingerprint, legal retention.",
+    "search": "Search (title, file, text)",
+    "object": "Linked object",
+    "docType": "Document type",
+    "apply": "Filter",
+    "file": "File",
+    "version": "Version",
+    "fingerprint": "SHA-256 fingerprint",
+    "deposited": "Deposited on",
+    "depositedBy": "Deposited by",
+    "retention": "Retained until",
+    "legalHold": "legal hold",
+    "download": "Download"
   }
 }

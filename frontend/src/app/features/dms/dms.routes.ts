@@ -1,11 +1,6 @@
 import { Routes } from '@angular/router';
 
-/** dms feature area (delivered in phase 1). */
+/** Document register (GED): attachments of every business object of the current company. */
 export const routes: Routes = [
-  {
-    path: '',
-    loadComponent: () =>
-      import('../module-placeholder/module-placeholder').then((m) => m.ModulePlaceholder),
-    data: { domain: 'dms', phase: 1 },
-  },
+  { path: '', loadComponent: () => import('./dms').then((m) => m.Dms) },
 ];

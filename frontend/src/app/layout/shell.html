@@ -1,6 +1,7 @@
 <div class="root" [dir]="language.direction()">
   <mat-sidenav-container class="container">
-    <mat-sidenav mode="side" opened class="sidenav" [class.rail]="!navOpen()">
+    <mat-sidenav [mode]="compact() ? 'over' : 'side'" [opened]="!compact() || navOpen()" class="sidenav"
+                 [class.rail]="!compact() && !navOpen()" (closedStart)="navOpen.set(false)">
       <div class="brand-row">
         <a routerLink="/" class="brand">
           <span class="logo" aria-hidden="true">D&amp;D</span>
@@ -69,7 +70,7 @@
         </button>
         <button mat-button [matMenuTriggerFor]="langMenu" data-testid="language-menu" class="lang">
           <mat-icon>translate</mat-icon>
-          {{ 'language.' + language.current() | translate }}
+          <span class="lang-label">{{ 'language.' + language.current() | translate }}</span>
         </button>
         <mat-menu #langMenu="matMenu">
           @for (lang of languages; track lang) {

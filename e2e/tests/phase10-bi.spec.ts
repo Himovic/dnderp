@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { Browser, Page, expect, test } from '@playwright/test';
-import { login } from './helpers';
+import { login, shot } from './helpers';
 
 async function as(browser: Browser, username: string): Promise<Page> {
   const context = await browser.newContext({ locale: 'fr-FR', acceptDownloads: true });
@@ -94,6 +94,7 @@ test.describe('Phase 10 — BI, KPI, alerts, exports', () => {
       expect(csv).toContain('direction');
       await dg.goto('/bi/exports');
       await expect(dg.getByTestId('bi-exports').getByTestId('table-row').first()).toContainText('SAL_REVENUE');
+      await shot(dg);
       await dg.context().close();
     });
 
@@ -106,6 +107,7 @@ test.describe('Phase 10 — BI, KPI, alerts, exports', () => {
     await expect(cdg.getByTestId('bi-dimension')).toHaveValue('ITEM');
     await cdg.goBack();
     await drill(cdg, 'INV_NEAR_EXPIRY');
+    await shot(cdg);
     await cdg.context().close();
   });
 
@@ -117,6 +119,7 @@ test.describe('Phase 10 — BI, KPI, alerts, exports', () => {
     await cdg.goBack();
     await drill(cdg, 'PRD_DOWNTIME');
     await expect(cdg.getByTestId('bi-dimension')).toHaveValue('REASON');
+    await shot(cdg);
     await cdg.context().close();
   });
 
@@ -126,6 +129,7 @@ test.describe('Phase 10 — BI, KPI, alerts, exports', () => {
     await expectCards(cdg, ['MNT_PREVENTIVE_ON_TIME', 'MNT_MTTR', 'MNT_MTBF', 'MNT_AVAILABILITY', 'MNT_COST']);
     await drill(cdg, 'MNT_COST');
     await expect(cdg.getByTestId('bi-dimension')).toHaveValue('EQUIPMENT');
+    await shot(cdg);
     await cdg.context().close();
   });
 
@@ -146,6 +150,7 @@ test.describe('Phase 10 — BI, KPI, alerts, exports', () => {
       await pending(cdg).click();
       await cdg.getByTestId('bi-approve').click();
       await expect(cdg.locator('.snack-error')).toBeVisible();
+      await shot(cdg);
       await cdg.context().close();
       const daf = await as(browser, 'daf');
       await daf.goto('/bi/settings');
@@ -153,6 +158,7 @@ test.describe('Phase 10 — BI, KPI, alerts, exports', () => {
       await daf.getByTestId('bi-decision-comment').fill('Validé');
       await daf.getByTestId('bi-approve').click();
       await expect(daf.getByTestId('bi-kpi-MNT_MTTR')).toContainText(warn.replace('.', ','));
+      await shot(daf);
       await daf.context().close();
     });
 });

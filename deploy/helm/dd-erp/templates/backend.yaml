@@ -45,6 +45,18 @@ spec:
             - { name: OIDC_JWK_SET_URI, value: {{ .Values.urls.oidcJwkSetUri | quote }} }
             - { name: CORS_ALLOWED_ORIGINS, value: {{ .Values.urls.web | quote }} }
             - { name: TRACING_SAMPLING, value: {{ .Values.backend.tracingSampling | quote }} }
+            - { name: ERP_STORAGE_TYPE, value: {{ .Values.storage.type | quote }} }
+            {{- if eq .Values.storage.type "s3" }}
+            - { name: ERP_STORAGE_S3_ENDPOINT, value: {{ .Values.storage.endpoint | quote }} }
+            - { name: ERP_STORAGE_S3_BUCKET, value: {{ .Values.storage.bucket | quote }} }
+            - { name: ERP_STORAGE_S3_SSE, value: {{ .Values.storage.sse | quote }} }
+            - name: ERP_STORAGE_S3_ACCESSKEY
+              valueFrom: { secretKeyRef: { name: {{ .Values.storage.existingSecret }}, key: access-key } }
+            - name: ERP_STORAGE_S3_SECRETKEY
+              valueFrom: { secretKeyRef: { name: {{ .Values.storage.existingSecret }}, key: secret-key } }
+            {{- end }}
+            - name: ERP_TRANSPORT_SIGNINGKEY
+              valueFrom: { secretKeyRef: { name: {{ .Values.transport.existingSecret }}, key: signing-key } }
             - { name: JAVA_TOOL_OPTIONS, value: {{ .Values.backend.javaOpts | quote }} }
             {{- if .Values.ai.enabled }}
             - { name: ERP_AI_URL, value: {{ printf "http://%s-ai:8000" (include "dd-erp.fullname" .) | quote }} }

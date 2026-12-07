@@ -1,5 +1,5 @@
 import { Browser, Page, expect, test } from '@playwright/test';
-import { login } from './helpers';
+import { login, shot } from './helpers';
 
 async function as(browser: Browser, username: string): Promise<Page> {
   const context = await browser.newContext({ locale: 'fr-FR' });
@@ -19,6 +19,7 @@ async function ensureFinance(browser: Browser): Promise<void> {
     await ku.getByTestId('fin-initialise').click();
     await expect(ku.getByTestId('fin-initialise')).toBeHidden();
   }
+  await shot(ku);
   await ku.context().close();
   const cdg = await as(browser, 'cdg');
   const values = cdg.waitForResponse((r) => r.url().includes('/finance/analytic/values'));
@@ -30,6 +31,7 @@ async function ensureFinance(browser: Browser): Promise<void> {
     await cdg.getByTestId('cc-add').click();
     await expect(cdg.getByTestId('cost-centers')).toContainText('ADM');
   }
+  await shot(cdg);
   await cdg.context().close();
 }
 
@@ -50,6 +52,7 @@ async function requisition(browser: Browser, qty: string, price: string): Promis
   await expect(planner.getByTestId('req-status')).toHaveText('En approbation');
   const number = ((await planner.getByTestId('req-number').textContent()) ?? '').split(' — ')[0].trim();
   const url = planner.url();
+  await shot(planner);
   await planner.context().close();
   return { url, number };
 }
@@ -62,6 +65,7 @@ async function approveFromInbox(browser: Browser, number: string): Promise<void>
   await item.getByTestId('inbox-comment').fill('Besoin confirmé');
   await item.getByTestId('inbox-approve').click();
   await expect(cdg.getByTestId('inbox-item').filter({ hasText: number })).toHaveCount(0);
+  await shot(cdg);
   await cdg.context().close();
 }
 
@@ -83,6 +87,7 @@ test.describe('Phase 3 — procure-to-pay', () => {
       await expect(buyer.getByTestId('po-status')).toHaveText('Émise');
       const poUrl = buyer.url();
       const poNumber = ((await buyer.getByTestId('po-number').textContent()) ?? '').split(' — ')[0].trim();
+      await shot(buyer);
       await buyer.context().close();
 
       // Storekeeper: partial receipt, the back-order stays open, then the balance
@@ -98,6 +103,7 @@ test.describe('Phase 3 — procure-to-pay', () => {
       await store.getByTestId('entry-lot-0').fill('LOT-CRT-2');
       await store.getByTestId('receipt-save').click();
       await expect(store.getByTestId('po-status')).toHaveText('Reçue');
+      await shot(store);
       await store.context().close();
 
       // Accountant: invoice 2 % above the order price -> three-way match exception
@@ -110,6 +116,7 @@ test.describe('Phase 3 — procure-to-pay', () => {
       await expect(acc.getByTestId('invoice-match')).toHaveText('Écart');
       await expect(acc.getByTestId('match-details')).toContainText('écart de prix');
       const invoiceUrl = acc.url();
+      await shot(acc);
       await acc.context().close();
 
       // Finance key user: the BAP is refused until the deviation is accepted with a reason
@@ -124,6 +131,7 @@ test.describe('Phase 3 — procure-to-pay', () => {
       await ku.getByTestId('invoice-approve').click();
       await expect(ku.getByTestId('invoice-status')).toHaveText('Approuvée');
       await expect(ku.getByTestId('invoice-entry')).not.toBeEmpty();
+      await shot(ku);
       await ku.context().close();
 
       // Supplier portal: the supplier sees its order and the approved invoice awaiting payment
@@ -132,6 +140,7 @@ test.describe('Phase 3 — procure-to-pay', () => {
       await expect(supplier.getByTestId('portal-partner')).toContainText('Emballages Sahel');
       await expect(supplier.getByTestId('portal-order').filter({ hasText: poNumber })).toHaveCount(1);
       await expect(supplier.getByTestId('portal-invoices')).toContainText('APPROVED_UNPAID');
+      await shot(supplier);
       await supplier.context().close();
     });
 
@@ -165,6 +174,7 @@ test.describe('Phase 3 — procure-to-pay', () => {
     await buyer.getByTestId('order-supplier').fill('F-TRANS-001');
     await buyer.getByTestId('order-create').click();
     await expect(buyer.getByTestId('po-status')).toHaveText('Émise');
+    await shot(buyer);
     await buyer.context().close();
   });
 });

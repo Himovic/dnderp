@@ -1,5 +1,5 @@
 import { Browser, Page, expect, test } from '@playwright/test';
-import { login } from './helpers';
+import { login, shot } from './helpers';
 
 async function as(browser: Browser, username: string): Promise<Page> {
   const context = await browser.newContext({ locale: 'fr-FR' });
@@ -12,6 +12,7 @@ test.describe('Phase 1 — platform and master data', () => {
   test('[~D09] [~EXT-0404] a blocking SoD conflict is shown and assignment is disabled', async ({ browser }) => {
     // The buyer logs in once so that the account exists (just-in-time provisioning).
     const buyer = await as(browser, 'acheteur');
+    await shot(buyer);
     await buyer.context().close();
 
     const sec = await as(browser, 'secadmin');
@@ -42,6 +43,7 @@ test.describe('Phase 1 — platform and master data', () => {
     await buyer.getByTestId('item-submit').click();
     await expect(buyer.getByTestId('item-status')).toHaveText('En attente de validation');
     const itemUrl = buyer.url();
+    await shot(buyer);
     await buyer.context().close();
 
     const owner = await as(browser, 'ku-stocks');

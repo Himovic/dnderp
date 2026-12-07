@@ -68,4 +68,37 @@ class DocumentIT extends PlatformIntegrationTest {
     assertThatThrownBy(() -> documents.delete(doc.id(), "nettoyage"))
         .isInstanceOf(BusinessException.class).hasMessage("DOCUMENT_UNDER_RETENTION");
   }
+
+  @Test
+  @Requirement(value = {"EXT-0043", "EXT-0045"}, partial = true)
+  void registerListsTheDocumentsOfACompanyPageByPageWithFilters() {
+    users.as(unique("sec"), "SECURITY_ADMIN");
+    String role = "DMS_REG_" + unique("R").replace("-", "").toUpperCase();
+    roleService.create(new dz.dnd.erp.platform.internal.iam.RoleService.RoleCommand(role, "GED registre", null, null,
+        false, true, java.util.Set.of("platform:dms:*")));
+    users.as(unique("gedr"), role);
+    java.util.UUID company = java.util.UUID.randomUUID();
+    String tag = unique("REG");
+    documents.attach(company, "SalesDelivery", tag + "-1", "POD", "BL émargé " + tag, "bl.pdf", "application/pdf",
+        "%PDF bl".getBytes(StandardCharsets.UTF_8));
+    documents.attach(company, "SalesDelivery", tag + "-2", "POD", "BL émargé bis " + tag, "bl2.pdf",
+        "application/pdf", "%PDF bl2".getBytes(StandardCharsets.UTF_8));
+    DocumentInfo last = documents.attach(company, "ExpenseReport", tag + "-3", "RECEIPT", "Ticket " + tag,
+        "ticket.pdf", "application/pdf", "%PDF ticket".getBytes(StandardCharsets.UTF_8));
+    documents.attach(java.util.UUID.randomUUID(), "SalesDelivery", tag + "-4", "POD", "Autre société " + tag,
+        "x.pdf", "application/pdf", "%PDF x".getBytes(StandardCharsets.UTF_8));
+
+    var first = documents.browse(company, null, null, null, 0, 2);
+    assertThat(first.totalElements()).isEqualTo(3);
+    assertThat(first.totalPages()).isEqualTo(2);
+    assertThat(first.content()).hasSize(2).first().extracting(DocumentService.DocumentRow::id).isEqualTo(last.id());
+    assertThat(documents.browse(company, null, null, null, 1, 2).content()).hasSize(1);
+    assertThat(documents.browse(company, null, "SalesDelivery", "POD", 0, 50).totalElements()).isEqualTo(2);
+    assertThat(documents.browse(company, "ticket", null, null, 0, 50).content())
+        .singleElement().extracting(DocumentService.DocumentRow::filename).isEqualTo("ticket.pdf");
+
+    // violation: a supplier-portal account may deposit files but never read the register
+    users.as(unique("portal"), "SUPPLIER_PORTAL");
+    assertThatThrownBy(() -> documents.browse(company, null, null, null, 0, 50)).hasMessage("ACCESS_DENIED");
+  }
 }

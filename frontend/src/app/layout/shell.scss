@@ -239,6 +239,15 @@
   .company { width: 160px; }
 }
 
+@media (max-width: 720px) {
+  .topbar { gap: 4px; padding: 0 8px; }
+  .search { flex: 1; width: auto; min-width: 0; overflow: hidden; }
+  .search input { width: 100%; min-width: 0; }
+  .spacer { display: none; }
+  .company, .lang-label, .user-name { display: none; }
+  .page { padding: 12px 12px 32px; }
+}
+
 .app-footer {
   padding: 4px 24px 12px;
   font-size: 12px;

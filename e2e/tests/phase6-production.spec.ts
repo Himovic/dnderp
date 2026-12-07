@@ -1,5 +1,5 @@
 import { Browser, Page, expect, test } from '@playwright/test';
-import { login } from './helpers';
+import { login, shot } from './helpers';
 
 async function as(browser: Browser, username: string): Promise<Page> {
   const context = await browser.newContext({ locale: 'fr-FR', acceptDownloads: true });
@@ -19,6 +19,7 @@ async function ensureFinance(browser: Browser): Promise<void> {
     await ku.getByTestId('fin-initialise').click();
     await expect(ku.getByTestId('fin-initialise')).toBeHidden();
   }
+  await shot(ku);
   await ku.context().close();
   const cdg = await as(browser, 'cdg');
   const values = cdg.waitForResponse((r) => r.url().includes('/finance/analytic/values'));
@@ -30,6 +31,7 @@ async function ensureFinance(browser: Browser): Promise<void> {
     await cdg.getByTestId('cc-add').click();
     await expect(cdg.getByTestId('cost-centers')).toContainText('ADM');
   }
+  await shot(cdg);
   await cdg.context().close();
 }
 
@@ -49,6 +51,7 @@ async function openingStock(browser: Browser, csv: string, name: string): Promis
   await ku.getByTestId('import-file').setInputFiles({ name, mimeType: 'text/csv', buffer: Buffer.from(csv, 'utf-8') });
   await expect(ku.getByTestId('import-result')).toBeVisible();
   await expect(ku.getByTestId('import-rejection')).toHaveCount(0);
+  await shot(ku);
   await ku.context().close();
 }
 
@@ -77,12 +80,14 @@ test.describe('Phase 6 — production, planning, livestock', () => {
       const number = ((await planner.locator('erp-page-header h1').textContent()) ?? '').trim();
       await planner.getByTestId('of-release').click();
       await expect(planner.locator('.mat-mdc-snack-bar-label').last()).toContainText('ne peut pas le lancer');
+      await shot(planner);
       await planner.context().close();
 
       const lead = await as(browser, 'chef-atelier');
       await lead.goto(orderUrl);
       await lead.getByTestId('of-release').click();
       await expect(lead.getByTestId('of-status')).toHaveText('Lancé');
+      await shot(lead);
       await lead.context().close();
 
       // PCI 3: the storekeeper issues the reserved carcasses, weighed
@@ -95,6 +100,7 @@ test.describe('Phase 6 — production, planning, livestock', () => {
       await mag.getByTestId('consume-run').click();
       await expect(mag.getByTestId('of-status')).toHaveText('En cours');
       await expect(mag.getByTestId('of-input')).toContainText('560');
+      await shot(mag);
       await mag.context().close();
 
       // SCE-024: declarations; the undeclared loss blocks completion until the scrap is declared
@@ -117,6 +123,7 @@ test.describe('Phase 6 — production, planning, livestock', () => {
       await lead2.getByTestId('declare-run').click();
       await lead2.getByTestId('of-complete').click();
       await expect(lead2.getByTestId('of-status')).toHaveText('Terminé');
+      await shot(lead2);
       await lead2.context().close();
 
       // PCI 5: the cuts are in quarantine until quality releases them
@@ -124,6 +131,7 @@ test.describe('Phase 6 — production, planning, livestock', () => {
       await qa.goto('/inventory/lots');
       await qa.getByTestId('lot-search').fill(number);
       await expect(qa.getByTestId('lots-table').getByTestId('table-row').first()).toContainText('Quarantaine');
+      await shot(qa);
       await qa.context().close();
 
       // PCI 6 / SCE-026: financial closing by management control, yield against standard
@@ -134,6 +142,7 @@ test.describe('Phase 6 — production, planning, livestock', () => {
       await expect(cdg.getByTestId('of-yield')).toContainText('89,286 %');
       await cdg.goto('/production/yields');
       await expect(cdg.getByTestId('yields')).toContainText(number);
+      await shot(cdg);
       await cdg.context().close();
     });
 
@@ -145,6 +154,7 @@ test.describe('Phase 6 — production, planning, livestock', () => {
       await rep.getByTestId('fc-qty').fill('12');
       await rep.getByTestId('fc-save').click();
       await expect(rep.getByTestId('forecasts')).toContainText('HACHE-BOV');
+      await shot(rep);
       await rep.context().close();
       const planner = await as(browser, 'planificateur');
       await planner.goto('/planning');
@@ -153,6 +163,7 @@ test.describe('Phase 6 — production, planning, livestock', () => {
       await planner.getByTestId('mrp-reason').fill('Heures supplémentaires validées par la direction');
       await planner.getByTestId('mrp-validate').click();
       await expect(planner.getByTestId('mrp-status')).toHaveText('Validé');
+      await shot(planner);
       await planner.context().close();
     });
 
@@ -167,6 +178,7 @@ test.describe('Phase 6 — production, planning, livestock', () => {
       await buyer.getByTestId('liv-tags').fill(`DZ${n}A:470, DZ${n}B:505`);
       await buyer.getByTestId('liv-purchase').click();
       await expect(buyer.getByTestId('liv-animal').filter({ hasText: `DZ${n}A` })).toBeVisible();
+      await shot(buyer);
       await buyer.context().close();
 
       const vet = await as(browser, 'resp-qualite');
@@ -176,6 +188,7 @@ test.describe('Phase 6 — production, planning, livestock', () => {
         await row.getByRole('button', { name: 'Apte', exact: true }).click();
         await expect(vet.getByTestId('liv-animal').filter({ hasText: tag })).toContainText('FIT');
       }
+      await shot(vet);
       await vet.context().close();
 
       const lead = await as(browser, 'chef-atelier');
@@ -188,6 +201,7 @@ test.describe('Phase 6 — production, planning, livestock', () => {
       await lead.getByTestId('liv-carcass-item').fill('CARC-BOV');
       await lead.getByTestId('liv-slaughter').click();
       await expect(lead.getByTestId('liv-slaughters').getByTestId('simple-row').first()).toContainText('55,692 %');
+      await shot(lead);
       await lead.context().close();
     });
 });

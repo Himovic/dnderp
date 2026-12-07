@@ -1,5 +1,5 @@
 import { Browser, Page, expect, test } from '@playwright/test';
-import { login } from './helpers';
+import { login, shot } from './helpers';
 
 async function as(browser: Browser, username: string): Promise<Page> {
   const context = await browser.newContext({ locale: 'fr-FR', acceptDownloads: true });
@@ -19,6 +19,7 @@ async function ensureFinance(browser: Browser): Promise<void> {
     await ku.getByTestId('fin-initialise').click();
     await expect(ku.getByTestId('fin-initialise')).toBeHidden();
   }
+  await shot(ku);
   await ku.context().close();
   const cdg = await as(browser, 'cdg');
   const values = cdg.waitForResponse((r) => r.url().includes('/finance/analytic/values'));
@@ -30,6 +31,7 @@ async function ensureFinance(browser: Browser): Promise<void> {
     await cdg.getByTestId('cc-add').click();
     await expect(cdg.getByTestId('cost-centers')).toContainText('ADM');
   }
+  await shot(cdg);
   await cdg.context().close();
 }
 
@@ -49,6 +51,7 @@ async function openingStock(browser: Browser, csv: string, name: string): Promis
   await ku.getByTestId('import-file').setInputFiles({ name, mimeType: 'text/csv', buffer: Buffer.from(csv, 'utf-8') });
   await expect(ku.getByTestId('import-result')).toBeVisible();
   await expect(ku.getByTestId('import-rejection')).toHaveCount(0);
+  await shot(ku);
   await ku.context().close();
 }
 
@@ -85,6 +88,7 @@ test.describe('Phase 5 — order-to-cash, CRM, logistics, points of sale, custom
       await rep.getByTestId('so-approve-discount').click();
       await expect(rep.locator('.mat-mdc-snack-bar-label').last()).toBeVisible();
       await expect(rep.getByTestId('so-status')).toHaveText('Remise à valider');
+      await shot(rep);
       await rep.context().close();
 
       const dirCom = await as(browser, 'ku-commercial');
@@ -92,6 +96,7 @@ test.describe('Phase 5 — order-to-cash, CRM, logistics, points of sale, custom
       await dirCom.getByTestId('so-reason').fill('Client stratégique, volume annuel');
       await dirCom.getByTestId('so-approve-discount').click();
       await expect(dirCom.getByTestId('so-status')).toHaveText('Confirmée');
+      await shot(dirCom);
       await dirCom.context().close();
 
       // 2. Preparation by scan (FEFO lot allocated by the system), blind control and shipment
@@ -108,6 +113,7 @@ test.describe('Phase 5 — order-to-cash, CRM, logistics, points of sale, custom
       await mag.getByTestId('pick-0').click();
       await expect(mag.getByTestId('pl-status')).toHaveText('Préparée');
       const pickUrl = mag.url();
+      await shot(mag);
       await mag.context().close();
 
       const lead = await as(browser, 'chef-entrepot');
@@ -136,6 +142,7 @@ test.describe('Phase 5 — order-to-cash, CRM, logistics, points of sale, custom
       await lead.getByTestId('trip-temp').fill('2.5');
       await lead.getByTestId('trip-temp-add').click();
       await expect(lead.getByTestId('trip-temps')).toContainText('2.5');
+      await shot(lead);
       await lead.context().close();
 
       // 4. PCI 4: no invoice before the proof of delivery
@@ -144,6 +151,7 @@ test.describe('Phase 5 — order-to-cash, CRM, logistics, points of sale, custom
       await expect(acc.getByTestId('so-invoice')).toBeVisible();
       await acc.getByTestId('so-invoice').click();
       await expect(acc.locator('.mat-mdc-snack-bar-label').last()).toContainText('PCI 4');
+      await shot(acc);
       await acc.context().close();
 
       // the storekeeper-driver records the signed delivery note at the stop
@@ -153,6 +161,7 @@ test.describe('Phase 5 — order-to-cash, CRM, logistics, points of sale, custom
       await stop.getByTestId('stop-signer').fill('M. Benali (réception)');
       await stop.getByTestId('stop-file').setInputFiles(PDF);
       await expect(drv.getByTestId('trip-stop').filter({ hasText: 'Grossiste' })).toContainText('Livré');
+      await shot(drv);
       await drv.context().close();
 
       const back = await as(browser, 'chef-entrepot');
@@ -160,6 +169,7 @@ test.describe('Phase 5 — order-to-cash, CRM, logistics, points of sale, custom
       await back.getByTestId('trip-km').fill('64');
       await back.getByTestId('trip-close').click();
       await expect(back.getByTestId('trip-status')).toHaveText('Clôturée');
+      await shot(back);
       await back.context().close();
 
       // 5. PCI 5: invoice from the signed delivery note; PCI 6: credit note created by the accountant, validated by the DAF
@@ -175,12 +185,14 @@ test.describe('Phase 5 — order-to-cash, CRM, logistics, points of sale, custom
       await expect(acc2.getByTestId('cn-row')).toHaveCount(1);
       await acc2.getByTestId('cn-validate').click();
       await expect(acc2.locator('.mat-mdc-snack-bar-label').last()).toBeVisible();
+      await shot(acc2);
       await acc2.context().close();
 
       const daf = await as(browser, 'daf');
       await daf.goto(invoiceUrl);
       await daf.getByTestId('cn-validate').click();
       await expect(daf.getByTestId('cn-row')).toContainText('Validé');
+      await shot(daf);
       await daf.context().close();
 
       // PCI 7: the treasurer records the transfer of the remaining amount, lettered with the invoice
@@ -191,6 +203,7 @@ test.describe('Phase 5 — order-to-cash, CRM, logistics, points of sale, custom
       await expect(trs.getByTestId('rc-result')).toContainText('Lettrage');
       await expect(trs.getByTestId('si-status')).toHaveText('Réglée');
       await expect(trs.getByTestId('rc-result')).not.toContainText('—');
+      await shot(trs);
       await trs.context().close();
     });
 
@@ -223,6 +236,7 @@ test.describe('Phase 5 — order-to-cash, CRM, logistics, points of sale, custom
       await expect(rep.getByTestId('opp-stage')).toHaveText('Gagnée');
       await expect(rep.getByTestId('opp-partner')).toContainText(`C-E2E-${n}`);
       await expect(rep.getByTestId('opp-partner')).toContainText('Brouillon');
+      await shot(rep);
       await rep.context().close();
     });
 
@@ -256,6 +270,7 @@ test.describe('Phase 5 — order-to-cash, CRM, logistics, points of sale, custom
       await cashier.getByTestId('pos-counted').fill(String(total));
       await cashier.getByTestId('pos-close').click();
       await expect(cashier.getByTestId('pos-status')).toHaveText('Comptée');
+      await shot(cashier);
       await cashier.context().close();
 
       const manager = await as(browser, 'ku-commercial');
@@ -264,6 +279,7 @@ test.describe('Phase 5 — order-to-cash, CRM, logistics, points of sale, custom
       await manager.getByTestId('pos-validate').click();
       await expect(manager.getByTestId('pos-status')).toHaveText('Validée (Z)');
       await expect(manager.getByTestId('pos-entries')).toContainText('VTE');
+      await shot(manager);
       await manager.context().close();
     });
 
@@ -281,6 +297,7 @@ test.describe('Phase 5 — order-to-cash, CRM, logistics, points of sale, custom
       await client.getByTestId('cp-order').click();
       await expect(client.getByTestId('cp-result')).toBeVisible();
       await expect(client.getByTestId('cp-orders')).toContainText('PORTAIL-');
+      await shot(client);
       await client.context().close();
     });
 });

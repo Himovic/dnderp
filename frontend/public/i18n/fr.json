@@ -2068,5 +2068,20 @@
     "downloads": "Téléchargements",
     "produce": "Valider et produire",
     "download": "Télécharger"
+  },
+  "dms": {
+    "hint": "Registre des pièces jointes de la société : versions, empreinte SHA-256, conservation légale.",
+    "search": "Recherche (titre, fichier, texte)",
+    "object": "Objet rattaché",
+    "docType": "Type de document",
+    "apply": "Filtrer",
+    "file": "Fichier",
+    "version": "Version",
+    "fingerprint": "Empreinte SHA-256",
+    "deposited": "Déposé le",
+    "depositedBy": "Déposé par",
+    "retention": "Conservation jusqu'au",
+    "legalHold": "gel juridique",
+    "download": "Télécharger"
   }
 }
