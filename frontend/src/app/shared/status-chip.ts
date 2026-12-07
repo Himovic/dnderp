@@ -12,7 +12,7 @@ const TONES: Record<string, string> = {
   SAMPLED: 'info', MEASURED: 'warn', DEROGATION: 'warn', FINANCE_PENDING: 'warn', EXECUTIVE_PENDING: 'warn', DECIDED: 'info',
   PLAN_VALIDATED: 'info', IMPLEMENTED: 'info', REPORTED: 'info', SHORT: '', ACKNOWLEDGED: 'ok', OK: 'ok', OBSOLETE: '', RETIRED: '',
   COMPUTED: 'info', CHECKED: 'info', HIRED: 'ok', EXITING: 'warn', EXITED: '', DONE: 'ok', CALIBRATED: 'info',
-  INEFFECTIVE: 'ko', ALARM: 'ko', OFFLINE: 'warn', CONVERTED: 'ok', DOWN: 'ko',
+  INEFFECTIVE: 'ko', ALARM: 'ko', WARN: 'warn', ALERT: 'ko', OFFLINE: 'warn', CONVERTED: 'ok', DOWN: 'ko',
   CREDIT_BLOCKED: 'ko', FAILED: 'ko', REJECTED: 'ko', CANCELLED: 'ko', BLOCKED: 'ko', NC: 'ko', EXPIRED: 'ko', DISPOSED: 'ko',
 };
 

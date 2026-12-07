@@ -50,6 +50,11 @@ export class ApiClient {
     return this.http.post<T>(this.url(path), form);
   }
 
+  /** POST returning a file (controlled exports). */
+  postBlob(path: string, body: unknown = {}): Observable<Blob> {
+    return this.http.post(this.url(path), body, { responseType: 'blob' });
+  }
+
   blob(path: string, query: QueryParams = {}): Observable<Blob> {
     return this.http.get(this.url(path), { params: toParams(query), responseType: 'blob' });
   }

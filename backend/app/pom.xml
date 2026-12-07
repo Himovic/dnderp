@@ -39,6 +39,7 @@
     <dependency><groupId>dz.dnd.erp</groupId><artifactId>hr</artifactId></dependency>
     <dependency><groupId>dz.dnd.erp</groupId><artifactId>payroll</artifactId></dependency>
     <dependency><groupId>dz.dnd.erp</groupId><artifactId>expenses</artifactId></dependency>
+    <dependency><groupId>dz.dnd.erp</groupId><artifactId>bi</artifactId></dependency>
 
     <dependency><groupId>dz.dnd.erp</groupId><artifactId>platform</artifactId><type>test-jar</type><scope>test</scope></dependency>
     <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-test</artifactId><scope>test</scope></dependency>

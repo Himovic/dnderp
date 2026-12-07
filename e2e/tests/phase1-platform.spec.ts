@@ -29,10 +29,12 @@ test.describe('Phase 1 — platform and master data', () => {
     await expect(buyer.getByTestId('company-select')).toContainText('INALCA-DZ');
     await buyer.goto('/masterdata/items/new');
     await buyer.getByTestId('item-code').fill(code);
-    await buyer.getByTestId('item-name').fill('Faux-filet E2E sous vide');
+    // Duplicate detection runs when the name field loses focus: the name of an existing item is flagged first
+    // (whatever the items created by earlier runs on a reused database).
+    await buyer.getByTestId('item-name').fill('Faux-filet de bœuf sous vide');
     await buyer.getByTestId('item-nominal').fill('5');
-    // Duplicate detection runs when the name field loses focus.
     await expect(buyer.getByTestId('item-similar').first()).toContainText('FF-BOV');
+    await buyer.getByTestId('item-name').fill('Faux-filet E2E sous vide');
     await buyer.getByTestId('item-tolerance').fill('10');
     await buyer.getByTestId('item-shelf-life').fill('21');
     await buyer.getByTestId('item-save').click();

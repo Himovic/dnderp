@@ -11,7 +11,7 @@ FIN-009,REQUIREMENT,COULD,Finance,"finance, budget, assets, tax, consolidation",
 FIN-010,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Le système doit gérer les imputations et contrôles budgétaires.,dz.dnd.erp.budget.BudgetIT#commitmentsAreControlledAgainstTheReferenceBudget ; dz.dnd.erp.purchasing.ProcureToPayIT#pci1ApprovalAboveDfcThresholdAndBudgetCommitmentIsBlocking,PASS,STD
 FIN-011,REQUIREMENT,SHOULD,Finance,"finance, budget, assets, tax, consolidation",Le système doit gérer les immobilisations et amortissements.,dz.dnd.erp.assets.AssetIT#assetIsCommissionedDepreciatedTransferredAndDisposed ; dz.dnd.erp.assets.internal.DepreciationScheduleTest#decliningUsesTheCoefficientThenSwitchesToLinear ; dz.dnd.erp.assets.internal.DepreciationScheduleTest#linearIsProrataTemporisAndFullyDepreciates,PASS,STD
 FIN-012,REQUIREMENT,SHOULD,Finance,"finance, budget, assets, tax, consolidation",Le système doit permettre l’analyse des écarts et des coûts.,,NOT_COVERED,
-TRS-013,REQUIREMENT,MUST,Trésorerie,treasury,Gestion des comptes bancaires et mandats.,dz.dnd.erp.masterdata.PartnerIT#ribRequiresAValidKeyAndACallBackByAnotherUser ; dz.dnd.erp.treasury.TreasuryIT#supplierPaymentIsDoubleSignedExecutedLetteredAndReconciled ; dz.dnd.erp.treasury.TreasuryIT#unverifiedOrRecentlyChangedRibIsRefused,PASS,STD
+TRS-013,REQUIREMENT,MUST,Trésorerie,treasury,Gestion des comptes bancaires et mandats.,dz.dnd.erp.masterdata.PartnerIT#ribRequiresAValidKeyAndACallBackByAnotherUser ; dz.dnd.erp.treasury.TreasuryIT#oneLinePaysAnyNumberOfInvoicesOfTheSupplier ; dz.dnd.erp.treasury.TreasuryIT#supplierPaymentIsDoubleSignedExecutedLetteredAndReconciled ; dz.dnd.erp.treasury.TreasuryIT#unverifiedOrRecentlyChangedRibIsRefused,PASS,STD
 TRS-014,REQUIREMENT,MUST,Trésorerie,treasury,Import des relevés bancaires.,dz.dnd.erp.treasury.TreasuryIT#supplierPaymentIsDoubleSignedExecutedLetteredAndReconciled,PASS,STD
 TRS-015,REQUIREMENT,MUST,Trésorerie,treasury,Rapprochement bancaire.,dz.dnd.erp.treasury.TreasuryIT#supplierPaymentIsDoubleSignedExecutedLetteredAndReconciled,PASS,STD
 TRS-016,REQUIREMENT,SHOULD,Trésorerie,treasury,Prévisions de trésorerie.,dz.dnd.erp.treasury.TreasuryIT#forecastCombinesDueDatesManualLinesAndActuals,PASS,STD
@@ -106,18 +106,18 @@ RH-133,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Documents RH.,dz.dnd.erp.hr.H
 RH-134,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Workflows RH.,dz.dnd.erp.expenses.ExpensesIT#expenseReportNeedsReceiptsAndJustificationsIsApprovedByTheManagerCheckedPostedAndReimbursed ; dz.dnd.erp.hr.HrIT#hiringWithinThePlanAndGridIntegrationWithACompleteFileAndAnExitWithAccessesRevokedBySecurity,PASS,STD
 RH-135,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Reporting RH.,dz.dnd.erp.hr.HrIT#skillGapsTrainingPaidWithAttendanceWithinBudgetAndCalibratedAppraisals,PASS,STD
 RH-136,REQUIREMENT,SHOULD,RH,"hr, payroll, expenses",Interfaces paie si applicable.,"dz.dnd.erp.payroll.PayrollIT#payrollIsComputedFromTheFilesCheckedValidatedByAnotherUserPostedAndPaidByTreasury ; [~RH-136] payroll computed by the payroll officer, validated by the HR manager, transferred by the treasury",PASS,STD
-BI-137,REQUIREMENT,MUST,BI,bi,Tableaux de bord direction générale.,dz.dnd.erp.bi.BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments,NOT_RUN,
-BI-138,REQUIREMENT,SHOULD,BI,bi,Dashboard finance.,,NOT_COVERED,
-BI-139,REQUIREMENT,MUST,BI,bi,Dashboard commercial.,dz.dnd.erp.bi.BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments,NOT_RUN,
-BI-140,REQUIREMENT,SHOULD,BI,bi,Dashboard production.,,NOT_COVERED,
-BI-141,REQUIREMENT,COULD,BI,bi,Dashboard entrepôt.,,NOT_COVERED,
-BI-142,REQUIREMENT,MUST,BI,bi,Dashboard maintenance.,dz.dnd.erp.bi.BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments,NOT_RUN,
-BI-143,REQUIREMENT,SHOULD,BI,bi,Dashboard RH.,,NOT_COVERED,
-BI-144,REQUIREMENT,SHOULD,BI,bi,Filtres et drill- down.,dz.dnd.erp.bi.BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments,NOT_RUN,
-BI-145,REQUIREMENT,MUST,BI,bi,Exports contrôlés.,dz.dnd.erp.bi.BiIT#exportsAreControlledWatermarkedAndLoggedAndConfidentialKpisReserved,NOT_RUN,
-BI-146,REQUIREMENT,MUST,BI,bi,Alertes KPI.,dz.dnd.erp.bi.BiIT#thresholdCrossingRaisesAnAlertAcknowledgedWithAnAnalysisAndClosedBackToNormal,NOT_RUN,
-BI-147,REQUIREMENT,MUST,BI,bi,Historisation.,dz.dnd.erp.bi.BiIT#monthlyHistoryIsFingerprintedAndAFrozenMonthCannotBeRecomputed,NOT_RUN,
-BI-148,REQUIREMENT,SHOULD,BI,bi,Connecteur BI / API.,dz.dnd.erp.bi.BiIT#biConnectorServesTheStarModelPaginatedAndDashboardsStayFastOnALargeHistory,NOT_RUN,
+BI-137,REQUIREMENT,MUST,BI,bi,Tableaux de bord direction générale.,dz.dnd.erp.BiProvidersIT#everyKpiOfEveryModuleComputesBreaksDownAndDrillsDownOnTheDemoData ; dz.dnd.erp.bi.BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments,PASS,STD
+BI-138,REQUIREMENT,SHOULD,BI,bi,Dashboard finance.,dz.dnd.erp.BiProvidersIT#everyKpiOfEveryModuleComputesBreaksDownAndDrillsDownOnTheDemoData,PARTIAL,
+BI-139,REQUIREMENT,MUST,BI,bi,Dashboard commercial.,dz.dnd.erp.BiProvidersIT#everyKpiOfEveryModuleComputesBreaksDownAndDrillsDownOnTheDemoData ; dz.dnd.erp.bi.BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments,PASS,STD
+BI-140,REQUIREMENT,SHOULD,BI,bi,Dashboard production.,dz.dnd.erp.BiProvidersIT#everyKpiOfEveryModuleComputesBreaksDownAndDrillsDownOnTheDemoData,PARTIAL,
+BI-141,REQUIREMENT,COULD,BI,bi,Dashboard entrepôt.,dz.dnd.erp.BiProvidersIT#everyKpiOfEveryModuleComputesBreaksDownAndDrillsDownOnTheDemoData,PARTIAL,
+BI-142,REQUIREMENT,MUST,BI,bi,Dashboard maintenance.,dz.dnd.erp.BiProvidersIT#everyKpiOfEveryModuleComputesBreaksDownAndDrillsDownOnTheDemoData ; dz.dnd.erp.bi.BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments,PARTIAL,
+BI-143,REQUIREMENT,SHOULD,BI,bi,Dashboard RH.,dz.dnd.erp.BiProvidersIT#everyKpiOfEveryModuleComputesBreaksDownAndDrillsDownOnTheDemoData,PARTIAL,
+BI-144,REQUIREMENT,SHOULD,BI,bi,Filtres et drill- down.,dz.dnd.erp.BiProvidersIT#everyKpiOfEveryModuleComputesBreaksDownAndDrillsDownOnTheDemoData ; dz.dnd.erp.bi.BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments,PASS,STD
+BI-145,REQUIREMENT,MUST,BI,bi,Exports contrôlés.,dz.dnd.erp.bi.BiIT#exportsAreControlledWatermarkedAndLoggedAndConfidentialKpisReserved,PASS,STD
+BI-146,REQUIREMENT,MUST,BI,bi,Alertes KPI.,dz.dnd.erp.bi.BiIT#thresholdCrossingRaisesAnAlertAcknowledgedWithAnAnalysisAndClosedBackToNormal ; [~BI-146] KPI thresholds changed by management control apply only once validated by another user,PASS,STD
+BI-147,REQUIREMENT,MUST,BI,bi,Historisation.,dz.dnd.erp.bi.BiIT#monthlyHistoryIsFingerprintedAndAFrozenMonthCannotBeRecomputed,PASS,STD
+BI-148,REQUIREMENT,SHOULD,BI,bi,Connecteur BI / API.,dz.dnd.erp.bi.BiIT#biConnectorServesTheStarModelPaginatedAndDashboardsStayFastOnALargeHistory,PASS,STD
 DSI-159,REQUIREMENT,MUST,DSI,"platform, integration",Administration des utilisateurs.,dz.dnd.erp.KeycloakSsoIT#demoUserLogsInThroughKeycloakAndApiMapsAnnexGRole ; dz.dnd.erp.platform.internal.iam.IamIT#expiredUsersAndAssignmentsGrantNothing ; dz.dnd.erp.platform.internal.web.PlatformWebIT#meReturnsTokenIdentityAndRoles,PASS,STD
 DSI-160,REQUIREMENT,SHOULD,DSI,"platform, integration",Gestion des rôles.,dz.dnd.erp.KeycloakSsoIT#demoUserLogsInThroughKeycloakAndApiMapsAnnexGRole ; dz.dnd.erp.platform.internal.iam.IamIT#assignmentsAreLimitedToTheirPerimeter ; dz.dnd.erp.platform.internal.iam.IamIT#blockingConflictNeedsOverrideApprovedByAnotherSecurityAdmin ; dz.dnd.erp.platform.internal.iam.IamIT#rbacGrantsOnlyTheRolePermissions ; dz.dnd.erp.platform.internal.iam.IamIT#sodBlocksIncompatibleRoleAtAssignment ; dz.dnd.erp.platform.internal.iam.IamIT#ssoRolesInConflictAreNotImportedAtFirstLogin ; dz.dnd.erp.platform.internal.security.KeycloakRoleConverterTest#mapsRealmAndClientRolesToAuthorities,PASS,STD
 DSI-161,REQUIREMENT,MUST,DSI,"platform, integration",Journalisation.,dz.dnd.erp.platform.internal.audit.AuditChainIT#auditLogIsAppendOnly ; dz.dnd.erp.platform.internal.audit.AuditChainIT#everyEntryIsChainedAndTheChainVerifies ; dz.dnd.erp.platform.internal.audit.AuditChainIT#tamperingByADatabaseAdministratorIsDetected,PASS,STD
@@ -128,15 +128,15 @@ DSI-165,REQUIREMENT,COULD,DSI,"platform, integration",Monitoring.,,NOT_COVERED,
 DSI-166,REQUIREMENT,MUST,DSI,"platform, integration",Exports d’administration.,,NOT_COVERED,
 DSI-167,REQUIREMENT,SHOULD,DSI,"platform, integration",Gestion des incidents.,dz.dnd.erp.platform.internal.helpdesk.HelpdeskIT#ticketsFollowSlaEscalationAndStatistics,PASS,STD
 DSI-168,REQUIREMENT,SHOULD,DSI,"platform, integration",Documentation technique.,dz.dnd.erp.ErpApplicationIT#exportsOpenApiDocument,PARTIAL,
-D01,DEMO,MUST,Démonstration,e2e,"Procure-to-Pay — Créer une DA, approuver, commander, réceptionner, contrôler facture et comptabiliser.","[D01] [SCE-001] [SCE-003] [SCE-004] requisition, approval, order, partial receipts, invoice exception and BAP",NOT_RUN,
+D01,DEMO,MUST,Démonstration,e2e,"Procure-to-Pay — Créer une DA, approuver, commander, réceptionner, contrôler facture et comptabiliser.","[D01] [SCE-001] [SCE-003] [SCE-004] requisition, approval, order, partial receipts, invoice exception and BAP",PASS,STD
 D02,DEMO,MUST,Démonstration,e2e,"Order-to-Cash — Créer une commande, allouer, préparer, livrer, facturer et suivre l’encaissement.","dz.dnd.erp.sales.OrderToCashIT#orderAllocatedFefoPreparedDeliveredWithProofInvoicedAndCollected ; [D02] [SCE-005] [SCE-006] [SCE-009] [SCE-011] order with discount approval, FEFO preparation, trip with proof of delivery, invoice, credit note and lettered receipt",PASS,STD
 D03,DEMO,MUST,Démonstration,e2e,"Traçabilité — Partir d’un lot et retrouver origine, mouvements, clients et documents associés.","dz.dnd.erp.inventory.LotQualityIT#lotTraceShowsOriginMovementsAndDownstreamDocumentsAndScrapAboveThresholdIsReservedToDirection ; dz.dnd.erp.livestock.LivestockIT#animalsArePurchasedInspectedSlaughteredIntoATraceableCarcassLotOrSoldAlive ; [D03] [SCE-015] [SCE-016] [SCE-018] [SCE-019] [SCE-020] [~SCE-017] opening stock, blocked lot, expiry, FEFO picking by scan, blind control, shipment and lot trace",PASS,STD
 D04,DEMO,MUST,Démonstration,e2e,"Production — Créer OF, consommer matières, déclarer production, rendement, rebut et lot fini.","dz.dnd.erp.production.ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance ; [D04] [SCE-023] [SCE-024] [SCE-026] cutting order launched, consumed by lot, declared with scrap, in quarantine and closed with its yield",PASS,STD
 D05,DEMO,MUST,Démonstration,e2e,"Qualité — Bloquer un lot, réaliser contrôle, créer NC, CAPA et libérer le stock.","dz.dnd.erp.quality.QualityIT#nonConformityIsolatesTheLotItsFateIsDecidedByAnotherUserAndTheCapaIsCheckedForEffectiveness ; [D05] [SCE-028] [~SCE-027] lot blocked, controlled, NC with rework and CAPA, recontrolled and released by double validation",PASS,STD
 D06,DEMO,MUST,Démonstration,e2e,"Maintenance — Créer OT préventif, réserver pièce, intervenir, clôturer et analyser coût.","dz.dnd.erp.maintenance.MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing ; [D06] [SCE-030] [SCE-032] counter-based preventive work order, part reserved and issued by the store, permit, acceptance, closing and costs",PASS,STD
-D07,DEMO,MUST,Démonstration,e2e,"Finance — Facture, règlement, rapprochement, analytique et reporting.","dz.dnd.erp.treasury.TreasuryIT#supplierPaymentIsDoubleSignedExecutedLetteredAndReconciled ; [D07] [SCE-008] [~TRS-018] invoice, double-signed payment, statement import, reconciliation and reporting",PARTIAL,
-D08,DEMO,MUST,Démonstration,e2e,Dashboard — Présenter KPI DG et KPI métier avec drill- down.,dz.dnd.erp.bi.BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments,NOT_RUN,
-D09,DEMO,MUST,Démonstration,e2e,"Administration — Créer rôle, appliquer droits, auditer une modification et produire le journal.",[~D09] [~EXT-0404] a blocking SoD conflict is shown and assignment is disabled,NOT_RUN,
+D07,DEMO,MUST,Démonstration,e2e,"Finance — Facture, règlement, rapprochement, analytique et reporting.","dz.dnd.erp.treasury.TreasuryIT#supplierPaymentIsDoubleSignedExecutedLetteredAndReconciled ; [D07] [SCE-008] [~TRS-018] invoice, double-signed payment, statement import, reconciliation and reporting",PASS,STD
+D08,DEMO,MUST,Démonstration,e2e,Dashboard — Présenter KPI DG et KPI métier avec drill- down.,"dz.dnd.erp.bi.BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments ; [D08] [SCE-036] executive dashboard: KPI cards, filters, drill-down to the documents and controlled export",PASS,STD
+D09,DEMO,MUST,Démonstration,e2e,"Administration — Créer rôle, appliquer droits, auditer une modification et produire le journal.",[~D09] [~EXT-0404] a blocking SoD conflict is shown and assignment is disabled,PARTIAL,
 EXT-0001,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Gestion périodes — Création et paramétrage,dz.dnd.erp.finance.LedgerIT#statementsBalanceAndMonthlyClosingBlocksOnDraftsThenLocksThePeriod,PASS,STD
 EXT-0002,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Gestion périodes — Contrôle et validation,dz.dnd.erp.finance.LedgerIT#statementsBalanceAndMonthlyClosingBlocksOnDraftsThenLocksThePeriod,PASS,STD
 EXT-0003,REQUIREMENT,MUST,Finance,"finance, budget, assets, tax, consolidation",Gestion périodes — Historique et traçabilité,,NOT_COVERED,
@@ -491,52 +491,52 @@ EXT-0351,REQUIREMENT,SHOULD,RH,"hr, payroll, expenses",Workflow — Historique e
 EXT-0352,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Reporting — Création et paramétrage,"dz.dnd.erp.hr.HrIT#skillGapsTrainingPaidWithAttendanceWithinBudgetAndCalibratedAppraisals ; dz.dnd.erp.payroll.PayrollIT#payrollIsComputedFromTheFilesCheckedValidatedByAnotherUserPostedAndPaidByTreasury ; [~EXT-0352] expense report with receipt: submitted, approved by the manager, checked and posted, reimbursed",PASS,STD
 EXT-0353,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Reporting — Contrôle et validation,dz.dnd.erp.hr.HrIT#skillGapsTrainingPaidWithAttendanceWithinBudgetAndCalibratedAppraisals,PASS,STD
 EXT-0354,REQUIREMENT,MUST,RH,"hr, payroll, expenses",Reporting — Historique et traçabilité,dz.dnd.erp.hr.HrIT#skillGapsTrainingPaidWithAttendanceWithinBudgetAndCalibratedAppraisals,PASS,STD
-EXT-0355,REQUIREMENT,SHOULD,BI,bi,DG — Création et paramétrage,dz.dnd.erp.bi.BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments,NOT_RUN,
-EXT-0356,REQUIREMENT,MUST,BI,bi,DG — Contrôle et validation,dz.dnd.erp.bi.BiIT#kpiThresholdChangesApplyOnlyOnceValidatedByAnotherUser,NOT_RUN,
-EXT-0357,REQUIREMENT,MUST,BI,bi,DG — Historique et traçabilité,dz.dnd.erp.bi.BiIT#monthlyHistoryIsFingerprintedAndAFrozenMonthCannotBeRecomputed,NOT_RUN,
-EXT-0358,REQUIREMENT,MUST,BI,bi,Finance — Création et paramétrage,dz.dnd.erp.bi.BiIT#kpiThresholdChangesApplyOnlyOnceValidatedByAnotherUser,NOT_RUN,
-EXT-0359,REQUIREMENT,SHOULD,BI,bi,Finance — Contrôle et validation,dz.dnd.erp.bi.BiIT#kpiThresholdChangesApplyOnlyOnceValidatedByAnotherUser,NOT_RUN,
-EXT-0360,REQUIREMENT,MUST,BI,bi,Finance — Historique et traçabilité,dz.dnd.erp.bi.BiIT#monthlyHistoryIsFingerprintedAndAFrozenMonthCannotBeRecomputed,NOT_RUN,
-EXT-0361,REQUIREMENT,MUST,BI,bi,Commercial — Création et paramétrage,dz.dnd.erp.bi.BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments,NOT_RUN,
-EXT-0362,REQUIREMENT,MUST,BI,bi,Commercial — Contrôle et validation,dz.dnd.erp.bi.BiIT#exportsAreControlledWatermarkedAndLoggedAndConfidentialKpisReserved,NOT_RUN,
+EXT-0355,REQUIREMENT,SHOULD,BI,bi,DG — Création et paramétrage,dz.dnd.erp.bi.BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments,PASS,STD
+EXT-0356,REQUIREMENT,MUST,BI,bi,DG — Contrôle et validation,dz.dnd.erp.bi.BiIT#kpiThresholdChangesApplyOnlyOnceValidatedByAnotherUser,PASS,STD
+EXT-0357,REQUIREMENT,MUST,BI,bi,DG — Historique et traçabilité,dz.dnd.erp.bi.BiIT#monthlyHistoryIsFingerprintedAndAFrozenMonthCannotBeRecomputed,PASS,STD
+EXT-0358,REQUIREMENT,MUST,BI,bi,Finance — Création et paramétrage,dz.dnd.erp.bi.BiIT#kpiThresholdChangesApplyOnlyOnceValidatedByAnotherUser,PASS,STD
+EXT-0359,REQUIREMENT,SHOULD,BI,bi,Finance — Contrôle et validation,dz.dnd.erp.bi.BiIT#kpiThresholdChangesApplyOnlyOnceValidatedByAnotherUser,PASS,STD
+EXT-0360,REQUIREMENT,MUST,BI,bi,Finance — Historique et traçabilité,dz.dnd.erp.bi.BiIT#monthlyHistoryIsFingerprintedAndAFrozenMonthCannotBeRecomputed,PASS,STD
+EXT-0361,REQUIREMENT,MUST,BI,bi,Commercial — Création et paramétrage,dz.dnd.erp.bi.BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments,PASS,STD
+EXT-0362,REQUIREMENT,MUST,BI,bi,Commercial — Contrôle et validation,dz.dnd.erp.bi.BiIT#exportsAreControlledWatermarkedAndLoggedAndConfidentialKpisReserved,PASS,STD
 EXT-0363,REQUIREMENT,SHOULD,BI,bi,Commercial — Historique et traçabilité,,NOT_COVERED,
-EXT-0364,REQUIREMENT,MUST,BI,bi,Production — Création et paramétrage,dz.dnd.erp.bi.BiIT#kpiThresholdChangesApplyOnlyOnceValidatedByAnotherUser,NOT_RUN,
-EXT-0365,REQUIREMENT,MUST,BI,bi,Production — Contrôle et validation,dz.dnd.erp.bi.BiIT#thresholdCrossingRaisesAnAlertAcknowledgedWithAnAnalysisAndClosedBackToNormal,NOT_RUN,
-EXT-0366,REQUIREMENT,MUST,BI,bi,Production — Historique et traçabilité,dz.dnd.erp.bi.BiIT#monthlyHistoryIsFingerprintedAndAFrozenMonthCannotBeRecomputed,NOT_RUN,
+EXT-0364,REQUIREMENT,MUST,BI,bi,Production — Création et paramétrage,dz.dnd.erp.bi.BiIT#kpiThresholdChangesApplyOnlyOnceValidatedByAnotherUser,PASS,STD
+EXT-0365,REQUIREMENT,MUST,BI,bi,Production — Contrôle et validation,dz.dnd.erp.bi.BiIT#thresholdCrossingRaisesAnAlertAcknowledgedWithAnAnalysisAndClosedBackToNormal,PASS,STD
+EXT-0366,REQUIREMENT,MUST,BI,bi,Production — Historique et traçabilité,dz.dnd.erp.bi.BiIT#monthlyHistoryIsFingerprintedAndAFrozenMonthCannotBeRecomputed,PASS,STD
 EXT-0367,REQUIREMENT,SHOULD,BI,bi,WMS — Création et paramétrage,dz.dnd.erp.bi.BiIT#kpiThresholdChangesApplyOnlyOnceValidatedByAnotherUser ; dz.dnd.erp.warehouse.WarehouseIT#pickListIsAllocatedFefoPickedByScanControlledByAnotherUserAndShippedWithItsCostPosted,PASS,STD
-EXT-0368,REQUIREMENT,MUST,BI,bi,WMS — Contrôle et validation,dz.dnd.erp.bi.BiIT#thresholdCrossingRaisesAnAlertAcknowledgedWithAnAnalysisAndClosedBackToNormal,NOT_RUN,
-EXT-0369,REQUIREMENT,MUST,BI,bi,WMS — Historique et traçabilité,dz.dnd.erp.bi.BiIT#monthlyHistoryIsFingerprintedAndAFrozenMonthCannotBeRecomputed,NOT_RUN,
-EXT-0370,REQUIREMENT,MUST,BI,bi,Qualité — Création et paramétrage,dz.dnd.erp.bi.BiIT#kpiThresholdChangesApplyOnlyOnceValidatedByAnotherUser,NOT_RUN,
-EXT-0371,REQUIREMENT,SHOULD,BI,bi,Qualité — Contrôle et validation,dz.dnd.erp.bi.BiIT#kpiThresholdChangesApplyOnlyOnceValidatedByAnotherUser,NOT_RUN,
-EXT-0372,REQUIREMENT,MUST,BI,bi,Qualité — Historique et traçabilité,dz.dnd.erp.bi.BiIT#monthlyHistoryIsFingerprintedAndAFrozenMonthCannotBeRecomputed,NOT_RUN,
-EXT-0373,REQUIREMENT,MUST,BI,bi,Maintenance — Création et paramétrage,dz.dnd.erp.bi.BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments,NOT_RUN,
-EXT-0374,REQUIREMENT,MUST,BI,bi,Maintenance — Contrôle et validation,dz.dnd.erp.bi.BiIT#thresholdCrossingRaisesAnAlertAcknowledgedWithAnAnalysisAndClosedBackToNormal,NOT_RUN,
+EXT-0368,REQUIREMENT,MUST,BI,bi,WMS — Contrôle et validation,dz.dnd.erp.bi.BiIT#thresholdCrossingRaisesAnAlertAcknowledgedWithAnAnalysisAndClosedBackToNormal,PASS,STD
+EXT-0369,REQUIREMENT,MUST,BI,bi,WMS — Historique et traçabilité,dz.dnd.erp.bi.BiIT#monthlyHistoryIsFingerprintedAndAFrozenMonthCannotBeRecomputed,PASS,STD
+EXT-0370,REQUIREMENT,MUST,BI,bi,Qualité — Création et paramétrage,dz.dnd.erp.bi.BiIT#kpiThresholdChangesApplyOnlyOnceValidatedByAnotherUser,PASS,STD
+EXT-0371,REQUIREMENT,SHOULD,BI,bi,Qualité — Contrôle et validation,dz.dnd.erp.bi.BiIT#kpiThresholdChangesApplyOnlyOnceValidatedByAnotherUser,PASS,STD
+EXT-0372,REQUIREMENT,MUST,BI,bi,Qualité — Historique et traçabilité,dz.dnd.erp.bi.BiIT#monthlyHistoryIsFingerprintedAndAFrozenMonthCannotBeRecomputed,PASS,STD
+EXT-0373,REQUIREMENT,MUST,BI,bi,Maintenance — Création et paramétrage,dz.dnd.erp.bi.BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments,PARTIAL,
+EXT-0374,REQUIREMENT,MUST,BI,bi,Maintenance — Contrôle et validation,dz.dnd.erp.bi.BiIT#thresholdCrossingRaisesAnAlertAcknowledgedWithAnAnalysisAndClosedBackToNormal,PASS,STD
 EXT-0375,REQUIREMENT,SHOULD,BI,bi,Maintenance — Historique et traçabilité,,NOT_COVERED,
-EXT-0376,REQUIREMENT,MUST,BI,bi,RH — Création et paramétrage,dz.dnd.erp.bi.BiIT#kpiThresholdChangesApplyOnlyOnceValidatedByAnotherUser,NOT_RUN,
-EXT-0377,REQUIREMENT,MUST,BI,bi,RH — Contrôle et validation,dz.dnd.erp.bi.BiIT#thresholdCrossingRaisesAnAlertAcknowledgedWithAnAnalysisAndClosedBackToNormal,NOT_RUN,
-EXT-0378,REQUIREMENT,MUST,BI,bi,RH — Historique et traçabilité,dz.dnd.erp.bi.BiIT#monthlyHistoryIsFingerprintedAndAFrozenMonthCannotBeRecomputed,NOT_RUN,
-EXT-0379,REQUIREMENT,SHOULD,BI,bi,Drill-down — Création et paramétrage,dz.dnd.erp.bi.BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments,NOT_RUN,
-EXT-0380,REQUIREMENT,MUST,BI,bi,Drill-down — Contrôle et validation,dz.dnd.erp.bi.BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments,NOT_RUN,
-EXT-0381,REQUIREMENT,MUST,BI,bi,Drill-down — Historique et traçabilité,dz.dnd.erp.bi.BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments,NOT_RUN,
-EXT-0382,REQUIREMENT,MUST,BI,bi,Alertes — Création et paramétrage,dz.dnd.erp.bi.BiIT#thresholdCrossingRaisesAnAlertAcknowledgedWithAnAnalysisAndClosedBackToNormal,NOT_RUN,
-EXT-0383,REQUIREMENT,SHOULD,BI,bi,Alertes — Contrôle et validation,dz.dnd.erp.bi.BiIT#thresholdCrossingRaisesAnAlertAcknowledgedWithAnAnalysisAndClosedBackToNormal,NOT_RUN,
-EXT-0384,REQUIREMENT,MUST,BI,bi,Alertes — Historique et traçabilité,dz.dnd.erp.bi.BiIT#thresholdCrossingRaisesAnAlertAcknowledgedWithAnAnalysisAndClosedBackToNormal,NOT_RUN,
-EXT-0385,REQUIREMENT,MUST,BI,bi,Exports — Création et paramétrage,dz.dnd.erp.bi.BiIT#exportsAreControlledWatermarkedAndLoggedAndConfidentialKpisReserved,NOT_RUN,
-EXT-0386,REQUIREMENT,MUST,BI,bi,Exports — Contrôle et validation,dz.dnd.erp.bi.BiIT#exportsAreControlledWatermarkedAndLoggedAndConfidentialKpisReserved,NOT_RUN,
-EXT-0387,REQUIREMENT,SHOULD,BI,bi,Exports — Historique et traçabilité,dz.dnd.erp.bi.BiIT#exportsAreControlledWatermarkedAndLoggedAndConfidentialKpisReserved,NOT_RUN,
-EXT-0388,REQUIREMENT,MUST,BI,bi,Historisation — Création et paramétrage,dz.dnd.erp.bi.BiIT#monthlyHistoryIsFingerprintedAndAFrozenMonthCannotBeRecomputed,NOT_RUN,
-EXT-0389,REQUIREMENT,MUST,BI,bi,Historisation — Contrôle et validation,dz.dnd.erp.bi.BiIT#monthlyHistoryIsFingerprintedAndAFrozenMonthCannotBeRecomputed,NOT_RUN,
-EXT-0390,REQUIREMENT,MUST,BI,bi,Historisation — Historique et traçabilité,dz.dnd.erp.bi.BiIT#monthlyHistoryIsFingerprintedAndAFrozenMonthCannotBeRecomputed,NOT_RUN,
-EXT-0391,REQUIREMENT,SHOULD,BI,bi,Sécurité — Création et paramétrage,dz.dnd.erp.bi.BiIT#exportsAreControlledWatermarkedAndLoggedAndConfidentialKpisReserved,NOT_RUN,
-EXT-0392,REQUIREMENT,MUST,BI,bi,Sécurité — Contrôle et validation,dz.dnd.erp.bi.BiIT#exportsAreControlledWatermarkedAndLoggedAndConfidentialKpisReserved,NOT_RUN,
-EXT-0393,REQUIREMENT,MUST,BI,bi,Sécurité — Historique et traçabilité,dz.dnd.erp.bi.BiIT#exportsAreControlledWatermarkedAndLoggedAndConfidentialKpisReserved,NOT_RUN,
-EXT-0394,REQUIREMENT,MUST,BI,bi,Data model — Création et paramétrage,dz.dnd.erp.bi.BiIT#biConnectorServesTheStarModelPaginatedAndDashboardsStayFastOnALargeHistory,NOT_RUN,
-EXT-0395,REQUIREMENT,SHOULD,BI,bi,Data model — Contrôle et validation,dz.dnd.erp.bi.BiIT#biConnectorServesTheStarModelPaginatedAndDashboardsStayFastOnALargeHistory,NOT_RUN,
-EXT-0396,REQUIREMENT,MUST,BI,bi,Data model — Historique et traçabilité,dz.dnd.erp.bi.BiIT#biConnectorServesTheStarModelPaginatedAndDashboardsStayFastOnALargeHistory,NOT_RUN,
-EXT-0397,REQUIREMENT,MUST,BI,bi,Performance — Création et paramétrage,dz.dnd.erp.bi.BiIT#biConnectorServesTheStarModelPaginatedAndDashboardsStayFastOnALargeHistory,NOT_RUN,
-EXT-0398,REQUIREMENT,MUST,BI,bi,Performance — Contrôle et validation,dz.dnd.erp.bi.BiIT#biConnectorServesTheStarModelPaginatedAndDashboardsStayFastOnALargeHistory,NOT_RUN,
-EXT-0399,REQUIREMENT,SHOULD,BI,bi,Performance — Historique et traçabilité,dz.dnd.erp.bi.BiIT#biConnectorServesTheStarModelPaginatedAndDashboardsStayFastOnALargeHistory,NOT_RUN,
-EXT-0400,REQUIREMENT,MUST,DSI,"platform, integration",Utilisateur — Création et paramétrage,dz.dnd.erp.platform.internal.iam.IamIT#expiredUsersAndAssignmentsGrantNothing,PASS,STD
+EXT-0376,REQUIREMENT,MUST,BI,bi,RH — Création et paramétrage,dz.dnd.erp.bi.BiIT#kpiThresholdChangesApplyOnlyOnceValidatedByAnotherUser,PASS,STD
+EXT-0377,REQUIREMENT,MUST,BI,bi,RH — Contrôle et validation,dz.dnd.erp.bi.BiIT#thresholdCrossingRaisesAnAlertAcknowledgedWithAnAnalysisAndClosedBackToNormal,PASS,STD
+EXT-0378,REQUIREMENT,MUST,BI,bi,RH — Historique et traçabilité,dz.dnd.erp.bi.BiIT#monthlyHistoryIsFingerprintedAndAFrozenMonthCannotBeRecomputed,PASS,STD
+EXT-0379,REQUIREMENT,SHOULD,BI,bi,Drill-down — Création et paramétrage,dz.dnd.erp.bi.BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments,PASS,STD
+EXT-0380,REQUIREMENT,MUST,BI,bi,Drill-down — Contrôle et validation,dz.dnd.erp.bi.BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments,PASS,STD
+EXT-0381,REQUIREMENT,MUST,BI,bi,Drill-down — Historique et traçabilité,dz.dnd.erp.bi.BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments,PASS,STD
+EXT-0382,REQUIREMENT,MUST,BI,bi,Alertes — Création et paramétrage,dz.dnd.erp.bi.BiIT#thresholdCrossingRaisesAnAlertAcknowledgedWithAnAnalysisAndClosedBackToNormal,PASS,STD
+EXT-0383,REQUIREMENT,SHOULD,BI,bi,Alertes — Contrôle et validation,dz.dnd.erp.bi.BiIT#thresholdCrossingRaisesAnAlertAcknowledgedWithAnAnalysisAndClosedBackToNormal,PASS,STD
+EXT-0384,REQUIREMENT,MUST,BI,bi,Alertes — Historique et traçabilité,dz.dnd.erp.bi.BiIT#thresholdCrossingRaisesAnAlertAcknowledgedWithAnAnalysisAndClosedBackToNormal,PASS,STD
+EXT-0385,REQUIREMENT,MUST,BI,bi,Exports — Création et paramétrage,dz.dnd.erp.bi.BiIT#exportsAreControlledWatermarkedAndLoggedAndConfidentialKpisReserved,PASS,STD
+EXT-0386,REQUIREMENT,MUST,BI,bi,Exports — Contrôle et validation,dz.dnd.erp.bi.BiIT#exportsAreControlledWatermarkedAndLoggedAndConfidentialKpisReserved,PASS,STD
+EXT-0387,REQUIREMENT,SHOULD,BI,bi,Exports — Historique et traçabilité,dz.dnd.erp.bi.BiIT#exportsAreControlledWatermarkedAndLoggedAndConfidentialKpisReserved,PASS,STD
+EXT-0388,REQUIREMENT,MUST,BI,bi,Historisation — Création et paramétrage,dz.dnd.erp.bi.BiIT#monthlyHistoryIsFingerprintedAndAFrozenMonthCannotBeRecomputed,PASS,STD
+EXT-0389,REQUIREMENT,MUST,BI,bi,Historisation — Contrôle et validation,dz.dnd.erp.bi.BiIT#monthlyHistoryIsFingerprintedAndAFrozenMonthCannotBeRecomputed,PASS,STD
+EXT-0390,REQUIREMENT,MUST,BI,bi,Historisation — Historique et traçabilité,dz.dnd.erp.bi.BiIT#monthlyHistoryIsFingerprintedAndAFrozenMonthCannotBeRecomputed,PASS,STD
+EXT-0391,REQUIREMENT,SHOULD,BI,bi,Sécurité — Création et paramétrage,dz.dnd.erp.bi.BiIT#exportsAreControlledWatermarkedAndLoggedAndConfidentialKpisReserved,PASS,STD
+EXT-0392,REQUIREMENT,MUST,BI,bi,Sécurité — Contrôle et validation,dz.dnd.erp.bi.BiIT#exportsAreControlledWatermarkedAndLoggedAndConfidentialKpisReserved,PASS,STD
+EXT-0393,REQUIREMENT,MUST,BI,bi,Sécurité — Historique et traçabilité,dz.dnd.erp.bi.BiIT#exportsAreControlledWatermarkedAndLoggedAndConfidentialKpisReserved,PASS,STD
+EXT-0394,REQUIREMENT,MUST,BI,bi,Data model — Création et paramétrage,dz.dnd.erp.bi.BiIT#biConnectorServesTheStarModelPaginatedAndDashboardsStayFastOnALargeHistory,PASS,STD
+EXT-0395,REQUIREMENT,SHOULD,BI,bi,Data model — Contrôle et validation,dz.dnd.erp.bi.BiIT#biConnectorServesTheStarModelPaginatedAndDashboardsStayFastOnALargeHistory,PASS,STD
+EXT-0396,REQUIREMENT,MUST,BI,bi,Data model — Historique et traçabilité,dz.dnd.erp.bi.BiIT#biConnectorServesTheStarModelPaginatedAndDashboardsStayFastOnALargeHistory,PASS,STD
+EXT-0397,REQUIREMENT,MUST,BI,bi,Performance — Création et paramétrage,dz.dnd.erp.bi.BiIT#biConnectorServesTheStarModelPaginatedAndDashboardsStayFastOnALargeHistory,PASS,STD
+EXT-0398,REQUIREMENT,MUST,BI,bi,Performance — Contrôle et validation,dz.dnd.erp.bi.BiIT#biConnectorServesTheStarModelPaginatedAndDashboardsStayFastOnALargeHistory,PASS,STD
+EXT-0399,REQUIREMENT,SHOULD,BI,bi,Performance — Historique et traçabilité,dz.dnd.erp.bi.BiIT#biConnectorServesTheStarModelPaginatedAndDashboardsStayFastOnALargeHistory,PASS,STD
+EXT-0400,REQUIREMENT,MUST,DSI,"platform, integration",Utilisateur — Création et paramétrage,dz.dnd.erp.platform.internal.iam.IamIT#expiredUsersAndAssignmentsGrantNothing ; dz.dnd.erp.platform.internal.iam.ProvisioningIT#parallelRequestsOfAReturningUserNeverConflictOnTheLastLogin,PASS,STD
 EXT-0401,REQUIREMENT,MUST,DSI,"platform, integration",Utilisateur — Contrôle et validation,dz.dnd.erp.platform.internal.iam.IamIT#expiredUsersAndAssignmentsGrantNothing,PASS,STD
 EXT-0402,REQUIREMENT,MUST,DSI,"platform, integration",Utilisateur — Historique et traçabilité,dz.dnd.erp.platform.internal.iam.IamIT#accessReviewCampaignRevokesAndProducesMinutes,PASS,STD
 EXT-0403,REQUIREMENT,SHOULD,DSI,"platform, integration",Rôle — Création et paramétrage,dz.dnd.erp.platform.internal.iam.IamIT#rbacGrantsOnlyTheRolePermissions,PASS,STD
@@ -616,10 +616,10 @@ SCE-032,SCENARIO,MUST,Maintenance,maintenance,"Réserver une pièce, consommer, 
 SCE-033,SCENARIO,MUST,RH,"hr, payroll, expenses","Demander, approuver, décompter et reporter.","dz.dnd.erp.hr.HrIT#leaveIsRequestedApprovedByTheManagerCountedAndCarriedOver ; [SCE-033] leave requested by the employee, approved by the manager, counted and carried over at year closing",PASS,STD
 SCE-034,SCENARIO,MUST,RH,"hr, payroll, expenses","Identifier besoin, planifier session, enregistrer présence et évaluation.","dz.dnd.erp.hr.HrIT#skillGapsTrainingPaidWithAttendanceWithinBudgetAndCalibratedAppraisals ; [SCE-034] [SCE-035] skill gaps of the position, training need, session, attendance, sheet and payment",PASS,STD
 SCE-035,SCENARIO,MUST,RH,"hr, payroll, expenses",Associer compétences au poste et identifier écarts.,"dz.dnd.erp.hr.HrIT#skillGapsTrainingPaidWithAttendanceWithinBudgetAndCalibratedAppraisals ; [SCE-034] [SCE-035] skill gaps of the position, training need, session, attendance, sheet and payment",PASS,STD
-SCE-036,SCENARIO,MUST,BI,bi,"Présenter KPI, filtres, drill-down et export.",dz.dnd.erp.bi.BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments,NOT_RUN,
-SCE-037,SCENARIO,MUST,BI,bi,"Analyser valeur, rotation, péremption et écarts.",,NOT_COVERED,
-SCE-038,SCENARIO,MUST,BI,bi,"Analyser rendement, volumes, rebuts et arrêts.",,NOT_COVERED,
-SCE-039,SCENARIO,MUST,BI,bi,"Analyser préventif, MTBF, MTTR et coûts.",,NOT_COVERED,
-SCE-040,SCENARIO,MUST,DSI,"platform, integration","Créer compte, rôle, durée et tracer validation.",[~SCE-040] [~EXT-0414] the audit log is searchable and its hash chain verifies,NOT_RUN,
+SCE-036,SCENARIO,MUST,BI,bi,"Présenter KPI, filtres, drill-down et export.","dz.dnd.erp.bi.BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments ; [D08] [SCE-036] executive dashboard: KPI cards, filters, drill-down to the documents and controlled export",PASS,STD
+SCE-037,SCENARIO,MUST,BI,bi,"Analyser valeur, rotation, péremption et écarts.","[SCE-037] stock KPIs: value, coverage (turnover), near expiry and count variances",PASS,STD
+SCE-038,SCENARIO,MUST,BI,bi,"Analyser rendement, volumes, rebuts et arrêts.","[SCE-038] production KPIs: yield, volumes, scrap and downtime",PASS,STD
+SCE-039,SCENARIO,MUST,BI,bi,"Analyser préventif, MTBF, MTTR et coûts.","[SCE-039] maintenance KPIs: preventive on time, MTBF, MTTR and costs",PASS,STD
+SCE-040,SCENARIO,MUST,DSI,"platform, integration","Créer compte, rôle, durée et tracer validation.",[~SCE-040] [~EXT-0414] the audit log is searchable and its hash chain verifies,PARTIAL,
 SCE-041,SCENARIO,MUST,DSI,"platform, integration","Extraire droits, identifier conflits et valider corrections.",dz.dnd.erp.platform.internal.iam.IamIT#accessReviewCampaignRevokesAndProducesMinutes,PASS,STD
 SCE-042,SCENARIO,MUST,DSI,"platform, integration","Détecter erreur, journaliser, alerter et rejouer si possible.",,NOT_COVERED,

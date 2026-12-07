@@ -202,6 +202,43 @@ class TreasuryIT {
   }
 
   @Test
+  @Requirement(value = "TRS-013", partial = true)
+  void oneLinePaysAnyNumberOfInvoicesOfTheSupplier() {
+    UUID company = newCompany();
+    Supplier s = supplier(company, true);
+    users.as(unique("acc"), "ACCOUNTANT");
+    for (int i = 0; i < 30; i++) {
+      invoice(company, s.id(), "FA-LONG-REF-" + i, "1000.00");
+    }
+    users.as(unique("tresorier"), "TREASURER");
+    UUID bank = treasury.createBankAccount(company, "BNA-02", "BNA Agence Corso", "00200123000099999998", "DZD", "512");
+    UUID orderId = treasury.proposePayments(company, bank, D.plusDays(40), D.plusDays(31));
+    Map<String, Object> order = treasury.order(orderId);
+    @SuppressWarnings("unchecked")
+    List<Map<String, Object>> lines = (List<Map<String, Object>>) order.get("lines");
+    assertThat(lines).singleElement().satisfies(l -> assertThat((String) l.get("reference"))
+        .contains("FA-LONG-REF-0").contains("FA-LONG-REF-29"));
+    assertThat((BigDecimal) order.get("total")).isEqualByComparingTo("35700.00");
+
+    // double signature, then execution: one payment entry (order number as reference) letters the 30 invoices
+    String dg = unique("dg");
+    String daf = unique("daf");
+    users.ensure(dg, "EXECUTIVE");
+    users.ensure(daf, "KEY_USER_FINANCE");
+    users.as(unique("ku-grant"), "KEY_USER_FINANCE");
+    treasury.grantMandate(bank, dg, new BigDecimal("10000000"), null, null);
+    treasury.grantMandate(bank, daf, new BigDecimal("10000000"), null, null);
+    users.as(dg);
+    treasury.sign(orderId);
+    users.as(daf);
+    treasury.sign(orderId);
+    users.as(unique("tresorier"), "TREASURER");
+    treasury.execute(orderId);
+    assertThat(ledger.openItems(company, s.id(), "SUPPLIER")).as("every invoice lettered").isEmpty();
+    assertThat(ledger.findBySource("PaymentOrderLine", lines.get(0).get("id").toString())).isPresent();
+  }
+
+  @Test
   @Requirement({"TRS-013", "TRS-017"})
   void unverifiedOrRecentlyChangedRibIsRefused() {
     UUID company = newCompany();

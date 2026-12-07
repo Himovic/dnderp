@@ -8,10 +8,10 @@ Statuts : **PASS** (exigence couverte par au moins un test complet, tous les tes
 
 | Périmètre | PASS | PARTIAL | FAIL | NOT_RUN | NOT_COVERED | Total |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Exigences (toutes) | 443 | 22 | 0 | 50 | 58 | 573 |
-| dont MUST | 311 | 17 | 0 | 39 | 34 | 401 |
-| Scénarios SCE | 35 | 0 | 0 | 2 | 5 | 42 |
-| Démonstrations D01-D09 | 5 | 1 | 0 | 3 | 0 | 9 |
+| Exigences (toutes) | 491 | 28 | 0 | 0 | 54 | 573 |
+| dont MUST | 348 | 19 | 0 | 0 | 34 | 401 |
+| Scénarios SCE | 39 | 1 | 0 | 0 | 2 | 42 |
+| Démonstrations D01-D09 | 8 | 1 | 0 | 0 | 0 | 9 |
 
 ## Détail
 
@@ -29,7 +29,7 @@ Statuts : **PASS** (exigence couverte par au moins un test complet, tous les tes
 | FIN-010 | MUST | Finance | finance, budget, assets, tax, consolidation | Le système doit gérer les imputations et contrôles budgétaires. | `BudgetIT#commitmentsAreControlledAgainstTheReferenceBudget`<br>`ProcureToPayIT#pci1ApprovalAboveDfcThresholdAndBudgetCommitmentIsBlocking` | PASS |
 | FIN-011 | SHOULD | Finance | finance, budget, assets, tax, consolidation | Le système doit gérer les immobilisations et amortissements. | `AssetIT#assetIsCommissionedDepreciatedTransferredAndDisposed`<br>`DepreciationScheduleTest#decliningUsesTheCoefficientThenSwitchesToLinear` (partiel)<br>`DepreciationScheduleTest#linearIsProrataTemporisAndFullyDepreciates` (partiel) | PASS |
 | FIN-012 | SHOULD | Finance | finance, budget, assets, tax, consolidation | Le système doit permettre l’analyse des écarts et des coûts. | — | NOT_COVERED |
-| TRS-013 | MUST | Trésorerie | treasury | Gestion des comptes bancaires et mandats. | `PartnerIT#ribRequiresAValidKeyAndACallBackByAnotherUser` (partiel)<br>`TreasuryIT#supplierPaymentIsDoubleSignedExecutedLetteredAndReconciled`<br>`TreasuryIT#unverifiedOrRecentlyChangedRibIsRefused` | PASS |
+| TRS-013 | MUST | Trésorerie | treasury | Gestion des comptes bancaires et mandats. | `PartnerIT#ribRequiresAValidKeyAndACallBackByAnotherUser` (partiel)<br>`TreasuryIT#oneLinePaysAnyNumberOfInvoicesOfTheSupplier` (partiel)<br>`TreasuryIT#supplierPaymentIsDoubleSignedExecutedLetteredAndReconciled`<br>`TreasuryIT#unverifiedOrRecentlyChangedRibIsRefused` | PASS |
 | TRS-014 | MUST | Trésorerie | treasury | Import des relevés bancaires. | `TreasuryIT#supplierPaymentIsDoubleSignedExecutedLetteredAndReconciled` | PASS |
 | TRS-015 | MUST | Trésorerie | treasury | Rapprochement bancaire. | `TreasuryIT#supplierPaymentIsDoubleSignedExecutedLetteredAndReconciled` | PASS |
 | TRS-016 | SHOULD | Trésorerie | treasury | Prévisions de trésorerie. | `TreasuryIT#forecastCombinesDueDatesManualLinesAndActuals` | PASS |
@@ -124,18 +124,18 @@ Statuts : **PASS** (exigence couverte par au moins un test complet, tous les tes
 | RH-134 | MUST | RH | hr, payroll, expenses | Workflows RH. | `ExpensesIT#expenseReportNeedsReceiptsAndJustificationsIsApprovedByTheManagerCheckedPostedAndReimbursed` (partiel)<br>`HrIT#hiringWithinThePlanAndGridIntegrationWithACompleteFileAndAnExitWithAccessesRevokedBySecurity` | PASS |
 | RH-135 | MUST | RH | hr, payroll, expenses | Reporting RH. | `HrIT#skillGapsTrainingPaidWithAttendanceWithinBudgetAndCalibratedAppraisals` | PASS |
 | RH-136 | SHOULD | RH | hr, payroll, expenses | Interfaces paie si applicable. | `PayrollIT#payrollIsComputedFromTheFilesCheckedValidatedByAnotherUserPostedAndPaidByTreasury`<br>`[~RH-136] payroll computed by the payroll officer, validated by the HR manager, transferred by the treasury` (partiel) | PASS |
-| BI-137 | MUST | BI | bi | Tableaux de bord direction générale. | `BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments` | NOT_RUN |
-| BI-138 | SHOULD | BI | bi | Dashboard finance. | — | NOT_COVERED |
-| BI-139 | MUST | BI | bi | Dashboard commercial. | `BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments` | NOT_RUN |
-| BI-140 | SHOULD | BI | bi | Dashboard production. | — | NOT_COVERED |
-| BI-141 | COULD | BI | bi | Dashboard entrepôt. | — | NOT_COVERED |
-| BI-142 | MUST | BI | bi | Dashboard maintenance. | `BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments` (partiel) | NOT_RUN |
-| BI-143 | SHOULD | BI | bi | Dashboard RH. | — | NOT_COVERED |
-| BI-144 | SHOULD | BI | bi | Filtres et drill- down. | `BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments` | NOT_RUN |
-| BI-145 | MUST | BI | bi | Exports contrôlés. | `BiIT#exportsAreControlledWatermarkedAndLoggedAndConfidentialKpisReserved` | NOT_RUN |
-| BI-146 | MUST | BI | bi | Alertes KPI. | `BiIT#thresholdCrossingRaisesAnAlertAcknowledgedWithAnAnalysisAndClosedBackToNormal` | NOT_RUN |
-| BI-147 | MUST | BI | bi | Historisation. | `BiIT#monthlyHistoryIsFingerprintedAndAFrozenMonthCannotBeRecomputed` | NOT_RUN |
-| BI-148 | SHOULD | BI | bi | Connecteur BI / API. | `BiIT#biConnectorServesTheStarModelPaginatedAndDashboardsStayFastOnALargeHistory` | NOT_RUN |
+| BI-137 | MUST | BI | bi | Tableaux de bord direction générale. | `BiProvidersIT#everyKpiOfEveryModuleComputesBreaksDownAndDrillsDownOnTheDemoData` (partiel)<br>`BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments` | PASS |
+| BI-138 | SHOULD | BI | bi | Dashboard finance. | `BiProvidersIT#everyKpiOfEveryModuleComputesBreaksDownAndDrillsDownOnTheDemoData` (partiel) | PARTIAL |
+| BI-139 | MUST | BI | bi | Dashboard commercial. | `BiProvidersIT#everyKpiOfEveryModuleComputesBreaksDownAndDrillsDownOnTheDemoData` (partiel)<br>`BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments` | PASS |
+| BI-140 | SHOULD | BI | bi | Dashboard production. | `BiProvidersIT#everyKpiOfEveryModuleComputesBreaksDownAndDrillsDownOnTheDemoData` (partiel) | PARTIAL |
+| BI-141 | COULD | BI | bi | Dashboard entrepôt. | `BiProvidersIT#everyKpiOfEveryModuleComputesBreaksDownAndDrillsDownOnTheDemoData` (partiel) | PARTIAL |
+| BI-142 | MUST | BI | bi | Dashboard maintenance. | `BiProvidersIT#everyKpiOfEveryModuleComputesBreaksDownAndDrillsDownOnTheDemoData` (partiel)<br>`BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments` (partiel) | PARTIAL |
+| BI-143 | SHOULD | BI | bi | Dashboard RH. | `BiProvidersIT#everyKpiOfEveryModuleComputesBreaksDownAndDrillsDownOnTheDemoData` (partiel) | PARTIAL |
+| BI-144 | SHOULD | BI | bi | Filtres et drill- down. | `BiProvidersIT#everyKpiOfEveryModuleComputesBreaksDownAndDrillsDownOnTheDemoData` (partiel)<br>`BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments` | PASS |
+| BI-145 | MUST | BI | bi | Exports contrôlés. | `BiIT#exportsAreControlledWatermarkedAndLoggedAndConfidentialKpisReserved` | PASS |
+| BI-146 | MUST | BI | bi | Alertes KPI. | `BiIT#thresholdCrossingRaisesAnAlertAcknowledgedWithAnAnalysisAndClosedBackToNormal`<br>`[~BI-146] KPI thresholds changed by management control apply only once validated by another user` (partiel) | PASS |
+| BI-147 | MUST | BI | bi | Historisation. | `BiIT#monthlyHistoryIsFingerprintedAndAFrozenMonthCannotBeRecomputed` | PASS |
+| BI-148 | SHOULD | BI | bi | Connecteur BI / API. | `BiIT#biConnectorServesTheStarModelPaginatedAndDashboardsStayFastOnALargeHistory` | PASS |
 | DSI-159 | MUST | DSI | platform, integration | Administration des utilisateurs. | `KeycloakSsoIT#demoUserLogsInThroughKeycloakAndApiMapsAnnexGRole` (partiel)<br>`IamIT#expiredUsersAndAssignmentsGrantNothing`<br>`PlatformWebIT#meReturnsTokenIdentityAndRoles` (partiel) | PASS |
 | DSI-160 | SHOULD | DSI | platform, integration | Gestion des rôles. | `KeycloakSsoIT#demoUserLogsInThroughKeycloakAndApiMapsAnnexGRole` (partiel)<br>`IamIT#assignmentsAreLimitedToTheirPerimeter` (partiel)<br>`IamIT#blockingConflictNeedsOverrideApprovedByAnotherSecurityAdmin`<br>`IamIT#rbacGrantsOnlyTheRolePermissions`<br>`IamIT#sodBlocksIncompatibleRoleAtAssignment`<br>`IamIT#ssoRolesInConflictAreNotImportedAtFirstLogin`<br>`KeycloakRoleConverterTest#mapsRealmAndClientRolesToAuthorities` (partiel) | PASS |
 | DSI-161 | MUST | DSI | platform, integration | Journalisation. | `AuditChainIT#auditLogIsAppendOnly`<br>`AuditChainIT#everyEntryIsChainedAndTheChainVerifies`<br>`AuditChainIT#tamperingByADatabaseAdministratorIsDetected` | PASS |
@@ -146,15 +146,15 @@ Statuts : **PASS** (exigence couverte par au moins un test complet, tous les tes
 | DSI-166 | MUST | DSI | platform, integration | Exports d’administration. | — | NOT_COVERED |
 | DSI-167 | SHOULD | DSI | platform, integration | Gestion des incidents. | `HelpdeskIT#ticketsFollowSlaEscalationAndStatistics` | PASS |
 | DSI-168 | SHOULD | DSI | platform, integration | Documentation technique. | `ErpApplicationIT#exportsOpenApiDocument` (partiel) | PARTIAL |
-| D01 | MUST | Démonstration | e2e | Procure-to-Pay — Créer une DA, approuver, commander, réceptionner, contrôler facture et comptabiliser. | `[D01] [SCE-001] [SCE-003] [SCE-004] requisition, approval, order, partial receipts, invoice exception and BAP` | NOT_RUN |
+| D01 | MUST | Démonstration | e2e | Procure-to-Pay — Créer une DA, approuver, commander, réceptionner, contrôler facture et comptabiliser. | `[D01] [SCE-001] [SCE-003] [SCE-004] requisition, approval, order, partial receipts, invoice exception and BAP` | PASS |
 | D02 | MUST | Démonstration | e2e | Order-to-Cash — Créer une commande, allouer, préparer, livrer, facturer et suivre l’encaissement. | `OrderToCashIT#orderAllocatedFefoPreparedDeliveredWithProofInvoicedAndCollected`<br>`[D02] [SCE-005] [SCE-006] [SCE-009] [SCE-011] order with discount approval, FEFO preparation, trip with proof of delivery, invoice, credit note and lettered receipt` | PASS |
 | D03 | MUST | Démonstration | e2e | Traçabilité — Partir d’un lot et retrouver origine, mouvements, clients et documents associés. | `LotQualityIT#lotTraceShowsOriginMovementsAndDownstreamDocumentsAndScrapAboveThresholdIsReservedToDirection`<br>`LivestockIT#animalsArePurchasedInspectedSlaughteredIntoATraceableCarcassLotOrSoldAlive` (partiel)<br>`[D03] [SCE-015] [SCE-016] [SCE-018] [SCE-019] [SCE-020] [~SCE-017] opening stock, blocked lot, expiry, FEFO picking by scan, blind control, shipment and lot trace` | PASS |
 | D04 | MUST | Démonstration | e2e | Production — Créer OF, consommer matières, déclarer production, rendement, rebut et lot fini. | `ProductionOrderIT#cuttingOrderIsLaunchedConsumedDeclaredInQuarantineAndClosedWithItsYieldAndVariance`<br>`[D04] [SCE-023] [SCE-024] [SCE-026] cutting order launched, consumed by lot, declared with scrap, in quarantine and closed with its yield` | PASS |
 | D05 | MUST | Démonstration | e2e | Qualité — Bloquer un lot, réaliser contrôle, créer NC, CAPA et libérer le stock. | `QualityIT#nonConformityIsolatesTheLotItsFateIsDecidedByAnotherUserAndTheCapaIsCheckedForEffectiveness`<br>`[D05] [SCE-028] [~SCE-027] lot blocked, controlled, NC with rework and CAPA, recontrolled and released by double validation` | PASS |
 | D06 | MUST | Démonstration | e2e | Maintenance — Créer OT préventif, réserver pièce, intervenir, clôturer et analyser coût. | `MaintenanceIT#preventiveWorkOrdersAreGeneratedByCalendarAndCounterAndRunWithPermitStoreIssuesAcceptanceAndClosing`<br>`[D06] [SCE-030] [SCE-032] counter-based preventive work order, part reserved and issued by the store, permit, acceptance, closing and costs` | PASS |
-| D07 | MUST | Démonstration | e2e | Finance — Facture, règlement, rapprochement, analytique et reporting. | `TreasuryIT#supplierPaymentIsDoubleSignedExecutedLetteredAndReconciled` (partiel)<br>`[D07] [SCE-008] [~TRS-018] invoice, double-signed payment, statement import, reconciliation and reporting` | PARTIAL |
-| D08 | MUST | Démonstration | e2e | Dashboard — Présenter KPI DG et KPI métier avec drill- down. | `BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments` (partiel) | NOT_RUN |
-| D09 | MUST | Démonstration | e2e | Administration — Créer rôle, appliquer droits, auditer une modification et produire le journal. | `[~D09] [~EXT-0404] a blocking SoD conflict is shown and assignment is disabled` (partiel) | NOT_RUN |
+| D07 | MUST | Démonstration | e2e | Finance — Facture, règlement, rapprochement, analytique et reporting. | `TreasuryIT#supplierPaymentIsDoubleSignedExecutedLetteredAndReconciled` (partiel)<br>`[D07] [SCE-008] [~TRS-018] invoice, double-signed payment, statement import, reconciliation and reporting` | PASS |
+| D08 | MUST | Démonstration | e2e | Dashboard — Présenter KPI DG et KPI métier avec drill- down. | `BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments` (partiel)<br>`[D08] [SCE-036] executive dashboard: KPI cards, filters, drill-down to the documents and controlled export` | PASS |
+| D09 | MUST | Démonstration | e2e | Administration — Créer rôle, appliquer droits, auditer une modification et produire le journal. | `[~D09] [~EXT-0404] a blocking SoD conflict is shown and assignment is disabled` (partiel) | PARTIAL |
 | EXT-0001 | MUST | Finance | finance, budget, assets, tax, consolidation | Gestion périodes — Création et paramétrage | `LedgerIT#statementsBalanceAndMonthlyClosingBlocksOnDraftsThenLocksThePeriod` | PASS |
 | EXT-0002 | MUST | Finance | finance, budget, assets, tax, consolidation | Gestion périodes — Contrôle et validation | `LedgerIT#statementsBalanceAndMonthlyClosingBlocksOnDraftsThenLocksThePeriod` | PASS |
 | EXT-0003 | MUST | Finance | finance, budget, assets, tax, consolidation | Gestion périodes — Historique et traçabilité | — | NOT_COVERED |
@@ -509,52 +509,52 @@ Statuts : **PASS** (exigence couverte par au moins un test complet, tous les tes
 | EXT-0352 | MUST | RH | hr, payroll, expenses | Reporting — Création et paramétrage | `HrIT#skillGapsTrainingPaidWithAttendanceWithinBudgetAndCalibratedAppraisals`<br>`PayrollIT#payrollIsComputedFromTheFilesCheckedValidatedByAnotherUserPostedAndPaidByTreasury` (partiel)<br>`[~EXT-0352] expense report with receipt: submitted, approved by the manager, checked and posted, reimbursed` (partiel) | PASS |
 | EXT-0353 | MUST | RH | hr, payroll, expenses | Reporting — Contrôle et validation | `HrIT#skillGapsTrainingPaidWithAttendanceWithinBudgetAndCalibratedAppraisals` | PASS |
 | EXT-0354 | MUST | RH | hr, payroll, expenses | Reporting — Historique et traçabilité | `HrIT#skillGapsTrainingPaidWithAttendanceWithinBudgetAndCalibratedAppraisals` | PASS |
-| EXT-0355 | SHOULD | BI | bi | DG — Création et paramétrage | `BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments` | NOT_RUN |
-| EXT-0356 | MUST | BI | bi | DG — Contrôle et validation | `BiIT#kpiThresholdChangesApplyOnlyOnceValidatedByAnotherUser` | NOT_RUN |
-| EXT-0357 | MUST | BI | bi | DG — Historique et traçabilité | `BiIT#monthlyHistoryIsFingerprintedAndAFrozenMonthCannotBeRecomputed` | NOT_RUN |
-| EXT-0358 | MUST | BI | bi | Finance — Création et paramétrage | `BiIT#kpiThresholdChangesApplyOnlyOnceValidatedByAnotherUser` | NOT_RUN |
-| EXT-0359 | SHOULD | BI | bi | Finance — Contrôle et validation | `BiIT#kpiThresholdChangesApplyOnlyOnceValidatedByAnotherUser` | NOT_RUN |
-| EXT-0360 | MUST | BI | bi | Finance — Historique et traçabilité | `BiIT#monthlyHistoryIsFingerprintedAndAFrozenMonthCannotBeRecomputed` | NOT_RUN |
-| EXT-0361 | MUST | BI | bi | Commercial — Création et paramétrage | `BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments` | NOT_RUN |
-| EXT-0362 | MUST | BI | bi | Commercial — Contrôle et validation | `BiIT#exportsAreControlledWatermarkedAndLoggedAndConfidentialKpisReserved` | NOT_RUN |
+| EXT-0355 | SHOULD | BI | bi | DG — Création et paramétrage | `BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments` | PASS |
+| EXT-0356 | MUST | BI | bi | DG — Contrôle et validation | `BiIT#kpiThresholdChangesApplyOnlyOnceValidatedByAnotherUser` | PASS |
+| EXT-0357 | MUST | BI | bi | DG — Historique et traçabilité | `BiIT#monthlyHistoryIsFingerprintedAndAFrozenMonthCannotBeRecomputed` | PASS |
+| EXT-0358 | MUST | BI | bi | Finance — Création et paramétrage | `BiIT#kpiThresholdChangesApplyOnlyOnceValidatedByAnotherUser` | PASS |
+| EXT-0359 | SHOULD | BI | bi | Finance — Contrôle et validation | `BiIT#kpiThresholdChangesApplyOnlyOnceValidatedByAnotherUser` | PASS |
+| EXT-0360 | MUST | BI | bi | Finance — Historique et traçabilité | `BiIT#monthlyHistoryIsFingerprintedAndAFrozenMonthCannotBeRecomputed` | PASS |
+| EXT-0361 | MUST | BI | bi | Commercial — Création et paramétrage | `BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments` | PASS |
+| EXT-0362 | MUST | BI | bi | Commercial — Contrôle et validation | `BiIT#exportsAreControlledWatermarkedAndLoggedAndConfidentialKpisReserved` | PASS |
 | EXT-0363 | SHOULD | BI | bi | Commercial — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0364 | MUST | BI | bi | Production — Création et paramétrage | `BiIT#kpiThresholdChangesApplyOnlyOnceValidatedByAnotherUser` | NOT_RUN |
-| EXT-0365 | MUST | BI | bi | Production — Contrôle et validation | `BiIT#thresholdCrossingRaisesAnAlertAcknowledgedWithAnAnalysisAndClosedBackToNormal` | NOT_RUN |
-| EXT-0366 | MUST | BI | bi | Production — Historique et traçabilité | `BiIT#monthlyHistoryIsFingerprintedAndAFrozenMonthCannotBeRecomputed` | NOT_RUN |
+| EXT-0364 | MUST | BI | bi | Production — Création et paramétrage | `BiIT#kpiThresholdChangesApplyOnlyOnceValidatedByAnotherUser` | PASS |
+| EXT-0365 | MUST | BI | bi | Production — Contrôle et validation | `BiIT#thresholdCrossingRaisesAnAlertAcknowledgedWithAnAnalysisAndClosedBackToNormal` | PASS |
+| EXT-0366 | MUST | BI | bi | Production — Historique et traçabilité | `BiIT#monthlyHistoryIsFingerprintedAndAFrozenMonthCannotBeRecomputed` | PASS |
 | EXT-0367 | SHOULD | BI | bi | WMS — Création et paramétrage | `BiIT#kpiThresholdChangesApplyOnlyOnceValidatedByAnotherUser`<br>`WarehouseIT#pickListIsAllocatedFefoPickedByScanControlledByAnotherUserAndShippedWithItsCostPosted` | PASS |
-| EXT-0368 | MUST | BI | bi | WMS — Contrôle et validation | `BiIT#thresholdCrossingRaisesAnAlertAcknowledgedWithAnAnalysisAndClosedBackToNormal` | NOT_RUN |
-| EXT-0369 | MUST | BI | bi | WMS — Historique et traçabilité | `BiIT#monthlyHistoryIsFingerprintedAndAFrozenMonthCannotBeRecomputed` | NOT_RUN |
-| EXT-0370 | MUST | BI | bi | Qualité — Création et paramétrage | `BiIT#kpiThresholdChangesApplyOnlyOnceValidatedByAnotherUser` | NOT_RUN |
-| EXT-0371 | SHOULD | BI | bi | Qualité — Contrôle et validation | `BiIT#kpiThresholdChangesApplyOnlyOnceValidatedByAnotherUser` | NOT_RUN |
-| EXT-0372 | MUST | BI | bi | Qualité — Historique et traçabilité | `BiIT#monthlyHistoryIsFingerprintedAndAFrozenMonthCannotBeRecomputed` | NOT_RUN |
-| EXT-0373 | MUST | BI | bi | Maintenance — Création et paramétrage | `BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments` (partiel) | NOT_RUN |
-| EXT-0374 | MUST | BI | bi | Maintenance — Contrôle et validation | `BiIT#thresholdCrossingRaisesAnAlertAcknowledgedWithAnAnalysisAndClosedBackToNormal` | NOT_RUN |
+| EXT-0368 | MUST | BI | bi | WMS — Contrôle et validation | `BiIT#thresholdCrossingRaisesAnAlertAcknowledgedWithAnAnalysisAndClosedBackToNormal` | PASS |
+| EXT-0369 | MUST | BI | bi | WMS — Historique et traçabilité | `BiIT#monthlyHistoryIsFingerprintedAndAFrozenMonthCannotBeRecomputed` | PASS |
+| EXT-0370 | MUST | BI | bi | Qualité — Création et paramétrage | `BiIT#kpiThresholdChangesApplyOnlyOnceValidatedByAnotherUser` | PASS |
+| EXT-0371 | SHOULD | BI | bi | Qualité — Contrôle et validation | `BiIT#kpiThresholdChangesApplyOnlyOnceValidatedByAnotherUser` | PASS |
+| EXT-0372 | MUST | BI | bi | Qualité — Historique et traçabilité | `BiIT#monthlyHistoryIsFingerprintedAndAFrozenMonthCannotBeRecomputed` | PASS |
+| EXT-0373 | MUST | BI | bi | Maintenance — Création et paramétrage | `BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments` (partiel) | PARTIAL |
+| EXT-0374 | MUST | BI | bi | Maintenance — Contrôle et validation | `BiIT#thresholdCrossingRaisesAnAlertAcknowledgedWithAnAnalysisAndClosedBackToNormal` | PASS |
 | EXT-0375 | SHOULD | BI | bi | Maintenance — Historique et traçabilité | — | NOT_COVERED |
-| EXT-0376 | MUST | BI | bi | RH — Création et paramétrage | `BiIT#kpiThresholdChangesApplyOnlyOnceValidatedByAnotherUser` | NOT_RUN |
-| EXT-0377 | MUST | BI | bi | RH — Contrôle et validation | `BiIT#thresholdCrossingRaisesAnAlertAcknowledgedWithAnAnalysisAndClosedBackToNormal` | NOT_RUN |
-| EXT-0378 | MUST | BI | bi | RH — Historique et traçabilité | `BiIT#monthlyHistoryIsFingerprintedAndAFrozenMonthCannotBeRecomputed` | NOT_RUN |
-| EXT-0379 | SHOULD | BI | bi | Drill-down — Création et paramétrage | `BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments` | NOT_RUN |
-| EXT-0380 | MUST | BI | bi | Drill-down — Contrôle et validation | `BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments` | NOT_RUN |
-| EXT-0381 | MUST | BI | bi | Drill-down — Historique et traçabilité | `BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments` | NOT_RUN |
-| EXT-0382 | MUST | BI | bi | Alertes — Création et paramétrage | `BiIT#thresholdCrossingRaisesAnAlertAcknowledgedWithAnAnalysisAndClosedBackToNormal` | NOT_RUN |
-| EXT-0383 | SHOULD | BI | bi | Alertes — Contrôle et validation | `BiIT#thresholdCrossingRaisesAnAlertAcknowledgedWithAnAnalysisAndClosedBackToNormal` | NOT_RUN |
-| EXT-0384 | MUST | BI | bi | Alertes — Historique et traçabilité | `BiIT#thresholdCrossingRaisesAnAlertAcknowledgedWithAnAnalysisAndClosedBackToNormal` | NOT_RUN |
-| EXT-0385 | MUST | BI | bi | Exports — Création et paramétrage | `BiIT#exportsAreControlledWatermarkedAndLoggedAndConfidentialKpisReserved` | NOT_RUN |
-| EXT-0386 | MUST | BI | bi | Exports — Contrôle et validation | `BiIT#exportsAreControlledWatermarkedAndLoggedAndConfidentialKpisReserved` | NOT_RUN |
-| EXT-0387 | SHOULD | BI | bi | Exports — Historique et traçabilité | `BiIT#exportsAreControlledWatermarkedAndLoggedAndConfidentialKpisReserved` | NOT_RUN |
-| EXT-0388 | MUST | BI | bi | Historisation — Création et paramétrage | `BiIT#monthlyHistoryIsFingerprintedAndAFrozenMonthCannotBeRecomputed` | NOT_RUN |
-| EXT-0389 | MUST | BI | bi | Historisation — Contrôle et validation | `BiIT#monthlyHistoryIsFingerprintedAndAFrozenMonthCannotBeRecomputed` | NOT_RUN |
-| EXT-0390 | MUST | BI | bi | Historisation — Historique et traçabilité | `BiIT#monthlyHistoryIsFingerprintedAndAFrozenMonthCannotBeRecomputed` | NOT_RUN |
-| EXT-0391 | SHOULD | BI | bi | Sécurité — Création et paramétrage | `BiIT#exportsAreControlledWatermarkedAndLoggedAndConfidentialKpisReserved` | NOT_RUN |
-| EXT-0392 | MUST | BI | bi | Sécurité — Contrôle et validation | `BiIT#exportsAreControlledWatermarkedAndLoggedAndConfidentialKpisReserved` | NOT_RUN |
-| EXT-0393 | MUST | BI | bi | Sécurité — Historique et traçabilité | `BiIT#exportsAreControlledWatermarkedAndLoggedAndConfidentialKpisReserved` | NOT_RUN |
-| EXT-0394 | MUST | BI | bi | Data model — Création et paramétrage | `BiIT#biConnectorServesTheStarModelPaginatedAndDashboardsStayFastOnALargeHistory` | NOT_RUN |
-| EXT-0395 | SHOULD | BI | bi | Data model — Contrôle et validation | `BiIT#biConnectorServesTheStarModelPaginatedAndDashboardsStayFastOnALargeHistory` | NOT_RUN |
-| EXT-0396 | MUST | BI | bi | Data model — Historique et traçabilité | `BiIT#biConnectorServesTheStarModelPaginatedAndDashboardsStayFastOnALargeHistory` | NOT_RUN |
-| EXT-0397 | MUST | BI | bi | Performance — Création et paramétrage | `BiIT#biConnectorServesTheStarModelPaginatedAndDashboardsStayFastOnALargeHistory` | NOT_RUN |
-| EXT-0398 | MUST | BI | bi | Performance — Contrôle et validation | `BiIT#biConnectorServesTheStarModelPaginatedAndDashboardsStayFastOnALargeHistory` | NOT_RUN |
-| EXT-0399 | SHOULD | BI | bi | Performance — Historique et traçabilité | `BiIT#biConnectorServesTheStarModelPaginatedAndDashboardsStayFastOnALargeHistory` | NOT_RUN |
-| EXT-0400 | MUST | DSI | platform, integration | Utilisateur — Création et paramétrage | `IamIT#expiredUsersAndAssignmentsGrantNothing` | PASS |
+| EXT-0376 | MUST | BI | bi | RH — Création et paramétrage | `BiIT#kpiThresholdChangesApplyOnlyOnceValidatedByAnotherUser` | PASS |
+| EXT-0377 | MUST | BI | bi | RH — Contrôle et validation | `BiIT#thresholdCrossingRaisesAnAlertAcknowledgedWithAnAnalysisAndClosedBackToNormal` | PASS |
+| EXT-0378 | MUST | BI | bi | RH — Historique et traçabilité | `BiIT#monthlyHistoryIsFingerprintedAndAFrozenMonthCannotBeRecomputed` | PASS |
+| EXT-0379 | SHOULD | BI | bi | Drill-down — Création et paramétrage | `BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments` | PASS |
+| EXT-0380 | MUST | BI | bi | Drill-down — Contrôle et validation | `BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments` | PASS |
+| EXT-0381 | MUST | BI | bi | Drill-down — Historique et traçabilité | `BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments` | PASS |
+| EXT-0382 | MUST | BI | bi | Alertes — Création et paramétrage | `BiIT#thresholdCrossingRaisesAnAlertAcknowledgedWithAnAnalysisAndClosedBackToNormal` | PASS |
+| EXT-0383 | SHOULD | BI | bi | Alertes — Contrôle et validation | `BiIT#thresholdCrossingRaisesAnAlertAcknowledgedWithAnAnalysisAndClosedBackToNormal` | PASS |
+| EXT-0384 | MUST | BI | bi | Alertes — Historique et traçabilité | `BiIT#thresholdCrossingRaisesAnAlertAcknowledgedWithAnAnalysisAndClosedBackToNormal` | PASS |
+| EXT-0385 | MUST | BI | bi | Exports — Création et paramétrage | `BiIT#exportsAreControlledWatermarkedAndLoggedAndConfidentialKpisReserved` | PASS |
+| EXT-0386 | MUST | BI | bi | Exports — Contrôle et validation | `BiIT#exportsAreControlledWatermarkedAndLoggedAndConfidentialKpisReserved` | PASS |
+| EXT-0387 | SHOULD | BI | bi | Exports — Historique et traçabilité | `BiIT#exportsAreControlledWatermarkedAndLoggedAndConfidentialKpisReserved` | PASS |
+| EXT-0388 | MUST | BI | bi | Historisation — Création et paramétrage | `BiIT#monthlyHistoryIsFingerprintedAndAFrozenMonthCannotBeRecomputed` | PASS |
+| EXT-0389 | MUST | BI | bi | Historisation — Contrôle et validation | `BiIT#monthlyHistoryIsFingerprintedAndAFrozenMonthCannotBeRecomputed` | PASS |
+| EXT-0390 | MUST | BI | bi | Historisation — Historique et traçabilité | `BiIT#monthlyHistoryIsFingerprintedAndAFrozenMonthCannotBeRecomputed` | PASS |
+| EXT-0391 | SHOULD | BI | bi | Sécurité — Création et paramétrage | `BiIT#exportsAreControlledWatermarkedAndLoggedAndConfidentialKpisReserved` | PASS |
+| EXT-0392 | MUST | BI | bi | Sécurité — Contrôle et validation | `BiIT#exportsAreControlledWatermarkedAndLoggedAndConfidentialKpisReserved` | PASS |
+| EXT-0393 | MUST | BI | bi | Sécurité — Historique et traçabilité | `BiIT#exportsAreControlledWatermarkedAndLoggedAndConfidentialKpisReserved` | PASS |
+| EXT-0394 | MUST | BI | bi | Data model — Création et paramétrage | `BiIT#biConnectorServesTheStarModelPaginatedAndDashboardsStayFastOnALargeHistory` | PASS |
+| EXT-0395 | SHOULD | BI | bi | Data model — Contrôle et validation | `BiIT#biConnectorServesTheStarModelPaginatedAndDashboardsStayFastOnALargeHistory` | PASS |
+| EXT-0396 | MUST | BI | bi | Data model — Historique et traçabilité | `BiIT#biConnectorServesTheStarModelPaginatedAndDashboardsStayFastOnALargeHistory` | PASS |
+| EXT-0397 | MUST | BI | bi | Performance — Création et paramétrage | `BiIT#biConnectorServesTheStarModelPaginatedAndDashboardsStayFastOnALargeHistory` | PASS |
+| EXT-0398 | MUST | BI | bi | Performance — Contrôle et validation | `BiIT#biConnectorServesTheStarModelPaginatedAndDashboardsStayFastOnALargeHistory` | PASS |
+| EXT-0399 | SHOULD | BI | bi | Performance — Historique et traçabilité | `BiIT#biConnectorServesTheStarModelPaginatedAndDashboardsStayFastOnALargeHistory` | PASS |
+| EXT-0400 | MUST | DSI | platform, integration | Utilisateur — Création et paramétrage | `IamIT#expiredUsersAndAssignmentsGrantNothing`<br>`ProvisioningIT#parallelRequestsOfAReturningUserNeverConflictOnTheLastLogin` (partiel) | PASS |
 | EXT-0401 | MUST | DSI | platform, integration | Utilisateur — Contrôle et validation | `IamIT#expiredUsersAndAssignmentsGrantNothing` | PASS |
 | EXT-0402 | MUST | DSI | platform, integration | Utilisateur — Historique et traçabilité | `IamIT#accessReviewCampaignRevokesAndProducesMinutes` | PASS |
 | EXT-0403 | SHOULD | DSI | platform, integration | Rôle — Création et paramétrage | `IamIT#rbacGrantsOnlyTheRolePermissions` | PASS |
@@ -634,10 +634,10 @@ Statuts : **PASS** (exigence couverte par au moins un test complet, tous les tes
 | SCE-033 | MUST | RH | hr, payroll, expenses | Demander, approuver, décompter et reporter. | `HrIT#leaveIsRequestedApprovedByTheManagerCountedAndCarriedOver`<br>`[SCE-033] leave requested by the employee, approved by the manager, counted and carried over at year closing` | PASS |
 | SCE-034 | MUST | RH | hr, payroll, expenses | Identifier besoin, planifier session, enregistrer présence et évaluation. | `HrIT#skillGapsTrainingPaidWithAttendanceWithinBudgetAndCalibratedAppraisals`<br>`[SCE-034] [SCE-035] skill gaps of the position, training need, session, attendance, sheet and payment` | PASS |
 | SCE-035 | MUST | RH | hr, payroll, expenses | Associer compétences au poste et identifier écarts. | `HrIT#skillGapsTrainingPaidWithAttendanceWithinBudgetAndCalibratedAppraisals`<br>`[SCE-034] [SCE-035] skill gaps of the position, training need, session, attendance, sheet and payment` | PASS |
-| SCE-036 | MUST | BI | bi | Présenter KPI, filtres, drill-down et export. | `BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments` (partiel) | NOT_RUN |
-| SCE-037 | MUST | BI | bi | Analyser valeur, rotation, péremption et écarts. | — | NOT_COVERED |
-| SCE-038 | MUST | BI | bi | Analyser rendement, volumes, rebuts et arrêts. | — | NOT_COVERED |
-| SCE-039 | MUST | BI | bi | Analyser préventif, MTBF, MTTR et coûts. | — | NOT_COVERED |
-| SCE-040 | MUST | DSI | platform, integration | Créer compte, rôle, durée et tracer validation. | `[~SCE-040] [~EXT-0414] the audit log is searchable and its hash chain verifies` (partiel) | NOT_RUN |
+| SCE-036 | MUST | BI | bi | Présenter KPI, filtres, drill-down et export. | `BiIT#dashboardCardsComeFromTheMonthlySnapshotsAndDrillDownToTheSourceDocuments` (partiel)<br>`[D08] [SCE-036] executive dashboard: KPI cards, filters, drill-down to the documents and controlled export` | PASS |
+| SCE-037 | MUST | BI | bi | Analyser valeur, rotation, péremption et écarts. | `[SCE-037] stock KPIs: value, coverage (turnover), near expiry and count variances` | PASS |
+| SCE-038 | MUST | BI | bi | Analyser rendement, volumes, rebuts et arrêts. | `[SCE-038] production KPIs: yield, volumes, scrap and downtime` | PASS |
+| SCE-039 | MUST | BI | bi | Analyser préventif, MTBF, MTTR et coûts. | `[SCE-039] maintenance KPIs: preventive on time, MTBF, MTTR and costs` | PASS |
+| SCE-040 | MUST | DSI | platform, integration | Créer compte, rôle, durée et tracer validation. | `[~SCE-040] [~EXT-0414] the audit log is searchable and its hash chain verifies` (partiel) | PARTIAL |
 | SCE-041 | MUST | DSI | platform, integration | Extraire droits, identifier conflits et valider corrections. | `IamIT#accessReviewCampaignRevokesAndProducesMinutes` | PASS |
 | SCE-042 | MUST | DSI | platform, integration | Détecter erreur, journaliser, alerter et rejouer si possible. | — | NOT_COVERED |

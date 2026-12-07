@@ -15,8 +15,8 @@ Suivi par phase (plan §11). Le détail exigence par exigence est généré dans
 | 7 | Qualité + HACCP + chaîne du froid | ✅ Terminée — critères verts localement |
 | 8 | Maintenance | ✅ Terminée — critères verts localement |
 | 9 | RH + paie + notes de frais | ✅ Terminée — critères verts localement |
-| 10 | BI + KPI + alertes + Power BI | ⏳ Suivante |
-| 11 | Interfaces + console de rejeu + IA | — |
+| 10 | BI + KPI + alertes + Power BI | ✅ Terminée — critères verts localement |
+| 11 | Interfaces + console de rejeu + IA | ⏳ Suivante |
 | 12 | Durcissement sécurité / performance / PRA, Helm, documentation | — |
 
 ## Phase 0 — détail
@@ -375,3 +375,43 @@ formation, évaluations SCE-034/035), `PayrollIT` (calcul IRG/CNAS, contrôles, 
 **Points ouverts** : modèles de bulletin imprimables et déclaration annuelle (DAS) ; interface pointeuse (les
 absences s'importent par l'import générique).
 
+## Phase 10 — détail
+
+**Critères d'acceptation** — voir `docs/plans/phase-10.md` : contrôles BI bloquants (paramétrage validé par un tiers,
+historique figé, acquittement motivé, export confidentiel motivé et réservé, droit par tableau de bord) avec test
+nominal et test de violation ; D08 et SCE-036 à SCE-039 verts.
+
+**Livré**
+- SPI plateforme `KpiProvider` / `KpiSupport` : 44 KPI publiés par 10 modules (ventes, finance, achats, stocks,
+  entrepôt, production, qualité, maintenance, RH, paie, DSI/helpdesk), chacun avec valeur, ventilation par axe,
+  filtres et documents sources liés à l'écran du document.
+- Module `bi` (schéma 66) : paramétrage par société (seuils, cible, rôle responsable, confidentialité) modifié par
+  demande validée par un tiers (SoD `BI_KPI_CHANGE`) ; historisation mensuelle planifiée et à la demande, empreinte
+  SHA-256 et vérification, gel du mois ; alertes notifiées, acquittées avec analyse, clôturées au retour à la normale ;
+  10 tableaux de bord paramétrables protégés par droit ; analyse (période, axe, filtre, historique, documents) ;
+  exports CSV contrôlés (filigrane, motif, journal, audit) ; flux Power BI paginé et incrémental, vues en étoile
+  (`docs/bi-data-model.md`) ; règle `BI_KPI_SLOW`.
+- Plateforme V16 : droits BI par rôle (lecture du tableau de son domaine, contrôle de gestion administrateur,
+  validation direction / key user finance, `bi:confidential:admin` pour RH / direction / contrôle de gestion).
+- Frontend `bi` : tableaux de bord (cartes avec niveau, tendance 12 mois, alerte), analyse d'un KPI (barres
+  cliquables, historique, documents, export), alertes, paramétrage et validations, journal des exports (ADR 0018).
+
+**Corrections révélées par la campagne E2E complète** (base de démo réutilisée) :
+- trésorerie : une ligne de paiement règle toutes les factures échues d'un fournisseur sans limite de longueur de
+  la liste de références (`V2`), chaque facture payée est conservée (`V3`) et lettrée avec le paiement (l'écriture
+  porte la référence de la facture unique, sinon le numéro de l'ordre) — `TreasuryIT` 30 factures ;
+- IAM : la mise à jour de la dernière connexion (toutes les 15 min) ne passe plus par la version de l'entité ; des
+  requêtes parallèles d'un même utilisateur ne provoquent plus d'erreur 500 de verrouillage optimiste
+  (`ProvisioningIT`, reproduit avant correction) ;
+- planification : le chargement initial du dernier calcul MRP n'écrase plus un calcul lancé entre-temps ;
+- E2E rejouables sur une base réutilisée : détection de doublon d'article sur le libellé d'un article existant,
+  lot de reprise unique par exécution (pièce de rechange), navigation RH vers sa vue d'ensemble, reconnexion
+  Keycloak une fois si le formulaire est soumis avant d'être prêt. Campagne complète : 35/35 verte.
+
+**Tests (verts en local, 06/12/2026)** : `BiIT` (tableaux et droits, historique/gel/empreinte, alertes, paramétrage à
+quatre yeux, exports et confidentialité, flux et performance sur 10 ans d'historique), `BiProvidersIT` (tous les KPI,
+axes, filtres et détails de tous les modules sur les schémas réels), `ModularityTest` ; E2E `phase10-bi` (D08,
+SCE-036 à SCE-039, paramétrage à quatre yeux).
+
+**Points ouverts** : tableaux de bord composables par l'utilisateur (la composition est aujourd'hui paramétrée en
+base) ; graphiques avancés (le flux Power BI couvre les analyses ad hoc).

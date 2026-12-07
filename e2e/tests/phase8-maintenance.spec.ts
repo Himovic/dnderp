@@ -61,7 +61,7 @@ test.describe('Phase 8 — maintenance', () => {
       await ensureFinance(browser);
       const n = Date.now() % 100000;
       await openingStock(browser, 'item_code;lot_number;expiry_date;location_code;qty_primary;unit_cost\n'
-        + 'PDR-LAME;;;SEC-R6-18;5;4500\n', `pdr-${n}.csv`);
+        + `PDR-LAME;PDR-${n};;SEC-R6-18;5;4500\n`, `pdr-${n}.csv`);
 
       // SCE-030: the hour counter passes the 500 h threshold → preventive work order generated
       const tech = await as(browser, 'technicien');

@@ -6,6 +6,7 @@ import dz.dnd.erp.platform.api.CurrentUser;
 import dz.dnd.erp.platform.api.Notifications;
 import dz.dnd.erp.platform.api.Scope;
 import dz.dnd.erp.platform.internal.common.Errors;
+import java.sql.Timestamp;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDate;
@@ -71,9 +72,14 @@ public class UserService {
     }
     if (existing.isPresent()) {
       UserAccount account = existing.get();
-      if (account.getLastLoginAt() == null
-          || account.getLastLoginAt().isBefore(Instant.now().minus(Duration.ofMinutes(15)))) {
-        account.loggedIn(user.subject(), Instant.now());
+      Instant now = Instant.now();
+      Instant stale = now.minus(Duration.ofMinutes(15));
+      if (account.getLastLoginAt() == null || account.getLastLoginAt().isBefore(stale)) {
+        // Conditional update outside the entity version: parallel requests of the same user must not fail
+        // with an optimistic locking conflict on a technical timestamp (the first one wins, the others no-op).
+        jdbc.update("UPDATE platform.user_account SET subject = ?, last_login_at = ? WHERE id = ? AND "
+            + "(last_login_at IS NULL OR last_login_at < ?)", user.subject(), Timestamp.from(now), account.getId(),
+            Timestamp.from(stale));
       }
       return;
     }

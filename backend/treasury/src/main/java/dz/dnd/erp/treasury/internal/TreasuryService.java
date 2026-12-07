@@ -332,6 +332,7 @@ public class TreasuryService implements ClosingCheck {
     String number = numbering.next(companyId, "PAYMENT_ORDER", executionDate);
     BigDecimal total = BigDecimal.ZERO;
     List<Object[]> lines = new ArrayList<>();
+    List<Object[]> paid = new ArrayList<>();
     for (Map.Entry<String, Map<String, Object>> e : byPartner.entrySet()) {
       UUID partnerId = UUID.fromString(e.getKey());
       PartnerDirectory.BankAccountView rib = verifiedRib(companyId, partnerId);
@@ -348,9 +349,11 @@ public class TreasuryService implements ClosingCheck {
       @SuppressWarnings("unchecked")
       List<Ledger.OpenItem> items = (List<Ledger.OpenItem>) e.getValue().get("items");
       String refs = String.join(",", items.stream().map(Ledger.OpenItem::reference).filter(r -> r != null).toList());
-      lines.add(new Object[] {UUID.randomUUID(), orderId, partnerId, partners.find(partnerId).orElseThrow()
+      UUID lineId = UUID.randomUUID();
+      lines.add(new Object[] {lineId, orderId, partnerId, partners.find(partnerId).orElseThrow()
           .legalName(), rib.rib(), rib.enteredBy(), amount, refs, items.size() == 1 ? items.get(0).lineId() : null,
           warning});
+      items.forEach(i -> paid.add(new Object[] {lineId, i.lineId()}));
     }
     jdbc.update("INSERT INTO treasury.payment_order (id, company_id, number, bank_account_id, execution_date, status, "
         + "total, created_by, created_at) VALUES (?, ?, ?, ?, ?, 'DRAFT', ?, ?, ?)", orderId, companyId, number,
@@ -360,6 +363,7 @@ public class TreasuryService implements ClosingCheck {
           + "rib_entered_by, amount, reference, open_item_line_id, rib_warning) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
           l);
     }
+    jdbc.batchUpdate("INSERT INTO treasury.payment_order_line_item (line_id, open_item_line_id) VALUES (?, ?)", paid);
     audit.record("treasury", "PaymentOrder", number, "CREATE", null, Map.of("total", total.toPlainString(),
         "lines", lines.size()), null, companyId);
     return orderId;
@@ -434,14 +438,23 @@ public class TreasuryService implements ClosingCheck {
         throw new BusinessException("TRS_RIB_CHANGED_SINCE_SIGNATURE", line.get("partner_name"));
       }
       BigDecimal amount = (BigDecimal) line.get("amount");
+      List<UUID> items = new ArrayList<>(jdbc.queryForList("SELECT open_item_line_id FROM "
+          + "treasury.payment_order_line_item WHERE line_id = ?", UUID.class, line.get("id")));
+      if (items.isEmpty() && line.get("open_item_line_id") != null) {
+        items.add((UUID) line.get("open_item_line_id"));
+      }
+      // The entry carries the invoice reference when the line pays one invoice, else the order number (the full
+      // list of invoices stays on the payment line and the lettering links every invoice to the payment).
+      String reference = items.size() == 1 ? (String) line.get("reference") : (String) order.get("number");
       Ledger.PostedEntry payment = ledger.post(new Ledger.PostingRequest(company, "SUPPLIER_PAYMENT", date,
-          (String) line.get("reference"), "Virement " + order.get("number"), (UUID) line.get("partner_id"), null,
+          reference, "Virement " + order.get("number"), (UUID) line.get("partner_id"), null,
           Map.of("amount", amount), Map.of("bankAccount", (String) account.get("gl_account")), Map.of(), "treasury",
           "PaymentOrderLine", line.get("id").toString()));
-      if (line.get("open_item_line_id") != null) {
+      if (!items.isEmpty()) {
         UUID paymentLine = payment.lines().stream().filter(l -> l.partnerId() != null).findFirst().orElseThrow()
             .lineId();
-        ledger.letter(company, List.of((UUID) line.get("open_item_line_id"), paymentLine));
+        items.add(paymentLine);
+        ledger.letter(company, items);
       }
       file.append(account.get("rib")).append(';').append(line.get("rib")).append(';')
           .append(String.valueOf(line.get("partner_name")).replace(';', ' ')).append(';')

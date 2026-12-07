@@ -35,9 +35,14 @@ test.describe('Phase 0 — SSO login and multilingual shell', () => {
 
   test('every business domain has a lazily loaded area', async ({ page }) => {
     await login(page, 'admin');
+    // HR has its own screens (phase 9): its area opens on the overview
     await page.getByTestId('nav-hr').click();
-    await expect(page).toHaveURL(/\/hr$/);
-    await expect(page.getByTestId('module-title')).toHaveText('Ressources humaines');
+    await expect(page).toHaveURL(/\/hr\/overview$/);
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Vue d’ensemble');
+    // a domain without dedicated screens still opens its lazily loaded area
+    await page.getByTestId('nav-dms').click();
+    await expect(page).toHaveURL(/\/dms$/);
+    await expect(page.getByTestId('module-title')).toHaveText('GED');
   });
 
   test('wrong password is refused by Keycloak', async ({ page }) => {

@@ -110,8 +110,11 @@ export class Planning {
       if (c) {
         untracked(() => {
           this.loadForecasts();
+          this.run.set(null);
+          // the last run is shown unless the user started a new one meanwhile (slow initial load)
           this.api.get<Page<Row>>(`planning/companies/${c.id}/runs`, { size: 1 }).subscribe({
-            next: (p) => p.content[0] && this.api.get<Row>(`planning/runs/${p.content[0]['id']}`).subscribe((r) => this.run.set(r)),
+            next: (p) => p.content[0] && this.api.get<Row>(`planning/runs/${p.content[0]['id']}`)
+              .subscribe((r) => this.run() === null && this.run.set(r)),
             error: () => undefined,
           });
         });
