@@ -62,11 +62,12 @@ public class WorkOrderService {
   private final Ledger ledger;
   private final PartnerDirectory partners;
   private final PurchaseRequisitions requisitions;
+  private final ContractService contracts;
 
   WorkOrderService(JdbcTemplate jdbc, EquipmentService equipment, AccessControl access, SegregationOfDuties sod,
       ControlRules rules, Parameters parameters, NumberingService numbering, AuditTrail audit,
       Notifications notifications, StockService stock, Ledger ledger, PartnerDirectory partners,
-      PurchaseRequisitions requisitions) {
+      PurchaseRequisitions requisitions, ContractService contracts) {
     this.jdbc = jdbc;
     this.equipment = equipment;
     this.access = access;
@@ -80,6 +81,7 @@ public class WorkOrderService {
     this.ledger = ledger;
     this.partners = partners;
     this.requisitions = requisitions;
+    this.contracts = contracts;
   }
 
   private String me() {
@@ -424,6 +426,16 @@ public class WorkOrderService {
    */
   public Map<String, Object> addExternal(UUID workorderId, UUID supplierId, String description, BigDecimal amount,
       UUID requisitionId) {
+    return addExternal(workorderId, supplierId, description, amount, requisitionId, null);
+  }
+
+  /**
+   * External service, optionally under a validated contractor contract (MAI-122): the contract must be in force, with
+   * the same supplier, cover the equipment and keep within its ceiling; a validated contract is the commitment, so the
+   * purchase requisition threshold does not apply to it.
+   */
+  public Map<String, Object> addExternal(UUID workorderId, UUID supplierId, String description, BigDecimal amount,
+      UUID requisitionId, UUID contractId) {
     access.require("maintenance:workorder:update");
     Map<String, Object> wo = lock(workorderId);
     requireStatus(wo, "RELEASED", "IN_PROGRESS");
@@ -436,10 +448,15 @@ public class WorkOrderService {
         && r.threshold() != null).map(r -> amount.compareTo(r.threshold()) > 0).orElse(false);
     boolean approved = requisitionId != null && requisitions.numberAndStatus(requisitionId).map(r -> List.of(
         "APPROVED", "ORDERED").contains(r[1])).orElse(false);
-    rules.enforce("MNT_SUBCONTRACT_THRESHOLD", company, above && !approved, wo.get("number"), amount.toPlainString());
+    if (contractId != null) {
+      contracts.checkConsumption(contractId, supplierId, (UUID) wo.get("equipment_id"), amount);
+    } else {
+      rules.enforce("MNT_SUBCONTRACT_THRESHOLD", company, above && !approved, wo.get("number"),
+          amount.toPlainString());
+    }
     jdbc.update("INSERT INTO maintenance.wo_external (id, workorder_id, supplier_id, description, amount, "
-        + "requisition_id, created_by, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, now())", UUID.randomUUID(), workorderId,
-        supplierId, description, amount, requisitionId, me());
+        + "requisition_id, contract_id, created_by, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, now())",
+        UUID.randomUUID(), workorderId, supplierId, description, amount, requisitionId, contractId, me());
     return get(workorderId);
   }
 

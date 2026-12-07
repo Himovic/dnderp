@@ -1,7 +1,9 @@
 package dz.dnd.erp.maintenance.internal.web;
 
+import dz.dnd.erp.maintenance.internal.ContractService;
 import dz.dnd.erp.maintenance.internal.EquipmentService;
 import dz.dnd.erp.maintenance.internal.MaintenanceQueries;
+import dz.dnd.erp.maintenance.internal.StopService;
 import dz.dnd.erp.maintenance.internal.WorkOrderService;
 import dz.dnd.erp.platform.api.PageResponse;
 import io.swagger.v3.oas.annotations.Operation;
@@ -28,11 +30,16 @@ class MaintenanceController {
   private final EquipmentService equipment;
   private final WorkOrderService workorders;
   private final MaintenanceQueries queries;
+  private final ContractService contracts;
+  private final StopService stops;
 
-  MaintenanceController(EquipmentService equipment, WorkOrderService workorders, MaintenanceQueries queries) {
+  MaintenanceController(EquipmentService equipment, WorkOrderService workorders, MaintenanceQueries queries,
+      ContractService contracts, StopService stops) {
     this.equipment = equipment;
     this.workorders = workorders;
     this.queries = queries;
+    this.contracts = contracts;
+    this.stops = stops;
   }
 
   record Criticality(String criticality, String reason) {
@@ -59,7 +66,7 @@ class MaintenanceController {
   record Labour(String technician, LocalDate date, BigDecimal hours) {
   }
 
-  record External(UUID supplierId, String description, BigDecimal amount, UUID requisitionId) {
+  record External(UUID supplierId, String description, BigDecimal amount, UUID requisitionId, UUID contractId) {
   }
 
   record Submit(String report, List<UUID> unusedParts) {
@@ -204,9 +211,11 @@ class MaintenanceController {
   }
 
   @PostMapping("/workorders/{id}/externals")
-  @Operation(summary = "External service; above the commitment threshold an approved purchase requisition (PCI 1)")
+  @Operation(summary = "External service; above the commitment threshold an approved purchase requisition (PCI 1), "
+      + "or under a validated contractor contract within its ceiling")
   Map<String, Object> external(@PathVariable UUID id, @RequestBody External x) {
-    return workorders.addExternal(id, x.supplierId(), x.description(), x.amount(), x.requisitionId());
+    return workorders.addExternal(id, x.supplierId(), x.description(), x.amount(), x.requisitionId(),
+        x.contractId());
   }
 
   @PostMapping("/externals/{id}/report")
@@ -263,5 +272,82 @@ class MaintenanceController {
   List<Map<String, Object>> planning(@PathVariable UUID companyId, @RequestParam(required = false) LocalDate from,
       @RequestParam(required = false) LocalDate to) {
     return queries.planning(companyId, from, to);
+  }
+
+  // ---- contractor contracts (MAI-122)
+
+  @GetMapping("/companies/{companyId}/contracts")
+  PageResponse<Map<String, Object>> contracts(@PathVariable UUID companyId,
+      @RequestParam(required = false) String status, @RequestParam(required = false) UUID supplierId,
+      @RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "50") int size) {
+    return contracts.list(companyId, status, supplierId, page, size);
+  }
+
+  @PostMapping("/companies/{companyId}/contracts")
+  @Operation(summary = "New contractor contract (DRAFT), validated by another user")
+  Map<String, Object> createContract(@PathVariable UUID companyId, @RequestBody ContractService.ContractCommand c) {
+    return contracts.get(contracts.create(companyId, c));
+  }
+
+  @GetMapping("/contracts/{id}")
+  @Operation(summary = "Contract with covered equipment, consumption, remaining ceiling and services against the SLA")
+  Map<String, Object> contract(@PathVariable UUID id) {
+    return contracts.get(id);
+  }
+
+  @PostMapping("/contracts/{id}/validate")
+  Map<String, Object> validateContract(@PathVariable UUID id) {
+    return contracts.validate(id);
+  }
+
+  @PostMapping("/contracts/{id}/terminate")
+  Map<String, Object> terminateContract(@PathVariable UUID id, @RequestBody Text t) {
+    return contracts.terminate(id, t.text());
+  }
+
+  // ---- equipment stops (MAI-123)
+
+  @GetMapping("/companies/{companyId}/stops")
+  PageResponse<Map<String, Object>> stops(@PathVariable UUID companyId, @RequestParam(required = false) String status,
+      @RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "50") int size) {
+    return stops.list(companyId, status, page, size);
+  }
+
+  @PostMapping("/companies/{companyId}/stops")
+  @Operation(summary = "Planned stop of an equipment, approved by production")
+  Map<String, Object> planStop(@PathVariable UUID companyId, @RequestBody StopService.StopCommand c) {
+    return stops.get(stops.plan(companyId, c));
+  }
+
+  @GetMapping("/companies/{companyId}/stop-register")
+  @Operation(summary = "Planned and unplanned stops over a period with durations per equipment and cause")
+  Map<String, Object> stopRegister(@PathVariable UUID companyId, @RequestParam(required = false) LocalDate from,
+      @RequestParam(required = false) LocalDate to) {
+    return stops.register(companyId, from, to);
+  }
+
+  @GetMapping("/stops/{id}")
+  Map<String, Object> stop(@PathVariable UUID id) {
+    return stops.get(id);
+  }
+
+  @PostMapping("/stops/{id}/approve")
+  Map<String, Object> approveStop(@PathVariable UUID id) {
+    return stops.approve(id);
+  }
+
+  @PostMapping("/stops/{id}/start")
+  Map<String, Object> startStop(@PathVariable UUID id) {
+    return stops.start(id);
+  }
+
+  @PostMapping("/stops/{id}/end")
+  Map<String, Object> endStop(@PathVariable UUID id, @RequestBody(required = false) Text t) {
+    return stops.end(id, t == null ? null : t.text());
+  }
+
+  @PostMapping("/stops/{id}/cancel")
+  Map<String, Object> cancelStop(@PathVariable UUID id, @RequestBody Text t) {
+    return stops.cancel(id, t.text());
   }
 }

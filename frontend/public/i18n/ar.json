@@ -490,7 +490,8 @@
     "match": {
       "MATCHED": "مطابقة",
       "EXCEPTION": "فرق"
-    }
+    },
+    "supplier": "المورد"
   },
   "imp": {
     "files": "ملفات الاستيراد",
@@ -1330,6 +1331,71 @@
       "ACCEPTED": "مستلم",
       "CLOSED": "مغلق",
       "CANCELLED": "ملغى"
+    },
+    "approve": "مصادقة",
+    "ceiling": "السقف (دج)",
+    "consumed": "المستهلك",
+    "contractKindLabel": "نوع العقد",
+    "contractSubject": "موضوع العقد",
+    "contracts": "العقود",
+    "contractsHint": "عقود مقدمي الخدمات: مصادقة طرف آخر، السقف، مهلة التدخل، المعدات المشمولة",
+    "contractCreated": "تم إنشاء العقد (مسودة)",
+    "endStop": "إنهاء التوقف",
+    "from": "من",
+    "to": "إلى",
+    "newContract": "عقد جديد",
+    "newStop": "برمجة التوقف",
+    "noContract": "بدون عقد",
+    "plannedHours": "ساعات التوقف المبرمج",
+    "unplannedHours": "ساعات الأعطال",
+    "reason": "السبب",
+    "remaining": "المتبقي",
+    "responseHours": "مهلة التدخل (سا)",
+    "slaHours": "المهلة التعاقدية (سا)",
+    "startStop": "بدء التوقف",
+    "stopCauseLabel": "السبب",
+    "stopDescription": "وصف التوقف",
+    "stopKind": "النوع",
+    "stopRegister": "سجل توقفات الشهر",
+    "stops": "التوقفات",
+    "stopsHint": "توقفات مبرمجة يصادق عليها الإنتاج؛ سجل التوقفات المبرمجة والأعطال",
+    "stopCreated": "تمت برمجة التوقف: في انتظار مصادقة الإنتاج",
+    "terminate": "فسخ",
+    "contractKind": {
+      "MAINTENANCE": "صيانة",
+      "REGULATORY_INSPECTION": "فحص تنظيمي",
+      "ON_CALL": "مناوبة",
+      "CALIBRATION": "معايرة",
+      "CLEANING": "تنظيف",
+      "LEASING": "إيجار"
+    },
+    "contractState": {
+      "DRAFT": "مسودة",
+      "TERMINATED": "مفسوخ",
+      "EXPIRED": "منتهي",
+      "NOT_STARTED": "لم يسر بعد",
+      "EXPIRING": "يقترب من الانتهاء",
+      "IN_FORCE": "ساري"
+    },
+    "stopCause": {
+      "PREVENTIVE": "صيانة وقائية",
+      "REGULATORY_INSPECTION": "فحص تنظيمي",
+      "CLEANING": "تنظيف",
+      "PROJECT": "أشغال جديدة",
+      "SEASONAL": "توقف موسمي",
+      "UTILITIES": "المرافق (طاقة، ماء)",
+      "BREAKDOWN": "عطل"
+    },
+    "stopStatus": {
+      "REQUESTED": "مطلوب",
+      "APPROVED": "مصادق عليه",
+      "IN_PROGRESS": "جارٍ",
+      "ENDED": "منتهٍ",
+      "CANCELLED": "ملغى"
+    },
+    "stopKindOf": {
+      "PLANNED": "مبرمج",
+      "UNPLANNED": "عطل"
     }
   },
   "hrm": {

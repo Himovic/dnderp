@@ -22,7 +22,7 @@ class DocumentIT extends PlatformIntegrationTest {
     users.as(unique("admin"), "ERP_ADMIN");
     String entity = unique("PO");
     // ERP_ADMIN has no dms permission by default: give the key permission through a dedicated role.
-    users.as(unique("acc"), "ACCOUNTANT");
+    users.as(unique("aud"), "AUDITOR");
     assertThatThrownBy(() -> documents.attach(null, "PurchaseOrder", entity, "INVOICE", "Facture", "f.txt",
         "text/plain", "x".getBytes(StandardCharsets.UTF_8))).hasMessage("ACCESS_DENIED");
   }

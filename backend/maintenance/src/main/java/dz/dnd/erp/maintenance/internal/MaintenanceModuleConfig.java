@@ -37,7 +37,9 @@ class MaintenanceModuleConfig {
           {"contractorreport", "Bons d’intervention des prestataires"},
           {"acceptance", "Recette et remise en service"},
           {"closing", "Clôture et valorisation des OT"},
-          {"costing", "Analyse des coûts et indicateurs"}};
+          {"costing", "Analyse des coûts et indicateurs"},
+          {"contract", "Contrats prestataires"},
+          {"stop", "Arrêts programmés des équipements"}};
       for (String[] r : resources) {
         list.addAll(PermissionCatalog.crud("maintenance", r[0], r[1]));
       }
@@ -57,7 +59,13 @@ class MaintenanceModuleConfig {
             new ParameterDefinition("maintenance.preventive-horizon-days", "INTEGER", "7",
                 "Horizon de génération des OT préventifs calendaires (jours)"),
             new ParameterDefinition("maintenance.technician-hours-per-day", "STRING", "8",
-                "Capacité journalière d’un technicien (heures)"));
+                "Capacité journalière d’un technicien (heures)"),
+            new ParameterDefinition("maintenance.contract-kinds", "STRING",
+                "MAINTENANCE,REGULATORY_INSPECTION,ON_CALL,CALIBRATION,CLEANING",
+                "Types de contrats prestataires (liste séparée par des virgules)"),
+            new ParameterDefinition("maintenance.stop-causes", "STRING",
+                "PREVENTIVE,REGULATORY_INSPECTION,CLEANING,PROJECT,SEASONAL,UTILITIES",
+                "Causes des arrêts programmés (liste séparée par des virgules)"));
       }
 
       @Override
@@ -70,7 +78,9 @@ class MaintenanceModuleConfig {
             new ControlRuleDefinition("MNT_VALUATION_INCOMPLETE", ControlRules.Mode.BLOCK, null,
                 "PCI 6 : clôture d’un OT dont des prestations externes ne sont pas validées"),
             new ControlRuleDefinition("MNT_SUBCONTRACT_THRESHOLD", ControlRules.Mode.BLOCK, new BigDecimal("500000"),
-                "PCI 1 : prestation externe au-delà du seuil d’engagement → demande d’achat"));
+                "PCI 1 : prestation externe au-delà du seuil d’engagement → demande d’achat"),
+            new ControlRuleDefinition("MNT_CONTRACT_CEILING", ControlRules.Mode.BLOCK, null,
+                "Prestation sous contrat au-delà du plafond du contrat prestataire"));
       }
     };
   }

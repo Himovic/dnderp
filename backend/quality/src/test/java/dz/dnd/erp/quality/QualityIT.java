@@ -68,7 +68,7 @@ class QualityIT extends InventoryIntegrationTest {
   }
 
   @Test
-  @Requirement({"SCE-027", "QUA-101", "QUA-102", "QUA-107", "EXT-0226", "EXT-0227", "EXT-0228", "EXT-0229",
+  @Requirement({"SCE-027", "QUA-098", "QUA-101", "QUA-102", "QUA-107", "EXT-0226", "EXT-0227", "EXT-0228", "EXT-0229",
       "EXT-0230", "EXT-0231", "EXT-0232", "EXT-0233", "EXT-0234", "EXT-0235", "EXT-0236", "EXT-0237"})
   void receiptInspectionFollowsThePlanWithCalibratedInstrumentsAndGatesTheRelease() {
     newSite("5000000", "1000000");
@@ -147,6 +147,59 @@ class QualityIT extends InventoryIntegrationTest {
     users.as(actors.quality());
     receipts.qualityDecision(receiptLine(lot), true, null);
     assertThat(stock.lot(lot).orElseThrow().status()).isEqualTo("AVAILABLE");
+  }
+
+  @Test
+  @Requirement("QUA-099")
+  void productionControlPlanInspectsEveryOutputLotAndGatesItsRelease() {
+    newSite("5000000", "1000000");
+    UUID carcass = carcass(site.company());
+    users.as(unique("ku-qa"), "KEY_USER_QUALITY");
+    UUID thermo = inspections.addInstrument(site.company(), unique("SONDE"), "Sonde", LocalDate.now(), 365);
+    UUID plan = inspections.createPlan(site.company(), unique("PP"), "Contrôle sortie découpe", carcass, "PRODUCTION",
+        1, List.of(new Characteristic("Température produit", "MEASURE", "°C", new BigDecimal("0"), new BigDecimal("4"),
+            "Sonde", true, false, true)));
+    // the plan is not applied before its validation by another user
+    String draftLot = unique("OF");
+    users.as(unique("ku-stock"), "KEY_USER_INVENTORY");
+    UUID notInspected = productionOutput(carcass, draftLot);
+    assertThat(jdbc.queryForObject("SELECT count(*) FROM quality.inspection WHERE lot_id = ?", Integer.class,
+        notInspected)).isZero();
+    users.as(unique("rq"), "QUALITY_MANAGER");
+    assertThat(inspections.validatePlan(plan).get("status")).isEqualTo("ACTIVE");
+
+    // a production output opens an inspection lot; a purchase receipt of the same item does not (receipt plans only)
+    users.as(unique("ku-stock"), "KEY_USER_INVENTORY");
+    UUID lot = productionOutput(carcass, unique("OF"));
+    UUID insp = jdbc.queryForObject("SELECT id FROM quality.inspection WHERE lot_id = ?", UUID.class, lot);
+    assertThat(jdbc.queryForObject("SELECT origin FROM quality.inspection WHERE id = ?", String.class, insp))
+        .isEqualTo("PRODUCTION");
+    UUID bought = receiveCarcasses(carcass, supplier(site.company(), "Abattoir"), unique("RC"), 1, "280",
+        LocalDate.now().plusDays(8), false);
+    assertThat(jdbc.queryForObject("SELECT count(*) FROM quality.inspection WHERE lot_id = ?", Integer.class, bought))
+        .isZero();
+
+    // the output lot cannot be released while its inspection is not accepted
+    users.as(unique("q1"), "KEY_USER_QUALITY");
+    lots.release(lot, "Premier visa");
+    users.as(unique("q2"), "QUALITY_MANAGER");
+    assertThatThrownBy(() -> lots.release(lot, "Second visa")).hasMessage("QUA_INSPECTION_NOT_ACCEPTED");
+
+    String tech = unique("tech");
+    users.as(tech, "QUALITY_TECHNICIAN");
+    inspections.sample(insp);
+    UUID temp = (UUID) list(inspections.inspection(insp), "characteristics").get(0).get("id");
+    assertThat(inspections.record(insp, List.of(new Result(temp, new BigDecimal("2.1"), null, thermo, null)))
+        .get("conform")).isEqualTo(true);
+    users.as(unique("rq"), "QUALITY_MANAGER");
+    assertThat(inspections.decide(insp, true, "Conforme").get("status")).isEqualTo("ACCEPTED");
+    assertThat(lots.release(lot, "Second visa")).isEqualTo("AVAILABLE");
+  }
+
+  private UUID productionOutput(UUID item, String lotNumber) {
+    return stock.receive(new dz.dnd.erp.inventory.StockService.Receipt(site.company(), item, lotNumber,
+        LocalDate.now().plusDays(6), LocalDate.now(), site.loc("QUAR-01"), BigDecimal.ONE, new BigDecimal("280"),
+        BigDecimal.ZERO, "31", "QUARANTINE", "PRODUCTION", "OF-TEST", null, "ProductionOrder", unique("of")));
   }
 
   @Test

@@ -87,6 +87,17 @@ public class Entry extends CompanyScopedEntity {
     totalCredit = lines.stream().map(EntryLine::getCredit).reduce(BigDecimal.ZERO, BigDecimal::add);
   }
 
+  /** Reference and description of a draft (null keeps the current value). */
+  public void updateHeader(String newReference, String newDescription) {
+    requireDraft();
+    if (newReference != null) {
+      this.reference = newReference;
+    }
+    if (newDescription != null) {
+      this.description = newDescription;
+    }
+  }
+
   public void requireDraft() {
     if (!"DRAFT".equals(status)) {
       throw new BusinessException("FIN_ENTRY_IMMUTABLE", number);

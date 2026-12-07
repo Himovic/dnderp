@@ -103,4 +103,49 @@ class PartnerIT extends MasterdataIntegrationTest {
     assertThatThrownBy(() -> partners.recordCallback(second.getId(), true, "moi-même"))
         .as("no validate right, and same user").isInstanceOf(dz.dnd.erp.platform.api.BusinessException.class);
   }
+
+  @org.springframework.beans.factory.annotation.Autowired
+  org.springframework.jdbc.core.JdbcTemplate addressJdbc;
+
+  @Test
+  @Requirement("EXT-0095")
+  void addressesAreCheckedAgainstTheReferenceListsAndABillingAddressIsRequiredAtValidation() {
+    UUID company = newCompany();
+    String creator = unique("ku-a");
+    users.as(creator, "KEY_USER_FINANCE");
+    Partner.Attributes a = new Partner.Attributes("Boucherie du Centre", "SARL", Set.of("CUSTOMER"),
+        "16/00-0777777B19", "000216077777777", null, null, null, 30, null, null, null);
+    assertThatThrownBy(() -> partners.create(company, unique("C"), a, List.of(new PartnerAddress("HOME",
+        "Rue des Frères Bouadou", "Alger", "Bir Mourad Raïs", "16000")), null)).hasMessage("ADDRESS_KIND_INVALID");
+    assertThatThrownBy(() -> partners.create(company, unique("C"), a, List.of(new PartnerAddress("BILLING", "Rue",
+        "Alger", "Hydra", "16000")), null)).hasMessage("ADDRESS_LINE_REQUIRED");
+    assertThatThrownBy(() -> partners.create(company, unique("C"), a, List.of(new PartnerAddress("BILLING",
+        "Rue des Frères Bouadou", "Atlantis", "Hydra", "16000")), null)).hasMessage("ADDRESS_WILAYA_UNKNOWN");
+    assertThatThrownBy(() -> partners.create(company, unique("C"), a, List.of(new PartnerAddress("BILLING",
+        "Rue des Frères Bouadou", "Alger", "Hydra", "160")), null)).hasMessage("ADDRESS_POSTAL_CODE_FORMAT");
+    // accents, case and the wilaya number are accepted
+    Partner ok = partners.create(company, unique("C"), a, List.of(new PartnerAddress("BILLING",
+        "Rue des Frères Bouadou", "BEJAIA", "Akbou", "06001"), new PartnerAddress("DELIVERY", "Zone d’activité Lot 12",
+        "35", "Corso", null)), null).partner();
+    assertThat(ok.getAddresses()).hasSize(2);
+
+    // validation of a customer without billing address: refused when the company rule blocks it
+    Partner noAddress = partners.create(company, unique("C"), new Partner.Attributes("Boucherie de l’Est", "SARL",
+        Set.of("CUSTOMER"), "16/00-0888888B19", "000216088888888", null, null, null, 30, null, null, null),
+        List.of(new PartnerAddress("DELIVERY", "Marché couvert, local 4", "Constantine", "El Khroub", "25100")), null)
+        .partner();
+    addressJdbc.update("INSERT INTO platform.control_rule (id, code, company_id, mode, description, created_at, "
+        + "created_by, updated_at, updated_by) VALUES (gen_random_uuid(), 'MD_PARTNER_ADDRESS_REQUIRED', ?, 'BLOCK', "
+        + "'test', now(), 'test', now(), 'test')", company);
+    users.as(unique("ku-b"), "KEY_USER_FINANCE");
+    assertThatThrownBy(() -> partners.validatePartner(noAddress.getId())).hasMessage("MD_PARTNER_ADDRESS_REQUIRED");
+    assertThat(partners.validatePartner(ok.getId()).getStatus()).isEqualTo(Partner.Status.ACTIVE);
+    // corrected by an update (traced), then validated
+    users.as(creator, "KEY_USER_FINANCE");
+    partners.update(noAddress.getId(), new Partner.Attributes("Boucherie de l’Est", "SARL", Set.of("CUSTOMER"),
+        "16/00-0888888B19", "000216088888888", null, null, null, 30, null, null, null), List.of(new PartnerAddress(
+        "BILLING", "Cité 500 logements, bloc B", "Constantine", "El Khroub", "25100")), null);
+    users.as(unique("ku-b"), "KEY_USER_FINANCE");
+    assertThat(partners.validatePartner(noAddress.getId()).getStatus()).isEqualTo(Partner.Status.ACTIVE);
+  }
 }

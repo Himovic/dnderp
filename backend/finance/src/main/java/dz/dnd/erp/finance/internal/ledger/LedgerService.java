@@ -50,12 +50,14 @@ public class LedgerService implements Ledger {
   private final CurrentUserProvider users;
   private final ApplicationEventPublisher events;
   private final JdbcTemplate jdbc;
+  private final dz.dnd.erp.platform.api.ControlRules rules;
 
   LedgerService(EntryRepository entries, AccountRepository accounts, ChartRepository charts, JournalRepository journals,
       PeriodRepository periods, PostingSchemeRepository schemes, AnalyticAxisRepository axes,
       AnalyticValueRepository values, AllocationKeyRepository keys, EntryLineRepository lines,
       NumberingService numbering, DocumentStore documents, Parameters parameters, AuditTrail audit,
-      CurrentUserProvider users, ApplicationEventPublisher events, JdbcTemplate jdbc) {
+      CurrentUserProvider users, ApplicationEventPublisher events, JdbcTemplate jdbc,
+      dz.dnd.erp.platform.api.ControlRules rules) {
     this.entries = entries;
     this.accounts = accounts;
     this.charts = charts;
@@ -73,6 +75,7 @@ public class LedgerService implements Ledger {
     this.users = users;
     this.events = events;
     this.jdbc = jdbc;
+    this.rules = rules;
   }
 
   String me() {
@@ -134,6 +137,16 @@ public class LedgerService implements Ledger {
       }
       if (!"NONE".equals(a.getAuxiliary()) && line.getPartnerId() == null) {
         throw new BusinessException("FIN_PARTNER_REQUIRED", a.getNumber());
+      }
+      // payment schedule (échéancier): a due date is never before the entry, and the term is bounded (rule)
+      if (line.getDueDate() != null) {
+        if (line.getDueDate().isBefore(entry.getEntryDate())) {
+          throw new BusinessException("FIN_DUE_DATE_BEFORE_ENTRY", a.getNumber(), line.getDueDate(),
+              entry.getEntryDate());
+        }
+        rules.enforceMax("FIN_PAYMENT_TERM_EXCEEDED", entry.getCompanyId(), BigDecimal.valueOf(
+            java.time.temporal.ChronoUnit.DAYS.between(entry.getEntryDate(), line.getDueDate())), a.getNumber(),
+            line.getDueDate());
       }
       for (AnalyticAxis axis : companyAxes) {
         boolean required = axis.requiredFor(a.getAccountClass()) || (a.isAnalyticRequired()
@@ -364,8 +377,28 @@ public class LedgerService implements Ledger {
     String code = letteringCode(companyId);
     selected.forEach(l -> l.letter(code));
     audit.record("finance", "Lettering", code, "LETTER", null,
-        Map.of("lines", lineIds.size(), "difference", balance.toPlainString()), null, companyId);
+        Map.of("lines", lineIds.stream().map(UUID::toString).toList(), "difference", balance.toPlainString()), null,
+        companyId);
     return code;
+  }
+
+  /**
+   * Cancels a lettering (wrong match): the items are open again, the reason and the lines are kept in the audit
+   * trail; the aged balance at a past date is unchanged (it uses the lettering date).
+   */
+  public int unletter(UUID companyId, String code, String reason) {
+    if (reason == null || reason.trim().length() < 10) {
+      throw new BusinessException("REASON_REQUIRED");
+    }
+    List<EntryLine> lettered = lines.findByLetteringCode(code).stream()
+        .filter(l -> l.getEntry().getCompanyId().equals(companyId)).toList();
+    if (lettered.isEmpty()) {
+      throw new BusinessException(HttpStatus.NOT_FOUND, "NOT_FOUND", "Lettering", code);
+    }
+    Map<String, Object> before = Map.of("lines", lettered.stream().map(l -> l.getId().toString()).toList());
+    lettered.forEach(EntryLine::unletter);
+    audit.record("finance", "Lettering", code, "UNLETTER", before, Map.of("lines", 0), reason, companyId);
+    return lettered.size();
   }
 
   String letteringCode(UUID companyId) {

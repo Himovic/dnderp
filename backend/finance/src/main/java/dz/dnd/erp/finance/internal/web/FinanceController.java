@@ -252,6 +252,20 @@ class FinanceController {
     entries.deleteDraft(id);
   }
 
+  @GetMapping("/entries/{id}/history")
+  @Operation(summary = "History of an entry: creation, draft updates (before / after), validation and number, reversal")
+  List<dz.dnd.erp.platform.api.AuditTrail.Change> entryHistory(@PathVariable UUID id) {
+    return entries.history(id);
+  }
+
+  @GetMapping("/history/{entityType}/{entityId}")
+  @Operation(summary = "History of a finance object (Period, Journal, Lettering, AnalyticAxis, AnalyticValue, "
+      + "AllocationKey, Account, PostingScheme, FiscalYear, ExchangeRate)")
+  List<dz.dnd.erp.platform.api.AuditTrail.Change> history(@PathVariable String entityType,
+      @PathVariable String entityId) {
+    return entries.objectHistory(entityType, entityId);
+  }
+
   @PostMapping("/entries/{id}/reverse")
   @Operation(summary = "Reversal of a validated entry (validated entries are immutable)")
   EntryDto reverse(@PathVariable UUID id, @RequestBody ReverseCommand cmd) {
@@ -271,6 +285,14 @@ class FinanceController {
   Map<String, String> letter(@RequestBody LetterCommand cmd) {
     access.require("finance:lettering:create");
     return Map.of("code", ledger.letter(cmd.companyId(), cmd.lineIds()));
+  }
+
+  @PostMapping("/lettering/{code}/cancel")
+  @Operation(summary = "Cancel a lettering with a reason (items open again; past aged balances unchanged)")
+  Map<String, Integer> unletter(@PathVariable String code, @RequestParam UUID companyId,
+      @RequestBody ReverseCommand cmd) {
+    access.require("finance:lettering:update");
+    return Map.of("lines", ledger.unletter(companyId, code, cmd.reason()));
   }
 
   @PostMapping("/lettering/auto")

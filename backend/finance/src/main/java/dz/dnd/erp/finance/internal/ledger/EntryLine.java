@@ -91,6 +91,11 @@ public class EntryLine {
     this.letteredAt = Instant.now();
   }
 
+  void unletter() {
+    this.letteringCode = null;
+    this.letteredAt = null;
+  }
+
   public BigDecimal amount() {
     return debit.signum() != 0 ? debit : credit;
   }

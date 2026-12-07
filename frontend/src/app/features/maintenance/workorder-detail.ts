@@ -3,7 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { TranslatePipe } from '@ngx-translate/core';
-import { ApiClient } from '../../core/api/api-client';
+import { ApiClient, Page } from '../../core/api/api-client';
 import { Lookup } from '../../shared/lookup';
 import { Notify } from '../../shared/notify';
 import { PageHeader } from '../../shared/page-header';
@@ -88,6 +88,10 @@ import { MNT_TABS, Row } from './maintenance.routes';
           <input [(ngModel)]="supplier" [placeholder]="'pur.supplier' | translate" data-testid="ext-supplier" />
           <input class="grow" [(ngModel)]="extDescription" [placeholder]="'mnt.service' | translate" data-testid="ext-description" />
           <input type="number" [(ngModel)]="extAmount" [placeholder]="'fin.amount' | translate" data-testid="ext-amount" />
+          <select [(ngModel)]="extContract" data-testid="ext-contract">
+            <option value="">{{ 'mnt.noContract' | translate }}</option>
+            @for (c of contracts(); track c['id']) { <option [value]="c['id']">{{ c['code'] }} — {{ c['supplier_name'] }}</option> }
+          </select>
           <button mat-stroked-button (click)="external()" data-testid="ext-add"><mat-icon>handshake</mat-icon>{{ 'mnt.addExternal' | translate }}</button>
         </section>
       }
@@ -150,6 +154,8 @@ export class WorkOrderDetail {
   protected extDescription = '';
   protected extAmount: number | null = null;
   protected extReport: string[] = [];
+  protected extContract = '';
+  protected readonly contracts = signal<Row[]>([]);
   protected noLoad = false;
   protected load = false;
   protected comment = '';
@@ -163,6 +169,10 @@ export class WorkOrderDetail {
   }
 
   private show(w: Row): void {
+    if (!this.w()) {
+      this.api.get<Page<Row>>(`maintenance/companies/${w['company_id']}/contracts`, { status: 'ACTIVE', page: 0, size: 200 })
+        .subscribe({ next: (p) => this.contracts.set(p.content), error: () => undefined });
+    }
     this.w.set(w);
     for (const p of (w['parts'] as Row[]) ?? []) {
       const id = p['item_id'] as string;
@@ -214,6 +224,7 @@ export class WorkOrderDetail {
 
   async external(): Promise<void> {
     const supplierId = await this.lookup.partner(this.supplier);
-    this.post('externals', { supplierId, description: this.extDescription, amount: this.extAmount, requisitionId: null });
+    this.post('externals', { supplierId, description: this.extDescription, amount: this.extAmount, requisitionId: null,
+      contractId: this.extContract || null });
   }
 }

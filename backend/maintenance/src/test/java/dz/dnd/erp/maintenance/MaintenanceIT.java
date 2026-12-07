@@ -5,15 +5,20 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import dz.dnd.erp.inventory.InventoryIntegrationTest;
 import dz.dnd.erp.inventory.StockService;
+import dz.dnd.erp.maintenance.internal.ContractService;
+import dz.dnd.erp.maintenance.internal.ContractService.ContractCommand;
 import dz.dnd.erp.maintenance.internal.EquipmentService;
 import dz.dnd.erp.maintenance.internal.EquipmentService.EquipmentCommand;
 import dz.dnd.erp.maintenance.internal.MaintenanceQueries;
+import dz.dnd.erp.maintenance.internal.StopService;
+import dz.dnd.erp.maintenance.internal.StopService.StopCommand;
 import dz.dnd.erp.maintenance.internal.WorkOrderService;
 import dz.dnd.erp.maintenance.internal.WorkOrderService.Assignment;
 import dz.dnd.erp.masterdata.internal.item.Item;
 import dz.dnd.erp.testsupport.Requirement;
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -28,6 +33,10 @@ class MaintenanceIT extends InventoryIntegrationTest {
   WorkOrderService workorders;
   @Autowired
   MaintenanceQueries queries;
+  @Autowired
+  ContractService contracts;
+  @Autowired
+  StopService stops;
 
   @SuppressWarnings("unchecked")
   private static List<Map<String, Object>> list(Map<String, Object> m, String key) {
@@ -276,5 +285,154 @@ class MaintenanceIT extends InventoryIntegrationTest {
           assertThat(r.get("mttr_hours")).isNotNull();
           assertThat(r.get("mtbf_hours")).isNotNull();
         });
+  }
+
+  /** A corrective work order in progress on the equipment (request by production, converted and released). */
+  private UUID workOrderInProgress(UUID equipmentId, String manager, String tech) {
+    users.as(unique("lead"), "PRODUCTION_LEAD");
+    UUID di = workorders.request(site.company(), equipmentId, "Fuite d’huile sur le groupe hydraulique", "DEGRADED",
+        false);
+    users.as(manager, "MAINTENANCE_MANAGER");
+    UUID wo = workorders.convert(di, LocalDate.now());
+    workorders.release(wo, List.of(new Assignment(tech, LocalDate.now(), new BigDecimal("2"))));
+    users.as(tech, "MAINTENANCE_TECHNICIAN");
+    workorders.start(wo);
+    return wo;
+  }
+
+  @Test
+  @Requirement("MAI-122")
+  void contractorContractIsValidatedByAnotherUserAndConsumedWithinItsCeilingScopeAndValidity() {
+    newSite("5000000", "1000000");
+    users.as(unique("ku-mnt"), "KEY_USER_MAINTENANCE");
+    UUID press = node("PRESSE", null, "EQUIPMENT", "B");
+    UUID other = node("CONVOYEUR", null, "EQUIPMENT", "C");
+    UUID contractor = supplier(site.company(), "Hydraulique Services");
+    UUID otherSupplier = supplier(site.company(), "Autre prestataire");
+    String manager = unique("resp-mnt");
+    users.as(manager, "MAINTENANCE_MANAGER");
+    String code = unique("CT");
+    assertThatThrownBy(() -> contracts.create(site.company(), new ContractCommand(code, contractor, "LEASING",
+        "Maintenance des groupes hydrauliques", LocalDate.now().minusDays(1), LocalDate.now().plusDays(20),
+        new BigDecimal("100000"), 4, 30, List.of(press)))).hasMessage("MNT_CONTRACT_KIND_UNKNOWN");
+    assertThatThrownBy(() -> contracts.create(site.company(), new ContractCommand(code, contractor, "MAINTENANCE",
+        "Maintenance des groupes hydrauliques", LocalDate.now(), LocalDate.now().minusDays(1), null, null, null,
+        List.of()))).hasMessage("MNT_CONTRACT_INVALID");
+    UUID contract = contracts.create(site.company(), new ContractCommand(code, contractor, "MAINTENANCE",
+        "Maintenance des groupes hydrauliques", LocalDate.now().minusDays(1), LocalDate.now().plusDays(20),
+        new BigDecimal("100000"), 4, 30, List.of(press)));
+    UUID scoped = contracts.create(site.company(), new ContractCommand(unique("CT"), contractor, "MAINTENANCE",
+        "Maintenance du convoyeur seulement", LocalDate.now().minusDays(1), LocalDate.now().plusDays(200), null, null,
+        30, List.of(other)));
+    UUID draft = contracts.create(site.company(), new ContractCommand(unique("CT"), contractor, "ON_CALL",
+        "Astreinte week-end non encore validée", LocalDate.now().minusDays(1), LocalDate.now().plusDays(200), null, 2,
+        30, List.of()));
+
+    // the author does not validate his own contract (SoD), the GMAO key user does
+    assertThatThrownBy(() -> contracts.validate(contract)).hasMessage("ACCESS_DENIED");
+    String both = unique("both");
+    users.as(both, role("maintenance:contract:*"));
+    UUID own = contracts.create(site.company(), new ContractCommand(unique("CT"), contractor, "CLEANING",
+        "Nettoyage des échangeurs du tunnel", LocalDate.now(), LocalDate.now().plusDays(90), null, null, 15, null));
+    assertThatThrownBy(() -> contracts.validate(own)).hasMessage("SOD_MNT_CONTRACT_APPROVAL");
+    users.as(unique("ku-mnt"), "KEY_USER_MAINTENANCE");
+    Map<String, Object> c = contracts.validate(contract);
+    assertThat(c.get("status")).isEqualTo("ACTIVE");
+    assertThat(c.get("state")).isEqualTo("EXPIRING");
+    contracts.validate(scoped);
+
+    // consumption by the work orders: in force, same supplier, covered equipment, within the ceiling
+    String tech = unique("tech");
+    UUID wo = workOrderInProgress(press, manager, tech);
+    users.as(tech, "MAINTENANCE_TECHNICIAN");
+    assertThatThrownBy(() -> workorders.addExternal(wo, contractor, "Remplacement du joint de vérin", new BigDecimal(
+        "10000"), null, draft)).hasMessage("MNT_CONTRACT_NOT_ACTIVE");
+    assertThatThrownBy(() -> workorders.addExternal(wo, otherSupplier, "Remplacement du joint de vérin",
+        new BigDecimal("10000"), null, contract)).hasMessage("MNT_CONTRACT_SUPPLIER_MISMATCH");
+    assertThatThrownBy(() -> workorders.addExternal(wo, contractor, "Remplacement du joint de vérin", new BigDecimal(
+        "10000"), null, scoped)).hasMessage("MNT_CONTRACT_EQUIPMENT_NOT_COVERED");
+    Map<String, Object> o = workorders.addExternal(wo, contractor, "Remplacement du joint de vérin",
+        new BigDecimal("60000"), null, contract);
+    assertThat(list(o, "externals").get(0).get("contract_id")).isEqualTo(contract);
+    assertThatThrownBy(() -> workorders.addExternal(wo, contractor, "Révision complète de la centrale",
+        new BigDecimal("50000"), null, contract)).hasMessage("MNT_CONTRACT_CEILING");
+    workorders.reportExternal((UUID) list(o, "externals").get(0).get("id"), "Joint remplacé, essais en pression OK");
+
+    users.as(manager, "MAINTENANCE_MANAGER");
+    c = contracts.get(contract);
+    assertThat((BigDecimal) c.get("consumed")).isEqualByComparingTo("60000");
+    assertThat((BigDecimal) c.get("remaining")).isEqualByComparingTo("40000");
+    assertThat(list(c, "services")).singleElement().satisfies(x -> assertThat(x.get("late")).isEqualTo(false));
+    assertThat(list(c, "equipment")).singleElement().satisfies(x -> assertThat(x.get("id")).isEqualTo(press));
+    assertThat(contracts.list(site.company(), "ACTIVE", contractor, 0, 10).totalElements()).isEqualTo(2);
+
+    // expiry notice once at the notice period
+    contracts.notifyExpiring();
+    assertThat(jdbc.queryForObject("SELECT expiry_notified_at IS NOT NULL FROM maintenance.contract WHERE id = ?",
+        Boolean.class, contract)).isTrue();
+    assertThat(jdbc.queryForObject("SELECT expiry_notified_at IS NULL FROM maintenance.contract WHERE id = ?",
+        Boolean.class, scoped)).isTrue();
+
+    // termination with a reason; a terminated contract is no longer consumed
+    assertThatThrownBy(() -> contracts.terminate(contract, "fin")).hasMessage("MNT_REASON_REQUIRED");
+    assertThat(contracts.terminate(contract, "Résiliation pour non-respect des délais d’intervention")
+        .get("status")).isEqualTo("TERMINATED");
+    users.as(tech, "MAINTENANCE_TECHNICIAN");
+    assertThatThrownBy(() -> workorders.addExternal(wo, contractor, "Contrôle des flexibles", new BigDecimal("1000"),
+        null, contract)).hasMessage("MNT_CONTRACT_NOT_ACTIVE");
+    assertThat(jdbc.queryForObject("SELECT count(*) FROM platform.audit_log WHERE entity_type = 'Contract' AND "
+        + "entity_id = ?", Integer.class, code)).isGreaterThanOrEqualTo(3);
+  }
+
+  @Test
+  @Requirement("MAI-123")
+  void plannedStopIsApprovedByProductionAndTheRegisterMergesPlannedAndUnplannedStops() {
+    newSite("5000000", "1000000");
+    users.as(unique("ku-mnt"), "KEY_USER_MAINTENANCE");
+    UUID tunnel = node("TUNNEL", null, "EQUIPMENT", "A");
+    String manager = unique("resp-mnt");
+    users.as(manager, "MAINTENANCE_MANAGER");
+    OffsetDateTime start = OffsetDateTime.now().plusDays(1).withHour(6).withMinute(0);
+    assertThatThrownBy(() -> stops.plan(site.company(), new StopCommand(tunnel, "HOLIDAY", "Dégivrage et révision du "
+        + "tunnel", start, start.plusHours(8), null))).hasMessage("MNT_STOP_CAUSE_UNKNOWN");
+    assertThatThrownBy(() -> stops.plan(site.company(), new StopCommand(tunnel, "PREVENTIVE", "Dégivrage et révision "
+        + "du tunnel", start, start.minusHours(1), null))).hasMessage("MNT_STOP_INVALID");
+    UUID stop = stops.plan(site.company(), new StopCommand(tunnel, "PREVENTIVE", "Dégivrage et révision du tunnel",
+        start, start.plusHours(8), null));
+    // no two stops of the same equipment over the same period
+    assertThatThrownBy(() -> stops.plan(site.company(), new StopCommand(tunnel, "CLEANING", "Nettoyage approfondi du "
+        + "tunnel", start.plusHours(4), start.plusHours(10), null))).hasMessage("MNT_STOP_OVERLAP");
+    // not started before the approval by production; the requester cannot approve
+    assertThatThrownBy(() -> stops.start(stop)).hasMessage("MNT_STOP_NOT_APPROVED");
+    assertThatThrownBy(() -> stops.approve(stop)).hasMessage("ACCESS_DENIED");
+    users.as(unique("both"), role("maintenance:stop:*", "maintenance:equipment:read"));
+    UUID own = stops.plan(site.company(), new StopCommand(tunnel, "CLEANING", "Nettoyage approfondi du tunnel",
+        start.plusDays(3), start.plusDays(3).plusHours(4), null));
+    assertThatThrownBy(() -> stops.approve(own)).hasMessage("SOD_MNT_STOP_APPROVAL");
+    String lead = unique("lead");
+    users.as(lead, "PRODUCTION_LEAD");
+    assertThat(stops.approve(stop).get("status")).isEqualTo("APPROVED");
+
+    users.as(manager, "MAINTENANCE_MANAGER");
+    assertThat(stops.start(stop).get("equipment_status")).isEqualTo("DOWN");
+    // a breakdown during the stop: the equipment stays down at the end of the planned stop
+    users.as(lead, "PRODUCTION_LEAD");
+    UUID di = workorders.request(site.company(), tunnel, "Ventilateur de l’évaporateur bloqué au redémarrage",
+        "STOP", true);
+    users.as(manager, "MAINTENANCE_MANAGER");
+    workorders.convert(di, LocalDate.now());
+    Map<String, Object> ended = stops.end(stop, "Révision terminée");
+    assertThat(ended.get("status")).isEqualTo("ENDED");
+    assertThat(ended.get("equipment_status")).isEqualTo("DOWN");
+    assertThatThrownBy(() -> stops.cancel(own, "court")).hasMessage("MNT_REASON_REQUIRED");
+    assertThat(stops.cancel(own, "Nettoyage reporté à la semaine suivante").get("status")).isEqualTo("CANCELLED");
+
+    users.as(unique("cdg"), "PRODUCTION_LEAD");
+    Map<String, Object> reg = stops.register(site.company(), LocalDate.now().minusDays(1), LocalDate.now().plusDays(1));
+    List<Map<String, Object>> rows = list(reg, "stops");
+    assertThat(rows).extracting(r -> r.get("kind")).containsExactlyInAnyOrder("PLANNED", "UNPLANNED");
+    assertThat(rows).extracting(r -> r.get("cause")).containsExactlyInAnyOrder("PREVENTIVE", "BREAKDOWN");
+    assertThat(stops.list(site.company(), null, 0, 10).totalElements()).isEqualTo(2);
+    assertThat(stops.list(site.company(), "CANCELLED", 0, 10).totalElements()).isEqualTo(1);
   }
 }

@@ -45,10 +45,11 @@ public class PartnerService implements PartnerDirectory {
   private final CurrentUserProvider users;
   private final Notifications notifications;
   private final ApplicationEventPublisher events;
+  private final dz.dnd.erp.platform.api.ControlRules rules;
 
   PartnerService(PartnerRepository partners, BankAccountRepository accounts, AccessControl access,
       SegregationOfDuties sod, Parameters parameters, AuditTrail audit, CurrentUserProvider users,
-      Notifications notifications, ApplicationEventPublisher events) {
+      Notifications notifications, ApplicationEventPublisher events, dz.dnd.erp.platform.api.ControlRules rules) {
     this.partners = partners;
     this.accounts = accounts;
     this.access = access;
@@ -58,6 +59,7 @@ public class PartnerService implements PartnerDirectory {
     this.users = users;
     this.notifications = notifications;
     this.events = events;
+    this.rules = rules;
   }
 
   private String me() {
@@ -80,6 +82,7 @@ public class PartnerService implements PartnerDirectory {
     validate(companyId, a, null);
     Partner partner = new Partner(companyId, code);
     partner.apply(a);
+    checkAddresses(companyId, addresses);
     partner.replaceAddresses(addresses == null ? List.of() : addresses);
     partner.replaceContacts(contacts == null ? List.of() : contacts);
     partners.save(partner);
@@ -95,6 +98,7 @@ public class PartnerService implements PartnerDirectory {
     Map<String, Object> before = snapshot(partner);
     partner.apply(a);
     if (addresses != null) {
+      checkAddresses(partner.getCompanyId(), addresses);
       partner.replaceAddresses(addresses);
     }
     if (contacts != null) {
@@ -103,6 +107,52 @@ public class PartnerService implements PartnerDirectory {
     audit.record("masterdata", "Partner", id.toString(), "UPDATE", before, snapshot(partner), null,
         partner.getCompanyId());
     return new Saved(partner, similar(partner.getCompanyId(), a.legalName(), id));
+  }
+
+  /**
+   * Address control: kind from the parameterised list, street line, and for Algeria a wilaya of the reference list
+   * (name or number, accents and case ignored) and a 5-digit postal code (parameterised pattern).
+   */
+  private void checkAddresses(UUID companyId, List<PartnerAddress> list) {
+    if (list == null) {
+      return;
+    }
+    List<String> kinds = java.util.Arrays.stream(parameters.string("masterdata.address.kinds", companyId,
+        "BILLING,DELIVERY,HEAD_OFFICE,PICKUP").split(",")).map(String::trim).toList();
+    List<String> wilayas = java.util.Arrays.stream(parameters.string("masterdata.address.wilayas", companyId,
+        WILAYAS).split(",")).map(PartnerService::fold).toList();
+    String postal = parameters.string("masterdata.address.postal-code.regex", companyId, "^[0-9]{5}$");
+    for (PartnerAddress ad : list) {
+      if (!kinds.contains(ad.getKind())) {
+        throw new BusinessException("ADDRESS_KIND_INVALID", ad.getKind(), String.join(", ", kinds));
+      }
+      if (isBlank(ad.getLine1()) || ad.getLine1().trim().length() < 5) {
+        throw new BusinessException("ADDRESS_LINE_REQUIRED");
+      }
+      if ("DZ".equals(ad.getCountry())) {
+        String w = isBlank(ad.getWilaya()) ? "" : ad.getWilaya().trim();
+        boolean byNumber = w.matches("[0-9]{1,2}") && Integer.parseInt(w) >= 1 && Integer.parseInt(w) <= wilayas.size();
+        if (!byNumber && !wilayas.contains(fold(w))) {
+          throw new BusinessException("ADDRESS_WILAYA_UNKNOWN", w);
+        }
+        if (!isBlank(ad.getPostalCode()) && !ad.getPostalCode().trim().matches(postal)) {
+          throw new BusinessException("ADDRESS_POSTAL_CODE_FORMAT", ad.getPostalCode());
+        }
+      }
+    }
+  }
+
+  /** The 58 wilayas (default reference list, parameter {@code masterdata.address.wilayas}). */
+  public static final String WILAYAS = "Adrar,Chlef,Laghouat,Oum El Bouaghi,Batna,Béjaïa,Biskra,Béchar,Blida,Bouira,"
+      + "Tamanrasset,Tébessa,Tlemcen,Tiaret,Tizi Ouzou,Alger,Djelfa,Jijel,Sétif,Saïda,Skikda,Sidi Bel Abbès,Annaba,"
+      + "Guelma,Constantine,Médéa,Mostaganem,M'Sila,Mascara,Ouargla,Oran,El Bayadh,Illizi,Bordj Bou Arreridj,Boumerdès,"
+      + "El Tarf,Tindouf,Tissemsilt,El Oued,Khenchela,Souk Ahras,Tipaza,Mila,Aïn Defla,Naâma,Aïn Témouchent,Ghardaïa,"
+      + "Relizane,Timimoun,Bordj Badji Mokhtar,Ouled Djellal,Béni Abbès,In Salah,In Guezzam,Touggourt,Djanet,"
+      + "El M'Ghair,El Meniaa";
+
+  private static String fold(String s) {
+    return java.text.Normalizer.normalize(s.trim(), java.text.Normalizer.Form.NFD).replaceAll("\\p{M}", "")
+        .replaceAll("[^A-Za-z0-9]", "").toUpperCase(java.util.Locale.ROOT);
   }
 
   private void validate(UUID companyId, Partner.Attributes a, UUID self) {
@@ -165,6 +215,10 @@ public class PartnerService implements PartnerDirectory {
     access.require("masterdata:partner:validate");
     Partner partner = get(id);
     sod.assertDistinct("MD_PARTNER_VALIDATION", partner.getCreatedBy(), me());
+    // a trading partner is validated with a billing address (rule, BLOCK / WARN / OFF per company)
+    boolean trading = partner.roleSet().contains("CUSTOMER") || partner.roleSet().contains("SUPPLIER");
+    rules.enforce("MD_PARTNER_ADDRESS_REQUIRED", partner.getCompanyId(), trading && partner.getAddresses().stream()
+        .noneMatch(a -> "BILLING".equals(a.getKind())), partner.getCode());
     String before = partner.getStatus().name();
     partner.activate(me());
     audit.record("masterdata", "Partner", id.toString(), "VALIDATE", Map.of("status", before),

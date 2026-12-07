@@ -129,12 +129,23 @@ public class FinanceSetupService {
   public Journal configureJournal(UUID companyId, String code, String label, String type, boolean attachmentRequired,
       BigDecimal threshold) {
     access.require("finance:config:admin");
-    Journal j = journals.findByCompanyIdAndCode(companyId, code)
-        .orElseGet(() -> journals.save(new Journal(companyId, code, label, type)));
+    java.util.Optional<Journal> existing = journals.findByCompanyIdAndCode(companyId, code);
+    Map<String, Object> before = existing.map(FinanceSetupService::journalState).orElse(null);
+    Journal j = existing.orElseGet(() -> journals.save(new Journal(companyId, code, label, type)));
     j.configure(label, attachmentRequired, threshold, true, true);
-    audit.record("finance", "Journal", code, "CONFIGURE", null, Map.of("attachmentRequired", attachmentRequired,
-        "threshold", String.valueOf(threshold)), null, companyId);
+    audit.record("finance", "Journal", companyId + "/" + code, before == null ? "CREATE" : "CONFIGURE", before,
+        journalState(j), null, companyId);
     return j;
+  }
+
+  private static Map<String, Object> journalState(Journal j) {
+    Map<String, Object> m = new java.util.LinkedHashMap<>();
+    m.put("label", j.getLabel());
+    m.put("type", j.getJournalType());
+    m.put("attachmentRequired", j.isAttachmentRequired());
+    m.put("threshold", String.valueOf(j.getAttachmentThreshold()));
+    m.put("active", j.isActive());
+    return m;
   }
 
   public AnalyticAxis createAxis(UUID companyId, String code, String label, String requiredForClasses) {
@@ -142,7 +153,10 @@ public class FinanceSetupService {
     if (axes.findByCompanyIdAndCode(companyId, code).isPresent()) {
       throw new BusinessException(HttpStatus.CONFLICT, "DUPLICATE_CODE", code);
     }
-    return axes.save(new AnalyticAxis(companyId, code, label, requiredForClasses));
+    AnalyticAxis axis = axes.save(new AnalyticAxis(companyId, code, label, requiredForClasses));
+    audit.record("finance", "AnalyticAxis", companyId + "/" + code, "CREATE", null, Map.of("label", label,
+        "requiredForClasses", String.valueOf(requiredForClasses)), null, companyId);
+    return axis;
   }
 
   public AnalyticValue addAnalyticValue(UUID companyId, String axisCode, String code, String label, String parent) {
@@ -152,7 +166,10 @@ public class FinanceSetupService {
     if (values.findByAxisIdAndCode(axis.getId(), code).isPresent()) {
       throw new BusinessException(HttpStatus.CONFLICT, "DUPLICATE_CODE", code);
     }
-    return values.save(new AnalyticValue(axis.getId(), code, label, parent));
+    AnalyticValue value = values.save(new AnalyticValue(axis.getId(), code, label, parent));
+    audit.record("finance", "AnalyticValue", companyId + "/" + axisCode + "/" + code, "CREATE", null,
+        Map.of("label", label, "parent", String.valueOf(parent)), null, companyId);
+    return value;
   }
 
   @Transactional(readOnly = true)
@@ -169,7 +186,10 @@ public class FinanceSetupService {
     if (total.compareTo(BigDecimal.valueOf(100)) != 0) {
       throw new BusinessException("FIN_ALLOCATION_NOT_100", total.toPlainString());
     }
-    return keys.save(new AllocationKey(companyId, code, axisCode, distribution));
+    AllocationKey key = keys.save(new AllocationKey(companyId, code, axisCode, distribution));
+    audit.record("finance", "AllocationKey", companyId + "/" + code, "SAVE", null, Map.of("axis", axisCode,
+        "distribution", new java.util.TreeMap<>(distribution)), null, companyId);
+    return key;
   }
 
   /** Maps a company account to the group chart (consolidation). */

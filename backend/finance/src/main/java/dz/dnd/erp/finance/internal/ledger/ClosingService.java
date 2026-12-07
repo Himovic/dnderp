@@ -49,12 +49,14 @@ public class ClosingService {
   private final ApplicationEventPublisher events;
   private final ObjectMapper json = new ObjectMapper();
   private final dz.dnd.erp.platform.api.NumberingService ledgerNumbering;
+  private final dz.dnd.erp.platform.api.ControlRules rules;
 
   ClosingService(PeriodRepository periods, FiscalYearRepository years, EntryRepository entries,
       JournalRepository journals, LedgerService ledger, List<ClosingCheck> contributedChecks, JdbcTemplate jdbc,
       AccessControl access, AuditTrail audit, ApplicationEventPublisher events,
-      dz.dnd.erp.platform.api.NumberingService ledgerNumbering) {
+      dz.dnd.erp.platform.api.NumberingService ledgerNumbering, dz.dnd.erp.platform.api.ControlRules rules) {
     this.ledgerNumbering = ledgerNumbering;
+    this.rules = rules;
     this.periods = periods;
     this.years = years;
     this.entries = entries;
@@ -91,6 +93,7 @@ public class ClosingService {
     for (ClosingCheck check : contributedChecks) {
       results.add(check.check(p.getCompanyId(), p.getStartDate(), p.getEndDate()));
     }
+    results = parameterised(p.getCompanyId(), results);
     boolean blocked = results.stream().anyMatch(r -> !r.passed() && r.blocking());
     BigDecimal delay = BigDecimal.valueOf(Duration.between(p.getEndDate().plusDays(1).atStartOfDay()
         .toInstant(java.time.ZoneOffset.UTC), Instant.now()).toMinutes()).divide(BigDecimal.valueOf(1440), 2,
@@ -127,6 +130,24 @@ public class ClosingService {
     return p;
   }
 
+  /**
+   * The check-list is parameterised by control rules {@code CLOSING_<check code>}: BLOCK makes a check blocking, WARN
+   * informative, OFF removes it; checks without a rule keep their default.
+   */
+  private List<ClosingCheck.Result> parameterised(UUID company, List<ClosingCheck.Result> results) {
+    List<ClosingCheck.Result> out = new ArrayList<>();
+    for (ClosingCheck.Result r : results) {
+      java.util.Optional<dz.dnd.erp.platform.api.ControlRules.Rule> rule = rules.rule("CLOSING_" + r.code(), company);
+      if (rule.isEmpty()) {
+        out.add(r);
+      } else if (rule.get().mode() != dz.dnd.erp.platform.api.ControlRules.Mode.OFF) {
+        out.add(new ClosingCheck.Result(r.code(), r.passed(),
+            rule.get().mode() == dz.dnd.erp.platform.api.ControlRules.Mode.BLOCK, r.details()));
+      }
+    }
+    return out;
+  }
+
   List<ClosingCheck.Result> standardChecks(Period p) {
     List<ClosingCheck.Result> results = new ArrayList<>();
     long drafts = entries.countByPeriodIdAndStatus(p.getId(), "DRAFT");
@@ -148,6 +169,18 @@ public class ClosingService {
         p.getEndDate());
     results.add(new ClosingCheck.Result("FIN_ACCRUALS_REVIEWED", true, false,
         "Factures non parvenues (408) : " + receivedNotInvoiced.negate()));
+    // numbering continuity of the fiscal year, per journal sequence (no hole in the validated numbers)
+    List<String> holes = jdbc.queryForList("""
+        SELECT prefix || ' (' || n || ' / ' || (mx - mn + 1) || ')' FROM (
+          SELECT regexp_replace(number, '[0-9]+$', '') AS prefix, count(*) AS n,
+                 min(CAST(substring(number FROM '([0-9]+)$') AS BIGINT)) AS mn,
+                 max(CAST(substring(number FROM '([0-9]+)$') AS BIGINT)) AS mx
+          FROM finance.entry WHERE company_id = ? AND status = 'VALIDATED' AND number ~ '[0-9]+$'
+            AND period_id IN (SELECT id FROM finance.period WHERE fiscal_year_id = ?)
+          GROUP BY 1) s WHERE n <> mx - mn + 1 ORDER BY 1
+        """, String.class, p.getCompanyId(), p.getFiscalYearId());
+    results.add(new ClosingCheck.Result("FIN_NUMBERING_CONTINUOUS", holes.isEmpty(), true, holes.isEmpty()
+        ? "Numérotation continue" : "Trous de numérotation : " + String.join(", ", holes)));
     return results;
   }
 

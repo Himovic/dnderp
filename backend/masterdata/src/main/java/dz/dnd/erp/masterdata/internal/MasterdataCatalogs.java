@@ -42,12 +42,21 @@ class MasterdataCatalogs implements PermissionCatalog, ConfigurationCatalog {
         new ParameterDefinition("masterdata.item.duplicate.similarity", "DECIMAL", "0.45",
             "Seuil de similarité des libellés pour la détection de doublons d'articles"),
         new ParameterDefinition("masterdata.partner.duplicate.similarity", "DECIMAL", "0.5",
-            "Seuil de similarité des raisons sociales pour la détection de doublons"));
+            "Seuil de similarité des raisons sociales pour la détection de doublons"),
+        new ParameterDefinition("masterdata.address.kinds", "STRING", "BILLING,DELIVERY,HEAD_OFFICE,PICKUP",
+            "Types d'adresse des tiers"),
+        new ParameterDefinition("masterdata.address.wilayas", "STRING",
+            dz.dnd.erp.masterdata.internal.partner.PartnerService.WILAYAS,
+            "Référentiel des wilayas (ordre = numéro)"),
+        new ParameterDefinition("masterdata.address.postal-code.regex", "STRING", "^[0-9]{5}$",
+            "Format du code postal (Algérie)"));
   }
 
   @Override
   public List<ControlRuleDefinition> controlRules() {
     return List.of(new ControlRuleDefinition("MD_DUAL_QTY_TOLERANCE", ControlRules.Mode.BLOCK, BigDecimal.ZERO,
-        "Écart entre poids réel et poids nominal × pièces au-delà de la tolérance de l'article"));
+        "Écart entre poids réel et poids nominal × pièces au-delà de la tolérance de l'article"),
+        new ControlRuleDefinition("MD_PARTNER_ADDRESS_REQUIRED", ControlRules.Mode.WARN, null,
+            "Validation d'un client / fournisseur sans adresse de facturation"));
   }
 }

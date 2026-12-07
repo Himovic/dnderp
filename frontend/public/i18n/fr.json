@@ -490,7 +490,8 @@
     "match": {
       "MATCHED": "Rapprochée",
       "EXCEPTION": "Écart"
-    }
+    },
+    "supplier": "Fournisseur"
   },
   "imp": {
     "files": "Dossiers d’importation",
@@ -1330,6 +1331,71 @@
       "ACCEPTED": "Réceptionné",
       "CLOSED": "Clôturé",
       "CANCELLED": "Annulé"
+    },
+    "approve": "Approuver",
+    "ceiling": "Plafond (DA)",
+    "consumed": "Consommé",
+    "contractKindLabel": "Type de contrat",
+    "contractSubject": "Objet du contrat",
+    "contracts": "Contrats",
+    "contractsHint": "Contrats prestataires : validation par un tiers, plafond, délai d'intervention, équipements couverts",
+    "contractCreated": "Contrat créé (brouillon)",
+    "endStop": "Terminer l'arrêt",
+    "from": "Du",
+    "to": "Au",
+    "newContract": "Nouveau contrat",
+    "newStop": "Programmer l'arrêt",
+    "noContract": "Sans contrat",
+    "plannedHours": "Heures d'arrêts programmés",
+    "unplannedHours": "Heures de pannes",
+    "reason": "Motif",
+    "remaining": "Reste",
+    "responseHours": "Délai d'intervention (h)",
+    "slaHours": "Délai contractuel (h)",
+    "startStop": "Démarrer l'arrêt",
+    "stopCauseLabel": "Cause",
+    "stopDescription": "Description de l'arrêt",
+    "stopKind": "Nature",
+    "stopRegister": "Registre des arrêts du mois",
+    "stops": "Arrêts",
+    "stopsHint": "Arrêts programmés approuvés par la production ; registre des arrêts programmés et des pannes",
+    "stopCreated": "Arrêt programmé : en attente d'approbation de la production",
+    "terminate": "Résilier",
+    "contractKind": {
+      "MAINTENANCE": "Maintenance",
+      "REGULATORY_INSPECTION": "Contrôle réglementaire",
+      "ON_CALL": "Astreinte",
+      "CALIBRATION": "Étalonnage",
+      "CLEANING": "Nettoyage",
+      "LEASING": "Location"
+    },
+    "contractState": {
+      "DRAFT": "Brouillon",
+      "TERMINATED": "Résilié",
+      "EXPIRED": "Expiré",
+      "NOT_STARTED": "Pas encore en vigueur",
+      "EXPIRING": "Échéance proche",
+      "IN_FORCE": "En vigueur"
+    },
+    "stopCause": {
+      "PREVENTIVE": "Maintenance préventive",
+      "REGULATORY_INSPECTION": "Contrôle réglementaire",
+      "CLEANING": "Nettoyage",
+      "PROJECT": "Travaux neufs",
+      "SEASONAL": "Arrêt saisonnier",
+      "UTILITIES": "Utilités (énergie, eau)",
+      "BREAKDOWN": "Panne"
+    },
+    "stopStatus": {
+      "REQUESTED": "Demandé",
+      "APPROVED": "Approuvé",
+      "IN_PROGRESS": "En cours",
+      "ENDED": "Terminé",
+      "CANCELLED": "Annulé"
+    },
+    "stopKindOf": {
+      "PLANNED": "Programmé",
+      "UNPLANNED": "Panne"
     }
   },
   "hrm": {

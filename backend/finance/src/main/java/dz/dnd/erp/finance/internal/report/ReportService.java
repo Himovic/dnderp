@@ -133,8 +133,8 @@ public class ReportService {
         SELECT l.partner_id, coalesce(l.due_date, e.entry_date) AS due, l.debit - l.credit AS amount
         FROM finance.entry_line l JOIN finance.entry e ON e.id = l.entry_id
           JOIN finance.account a ON a.id = l.account_id
-        WHERE e.company_id = ? AND e.status = 'VALIDATED' AND a.auxiliary = ? AND l.lettering_code IS NULL
-          AND e.entry_date <= ?
+        WHERE e.company_id = ? AND e.status = 'VALIDATED' AND a.auxiliary = ?
+          AND (l.lettering_code IS NULL OR l.lettered_at >= ?) AND e.entry_date <= ?
         ORDER BY l.partner_id
         """, rs -> {
           UUID partner = rs.getObject("partner_id", UUID.class);
@@ -155,7 +155,9 @@ public class ReportService {
           BigDecimal amount = rs.getBigDecimal("amount");
           line.buckets().merge(bucket, amount, BigDecimal::add);
           lines.put(partner, new AgedLine(partner, line.partnerName(), line.buckets(), line.total().add(amount)));
-        }, companyId, auxiliary, asOf);
+        }, companyId, auxiliary, java.sql.Timestamp.from(asOf.plusDays(1).atStartOfDay(java.time.ZoneId.systemDefault())
+            .toInstant()), asOf);
+    // items lettered after the date are still open at that date: the aged balance of a past date is reproducible
     return new ArrayList<>(lines.values());
   }
 

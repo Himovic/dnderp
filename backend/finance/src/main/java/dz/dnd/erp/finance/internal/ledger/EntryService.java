@@ -59,9 +59,48 @@ public class EntryService {
     access.require("finance:journal:update");
     Entry entry = get(id);
     entry.requireDraft();
+    Map<String, Object> before = state(entry);
+    entry.updateHeader(reference, description);
     entry.replaceLines(build(entry.getCompanyId(), lines));
     ledger.check(entry, "finance");
+    audit.record("finance", "Entry", id.toString(), "UPDATE", before, state(entry), null, entry.getCompanyId());
     return entry;
+  }
+
+  /** Header and lines of an entry, as kept in its history. */
+  static Map<String, Object> state(Entry entry) {
+    Map<String, Object> m = new java.util.LinkedHashMap<>();
+    m.put("date", entry.getEntryDate().toString());
+    m.put("reference", String.valueOf(entry.getReference()));
+    m.put("description", String.valueOf(entry.getDescription()));
+    m.put("lines", entry.getLines().stream().map(l -> l.getAccountId() + " D " + l.getDebit().toPlainString()
+        + " C " + l.getCredit().toPlainString()).toList());
+    return m;
+  }
+
+  private static final java.util.Set<String> TRACED = java.util.Set.of("Entry", "Period", "FiscalYear", "Journal",
+      "Lettering", "AnalyticAxis", "AnalyticValue", "AllocationKey", "Account", "PostingScheme", "ExchangeRate");
+
+  /**
+   * Change history of a finance object (period, journal, lettering, analytic axis / value / key, account, posting
+   * scheme…), read from the hash-chained audit trail.
+   */
+  @Transactional(readOnly = true)
+  public List<AuditTrail.Change> objectHistory(String entityType, String entityId) {
+    access.require("finance:journal:read");
+    if (!TRACED.contains(entityType)) {
+      throw new BusinessException("FIN_HISTORY_TYPE_UNKNOWN", entityType, String.join(", ", new java.util.TreeSet<>(
+          TRACED)));
+    }
+    return audit.history("finance", entityType, entityId);
+  }
+
+  /** Change history of an entry (creation, updates, validation with its number, reversal). */
+  @Transactional(readOnly = true)
+  public List<AuditTrail.Change> history(UUID id) {
+    access.require("finance:journal:read");
+    get(id);
+    return audit.history("finance", "Entry", id.toString());
   }
 
   /** Validation by a user other than the one who entered the entry (FIN_JOURNAL_VALIDATION). */

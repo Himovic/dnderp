@@ -490,7 +490,8 @@
     "match": {
       "MATCHED": "Matched",
       "EXCEPTION": "Exception"
-    }
+    },
+    "supplier": "Supplier"
   },
   "imp": {
     "files": "Import files",
@@ -1330,6 +1331,71 @@
       "ACCEPTED": "Accepted",
       "CLOSED": "Closed",
       "CANCELLED": "Cancelled"
+    },
+    "approve": "Approve",
+    "ceiling": "Ceiling (DZD)",
+    "consumed": "Consumed",
+    "contractKindLabel": "Contract kind",
+    "contractSubject": "Contract subject",
+    "contracts": "Contracts",
+    "contractsHint": "Contractor contracts: validated by another user, ceiling, response time, covered equipment",
+    "contractCreated": "Contract created (draft)",
+    "endStop": "End the stop",
+    "from": "From",
+    "to": "To",
+    "newContract": "New contract",
+    "newStop": "Plan the stop",
+    "noContract": "No contract",
+    "plannedHours": "Planned stop hours",
+    "unplannedHours": "Breakdown hours",
+    "reason": "Reason",
+    "remaining": "Remaining",
+    "responseHours": "Response time (h)",
+    "slaHours": "Contractual response (h)",
+    "startStop": "Start the stop",
+    "stopCauseLabel": "Cause",
+    "stopDescription": "Stop description",
+    "stopKind": "Kind",
+    "stopRegister": "Stop register of the month",
+    "stops": "Stops",
+    "stopsHint": "Planned stops approved by production; register of planned stops and breakdowns",
+    "stopCreated": "Stop planned: awaiting production approval",
+    "terminate": "Terminate",
+    "contractKind": {
+      "MAINTENANCE": "Maintenance",
+      "REGULATORY_INSPECTION": "Regulatory inspection",
+      "ON_CALL": "On call",
+      "CALIBRATION": "Calibration",
+      "CLEANING": "Cleaning",
+      "LEASING": "Leasing"
+    },
+    "contractState": {
+      "DRAFT": "Draft",
+      "TERMINATED": "Terminated",
+      "EXPIRED": "Expired",
+      "NOT_STARTED": "Not yet in force",
+      "EXPIRING": "Expiring",
+      "IN_FORCE": "In force"
+    },
+    "stopCause": {
+      "PREVENTIVE": "Preventive maintenance",
+      "REGULATORY_INSPECTION": "Regulatory inspection",
+      "CLEANING": "Cleaning",
+      "PROJECT": "Project works",
+      "SEASONAL": "Seasonal stop",
+      "UTILITIES": "Utilities (power, water)",
+      "BREAKDOWN": "Breakdown"
+    },
+    "stopStatus": {
+      "REQUESTED": "Requested",
+      "APPROVED": "Approved",
+      "IN_PROGRESS": "In progress",
+      "ENDED": "Ended",
+      "CANCELLED": "Cancelled"
+    },
+    "stopKindOf": {
+      "PLANNED": "Planned",
+      "UNPLANNED": "Breakdown"
     }
   },
   "hrm": {

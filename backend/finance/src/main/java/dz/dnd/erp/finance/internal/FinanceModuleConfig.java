@@ -1,9 +1,11 @@
 package dz.dnd.erp.finance.internal;
 
 import dz.dnd.erp.platform.api.ConfigurationCatalog;
+import dz.dnd.erp.platform.api.ControlRules;
 import dz.dnd.erp.platform.api.PermissionCatalog;
 import dz.dnd.erp.platform.api.PermissionDefinition;
 import dz.dnd.erp.platform.persistence.ModuleSchema;
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import org.springframework.context.annotation.Bean;
@@ -43,6 +45,25 @@ class FinanceModuleConfig {
                 "Tranches de la balance âgée (jours de retard)"),
             new ParameterDefinition("finance.analytic.default-axis", "STRING", "CC",
                 "Axe analytique obligatoire des comptes marqués « analytique requise »"));
+      }
+
+      @Override
+      public List<ControlRuleDefinition> controlRules() {
+        return List.of(
+            new ControlRuleDefinition("FIN_PAYMENT_TERM_EXCEEDED", ControlRules.Mode.BLOCK, new BigDecimal("365"),
+                "Échéancier : délai de paiement maximal (jours) entre l’écriture et l’échéance"),
+            new ControlRuleDefinition("CLOSING_FIN_NO_DRAFT_ENTRIES", ControlRules.Mode.BLOCK, null,
+                "Clôture : aucune écriture en brouillon sur la période"),
+            new ControlRuleDefinition("CLOSING_FIN_BALANCED", ControlRules.Mode.BLOCK, null,
+                "Clôture : écritures validées équilibrées"),
+            new ControlRuleDefinition("CLOSING_FIN_AUXILIARY_EQUALS_GENERAL", ControlRules.Mode.BLOCK, null,
+                "Clôture : auxiliaires égaux au général (tiers renseigné)"),
+            new ControlRuleDefinition("CLOSING_FIN_SUSPENSE_ACCOUNT_ZERO", ControlRules.Mode.BLOCK, null,
+                "Clôture : compte d’attente 471 soldé"),
+            new ControlRuleDefinition("CLOSING_FIN_ACCRUALS_REVIEWED", ControlRules.Mode.WARN, null,
+                "Clôture : factures non parvenues revues (information)"),
+            new ControlRuleDefinition("CLOSING_FIN_NUMBERING_CONTINUOUS", ControlRules.Mode.BLOCK, null,
+                "Clôture : numérotation continue des écritures par journal et exercice"));
       }
     };
   }

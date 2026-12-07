@@ -66,6 +66,16 @@ public class AuditService implements AuditTrail {
         entityType, entityId, action, beforeJson, afterJson, diffJson, reason);
   }
 
+  @Override
+  @Transactional(readOnly = true)
+  public java.util.List<Change> history(String module, String entityType, String entityId) {
+    return jdbc.query("SELECT occurred_at, actor, action, before_state, after_state, reason FROM platform.audit_log "
+        + "WHERE module = ? AND entity_type = ? AND entity_id = ? ORDER BY seq", (rs, i) -> new Change(
+            rs.getTimestamp("occurred_at").toInstant(), rs.getString("actor"), rs.getString("action"),
+            rs.getString("before_state"), rs.getString("after_state"), rs.getString("reason")), module, entityType,
+        entityId);
+  }
+
   private String toJson(Object value) {
     if (value == null) {
       return null;
