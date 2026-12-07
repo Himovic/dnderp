@@ -10,6 +10,14 @@ Demo users share the password DEMO_PASSWORD and must never exist in production.
 import json, pathlib, sys
 
 DEMO_PASSWORD = "DemoErp2026!"
+# Demo-only TOTP secret of the demo users holding an MFA role (RFC 6238, SHA-1, 6 digits, 30 s). The E2E login and
+# the SSO integration test compute the one-time code from it. Never used outside the demonstration realm.
+DEMO_OTP_SECRET = "DemoErpOtpSecret2026"
+
+# Roles that require a second factor (same flag as app_role.mfa_required in the ERP role catalogue, ADR 0020):
+# they are composites of the MFA_REQUIRED role tested by the conditional OTP step of the login flows.
+MFA_ROLES = {"ERP_ADMIN", "SECURITY_ADMIN", "KEY_USER_FINANCE", "MANAGEMENT_CONTROLLER", "ACCOUNTANT", "HR_MANAGER",
+             "EXECUTIVE", "TREASURER"}
 
 # code, French label, Arabic label, English label, demo username, first name, last name
 ROLES = [
@@ -61,14 +69,85 @@ WEB_REDIRECTS = ["http://localhost:4200/*", "http://localhost:8081/*"]
 WEB_ORIGINS = ["http://localhost:4200", "http://localhost:8081"]
 
 
-def realm():
-    roles = [{
-        "name": code,
-        "description": fr,
-        "attributes": {"label_fr": [fr], "label_ar": [ar], "label_en": [en], "annex": ["G"]},
-    } for code, fr, ar, en, *_ in ROLES]
+AMR_MAPPER = {
+    "name": "amr",
+    "protocol": "openid-connect",
+    "protocolMapper": "oidc-amr-mapper",
+    "config": {"access.token.claim": "true", "id.token.claim": "true", "introspection.token.claim": "true"},
+}
+
+
+def execution(authenticator=None, requirement="REQUIRED", priority=10, flow=None, config=None):
+    e = {"requirement": requirement, "priority": priority, "userSetupAllowed": False,
+         "autheticatorFlow": flow is not None, "authenticatorFlow": flow is not None}
+    if flow:
+        e["flowAlias"] = flow
+    else:
+        e["authenticator"] = authenticator
+    if config:
+        e["authenticatorConfig"] = config
+    return e
+
+
+def flow(alias, description, executions, top=False):
+    return {"alias": alias, "description": description, "providerId": "basic-flow", "topLevel": top,
+            "builtIn": False, "authenticationExecutions": executions}
+
+
+def flows():
+    """Browser and direct-grant flows with a conditional one-time code (role MFA_REQUIRED) and AMR references."""
+    return [
+        flow("dd-erp browser", "SSO cookie, or password then conditional OTP", [
+            execution("auth-cookie", "ALTERNATIVE", 10),
+            execution(requirement="ALTERNATIVE", priority=20, flow="dd-erp browser forms"),
+        ], top=True),
+        flow("dd-erp browser forms", "Username / password then conditional OTP", [
+            execution("auth-username-password-form", "REQUIRED", 10, config="dd-erp-amr-pwd"),
+            execution(requirement="CONDITIONAL", priority=20, flow="dd-erp browser mfa"),
+        ]),
+        flow("dd-erp browser mfa", "OTP when the user holds MFA_REQUIRED", [
+            execution("conditional-user-role", "REQUIRED", 10, config="dd-erp-mfa-role"),
+            execution("auth-otp-form", "REQUIRED", 20, config="dd-erp-amr-otp"),
+        ]),
+        flow("dd-erp direct grant", "Password grant (test clients only) with conditional OTP", [
+            execution("direct-grant-validate-username", "REQUIRED", 10),
+            execution("direct-grant-validate-password", "REQUIRED", 20, config="dd-erp-amr-pwd"),
+            execution(requirement="CONDITIONAL", priority=30, flow="dd-erp direct grant mfa"),
+        ], top=True),
+        flow("dd-erp direct grant mfa", "OTP parameter when the user holds MFA_REQUIRED", [
+            execution("conditional-user-role", "REQUIRED", 10, config="dd-erp-mfa-role"),
+            execution("direct-grant-validate-otp", "REQUIRED", 20, config="dd-erp-amr-otp"),
+        ]),
+    ]
+
+
+def realm(production=False):
+    roles = []
+    for code, fr, ar, en, *_ in ROLES:
+        role = {
+            "name": code,
+            "description": fr,
+            "attributes": {"label_fr": [fr], "label_ar": [ar], "label_en": [en], "annex": ["G"]},
+        }
+        if code in MFA_ROLES:
+            role["composite"] = True
+            role["composites"] = {"realm": ["MFA_REQUIRED"]}
+        roles.append(role)
     roles.append({"name": "MFA_REQUIRED", "description": "Second factor (TOTP) mandatory at login",
                   "attributes": {}})
+
+    def credentials(code):
+        creds = [{"type": "password", "value": DEMO_PASSWORD, "temporary": False}]
+        if code in MFA_ROLES:
+            creds.append({
+                "type": "otp",
+                "userLabel": "Démo (secret public de démonstration)",
+                "secretData": json.dumps({"value": DEMO_OTP_SECRET}),
+                "credentialData": json.dumps({"subType": "totp", "digits": 6, "counter": 0, "period": 30,
+                                              "algorithm": "HmacSHA1"}),
+            })
+        return creds
+
     users = [{
         "username": user,
         "enabled": True,
@@ -77,7 +156,7 @@ def realm():
         "lastName": last,
         "email": f"{user}@demo.dd-erp.local",
         "attributes": {"locale": ["fr"], "demo": ["true"]},
-        "credentials": [{"type": "password", "value": DEMO_PASSWORD, "temporary": False}],
+        "credentials": credentials(code),
         "realmRoles": [code, "default-roles-dd-erp"],
     } for code, user, first, last in [(r[0], r[4], r[5], r[6]) for r in ROLES if r[4]] + EXTRA_USERS]
     return {
@@ -109,6 +188,9 @@ def realm():
         "otpPolicyAlgorithm": "HmacSHA1",
         "otpPolicyDigits": 6,
         "otpPolicyPeriod": 30,
+        # The demo realm accepts a one-time code twice in its 30 s window (parallel E2E logins of the same demo
+        # user); the production realm (--production) refuses any reuse.
+        "otpPolicyCodeReusable": not production,
         "otpSupportedApplications": ["totpAppFreeOTPName", "totpAppGoogleName", "totpAppMicrosoftAuthenticatorName"],
         "eventsEnabled": True,
         "eventsExpiration": 31536000,
@@ -116,6 +198,17 @@ def realm():
         "adminEventsDetailsEnabled": True,
         "enabledEventTypes": ["LOGIN", "LOGIN_ERROR", "LOGOUT", "CODE_TO_TOKEN", "CODE_TO_TOKEN_ERROR",
                               "UPDATE_PASSWORD", "UPDATE_TOTP", "REMOVE_TOTP", "USER_DISABLED_BY_TEMPORARY_LOCKOUT"],
+        # Login flows: password, then a one-time code when the user holds MFA_REQUIRED (directly or via a composite)
+        "browserFlow": "dd-erp browser",
+        "directGrantFlow": "dd-erp direct grant",
+        "authenticationFlows": flows(),
+        "authenticatorConfig": [
+            {"alias": "dd-erp-mfa-role", "config": {"condUserRole": "MFA_REQUIRED", "negate": "false"}},
+            {"alias": "dd-erp-amr-pwd", "config": {"default.reference.value": "pwd",
+                                                   "default.reference.maxAge": "36000"}},
+            {"alias": "dd-erp-amr-otp", "config": {"default.reference.value": "otp",
+                                                   "default.reference.maxAge": "36000"}},
+        ],
         "roles": {"realm": roles},
         "clients": [
             {
@@ -142,7 +235,7 @@ def realm():
                         "access.token.claim": "true",
                         "id.token.claim": "false",
                     },
-                }, {
+                }, AMR_MAPPER, {
                     "name": "locale",
                     "protocol": "openid-connect",
                     "protocolMapper": "oidc-usermodel-attribute-mapper",
@@ -162,11 +255,15 @@ def realm():
                 "directAccessGrantsEnabled": False,
             },
         ],
-        "users": users,
+        "users": [] if production else users,
     }
 
 
 if __name__ == "__main__":
-    out = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "deploy/keycloak/dd-erp-realm.json")
-    out.write_text(json.dumps(realm(), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"wrote {out} ({len(ROLES)} roles, {len([r for r in ROLES if r[4]]) + len(EXTRA_USERS)} demo users)")
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    production = "--production" in sys.argv
+    out = pathlib.Path(args[0] if args else "deploy/keycloak/dd-erp-realm.json")
+    data = realm(production)
+    out.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"wrote {out} ({len(ROLES)} roles, {len(data['users'])} demo users"
+          f"{', production: no demo user, OTP never reusable' if production else ''})")

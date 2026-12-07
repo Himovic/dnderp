@@ -49,6 +49,11 @@ public class AuditVerifier {
   /** Streams the chain in order; stops at the first inconsistent entry. */
   @Transactional(readOnly = true)
   public Result verify() {
+    return verify(jdbc);
+  }
+
+  /** Verifies the chain of any database holding the platform schema (restore tests, EXT-0425). */
+  public static Result verify(JdbcTemplate jdbc) {
     final long[] count = {0};
     final String[] previous = {"0".repeat(64)};
     final Long[] broken = {null};

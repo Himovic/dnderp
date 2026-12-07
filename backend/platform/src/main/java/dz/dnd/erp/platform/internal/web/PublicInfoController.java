@@ -16,20 +16,27 @@ class PublicInfoController {
 
   /** Public information used by the login page (no authentication). */
   record PublicInfo(String product, String version, List<String> languages, String defaultLanguage,
-      String referenceCurrency, String timezone) {
+      String referenceCurrency, String timezone, String environment, String commit, java.time.Instant buildTime) {
   }
 
   private final ObjectProvider<BuildProperties> build;
+  private final String environment;
+  private final String commit;
 
-  PublicInfoController(ObjectProvider<BuildProperties> build) {
+  PublicInfoController(ObjectProvider<BuildProperties> build,
+      @org.springframework.beans.factory.annotation.Value("${erp.environment:DEV}") String environment,
+      @org.springframework.beans.factory.annotation.Value("${erp.build.commit:}") String commit) {
     this.build = build;
+    this.environment = environment.trim().toUpperCase(java.util.Locale.ROOT);
+    this.commit = commit.isBlank() ? null : commit;
   }
 
   @GetMapping("/info")
-  @Operation(summary = "Product name, version and supported languages")
+  @Operation(summary = "Product name, version, environment and supported languages")
   PublicInfo info() {
     BuildProperties props = build.getIfAvailable();
     return new PublicInfo("D&D ERP", props != null ? props.getVersion() : "dev",
-        List.of("fr", "ar", "en"), "fr", "DZD", "Africa/Algiers");
+        List.of("fr", "ar", "en"), "fr", "DZD", "Africa/Algiers", environment, commit,
+        props != null ? props.getTime() : null);
   }
 }

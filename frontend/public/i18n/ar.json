@@ -163,7 +163,9 @@
       "parameters": "المعلمات",
       "control-rules": "قواعد الرقابة",
       "job-runs": "تنفيذ المعالجات"
-    }
+    },
+    "security": "الأمن",
+    "operations": "الاستغلال"
   },
   "md": {
     "items": "المواد",
@@ -1998,5 +2000,61 @@
       "ANOMALY": "القبول يسجل تحليلك للشذوذ في مسار التدقيق.",
       "EXTRACTION": "الحقول إدخال مسبق: تبقى الفاتورة مُدخلة ومراقبة من طرف المحاسبة."
     }
+  },
+  "sec": {
+    "accessRequests": "طلبات الوصول المؤقتة",
+    "request": "طلب",
+    "requested": "تم تسجيل الطلب",
+    "role": "الدور",
+    "comment": "تعليق",
+    "approve": "مصادقة",
+    "reject": "رفض",
+    "requestedBy": "طلب من",
+    "decidedBy": "قرر من",
+    "logins": "سجل الاتصالات",
+    "mfa": "تحقق متعدد",
+    "methods": "الطرق",
+    "client": "العميل",
+    "ip": "العنوان",
+    "status": {
+      "PENDING": "قيد الانتظار",
+      "APPROVED": "مصادق عليه",
+      "REJECTED": "مرفوض",
+      "CANCELLED": "ملغى",
+      "RECORDED": "مسجل",
+      "VALIDATED": "مصادق عليه",
+      "REQUESTED": "مطلوب",
+      "PRODUCED": "منتج"
+    }
+  },
+  "ops": {
+    "backups": "النسخ الاحتياطية",
+    "lastRestorePoint": "آخر نقطة استعادة متحقق منها:",
+    "backupStatus": {
+      "OK": "هدف النسخ الاحتياطي محترم",
+      "OVERDUE": "تجاوز هدف النسخ الاحتياطي (RPO)",
+      "NO_RESTORE_POINT": "لا توجد نقطة استعادة متحقق منها"
+    },
+    "number": "الرقم",
+    "encrypted": "مشفرة",
+    "verification": "التحقق",
+    "size": "الحجم",
+    "exercises": "تمارين خطة الاستمرارية",
+    "scenario": "السيناريو",
+    "auditChain": "سلسلة التدقيق",
+    "withinTargets": "ضمن الأهداف",
+    "deployments": "عمليات النشر",
+    "environment": "البيئة",
+    "version": "الإصدار",
+    "commit": "الإيداع",
+    "migrations": "الترحيلات",
+    "reversibility": "قابلية الاسترجاع",
+    "requestExport": "طلب تصدير بيانات الشركة",
+    "company": "الشركة",
+    "tables": "الجداول",
+    "rows": "الأسطر",
+    "downloads": "التنزيلات",
+    "produce": "مصادقة وإنتاج",
+    "download": "تنزيل"
   }
 }

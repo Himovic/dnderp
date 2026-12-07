@@ -29,6 +29,7 @@
   "otpPolicyAlgorithm": "HmacSHA1",
   "otpPolicyDigits": 6,
   "otpPolicyPeriod": 30,
+  "otpPolicyCodeReusable": true,
   "otpSupportedApplications": [
     "totpAppFreeOTPName",
     "totpAppGoogleName",
@@ -49,6 +50,172 @@
     "REMOVE_TOTP",
     "USER_DISABLED_BY_TEMPORARY_LOCKOUT"
   ],
+  "browserFlow": "dd-erp browser",
+  "directGrantFlow": "dd-erp direct grant",
+  "authenticationFlows": [
+    {
+      "alias": "dd-erp browser",
+      "description": "SSO cookie, or password then conditional OTP",
+      "providerId": "basic-flow",
+      "topLevel": true,
+      "builtIn": false,
+      "authenticationExecutions": [
+        {
+          "requirement": "ALTERNATIVE",
+          "priority": 10,
+          "userSetupAllowed": false,
+          "autheticatorFlow": false,
+          "authenticatorFlow": false,
+          "authenticator": "auth-cookie"
+        },
+        {
+          "requirement": "ALTERNATIVE",
+          "priority": 20,
+          "userSetupAllowed": false,
+          "autheticatorFlow": true,
+          "authenticatorFlow": true,
+          "flowAlias": "dd-erp browser forms"
+        }
+      ]
+    },
+    {
+      "alias": "dd-erp browser forms",
+      "description": "Username / password then conditional OTP",
+      "providerId": "basic-flow",
+      "topLevel": false,
+      "builtIn": false,
+      "authenticationExecutions": [
+        {
+          "requirement": "REQUIRED",
+          "priority": 10,
+          "userSetupAllowed": false,
+          "autheticatorFlow": false,
+          "authenticatorFlow": false,
+          "authenticator": "auth-username-password-form",
+          "authenticatorConfig": "dd-erp-amr-pwd"
+        },
+        {
+          "requirement": "CONDITIONAL",
+          "priority": 20,
+          "userSetupAllowed": false,
+          "autheticatorFlow": true,
+          "authenticatorFlow": true,
+          "flowAlias": "dd-erp browser mfa"
+        }
+      ]
+    },
+    {
+      "alias": "dd-erp browser mfa",
+      "description": "OTP when the user holds MFA_REQUIRED",
+      "providerId": "basic-flow",
+      "topLevel": false,
+      "builtIn": false,
+      "authenticationExecutions": [
+        {
+          "requirement": "REQUIRED",
+          "priority": 10,
+          "userSetupAllowed": false,
+          "autheticatorFlow": false,
+          "authenticatorFlow": false,
+          "authenticator": "conditional-user-role",
+          "authenticatorConfig": "dd-erp-mfa-role"
+        },
+        {
+          "requirement": "REQUIRED",
+          "priority": 20,
+          "userSetupAllowed": false,
+          "autheticatorFlow": false,
+          "authenticatorFlow": false,
+          "authenticator": "auth-otp-form",
+          "authenticatorConfig": "dd-erp-amr-otp"
+        }
+      ]
+    },
+    {
+      "alias": "dd-erp direct grant",
+      "description": "Password grant (test clients only) with conditional OTP",
+      "providerId": "basic-flow",
+      "topLevel": true,
+      "builtIn": false,
+      "authenticationExecutions": [
+        {
+          "requirement": "REQUIRED",
+          "priority": 10,
+          "userSetupAllowed": false,
+          "autheticatorFlow": false,
+          "authenticatorFlow": false,
+          "authenticator": "direct-grant-validate-username"
+        },
+        {
+          "requirement": "REQUIRED",
+          "priority": 20,
+          "userSetupAllowed": false,
+          "autheticatorFlow": false,
+          "authenticatorFlow": false,
+          "authenticator": "direct-grant-validate-password",
+          "authenticatorConfig": "dd-erp-amr-pwd"
+        },
+        {
+          "requirement": "CONDITIONAL",
+          "priority": 30,
+          "userSetupAllowed": false,
+          "autheticatorFlow": true,
+          "authenticatorFlow": true,
+          "flowAlias": "dd-erp direct grant mfa"
+        }
+      ]
+    },
+    {
+      "alias": "dd-erp direct grant mfa",
+      "description": "OTP parameter when the user holds MFA_REQUIRED",
+      "providerId": "basic-flow",
+      "topLevel": false,
+      "builtIn": false,
+      "authenticationExecutions": [
+        {
+          "requirement": "REQUIRED",
+          "priority": 10,
+          "userSetupAllowed": false,
+          "autheticatorFlow": false,
+          "authenticatorFlow": false,
+          "authenticator": "conditional-user-role",
+          "authenticatorConfig": "dd-erp-mfa-role"
+        },
+        {
+          "requirement": "REQUIRED",
+          "priority": 20,
+          "userSetupAllowed": false,
+          "autheticatorFlow": false,
+          "authenticatorFlow": false,
+          "authenticator": "direct-grant-validate-otp",
+          "authenticatorConfig": "dd-erp-amr-otp"
+        }
+      ]
+    }
+  ],
+  "authenticatorConfig": [
+    {
+      "alias": "dd-erp-mfa-role",
+      "config": {
+        "condUserRole": "MFA_REQUIRED",
+        "negate": "false"
+      }
+    },
+    {
+      "alias": "dd-erp-amr-pwd",
+      "config": {
+        "default.reference.value": "pwd",
+        "default.reference.maxAge": "36000"
+      }
+    },
+    {
+      "alias": "dd-erp-amr-otp",
+      "config": {
+        "default.reference.value": "otp",
+        "default.reference.maxAge": "36000"
+      }
+    }
+  ],
   "roles": {
     "realm": [
       {
@@ -66,6 +233,12 @@
           ],
           "annex": [
             "G"
+          ]
+        },
+        "composite": true,
+        "composites": {
+          "realm": [
+            "MFA_REQUIRED"
           ]
         }
       },
@@ -85,6 +258,12 @@
           "annex": [
             "G"
           ]
+        },
+        "composite": true,
+        "composites": {
+          "realm": [
+            "MFA_REQUIRED"
+          ]
         }
       },
       {
@@ -102,6 +281,12 @@
           ],
           "annex": [
             "G"
+          ]
+        },
+        "composite": true,
+        "composites": {
+          "realm": [
+            "MFA_REQUIRED"
           ]
         }
       },
@@ -265,6 +450,12 @@
           "annex": [
             "G"
           ]
+        },
+        "composite": true,
+        "composites": {
+          "realm": [
+            "MFA_REQUIRED"
+          ]
         }
       },
       {
@@ -283,6 +474,12 @@
           "annex": [
             "G"
           ]
+        },
+        "composite": true,
+        "composites": {
+          "realm": [
+            "MFA_REQUIRED"
+          ]
         }
       },
       {
@@ -300,6 +497,12 @@
           ],
           "annex": [
             "G"
+          ]
+        },
+        "composite": true,
+        "composites": {
+          "realm": [
+            "MFA_REQUIRED"
           ]
         }
       },
@@ -445,6 +648,12 @@
           "annex": [
             "G"
           ]
+        },
+        "composite": true,
+        "composites": {
+          "realm": [
+            "MFA_REQUIRED"
+          ]
         }
       },
       {
@@ -462,6 +671,12 @@
           ],
           "annex": [
             "G"
+          ]
+        },
+        "composite": true,
+        "composites": {
+          "realm": [
+            "MFA_REQUIRED"
           ]
         }
       },
@@ -650,6 +865,16 @@
           }
         },
         {
+          "name": "amr",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-amr-mapper",
+          "config": {
+            "access.token.claim": "true",
+            "id.token.claim": "true",
+            "introspection.token.claim": "true"
+          }
+        },
+        {
           "name": "locale",
           "protocol": "openid-connect",
           "protocolMapper": "oidc-usermodel-attribute-mapper",
@@ -695,6 +920,12 @@
           "type": "password",
           "value": "DemoErp2026!",
           "temporary": false
+        },
+        {
+          "type": "otp",
+          "userLabel": "Démo (secret public de démonstration)",
+          "secretData": "{\"value\": \"DemoErpOtpSecret2026\"}",
+          "credentialData": "{\"subType\": \"totp\", \"digits\": 6, \"counter\": 0, \"period\": 30, \"algorithm\": \"HmacSHA1\"}"
         }
       ],
       "realmRoles": [
@@ -722,6 +953,12 @@
           "type": "password",
           "value": "DemoErp2026!",
           "temporary": false
+        },
+        {
+          "type": "otp",
+          "userLabel": "Démo (secret public de démonstration)",
+          "secretData": "{\"value\": \"DemoErpOtpSecret2026\"}",
+          "credentialData": "{\"subType\": \"totp\", \"digits\": 6, \"counter\": 0, \"period\": 30, \"algorithm\": \"HmacSHA1\"}"
         }
       ],
       "realmRoles": [
@@ -749,6 +986,12 @@
           "type": "password",
           "value": "DemoErp2026!",
           "temporary": false
+        },
+        {
+          "type": "otp",
+          "userLabel": "Démo (secret public de démonstration)",
+          "secretData": "{\"value\": \"DemoErpOtpSecret2026\"}",
+          "credentialData": "{\"subType\": \"totp\", \"digits\": 6, \"counter\": 0, \"period\": 30, \"algorithm\": \"HmacSHA1\"}"
         }
       ],
       "realmRoles": [
@@ -992,6 +1235,12 @@
           "type": "password",
           "value": "DemoErp2026!",
           "temporary": false
+        },
+        {
+          "type": "otp",
+          "userLabel": "Démo (secret public de démonstration)",
+          "secretData": "{\"value\": \"DemoErpOtpSecret2026\"}",
+          "credentialData": "{\"subType\": \"totp\", \"digits\": 6, \"counter\": 0, \"period\": 30, \"algorithm\": \"HmacSHA1\"}"
         }
       ],
       "realmRoles": [
@@ -1019,6 +1268,12 @@
           "type": "password",
           "value": "DemoErp2026!",
           "temporary": false
+        },
+        {
+          "type": "otp",
+          "userLabel": "Démo (secret public de démonstration)",
+          "secretData": "{\"value\": \"DemoErpOtpSecret2026\"}",
+          "credentialData": "{\"subType\": \"totp\", \"digits\": 6, \"counter\": 0, \"period\": 30, \"algorithm\": \"HmacSHA1\"}"
         }
       ],
       "realmRoles": [
@@ -1046,6 +1301,12 @@
           "type": "password",
           "value": "DemoErp2026!",
           "temporary": false
+        },
+        {
+          "type": "otp",
+          "userLabel": "Démo (secret public de démonstration)",
+          "secretData": "{\"value\": \"DemoErpOtpSecret2026\"}",
+          "credentialData": "{\"subType\": \"totp\", \"digits\": 6, \"counter\": 0, \"period\": 30, \"algorithm\": \"HmacSHA1\"}"
         }
       ],
       "realmRoles": [
@@ -1262,6 +1523,12 @@
           "type": "password",
           "value": "DemoErp2026!",
           "temporary": false
+        },
+        {
+          "type": "otp",
+          "userLabel": "Démo (secret public de démonstration)",
+          "secretData": "{\"value\": \"DemoErpOtpSecret2026\"}",
+          "credentialData": "{\"subType\": \"totp\", \"digits\": 6, \"counter\": 0, \"period\": 30, \"algorithm\": \"HmacSHA1\"}"
         }
       ],
       "realmRoles": [
@@ -1289,6 +1556,12 @@
           "type": "password",
           "value": "DemoErp2026!",
           "temporary": false
+        },
+        {
+          "type": "otp",
+          "userLabel": "Démo (secret public de démonstration)",
+          "secretData": "{\"value\": \"DemoErpOtpSecret2026\"}",
+          "credentialData": "{\"subType\": \"totp\", \"digits\": 6, \"counter\": 0, \"period\": 30, \"algorithm\": \"HmacSHA1\"}"
         }
       ],
       "realmRoles": [
@@ -1532,6 +1805,12 @@
           "type": "password",
           "value": "DemoErp2026!",
           "temporary": false
+        },
+        {
+          "type": "otp",
+          "userLabel": "Démo (secret public de démonstration)",
+          "secretData": "{\"value\": \"DemoErpOtpSecret2026\"}",
+          "credentialData": "{\"subType\": \"totp\", \"digits\": 6, \"counter\": 0, \"period\": 30, \"algorithm\": \"HmacSHA1\"}"
         }
       ],
       "realmRoles": [
@@ -1559,6 +1838,12 @@
           "type": "password",
           "value": "DemoErp2026!",
           "temporary": false
+        },
+        {
+          "type": "otp",
+          "userLabel": "Démo (secret public de démonstration)",
+          "secretData": "{\"value\": \"DemoErpOtpSecret2026\"}",
+          "credentialData": "{\"subType\": \"totp\", \"digits\": 6, \"counter\": 0, \"period\": 30, \"algorithm\": \"HmacSHA1\"}"
         }
       ],
       "realmRoles": [

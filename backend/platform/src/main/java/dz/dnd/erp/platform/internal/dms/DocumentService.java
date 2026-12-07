@@ -49,6 +49,15 @@ public class DocumentService implements DocumentStore {
   public DocumentInfo attach(UUID companyId, String entityType, String entityId, String docType, String title,
       String filename, String contentType, byte[] content) {
     access.require("platform:dms:create");
+    return attachTrusted(companyId, entityType, entityId, docType, title, filename, contentType, content);
+  }
+
+  /**
+   * Attaches a document produced by a platform process whose own permission was already checked (reversibility
+   * archives). Not reachable from business modules (internal package).
+   */
+  public DocumentInfo attachTrusted(UUID companyId, String entityType, String entityId, String docType, String title,
+      String filename, String contentType, byte[] content) {
     int years = parameters.integer("dms.retention.years", companyId, 10);
     DocumentEntity doc = documents.save(new DocumentEntity(companyId, entityType, entityId, docType,
         title == null ? filename : title, LocalDate.now().plusYears(years)));
@@ -105,6 +114,11 @@ public class DocumentService implements DocumentStore {
   @Transactional(readOnly = true)
   public Content content(UUID documentId, Integer versionNo) {
     access.require("platform:dms:read");
+    return contentTrusted(documentId, versionNo);
+  }
+
+  /** Content of a document read by a platform process that checked its own permission (internal package only). */
+  public Content contentTrusted(UUID documentId, Integer versionNo) {
     DocumentEntity doc = documents.findById(documentId).orElseThrow(() -> Errors.notFound("Document", documentId));
     DocumentVersion v = versions.findByDocumentIdAndVersionNo(documentId,
         versionNo == null ? doc.getCurrentVersion() : versionNo)

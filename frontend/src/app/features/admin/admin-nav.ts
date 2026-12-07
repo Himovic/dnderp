@@ -19,5 +19,5 @@ import { TranslatePipe } from '@ngx-translate/core';
   `,
 })
 export class AdminNav {
-  protected readonly tabs = ['users', 'roles', 'sod', 'audit', 'imports', 'console'];
+  protected readonly tabs = ['users', 'roles', 'sod', 'audit', 'security', 'operations', 'imports', 'console'];
 }

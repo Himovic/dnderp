@@ -163,7 +163,9 @@
       "parameters": "Parameters",
       "control-rules": "Control rules",
       "job-runs": "Job runs"
-    }
+    },
+    "security": "Security",
+    "operations": "Operations"
   },
   "md": {
     "items": "Items",
@@ -1998,5 +2000,61 @@
       "ANOMALY": "Accepting records your analysis of the anomaly in the audit trail.",
       "EXTRACTION": "The fields are a pre-fill: the invoice is still entered and checked by accounting."
     }
+  },
+  "sec": {
+    "accessRequests": "Dated access requests",
+    "request": "Request",
+    "requested": "Request recorded",
+    "role": "Role",
+    "comment": "Comment",
+    "approve": "Approve",
+    "reject": "Reject",
+    "requestedBy": "Requested by",
+    "decidedBy": "Decided by",
+    "logins": "Login history",
+    "mfa": "MFA",
+    "methods": "Methods",
+    "client": "Client",
+    "ip": "Address",
+    "status": {
+      "PENDING": "Pending",
+      "APPROVED": "Approved",
+      "REJECTED": "Rejected",
+      "CANCELLED": "Cancelled",
+      "RECORDED": "Recorded",
+      "VALIDATED": "Validated",
+      "REQUESTED": "Requested",
+      "PRODUCED": "Produced"
+    }
+  },
+  "ops": {
+    "backups": "Backups",
+    "lastRestorePoint": "last verified restore point:",
+    "backupStatus": {
+      "OK": "Backup objective met",
+      "OVERDUE": "Backup objective (RPO) exceeded",
+      "NO_RESTORE_POINT": "No verified restore point"
+    },
+    "number": "Number",
+    "encrypted": "Encrypted",
+    "verification": "Verification",
+    "size": "Size",
+    "exercises": "Recovery exercises",
+    "scenario": "Scenario",
+    "auditChain": "Audit chain",
+    "withinTargets": "Within targets",
+    "deployments": "Deployments",
+    "environment": "Environment",
+    "version": "Version",
+    "commit": "Commit",
+    "migrations": "Migrations",
+    "reversibility": "Reversibility",
+    "requestExport": "Request the company export",
+    "company": "Company",
+    "tables": "Tables",
+    "rows": "Rows",
+    "downloads": "Downloads",
+    "produce": "Validate and produce",
+    "download": "Download"
   }
 }

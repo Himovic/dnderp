@@ -1,9 +1,11 @@
 package dz.dnd.erp.platform.internal.security;
 
 import dz.dnd.erp.platform.api.ApiKeyResolver;
+import dz.dnd.erp.platform.internal.iam.MfaPolicy;
 import java.util.List;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
+import org.springframework.context.MessageSource;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -46,7 +48,8 @@ class SecurityConfig {
 
   @Bean
   SecurityFilterChain apiSecurity(HttpSecurity http, ErpSecurityProperties props,
-      ObjectProvider<ApiKeyResolver> apiKeys) throws Exception {
+      ObjectProvider<ApiKeyResolver> apiKeys, MfaPolicy mfa, LoginHistory logins, MessageSource messages)
+      throws Exception {
     JwtAuthenticationConverter jwtConverter = new JwtAuthenticationConverter();
     jwtConverter.setJwtGrantedAuthoritiesConverter(new KeycloakRoleConverter(props.clientId()));
     jwtConverter.setPrincipalClaimName("preferred_username");
@@ -65,6 +68,8 @@ class SecurityConfig {
             .requestMatchers(PUBLIC_ENDPOINTS).permitAll()
             .anyRequest().authenticated())
         .addFilterBefore(new ApiKeyAuthenticationFilter(apiKeys, props.clientId()),
+            BearerTokenAuthenticationFilter.class)
+        .addFilterAfter(new MfaEnforcementFilter(mfa, logins, messages, props.clientId()),
             BearerTokenAuthenticationFilter.class)
         .oauth2ResourceServer(o -> o.jwt(j -> j.jwtAuthenticationConverter(jwtConverter)));
     return http.build();

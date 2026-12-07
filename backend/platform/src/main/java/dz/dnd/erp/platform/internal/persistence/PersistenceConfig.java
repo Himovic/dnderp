@@ -27,9 +27,19 @@ class PersistenceConfig {
 
   @Bean(MIGRATOR_BEAN)
   ModuleFlywayMigrator moduleFlywayMigrator(DataSource dataSource, List<ModuleSchema> schemas,
-      @org.springframework.beans.factory.annotation.Value("${erp.seed.locations:}") List<String> seedLocations) {
-    return new ModuleFlywayMigrator(dataSource, schemas,
-        seedLocations.stream().filter(l -> l != null && !l.isBlank()).toList());
+      @org.springframework.beans.factory.annotation.Value("${erp.seed.locations:}") List<String> seedLocations,
+      @org.springframework.beans.factory.annotation.Value("${erp.environment:DEV}") String environment) {
+    List<String> seeds = seedLocations.stream().filter(l -> l != null && !l.isBlank()).toList();
+    return new ModuleFlywayMigrator(dataSource, schemas, checkSeedAllowed(environment, seeds));
+  }
+
+  /** Demonstration data never reaches production (EXT-0428): start-up is refused. */
+  static List<String> checkSeedAllowed(String environment, List<String> seeds) {
+    if (!seeds.isEmpty() && "PROD".equalsIgnoreCase(environment == null ? "" : environment.trim())) {
+      throw new IllegalStateException("OPS_SEED_FORBIDDEN_IN_PROD: erp.seed.locations must be empty in PROD "
+          + seeds);
+    }
+    return seeds;
   }
 
   @Bean

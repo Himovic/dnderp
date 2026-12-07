@@ -92,6 +92,11 @@
       <main class="page">
         <router-outlet />
       </main>
+      @if (build(); as b) {
+        <footer class="app-footer" data-testid="app-version">
+          D&amp;D ERP {{ b.version }} · {{ b.environment }}@if (b.commit) { · {{ b.commit }} }
+        </footer>
+      }
     </mat-sidenav-content>
   </mat-sidenav-container>
 </div>

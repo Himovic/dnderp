@@ -54,10 +54,13 @@ export class Shell {
     .slice(0, 2).map((w) => w[0].toUpperCase()).join(''));
   protected readonly company = inject(CompanyContext);
   protected readonly unread = signal(0);
+  protected readonly build = signal<{ version: string; environment: string; commit: string | null } | null>(null);
 
   constructor() {
     this.company.load();
     const api = inject(ApiClient);
+    api.get<{ version: string; environment: string; commit: string | null }>('platform/public/info')
+      .subscribe({ next: (i) => this.build.set(i), error: () => undefined });
     api.get<{ unread: number }>('platform/notifications/unread-count')
       .subscribe({ next: (r) => this.unread.set(r.unread), error: () => undefined });
     this.queries.pipe(debounceTime(250), distinctUntilChanged(), filter((q) => q.trim().length >= 2),

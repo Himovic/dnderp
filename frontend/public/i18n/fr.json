@@ -163,7 +163,9 @@
       "parameters": "Paramètres",
       "control-rules": "Règles de contrôle",
       "job-runs": "Exécutions des traitements"
-    }
+    },
+    "security": "Sécurité",
+    "operations": "Exploitation"
   },
   "md": {
     "items": "Articles",
@@ -1998,5 +2000,61 @@
       "ANOMALY": "Accepter enregistre votre analyse de l’anomalie dans la piste d’audit.",
       "EXTRACTION": "Les champs sont une pré-saisie : la facture reste saisie et contrôlée par la comptabilité."
     }
+  },
+  "sec": {
+    "accessRequests": "Demandes d’accès datées",
+    "request": "Demander",
+    "requested": "Demande enregistrée",
+    "role": "Rôle",
+    "comment": "Commentaire",
+    "approve": "Valider",
+    "reject": "Refuser",
+    "requestedBy": "Demandé par",
+    "decidedBy": "Décidé par",
+    "logins": "Historique des connexions",
+    "mfa": "MFA",
+    "methods": "Méthodes",
+    "client": "Client",
+    "ip": "Adresse",
+    "status": {
+      "PENDING": "En attente",
+      "APPROVED": "Validée",
+      "REJECTED": "Refusée",
+      "CANCELLED": "Annulée",
+      "RECORDED": "Enregistré",
+      "VALIDATED": "Validé",
+      "REQUESTED": "Demandé",
+      "PRODUCED": "Produit"
+    }
+  },
+  "ops": {
+    "backups": "Sauvegardes",
+    "lastRestorePoint": "dernier point de restauration vérifié :",
+    "backupStatus": {
+      "OK": "Objectif de sauvegarde respecté",
+      "OVERDUE": "Objectif de sauvegarde (RPO) dépassé",
+      "NO_RESTORE_POINT": "Aucun point de restauration vérifié"
+    },
+    "number": "Numéro",
+    "encrypted": "Chiffrée",
+    "verification": "Vérification",
+    "size": "Taille",
+    "exercises": "Exercices PRA",
+    "scenario": "Scénario",
+    "auditChain": "Chaîne d’audit",
+    "withinTargets": "Dans les objectifs",
+    "deployments": "Déploiements",
+    "environment": "Environnement",
+    "version": "Version",
+    "commit": "Commit",
+    "migrations": "Migrations",
+    "reversibility": "Réversibilité",
+    "requestExport": "Demander l’export de la société",
+    "company": "Société",
+    "tables": "Tables",
+    "rows": "Lignes",
+    "downloads": "Téléchargements",
+    "produce": "Valider et produire",
+    "download": "Télécharger"
   }
 }

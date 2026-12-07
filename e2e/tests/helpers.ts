@@ -1,6 +1,19 @@
 import { Page, expect } from '@playwright/test';
+import { createHmac } from 'node:crypto';
 
 export const DEMO_PASSWORD = process.env.E2E_DEMO_PASSWORD ?? 'DemoErp2026!';
+/** Demo-only TOTP secret of the demo users holding an MFA role (scripts/generate_keycloak_realm.py). */
+export const DEMO_OTP_SECRET = process.env.E2E_DEMO_OTP_SECRET ?? 'DemoErpOtpSecret2026';
+
+/** RFC 6238 one-time code (HMAC-SHA1, 6 digits, 30 s), as an authenticator app computes it. */
+export function totp(secret = DEMO_OTP_SECRET, at = Date.now()): string {
+  const counter = Buffer.alloc(8);
+  counter.writeBigUInt64BE(BigInt(Math.floor(at / 1000 / 30)));
+  const hash = createHmac('sha1', Buffer.from(secret, 'utf8')).update(counter).digest();
+  const offset = hash[hash.length - 1] & 0x0f;
+  const code = (hash.readUInt32BE(offset) & 0x7fffffff) % 1_000_000;
+  return code.toString().padStart(6, '0');
+}
 
 /** Signs in through the Keycloak login page (SSO) and waits for the ERP shell. */
 export async function login(page: Page, username: string, password = DEMO_PASSWORD): Promise<void> {
@@ -11,8 +24,16 @@ export async function login(page: Page, username: string, password = DEMO_PASSWO
     await page.locator('#password').fill(password);
     await expect(page.locator('#password')).toHaveValue(password);
     await page.locator('#kc-login').click();
+    // roles flagged MFA: Keycloak asks for the one-time code after the password
+    const otp = page.locator('#otp');
+    const shell = page.getByTestId('user-name');
+    await expect(otp.or(shell)).toBeVisible();
+    if (await otp.isVisible()) {
+      await otp.fill(totp());
+      await page.locator('#kc-login').click();
+    }
     try {
-      await expect(page.getByTestId('user-name')).toBeVisible();
+      await expect(shell).toBeVisible();
       return;
     } catch (e) {
       // Keycloak occasionally receives the form before the password field is settled: sign in again once.
