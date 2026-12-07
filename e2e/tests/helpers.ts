@@ -27,10 +27,29 @@ export async function login(page: Page, username: string, password = DEMO_PASSWO
     // roles flagged MFA: Keycloak asks for the one-time code after the password
     const otp = page.locator('#otp');
     const shell = page.getByTestId('user-name');
-    await expect(otp.or(shell)).toBeVisible();
+    const refused = page.locator('#username[aria-invalid="true"]');
+    await expect(otp.or(shell).or(refused)).toBeVisible();
+    if (await refused.isVisible()) {
+      // Keycloak occasionally receives the form before the password field is settled: sign in again once.
+      if (attempt >= 2) {
+        throw new Error(`Keycloak refused the credentials of ${username}`);
+      }
+      continue;
+    }
     if (await otp.isVisible()) {
-      await otp.fill(totp());
-      await page.locator('#kc-login').click();
+      // Keycloak refuses a code already used in the same 30 s window (another sign-in of the same user):
+      // wait for the next window and enter the new code
+      for (let code = 1; ; code++) {
+        await otp.fill(totp());
+        // the form post loads a new page: either the ERP or the one-time code step again
+        await Promise.all([page.waitForEvent('framenavigated'), page.locator('#kc-login').click()]);
+        const rejected = page.locator('#otp[aria-invalid="true"]');
+        await expect(rejected.or(shell)).toBeVisible();
+        if (!(await rejected.isVisible()) || code >= 3) {
+          break;
+        }
+        await page.waitForTimeout(30_500 - (Date.now() % 30_000));
+      }
     }
     try {
       await expect(shell).toBeVisible();

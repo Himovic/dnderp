@@ -1399,6 +1399,83 @@
         }
       }
     },
+    "/api/v1/bi/dashboards/{code}/cards": {
+      "get": {
+        "tags": [
+          "BI"
+        ],
+        "operationId": "dashboardCards",
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "BI"
+        ],
+        "summary": "Configure the cards of a dashboard (KPIs, order, default drill-down dimension)",
+        "operationId": "configureDashboard",
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DashboardLayout"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/assets/categories/{code}": {
       "put": {
         "tags": [
@@ -3549,6 +3626,207 @@
           },
           "required": true
         },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sales/companies/{companyId}/analysis-views": {
+      "get": {
+        "tags": [
+          "Sales - Analysis"
+        ],
+        "operationId": "views",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Sales - Analysis"
+        ],
+        "summary": "Create or update a saved analysis (dimension, N-1 comparison, low-margin threshold)",
+        "operationId": "saveView",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ViewCommand"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sales/companies/{companyId}/analyses": {
+      "get": {
+        "tags": [
+          "Sales - Analysis"
+        ],
+        "operationId": "runs",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Sales - Analysis"
+        ],
+        "summary": "Run an analysis, reconcile it with the posted revenue and keep it in the history",
+        "operationId": "run",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RunRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sales/analyses/{id}/freeze": {
+      "post": {
+        "tags": [
+          "Sales - Analysis"
+        ],
+        "summary": "Freeze a reconciled analysis (another user than the one who ran it)",
+        "operationId": "freeze",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "OK",
@@ -7206,7 +7484,7 @@
         "tags": [
           "Platform - Views, favourites and search"
         ],
-        "operationId": "views",
+        "operationId": "views_1",
         "parameters": [
           {
             "name": "listKey",
@@ -7788,6 +8066,445 @@
         }
       }
     },
+    "/api/v1/platform/reversibility-exports": {
+      "get": {
+        "tags": [
+          "Platform - Security and operations"
+        ],
+        "operationId": "exports",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Platform - Security and operations"
+        ],
+        "operationId": "requestExport",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExportRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/platform/reversibility-exports/{id}/validate": {
+      "post": {
+        "tags": [
+          "Platform - Security and operations"
+        ],
+        "summary": "Validate and produce the export (another user than the requester)",
+        "operationId": "validateExport",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/platform/reversibility-exports/{id}/reject": {
+      "post": {
+        "tags": [
+          "Platform - Security and operations"
+        ],
+        "operationId": "rejectExport",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Decision"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/platform/operations/dr-exercises": {
+      "get": {
+        "tags": [
+          "Platform - Security and operations"
+        ],
+        "operationId": "exercises",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Platform - Security and operations"
+        ],
+        "operationId": "recordExercise",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExerciseCommand"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/platform/operations/dr-exercises/{id}/validate": {
+      "post": {
+        "tags": [
+          "Platform - Security and operations"
+        ],
+        "operationId": "validateExercise",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Decision"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/platform/operations/dr-exercises/{id}/reject": {
+      "post": {
+        "tags": [
+          "Platform - Security and operations"
+        ],
+        "operationId": "rejectExercise",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Decision"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/platform/operations/backups": {
+      "get": {
+        "tags": [
+          "Platform - Security and operations"
+        ],
+        "operationId": "backups",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Platform - Security and operations"
+        ],
+        "summary": "Report a backup run (backup job, technical role BACKUP_AGENT)",
+        "operationId": "reportBackup",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BackupReport"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/platform/operations/backups/{id}/verify": {
+      "post": {
+        "tags": [
+          "Platform - Security and operations"
+        ],
+        "operationId": "verifyBackup",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Verification"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/platform/notifications/{id}/read": {
       "post": {
         "tags": [
@@ -7818,7 +8535,7 @@
           "Platform - Imports"
         ],
         "summary": "Import a CSV/XLSX file (simulation=true validates without persisting)",
-        "operationId": "run",
+        "operationId": "run_1",
         "parameters": [
           {
             "name": "objectType",
@@ -8306,7 +9023,7 @@
         "tags": [
           "Platform - Technical console"
         ],
-        "operationId": "run_1",
+        "operationId": "run_2",
         "parameters": [
           {
             "name": "name",
@@ -8580,6 +9297,177 @@
         }
       }
     },
+    "/api/v1/platform/access-requests": {
+      "get": {
+        "tags": [
+          "Platform - Security and operations"
+        ],
+        "operationId": "accessRequests",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "username",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Platform - Security and operations"
+        ],
+        "summary": "Request a dated role for a user (validated by another user)",
+        "operationId": "requestAccess",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AccessRequestCommand"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/platform/access-requests/{id}/reject": {
+      "post": {
+        "tags": [
+          "Platform - Security and operations"
+        ],
+        "operationId": "rejectAccess",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Decision"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/platform/access-requests/{id}/approve": {
+      "post": {
+        "tags": [
+          "Platform - Security and operations"
+        ],
+        "operationId": "approveAccess",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Decision"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/planning/runs/{id}/validate": {
       "post": {
         "tags": [
@@ -8695,7 +9583,7 @@
         "tags": [
           "Planning"
         ],
-        "operationId": "runs",
+        "operationId": "runs_1",
         "parameters": [
           {
             "name": "companyId",
@@ -8745,7 +9633,7 @@
           "Planning"
         ],
         "summary": "MRP run: net requirements, planned MAKE / BUY orders and load",
-        "operationId": "run_2",
+        "operationId": "run_3",
         "parameters": [
           {
             "name": "companyId",
@@ -8862,7 +9750,7 @@
         "tags": [
           "Payroll"
         ],
-        "operationId": "runs_1",
+        "operationId": "runs_2",
         "parameters": [
           {
             "name": "companyId",
@@ -10135,7 +11023,7 @@
         "tags": [
           "Maintenance"
         ],
-        "summary": "External service; above the commitment threshold an approved purchase requisition (PCI 1)",
+        "summary": "External service; above the commitment threshold an approved purchase requisition (PCI 1), or under a validated contractor contract within its ceiling",
         "operationId": "external",
         "parameters": [
           {
@@ -10319,6 +11207,153 @@
           },
           "required": true
         },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/maintenance/stops/{id}/start": {
+      "post": {
+        "tags": [
+          "Maintenance"
+        ],
+        "operationId": "startStop",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/maintenance/stops/{id}/end": {
+      "post": {
+        "tags": [
+          "Maintenance"
+        ],
+        "operationId": "endStop",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Text"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/maintenance/stops/{id}/cancel": {
+      "post": {
+        "tags": [
+          "Maintenance"
+        ],
+        "operationId": "cancelStop",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Text"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/maintenance/stops/{id}/approve": {
+      "post": {
+        "tags": [
+          "Maintenance"
+        ],
+        "operationId": "approveStop",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "OK",
@@ -10592,6 +11627,180 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/Reading"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/maintenance/contracts/{id}/validate": {
+      "post": {
+        "tags": [
+          "Maintenance"
+        ],
+        "operationId": "validateContract_1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/maintenance/contracts/{id}/terminate": {
+      "post": {
+        "tags": [
+          "Maintenance"
+        ],
+        "operationId": "terminateContract",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Text"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/maintenance/companies/{companyId}/stops": {
+      "get": {
+        "tags": [
+          "Maintenance"
+        ],
+        "operationId": "stops",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Maintenance"
+        ],
+        "summary": "Planned stop of an equipment, approved by production",
+        "operationId": "planStop",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StopCommand"
               }
             }
           },
@@ -10909,6 +12118,115 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/EquipmentCommand"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/maintenance/companies/{companyId}/contracts": {
+      "get": {
+        "tags": [
+          "Maintenance"
+        ],
+        "operationId": "contracts_1",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "supplierId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Maintenance"
+        ],
+        "summary": "New contractor contract (DRAFT), validated by another user",
+        "operationId": "createContract_1",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ContractCommand"
               }
             }
           },
@@ -11732,6 +13050,39 @@
         }
       }
     },
+    "/api/v1/inventory/valuations/{id}/validate": {
+      "post": {
+        "tags": [
+          "Inventory - Valuation and expiry"
+        ],
+        "summary": "Validate a reconciled valuation (another user than the one who ran it)",
+        "operationId": "validateValuation",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/inventory/transfers/{id}/ship": {
       "post": {
         "tags": [
@@ -11789,6 +13140,165 @@
               }
             }
           }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/inventory/revaluations/{id}/reject": {
+      "post": {
+        "tags": [
+          "Inventory - Valuation and expiry"
+        ],
+        "operationId": "rejectRevaluation",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Decision"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/inventory/revaluations/{id}/approve": {
+      "post": {
+        "tags": [
+          "Inventory - Valuation and expiry"
+        ],
+        "operationId": "approveRevaluation",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Decision"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/inventory/lots/{lotId}/expiry-changes": {
+      "get": {
+        "tags": [
+          "Inventory - Valuation and expiry"
+        ],
+        "operationId": "expiryChanges",
+        "parameters": [
+          {
+            "name": "lotId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Inventory - Valuation and expiry"
+        ],
+        "summary": "Request a correction of the expiry date of a lot (validated by another quality user)",
+        "operationId": "requestExpiryChange",
+        "parameters": [
+          {
+            "name": "lotId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExpiryRequest"
+              }
+            }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -11973,6 +13483,89 @@
         }
       }
     },
+    "/api/v1/inventory/expiry-changes/{id}/reject": {
+      "post": {
+        "tags": [
+          "Inventory - Valuation and expiry"
+        ],
+        "operationId": "rejectExpiryChange",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Decision"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/inventory/expiry-changes/{id}/approve": {
+      "post": {
+        "tags": [
+          "Inventory - Valuation and expiry"
+        ],
+        "operationId": "approveExpiryChange",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Decision"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/inventory/counts/{id}/validate": {
       "post": {
         "tags": [
@@ -12042,6 +13635,88 @@
           },
           "required": true
         },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/inventory/companies/{companyId}/valuations": {
+      "get": {
+        "tags": [
+          "Inventory - Valuation and expiry"
+        ],
+        "operationId": "valuations",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Inventory - Valuation and expiry"
+        ],
+        "summary": "Value the stock now and reconcile it with the stock accounts",
+        "operationId": "runValuation",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "OK",
@@ -12148,6 +13823,106 @@
         }
       }
     },
+    "/api/v1/inventory/companies/{companyId}/revaluations": {
+      "get": {
+        "tags": [
+          "Inventory - Valuation and expiry"
+        ],
+        "operationId": "revaluations",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Inventory - Valuation and expiry"
+        ],
+        "summary": "Request a revaluation of the average cost of an item (validated by another user)",
+        "operationId": "requestRevaluation",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RevaluationCommand"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/inventory/companies/{companyId}/relocations": {
       "post": {
         "tags": [
@@ -12210,6 +13985,39 @@
           },
           "required": true
         },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/inventory/companies/{companyId}/expiry-events/run": {
+      "post": {
+        "tags": [
+          "Inventory - Valuation and expiry"
+        ],
+        "summary": "Run the expiry job now (alerts, expiries, automatic block)",
+        "operationId": "runExpiry",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "OK",
@@ -12322,7 +14130,7 @@
           "Integration"
         ],
         "summary": "Run the detection and the due deliveries now",
-        "operationId": "run_3",
+        "operationId": "run_4",
         "responses": {
           "200": {
             "description": "OK",
@@ -14920,6 +16728,60 @@
         }
       }
     },
+    "/api/v1/finance/lettering/{code}/cancel": {
+      "post": {
+        "tags": [
+          "Finance"
+        ],
+        "summary": "Cancel a lettering with a reason (items open again; past aged balances unchanged)",
+        "operationId": "unletter",
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "companyId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReverseCommand"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "integer",
+                    "format": "int32"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/finance/lettering/auto": {
       "post": {
         "tags": [
@@ -16275,7 +18137,7 @@
         "tags": [
           "Consolidation"
         ],
-        "operationId": "runs_2",
+        "operationId": "runs_3",
         "parameters": [
           {
             "name": "id",
@@ -16309,7 +18171,7 @@
           "Consolidation"
         ],
         "summary": "Run a consolidation for a period (stored, never overwritten)",
-        "operationId": "run_4",
+        "operationId": "run_5",
         "parameters": [
           {
             "name": "id",
@@ -16857,7 +18719,7 @@
           "BI"
         ],
         "summary": "Freezes the history of an ended month",
-        "operationId": "freeze",
+        "operationId": "freeze_1",
         "parameters": [
           {
             "name": "companyId",
@@ -17205,7 +19067,7 @@
           "Fixed assets"
         ],
         "summary": "Post pending depreciation up to a date (idempotent)",
-        "operationId": "run_5",
+        "operationId": "run_6",
         "parameters": [
           {
             "name": "companyId",
@@ -18770,6 +20632,48 @@
         }
       }
     },
+    "/api/v1/sales/companies/{companyId}/customers/{customerId}/history": {
+      "get": {
+        "tags": [
+          "Sales - Analysis"
+        ],
+        "summary": "Customer history: orders, deliveries, invoices, credit notes, receipts, dunning, changes",
+        "operationId": "customerHistory",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "customerId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/sales/companies/{companyId}/credit-notes": {
       "get": {
         "tags": [
@@ -18856,6 +20760,92 @@
         }
       }
     },
+    "/api/v1/sales/companies/{companyId}/analyses/lines": {
+      "get": {
+        "tags": [
+          "Sales - Analysis"
+        ],
+        "summary": "Invoice lines behind one row of an analysis",
+        "operationId": "drill",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "dimension",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "key",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/sales/companies/{companyId}/aging": {
       "get": {
         "tags": [
@@ -18893,6 +20883,38 @@
                     "type": "object",
                     "additionalProperties": {}
                   }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sales/analyses/{id}": {
+      "get": {
+        "tags": [
+          "Sales - Analysis"
+        ],
+        "operationId": "get_2",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
                 }
               }
             }
@@ -20183,6 +22205,82 @@
         }
       }
     },
+    "/api/v1/platform/security/logins": {
+      "get": {
+        "tags": [
+          "Platform - Security and operations"
+        ],
+        "operationId": "logins",
+        "parameters": [
+          {
+            "name": "username",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "eventType",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/platform/search": {
       "get": {
         "tags": [
@@ -20226,12 +22324,139 @@
         }
       }
     },
+    "/api/v1/platform/reversibility-exports/{id}": {
+      "get": {
+        "tags": [
+          "Platform - Security and operations"
+        ],
+        "operationId": "export_2",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/platform/reversibility-exports/{id}/verify": {
+      "get": {
+        "tags": [
+          "Platform - Security and operations"
+        ],
+        "operationId": "verifyExport",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/platform/reversibility-exports/{id}/manifest": {
+      "get": {
+        "tags": [
+          "Platform - Security and operations"
+        ],
+        "operationId": "manifest",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/platform/reversibility-exports/{id}/download": {
+      "get": {
+        "tags": [
+          "Platform - Security and operations"
+        ],
+        "operationId": "download",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/zip": {
+                "schema": {
+                  "type": "string",
+                  "format": "byte"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/platform/public/info": {
       "get": {
         "tags": [
           "Platform - Public"
         ],
-        "summary": "Product name, version and supported languages",
+        "summary": "Product name, version, environment and supported languages",
         "operationId": "info",
         "responses": {
           "200": {
@@ -20286,6 +22511,109 @@
                   "items": {
                     "$ref": "#/components/schemas/ParameterDto"
                   }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/platform/operations/dr-exercises/{id}": {
+      "get": {
+        "tags": [
+          "Platform - Security and operations"
+        ],
+        "operationId": "exercise",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/platform/operations/deployments": {
+      "get": {
+        "tags": [
+          "Platform - Security and operations"
+        ],
+        "operationId": "deployments",
+        "parameters": [
+          {
+            "name": "environment",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/platform/operations/backups/status": {
+      "get": {
+        "tags": [
+          "Platform - Security and operations"
+        ],
+        "operationId": "backupStatus",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
                 }
               }
             }
@@ -20364,7 +22692,7 @@
         "tags": [
           "Platform - Session"
         ],
-        "summary": "Authenticated user profile and roles",
+        "summary": "Authenticated user profile and business roles",
         "operationId": "me_1",
         "responses": {
           "200": {
@@ -20706,7 +23034,7 @@
         "tags": [
           "Platform - Technical console"
         ],
-        "operationId": "runs_3",
+        "operationId": "runs_4",
         "parameters": [
           {
             "name": "name",
@@ -20740,7 +23068,7 @@
         "tags": [
           "Platform - Technical console"
         ],
-        "operationId": "exports",
+        "operationId": "exports_1",
         "responses": {
           "200": {
             "description": "OK",
@@ -20764,7 +23092,7 @@
         "tags": [
           "Platform - Technical console"
         ],
-        "operationId": "export_2",
+        "operationId": "export_3",
         "parameters": [
           {
             "name": "kind",
@@ -20930,7 +23258,7 @@
           "Platform - Audit trail"
         ],
         "summary": "Export the filtered audit log (controlled and itself audited)",
-        "operationId": "export_3",
+        "operationId": "export_4",
         "parameters": [
           {
             "name": "module",
@@ -21006,12 +23334,44 @@
         }
       }
     },
+    "/api/v1/platform/access-requests/{id}": {
+      "get": {
+        "tags": [
+          "Platform - Security and operations"
+        ],
+        "operationId": "accessRequest",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/planning/runs/{id}": {
       "get": {
         "tags": [
           "Planning"
         ],
-        "operationId": "get_2",
+        "operationId": "get_3",
         "parameters": [
           {
             "name": "id",
@@ -21043,7 +23403,7 @@
         "tags": [
           "Payroll"
         ],
-        "operationId": "run_6",
+        "operationId": "run_7",
         "parameters": [
           {
             "name": "id",
@@ -21394,7 +23754,39 @@
         "tags": [
           "Maintenance"
         ],
-        "operationId": "get_3",
+        "operationId": "get_4",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/maintenance/stops/{id}": {
+      "get": {
+        "tags": [
+          "Maintenance"
+        ],
+        "operationId": "stop",
         "parameters": [
           {
             "name": "id",
@@ -21428,6 +23820,39 @@
         ],
         "summary": "Equipment sheet with counters, plans and intervention history",
         "operationId": "equipmentSheet",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/maintenance/contracts/{id}": {
+      "get": {
+        "tags": [
+          "Maintenance"
+        ],
+        "summary": "Contract with covered equipment, consumption, remaining ceiling and services against the SLA",
+        "operationId": "contract",
         "parameters": [
           {
             "name": "id",
@@ -21506,6 +23931,57 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/PageResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/maintenance/companies/{companyId}/stop-register": {
+      "get": {
+        "tags": [
+          "Maintenance"
+        ],
+        "summary": "Planned and unplanned stops over a period with durations per equipment and cause",
+        "operationId": "stopRegister",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
                 }
               }
             }
@@ -21728,7 +24204,7 @@
         "tags": [
           "Logistics"
         ],
-        "operationId": "get_4",
+        "operationId": "get_5",
         "parameters": [
           {
             "name": "id",
@@ -21920,6 +24396,89 @@
         }
       }
     },
+    "/api/v1/inventory/valuations/{id}": {
+      "get": {
+        "tags": [
+          "Inventory - Valuation and expiry"
+        ],
+        "operationId": "valuationRun",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/inventory/valuations/{id}/lines": {
+      "get": {
+        "tags": [
+          "Inventory - Valuation and expiry"
+        ],
+        "operationId": "valuationLines",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/inventory/transfers/{id}": {
       "get": {
         "tags": [
@@ -21929,6 +24488,70 @@
         "parameters": [
           {
             "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/inventory/revaluations/{id}": {
+      "get": {
+        "tags": [
+          "Inventory - Valuation and expiry"
+        ],
+        "operationId": "revaluation",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/inventory/lots/{lotId}/expiry-history": {
+      "get": {
+        "tags": [
+          "Inventory - Valuation and expiry"
+        ],
+        "operationId": "lotExpiryHistory",
+        "parameters": [
+          {
+            "name": "lotId",
             "in": "path",
             "required": true,
             "schema": {
@@ -22366,6 +24989,152 @@
         }
       }
     },
+    "/api/v1/inventory/companies/{companyId}/items/{itemId}/cost-history": {
+      "get": {
+        "tags": [
+          "Inventory - Valuation and expiry"
+        ],
+        "operationId": "costHistory",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "itemId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/inventory/companies/{companyId}/expiry-events": {
+      "get": {
+        "tags": [
+          "Inventory - Valuation and expiry"
+        ],
+        "operationId": "expiryEvents",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "lotId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/inventory/companies/{companyId}/expiring": {
       "get": {
         "tags": [
@@ -22469,6 +25238,185 @@
                 "schema": {
                   "type": "object",
                   "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/integration/monitoring/runs": {
+      "get": {
+        "tags": [
+          "Integration"
+        ],
+        "summary": "Log of the supervision passes",
+        "operationId": "monitorRuns",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/integration/monitoring/incidents": {
+      "get": {
+        "tags": [
+          "Integration"
+        ],
+        "summary": "Incident history (open and resolved) with duration",
+        "operationId": "incidents",
+        "parameters": [
+          {
+            "name": "interfaceCode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/integration/monitoring/health/{interfaceCode}": {
+      "get": {
+        "tags": [
+          "Integration"
+        ],
+        "summary": "Hourly health history of an interface",
+        "operationId": "healthHistory",
+        "parameters": [
+          {
+            "name": "interfaceCode",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageResponseMapStringObject"
                 }
               }
             }
@@ -22582,7 +25530,7 @@
           "Integration"
         ],
         "summary": "Interface incidents (failures, dead messages, blocked messages, silent interfaces)",
-        "operationId": "incidents",
+        "operationId": "incidents_1",
         "parameters": [
           {
             "name": "status",
@@ -23748,12 +26696,89 @@
         }
       }
     },
+    "/api/v1/finance/history/{entityType}/{entityId}": {
+      "get": {
+        "tags": [
+          "Finance"
+        ],
+        "summary": "History of a finance object (Period, Journal, Lettering, AnalyticAxis, AnalyticValue, AllocationKey, Account, PostingScheme, FiscalYear, ExchangeRate)",
+        "operationId": "history",
+        "parameters": [
+          {
+            "name": "entityType",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "entityId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Change"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/finance/entries/{id}/history": {
+      "get": {
+        "tags": [
+          "Finance"
+        ],
+        "summary": "History of an entry: creation, draft updates (before / after), validation and number, reversal",
+        "operationId": "entryHistory",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Change"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/finance/closing-runs": {
       "get": {
         "tags": [
           "Finance"
         ],
-        "operationId": "runs_4",
+        "operationId": "runs_5",
         "parameters": [
           {
             "name": "companyId",
@@ -23788,7 +26813,7 @@
         "tags": [
           "Expenses"
         ],
-        "operationId": "get_5",
+        "operationId": "get_6",
         "parameters": [
           {
             "name": "id",
@@ -23971,7 +26996,7 @@
         "tags": [
           "CRM"
         ],
-        "operationId": "get_6",
+        "operationId": "get_7",
         "parameters": [
           {
             "name": "id",
@@ -24094,7 +27119,7 @@
         "tags": [
           "Consolidation"
         ],
-        "operationId": "export_4",
+        "operationId": "export_5",
         "parameters": [
           {
             "name": "runId",
@@ -24607,7 +27632,7 @@
           "BI"
         ],
         "summary": "Drill-down: filtered value, breakdown by dimension, monthly history",
-        "operationId": "drill",
+        "operationId": "drill_1",
         "parameters": [
           {
             "name": "companyId",
@@ -24783,7 +27808,7 @@
         "tags": [
           "BI"
         ],
-        "operationId": "exports_1",
+        "operationId": "exports_2",
         "parameters": [
           {
             "name": "companyId",
@@ -25119,7 +28144,7 @@
           "AI assistant"
         ],
         "summary": "A proposal with its result",
-        "operationId": "get_7",
+        "operationId": "get_8",
         "parameters": [
           {
             "name": "id",
@@ -26516,6 +29541,31 @@
           }
         }
       },
+      "Card": {
+        "type": "object",
+        "properties": {
+          "kpiCode": {
+            "type": "string"
+          },
+          "defaultDimension": {
+            "type": "string"
+          }
+        }
+      },
+      "DashboardLayout": {
+        "type": "object",
+        "properties": {
+          "cards": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Card"
+            }
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      },
       "CategoryCommand": {
         "type": "object",
         "properties": {
@@ -27050,6 +30100,46 @@
             "format": "date"
           },
           "validTo": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      },
+      "ViewCommand": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "dimension": {
+            "type": "string"
+          },
+          "comparePrevious": {
+            "type": "boolean"
+          },
+          "lowMarginPct": {
+            "type": "number"
+          }
+        }
+      },
+      "RunRequest": {
+        "type": "object",
+        "properties": {
+          "viewId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "dimension": {
+            "type": "string"
+          },
+          "from": {
+            "type": "string",
+            "format": "date"
+          },
+          "to": {
             "type": "string",
             "format": "date"
           }
@@ -28319,6 +31409,90 @@
           }
         }
       },
+      "ExportRequest": {
+        "type": "object",
+        "properties": {
+          "companyId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      },
+      "ExerciseCommand": {
+        "type": "object",
+        "properties": {
+          "scenario": {
+            "type": "string"
+          },
+          "backupId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "incidentAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "restoredAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "auditChainOk": {
+            "type": "boolean"
+          },
+          "dataChecksOk": {
+            "type": "boolean"
+          },
+          "findings": {
+            "type": "string"
+          }
+        }
+      },
+      "BackupReport": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string"
+          },
+          "startedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "endedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "status": {
+            "type": "string"
+          },
+          "sizeBytes": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "sha256": {
+            "type": "string"
+          },
+          "encrypted": {
+            "type": "boolean"
+          },
+          "detail": {
+            "type": "string"
+          }
+        }
+      },
+      "Verification": {
+        "type": "object",
+        "properties": {
+          "sha256": {
+            "type": "string"
+          }
+        }
+      },
       "JobDto": {
         "type": "object",
         "properties": {
@@ -28570,6 +31744,42 @@
             "format": "date"
           },
           "label": {
+            "type": "string"
+          }
+        }
+      },
+      "AccessRequestCommand": {
+        "type": "object",
+        "properties": {
+          "username": {
+            "type": "string"
+          },
+          "roleCode": {
+            "type": "string"
+          },
+          "scopeType": {
+            "type": "string",
+            "enum": [
+              "GLOBAL",
+              "COMPANY",
+              "SITE",
+              "WAREHOUSE",
+              "COST_CENTER",
+              "SALES_TEAM"
+            ]
+          },
+          "scopeValue": {
+            "type": "string"
+          },
+          "validFrom": {
+            "type": "string",
+            "format": "date"
+          },
+          "validTo": {
+            "type": "string",
+            "format": "date"
+          },
+          "reason": {
             "type": "string"
           }
         }
@@ -28965,6 +32175,10 @@
           "requisitionId": {
             "type": "string",
             "format": "uuid"
+          },
+          "contractId": {
+            "type": "string",
+            "format": "uuid"
           }
         }
       },
@@ -29009,6 +32223,33 @@
           },
           "unit": {
             "type": "string"
+          }
+        }
+      },
+      "StopCommand": {
+        "type": "object",
+        "properties": {
+          "equipmentId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "cause": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "plannedStart": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "plannedEnd": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "workorderId": {
+            "type": "string",
+            "format": "uuid"
           }
         }
       },
@@ -29361,6 +32602,18 @@
           }
         }
       },
+      "ExpiryRequest": {
+        "type": "object",
+        "properties": {
+          "newExpiry": {
+            "type": "string",
+            "format": "date"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      },
       "ScrapCommand": {
         "type": "object",
         "properties": {
@@ -29461,6 +32714,24 @@
           },
           "qtyPrimary": {
             "type": "number"
+          }
+        }
+      },
+      "RevaluationCommand": {
+        "type": "object",
+        "properties": {
+          "itemId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "newUnitCost": {
+            "type": "number"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "costCenter": {
+            "type": "string"
           }
         }
       },
@@ -30561,34 +33832,6 @@
           }
         }
       },
-      "ExportRequest": {
-        "type": "object",
-        "properties": {
-          "content": {
-            "type": "string"
-          },
-          "from": {
-            "type": "string",
-            "format": "date"
-          },
-          "to": {
-            "type": "string",
-            "format": "date"
-          },
-          "dimension": {
-            "type": "string"
-          },
-          "filterDimension": {
-            "type": "string"
-          },
-          "filterValue": {
-            "type": "string"
-          },
-          "purpose": {
-            "type": "string"
-          }
-        }
-      },
       "ChangeRequest": {
         "type": "object",
         "properties": {
@@ -31024,6 +34267,16 @@
           },
           "timezone": {
             "type": "string"
+          },
+          "environment": {
+            "type": "string"
+          },
+          "commit": {
+            "type": "string"
+          },
+          "buildTime": {
+            "type": "string",
+            "format": "date-time"
           }
         }
       },

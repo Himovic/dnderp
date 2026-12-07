@@ -17,7 +17,7 @@ Suivi par phase (plan §11). Le détail exigence par exigence est généré dans
 | 9 | RH + paie + notes de frais | ✅ Terminée — critères verts localement |
 | 10 | BI + KPI + alertes + Power BI | ✅ Terminée — critères verts localement |
 | 11 | Interfaces + console de rejeu + IA | ✅ Terminée — critères verts localement |
-| 12 | Durcissement sécurité / performance / PRA, Helm, documentation | ⏳ Suivante |
+| 12 | Durcissement sécurité / performance / PRA, Helm, documentation | ✅ Terminée — porte `--check-must` verte (401/401 MUST) |
 
 ## Phase 0 — détail
 
@@ -459,3 +459,50 @@ avec un client API réel, exports d'administration, assistant IA avec le vrai se
 **Points ouverts** : interfaces fichier / SMTP réelles (dépôt SFTP, boîte mail) à brancher sur le même journal par
 un `InboundHandler` dédié ; OCR des factures scannées (le service lit la couche texte des PDF).
 
+## Phase 12 — détail
+
+**Critères d'acceptation** — voir `docs/plans/phase-12.md` : toutes les exigences MUST à PASS
+(`python3 scripts/traceability.py --check-must`), contrôles bloquants avec test nominal et test de violation (MFA exigé,
+accès daté validé par un tiers, droit expiré, sauvegarde non chiffrée ou RPO dépassé, exercice PRA hors cible,
+rétrogradation de version, données de démonstration en PROD, export de réversibilité à quatre yeux, réévaluation et
+valorisation non rapprochée, correction de péremption, analyse des ventes non rapprochée), `helm lint`, tests de
+charge, campagne E2E complète.
+
+**Livré**
+- Sécurité : MFA TOTP par rôle sensible (flux Keycloak « conditional OTP » + contrôle `amr`/`acr` côté API, règle
+  `SEC_MFA_REQUIRED`), demandes d'accès datées validées par un tiers et expiration planifiée (SCE-040), historique des
+  connexions et des refus MFA, en-têtes HTTP (CSP générée au démarrage du serveur web, HSTS, Permissions-Policy,
+  COOP), profil `/me` limité aux rôles métier ; concordance royaume / catalogue des rôles MFA testée.
+- Exploitation : sauvegardes chiffrées déclarées par un client API `BACKUP_AGENT` et vérifiées (RPO), exercices PRA
+  (RTO / RPO, chaîne d'audit restaurée) validés par un tiers, journal des déploiements et des migrations (rétrogradation
+  refusée), environnements DEV / RECETTE / PROD (seed refusé en PROD), export de réversibilité complet à quatre yeux avec
+  manifeste d'empreintes ; scripts et image `deploy/backup/` ; chart Helm `deploy/helm/dd-erp` (sondes, HPA, PDB,
+  NetworkPolicy, CronJob de sauvegarde, aucun secret) ; images en utilisateurs non root numériques.
+- Compléments fonctionnels (MUST restantes) : contrats prestataires et arrêts planifiés de maintenance, traçabilité
+  finance, contrôles d'adresse, analyses des ventes rapprochées des comptes 70 et historique client, contrôles de lot à
+  la création, CUMP historisé, réévaluation à quatre yeux comptabilisée, valorisations datées rapprochées, corrections
+  et événements de péremption, tableaux de bord paramétrables (maintenance), historique de supervision des interfaces ;
+  écran « Réévaluations » (stocks).
+- Performance : test k6 des parcours clés à seuils p95 paramétrés, jeton renouvelé, jeu de volumétrie, CI
+  hebdomadaire ; index trigrammes des recherches d'articles et de tiers (`V4__search_indexes`) ; rapport
+  `docs/performance.md`.
+- Documentation : index `docs/README.md`, guides d'exploitation `docs/ops/`, index des guides utilisateur,
+  `CHANGELOG.md`, ADR 0020 ; en-têtes, relecture, historique, liens et statut des ADR contrôlés par
+  `DocumentationTest`.
+
+**Corrections révélées par la campagne** : le gestionnaire de paie était soumis au MFA par l'API mais pas par le
+royaume Keycloak (aucune page ne se chargeait) — rôle ajouté à `MFA_ROLES`, test `MfaRealmConsistencyIT` (rouge avant
+correction) ; le marqueur technique `MFA_REQUIRED` apparaissait comme un rôle du profil — filtré par `/me`
+(`PlatformWebIT`) ; l'aide de connexion E2E attend la fenêtre TOTP suivante quand Keycloak refuse un code déjà utilisé.
+
+**Tests (verts en local, 07/12/2026)** : backend complet (31 modules, Checkstyle et SpotBugs sans anomalie) dont
+`SecurityOperationsIT`, `KeycloakSsoIT`, `EnvironmentGuardTest`, `PlatformWebIT`, `FinanceTraceabilityIT`,
+`MaintenanceIT`, `SalesAnalysisIT`, `ValuationExpiryIT`, `IntegrationIT`, `MaintenanceDashboardIT`,
+`DocumentationTest`, `MfaRealmConsistencyIT` ; frontend (lint, tests, build) ; campagne E2E complète 41/41 ; k6 50
+utilisateurs virtuels 6 min : 53 985 requêtes, 0 erreur, p95 listes 304 ms / recherche 131 ms / KPI 692 ms ;
+`helm lint --strict`. Matrice : exigences 557 PASS, 4 PARTIAL, 12 NOT_COVERED, 0 FAIL — **MUST 401/401 PASS**.
+
+**Points ouverts** : 16 exigences SHOULD / COULD non couvertes ou partielles (FIN-012, QUA-100, BI-138/140/141/143,
+EXT-0020, 0024, 0040, 0096, 0120, 0180, 0363, 0375, 0407, 0427) ; image de sauvegarde construite en CI seulement (le
+dépôt Alpine n'est pas joignable depuis le bac à sable) ; mesures de charge à refaire depuis un poste distinct en
+recette.

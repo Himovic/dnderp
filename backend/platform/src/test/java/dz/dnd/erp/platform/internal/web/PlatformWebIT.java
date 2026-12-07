@@ -105,8 +105,11 @@ class PlatformWebIT {
             "MFA_REQUIRED")))
         .andExpect(status().isForbidden()).andExpect(jsonPath("$.code").value("MFA_REQUIRED"));
     // a one-time code in the authentication methods satisfies the policy
-    mvc.perform(get("/api/v1/platform/me").with(token(accountant, uniq("s"), List.of("pwd", "otp"), "ACCOUNTANT")))
-        .andExpect(status().isOk()).andExpect(jsonPath("$.username").value(accountant));
+    mvc.perform(get("/api/v1/platform/me").with(token(accountant, uniq("s"), List.of("pwd", "otp"), "ACCOUNTANT",
+            "MFA_REQUIRED")))
+        .andExpect(status().isOk()).andExpect(jsonPath("$.username").value(accountant))
+        // the Keycloak marker is not a business role of the profile
+        .andExpect(jsonPath("$.roles").value(org.hamcrest.Matchers.contains("ACCOUNTANT")));
     // roles without the flag keep the password-only login
     mvc.perform(get("/api/v1/platform/me").with(token(uniq("buyer"), uniq("s"), List.of("pwd"), "BUYER")))
         .andExpect(status().isOk());

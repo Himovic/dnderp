@@ -17,7 +17,7 @@ DEMO_OTP_SECRET = "DemoErpOtpSecret2026"
 # Roles that require a second factor (same flag as app_role.mfa_required in the ERP role catalogue, ADR 0020):
 # they are composites of the MFA_REQUIRED role tested by the conditional OTP step of the login flows.
 MFA_ROLES = {"ERP_ADMIN", "SECURITY_ADMIN", "KEY_USER_FINANCE", "MANAGEMENT_CONTROLLER", "ACCOUNTANT", "HR_MANAGER",
-             "EXECUTIVE", "TREASURER"}
+             "EXECUTIVE", "TREASURER", "PAYROLL_OFFICER"}
 
 # code, French label, Arabic label, English label, demo username, first name, last name
 ROLES = [

@@ -129,6 +129,11 @@ jobs:
             --set ingress.enabled=false --set networkPolicy.enabled=false > /dev/null
       - name: shell syntax of the backup scripts
         run: bash -n deploy/backup/backup.sh && bash -n deploy/backup/restore.sh
+      - name: backup image (non-root, tools present, refuses to run without an encryption passphrase)
+        run: |
+          docker build -t dd-erp/backup:ci deploy/backup
+          docker run --rm dd-erp/backup:ci sh -c 'test "$(id -u)" = 10001 && command -v pg_dump openssl curl'
+          ! docker run --rm dd-erp/backup:ci /opt/dd-erp/backup.sh
 
   traceability:
     name: Traceability matrix

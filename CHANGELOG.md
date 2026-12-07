@@ -10,7 +10,12 @@ livrée (plans dans `docs/plans/phase-N.md`).
   réversibilité ; scripts `deploy/backup/` ; documentation d'exploitation `docs/ops/`.
 - Analyses des ventes rapprochées de la comptabilité et historique client ; contrôles de lot, réévaluation du CUMP,
   valorisations du stock et historique des coûts, historique de péremption ; tableau de bord maintenance paramétrable ;
-  historique de la supervision des interfaces.
+  historique de la supervision des interfaces ; écran « Réévaluations ».
+- Chart Helm `deploy/helm/dd-erp`, image de sauvegarde, en-têtes de sécurité (CSP, HSTS), tests de charge k6
+  (`perf/`, rapport `docs/performance.md`), index trigrammes de recherche, contrôle automatique de la documentation.
+### Corrigé
+- Gestionnaire de paie soumis au MFA dans le royaume Keycloak comme dans l'API ; rôle technique `MFA_REQUIRED` retiré
+  du profil utilisateur.
 
 ## [0.12.0] — 2026-12-07 — Phase 11
 ### Ajouté

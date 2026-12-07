@@ -165,7 +165,9 @@ Start Docker with `dockerd &` if `docker info` fails.
 - Security and operations (phase 12, ADR 0020): roles flagged `mfa_required` need an OTP in Keycloak (conditional
   OTP flow) and the API refuses their tokens without a second factor (`MFA_REQUIRED`, `amr`/`acr` checked; API keys
   exempt); demo users of those roles share the demo-only TOTP secret `DemoErpOtpSecret2026` (`e2e/tests/helpers.ts`
-  `totp()`). Dated roles go through access requests validated by another user (`IAM_ACCESS_REQUEST`); logins and MFA
+  `totp()`, which waits for the next window when Keycloak refuses a reused code). `MFA_ROLES` of
+  `generate_keycloak_realm.py` must equal `app_role.mfa_required` (`MfaRealmConsistencyIT`); `/me` hides the
+  `MFA_REQUIRED` marker. Dated roles go through access requests validated by another user (`IAM_ACCESS_REQUEST`); logins and MFA
   refusals are journaled. Backups run outside the app (`deploy/backup/`, image `deploy/backup/Dockerfile`) and are
   reported with the key of an API client of technical role `BACKUP_AGENT` (`OPS_BACKUP_ENCRYPTED`, `OPS_BACKUP_RPO`);
   DR exercises, deployments (one row per start, downgrade refused) and reversibility exports (the only code that reads

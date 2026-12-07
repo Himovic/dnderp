@@ -1,6 +1,6 @@
 ---
 title: Documentation D&D ERP
-version: 1.0
+version: 1.1
 owner: Chef de projet D&D
 author: D&D Data&Development
 reviewer: DSI INALCA
@@ -12,6 +12,7 @@ reviewed: 2026-12-07
 |---|---|
 | Exigences (source de vérité) | [cahier des charges](requirements/), [index des exigences](requirements/INDEX.md) |
 | Architecture | [architecture](architecture.md), [décisions d'architecture](adr/), [modèle BI](bi-data-model.md) |
+| Performance | [tests de charge et index](performance.md) (`perf/erp-load.js`) |
 | API | [OpenAPI 3.1](api/dd-erp-openapi.json) (également servie par `/v3/api-docs`) |
 | Traçabilité exigences → tests | [matrice](traceability.md) (générée par `scripts/traceability.py`) |
 | Plans de réalisation | [plans par phase](plans/) |
@@ -31,3 +32,4 @@ reviewed: 2026-12-07
 | Version | Date | Auteur | Modification |
 |---|---|---|---|
 | 1.0 | 2026-12-07 | D&D Data&Development | Création (phase 12) |
+| 1.1 | 2026-12-07 | D&D Data&Development | Lien vers le rapport de performance |

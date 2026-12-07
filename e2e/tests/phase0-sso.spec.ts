@@ -64,8 +64,8 @@ test.describe('Phase 0 — SSO login and multilingual shell', () => {
     await expect(page.locator('#otp')).toBeVisible();
     await page.locator('#otp').fill('000000');
     await page.locator('#kc-login').click();
-    await expect(page.locator('#input-error-otp-code, #input-error, .kc-feedback-text, [id*="error"]').first())
-      .toBeVisible();
+    // the wrong code is refused: Keycloak marks the field invalid and stays on the one-time code step
+    await expect(page.locator('#otp')).toHaveAttribute('aria-invalid', 'true');
     await page.waitForTimeout(1200);
     await page.locator('#otp').fill(totp());
     await page.locator('#kc-login').click();
